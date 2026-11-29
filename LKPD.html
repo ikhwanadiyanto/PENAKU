@@ -984,69 +984,128 @@
         </div>
     </div>
 
-    <!-- MODAL KELOLA BADGE MASSAL -->
-    <div id="modalBadgeMassal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden no-print">
-        <div class="glass-panel p-5 sm:p-6 rounded-3xl max-w-2xl w-full border-2 border-purple-400 shadow-2xl relative overflow-hidden max-h-[90vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-                <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                    <i class="fa-solid fa-layer-group text-purple-600"></i> Kelola & Upload Badge Massal
-                </h3>
-                <button onclick="tutupModalBadgeMassal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center font-bold text-sm transition-all">
+    <!-- MODAL BERIKAN BADGE PADA SISWA (ADMIN) -->
+    <div id="modalBerikanBadgeSiswa" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 z-[99992] hidden no-print" onclick="tutupModalBerikanBadgeSiswa(event)">
+        <div class="glass-panel p-5 sm:p-6 rounded-3xl max-w-2xl w-full border-4 border-amber-400 shadow-2xl relative overflow-hidden max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-orange-200 mb-3 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-700 via-orange-500 to-amber-400 text-white flex items-center justify-center text-2xl shadow-md shrink-0 logo-emoji-anim">🏅</div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-cute font-black text-slate-900">Berikan Badge Pada Siswa 🎖️</h3>
+                        <p class="text-[11px] text-purple-800 font-semibold">Pilih 1 atau banyak siswa (massal), unggah gambar badge, beri nama & kirim otomatis ke Feed!</p>
+                    </div>
+                </div>
+                <button type="button" onclick="tutupModalBerikanBadgeSiswa()" class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-600 flex items-center justify-center font-bold text-sm transition-all shrink-0 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div class="overflow-y-auto pr-1 space-y-4 flex-1">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-800 mb-1">Pilih Slot Badge (1 - 25):</label>
-                        <select id="selectMassalBadgeIndex" onchange="updateFormBadgeMassalPreview()" class="w-full bg-white text-slate-900 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-purple-600 shadow-inner"></select>
+            <!-- INDIKATOR LANGKAH -->
+            <div class="grid grid-cols-2 gap-2 bg-orange-100/80 p-1.5 rounded-2xl border border-orange-300 mb-3 shrink-0">
+                <button type="button" id="btnStepBadge1" onclick="pindahLangkahBerikanBadge(1)" class="py-2 px-3 rounded-xl text-xs font-cute font-black bg-purple-700 text-white shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                    <span class="w-5 h-5 rounded-full bg-white/20 text-[10px] flex items-center justify-center">1</span>
+                    <span>Pilih Siswa Penerima</span>
+                </button>
+                <button type="button" id="btnStepBadge2" onclick="pindahLangkahBerikanBadge(2)" class="py-2 px-3 rounded-xl text-xs font-cute font-black text-purple-950 hover:bg-white/80 transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                    <span class="w-5 h-5 rounded-full bg-purple-200 text-purple-900 text-[10px] flex items-center justify-center">2</span>
+                    <span>Upload Gambar & Nama Badge</span>
+                </button>
+            </div>
+
+            <!-- LANGKAH 1: DAFTAR CALON PENERIMA BADGE (BISA MASSAL) -->
+            <div id="stepPanelBadge1" class="overflow-y-auto pr-1 space-y-3 flex-1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-purple-50 p-2.5 rounded-2xl border border-purple-200">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass text-purple-500 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="inputCariCalonPenerimaBadge" onkeyup="filterDaftarCalonPenerimaBadge(this.value)" placeholder="Cari nama atau NIS siswa..." class="w-full bg-white text-slate-900 text-xs font-bold rounded-xl pl-8 pr-3 py-2 border border-purple-200 focus:outline-none focus:border-orange-500">
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-800 mb-1">Rename / Ubah Nama Badge:</label>
-                        <input type="text" id="inputMassalNamaBadge" placeholder="Nama Badge Baru..." class="w-full bg-white text-slate-900 border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:border-purple-600 shadow-inner">
+                    <div class="flex items-center gap-1.5 shrink-0 justify-end">
+                        <button type="button" onclick="pilihSemuaCalonBadge(true)" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] transition-all cursor-pointer">
+                            <i class="fa-solid fa-check-double mr-1"></i> Pilih Semua (27)
+                        </button>
+                        <button type="button" onclick="pilihSemuaCalonBadge(false)" class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[11px] transition-all cursor-pointer">
+                            Kosongkan
+                        </button>
                     </div>
                 </div>
 
-                <div class="bg-orange-50 p-3 rounded-2xl border border-orange-200 flex flex-col sm:flex-row items-center gap-3">
-                    <div class="w-20 h-20 rounded-2xl border-2 border-dashed border-orange-400 bg-white flex items-center justify-center overflow-hidden shrink-0 relative" id="previewMassalBadgeContainer">
-                        <i class="fa-solid fa-award text-3xl text-slate-400" id="iconMassalBadgeDefault"></i>
-                        <img id="imgMassalBadgePreview" src="" class="w-full h-full object-cover hidden">
-                    </div>
-                    <div class="flex-1 w-full">
-                        <label class="block text-xs font-bold text-slate-800 mb-1">Unggah File Gambar Badge Baru (Maks 5 MB):</label>
-                        <input type="file" id="inputMassalFileBadge" accept="image/*" onchange="previewFotoBadgeMassal(event)" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-orange-200 file:text-orange-950 hover:file:bg-orange-300 cursor-pointer">
-                    </div>
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                        <i class="fa-solid fa-users text-orange-600"></i> Daftar Calon Penerima Badge:
+                    </span>
+                    <span id="lblJumlahTerpilihBerikanBadge" class="text-xs font-black bg-amber-200 text-amber-950 border border-amber-400 px-3 py-0.5 rounded-full">0 Siswa Dipilih</span>
                 </div>
 
-                <div class="flex items-center gap-2 bg-amber-100/80 border border-amber-300 p-2.5 rounded-xl">
-                    <input type="checkbox" id="checkMassalAktifkan" checked class="w-4 h-4 accent-orange-500 rounded cursor-pointer">
-                    <label for="checkMassalAktifkan" class="text-xs font-bold text-amber-950 cursor-pointer select-none">Buka / Aktifkan Badge ini untuk siswa yang dicentang (Status Terbuka ⭐)</label>
-                </div>
+                <div id="containerListCalonPenerimaBadge" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-64 overflow-y-auto p-2.5 bg-slate-100/90 rounded-2xl border border-slate-200 text-xs"></div>
 
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <label class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
-                            <i class="fa-solid fa-user-check text-emerald-600"></i> Pilih Siswa Penerima Badge:
-                        </label>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="pilihSemuaSiswaBadgeMassal(true)" class="text-[10px] font-bold text-purple-700 hover:underline">Centang Semua</button>
-                            <span class="text-slate-300">|</span>
-                            <button type="button" onclick="pilihSemuaSiswaBadgeMassal(false)" class="text-[10px] font-bold text-slate-600 hover:underline">Hapus Semua</button>
-                        </div>
-                    </div>
-                    <div id="containerCentangSiswaMassal" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-52 overflow-y-auto p-2 bg-slate-100 rounded-2xl border border-slate-200 text-xs"></div>
+                <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                    <button type="button" onclick="tutupModalBerikanBadgeSiswa()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold transition-all cursor-pointer">Batal</button>
+                    <button type="button" onclick="lanjutKeUploadBadgeSiswa()" class="px-5 py-2.5 bg-gradient-to-r from-purple-700 via-orange-500 to-amber-400 hover:opacity-95 text-white font-cute font-black rounded-xl text-xs shadow-md transition-all active:scale-95 flex items-center gap-2 cursor-pointer">
+                        <span>Lanjut Upload Gambar Badge</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
                 </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2 mt-2">
-                <button type="button" onclick="tutupModalBadgeMassal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold transition-all">Batal</button>
-                <button type="button" onclick="hapusDanKunciBadgeMassal()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 flex items-center gap-1.5">
-                    <i class="fa-solid fa-trash-can"></i> Hapus Gambar & Kunci Massal
-                </button>
-                <button type="button" onclick="terapkanBadgeMassal()" class="px-5 py-2 bg-gradient-to-r from-purple-600 to-orange-500 hover:opacity-95 text-white rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 flex items-center gap-1.5">
-                    <i class="fa-solid fa-check"></i> Terapkan ke Siswa Terpilih
-                </button>
+            <!-- LANGKAH 2: UPLOAD GAMBAR BADGE, NAMA BADGE & KIRIM -->
+            <div id="stepPanelBadge2" class="hidden overflow-y-auto pr-1 space-y-4 flex-1">
+                <div class="bg-purple-50/90 p-3 rounded-2xl border border-purple-200 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-black uppercase text-purple-700">Penerima Terpilih:</p>
+                        <p id="lblRingkasanPenerimaBadgeStep2" class="text-xs font-extrabold text-slate-900 truncate">0 Siswa</p>
+                    </div>
+                    <button type="button" onclick="pindahLangkahBerikanBadge(1)" class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-purple-100 text-purple-800 border border-purple-300 font-black text-[11px] transition-all cursor-pointer">
+                        <i class="fa-solid fa-pen mr-1"></i> Ubah Siswa
+                    </button>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 p-4 rounded-2xl border-2 border-orange-300 flex flex-col sm:flex-row items-center gap-4">
+                    <div onclick="document.getElementById('inputFileGambarBadgeBaru').click()" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-3 border-dashed border-orange-500 bg-white flex flex-col items-center justify-center overflow-hidden shrink-0 relative cursor-pointer hover:border-purple-600 transition-all shadow-inner group">
+                        <div id="placeholderUploadBadgeBaru" class="flex flex-col items-center justify-center text-center p-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl sm:text-3xl text-orange-500 group-hover:scale-110 transition-transform mb-1"></i>
+                            <span class="text-[10px] font-black text-slate-600">Klik Upload</span>
+                        </div>
+                        <img id="imgPreviewBadgeBaru" src="" alt="Preview Badge" class="w-full h-full object-cover hidden">
+                    </div>
+                    <div class="flex-1 w-full space-y-2">
+                        <label class="block text-xs font-black text-slate-900">1. Upload Gambar Lencana / Badge <span class="text-rose-600">*</span></label>
+                        <input type="file" id="inputFileGambarBadgeBaru" accept="image/*" onchange="previewUploadGambarBadgeBaru(event)" class="w-full text-xs text-slate-700 file:mr-2.5 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-gradient-to-r file:from-purple-700 file:to-orange-500 file:text-white hover:file:opacity-95 cursor-pointer">
+                        <p class="text-[10px] text-slate-600 font-medium">Lencana otomatis ditambahkan ke slot kosong siswa sehingga <b>tidak akan menimpa</b> badge lama yang sudah dimiliki.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-black text-slate-900 mb-1">2. Berikan Nama Lencana / Badge <span class="text-rose-600">*</span></label>
+                    <input type="text" id="inputNamaBadgeBaru" oninput="updatePreviewKalimatFeedBadge()" placeholder="Contoh: Bintang Juara Kelas, Pahlawan Literasi, Si Paling Rajin..." class="w-full bg-white text-slate-900 font-bold text-xs sm:text-sm border-2 border-orange-300 rounded-2xl px-4 py-3 focus:outline-none focus:border-purple-600 shadow-inner">
+                </div>
+
+                <div class="bg-emerald-50/90 p-3.5 rounded-2xl border-2 border-emerald-300 space-y-1">
+                    <p class="text-[10px] font-black uppercase text-emerald-800 flex items-center gap-1">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Pratinjau Otomatis Status Feed & Tag (@):
+                    </p>
+                    <p id="lblPreviewKalimatFeedBadge" class="text-xs text-slate-800 font-semibold leading-relaxed italic">
+                        "Selamat @Nama Siswa 🎉🏅 kamu mendapatkan lencana (Nama Lencana)..."
+                    </p>
+                </div>
+
+                <div id="boxProgressKirimBadgeBaru" class="hidden p-3 rounded-2xl bg-purple-50 border-2 border-purple-300 space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px] font-black text-purple-950">
+                        <span id="lblStatusKirimBadgeBaru"><i class="fa-solid fa-spinner fa-spin text-orange-500 mr-1"></i> Mengirim lencana ke siswa...</span>
+                        <span id="lblPersenKirimBadgeBaru">0%</span>
+                    </div>
+                    <div class="w-full bg-purple-200 h-2.5 rounded-full overflow-hidden">
+                        <div id="barProgressKirimBadgeBaru" class="h-full bg-gradient-to-r from-purple-600 via-orange-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                    <button type="button" onclick="pindahLangkahBerikanBadge(1)" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali
+                    </button>
+                    <button type="button" id="btnKirimBadgeKeSiswaFinal" onclick="kirimBadgeBaruKeSiswaTerpilih()" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-purple-700 hover:opacity-95 text-white font-cute font-black rounded-xl text-xs sm:text-sm shadow-lg transition-all active:scale-95 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i> Kirim Badge & Umumkan di Feed 🚀
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1910,6 +1969,9 @@
                                 <button type="button" id="btnSebutTeman" onclick="toggleMentionPicker(event, 'inputTeksStatus')" class="text-xs font-bold text-purple-800 bg-purple-50 hover:bg-orange-100 hover:text-orange-700 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl transition-all border border-purple-200">
                                     <i class="fa-solid fa-at text-orange-600 text-sm"></i> Sebut Teman
                                 </button>
+                                <button type="button" id="btnBerikanBadgePadaSiswa" onclick="bukaModalBerikanBadgeSiswa()" class="admin-only text-xs font-black text-amber-950 bg-gradient-to-r from-amber-100 to-orange-100 hover:from-amber-200 hover:to-orange-200 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl transition-all border border-amber-400 shadow-2xs cursor-pointer">
+                                    <i class="fa-solid fa-medal text-orange-600 text-sm"></i> Berikan Badge Pada Siswa
+                                </button>
                                 <button type="button" onclick="bukaModalPilihBadge()" class="student-only text-xs font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl transition-all border border-amber-300">
                                     <i class="fa-solid fa-medal text-orange-600 text-sm"></i> Pamer Badge
                                 </button>
@@ -1939,9 +2001,7 @@
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span id="lblBadgeCounter" class="text-xs font-extrabold bg-purple-100 text-purple-900 border border-purple-200 px-3 py-1.5 rounded-xl">0 / 25 Terbuka</span>
                                 <button onclick="toggleTampilanSemuaBadge()" id="btnToggleBadge25" class="no-print bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm">Tampilkan Semua (25)</button>
-                                <button onclick="bukaModalBadgeMassal()" class="admin-only no-print bg-orange-500 hover:bg-orange-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 active:scale-95">
-                                    <i class="fa-solid fa-users-gear"></i> Kelola Massal
-                                </button>
+
                             </div>
                         </div>
 
@@ -2823,10 +2883,13 @@
                             });
                         } else if (payload.slotIdx !== undefined) {
                             const sIdx = parseInt(payload.slotIdx);
-                            if (sIdx >= 0 && sIdx < 25) {
+                            if (sIdx >= 0) {
+                                while (badges.length <= sIdx) {
+                                    badges.push({ active: false, title: `Lencana #${badges.length + 1}`, img: "" });
+                                }
                                 badges[sIdx] = {
                                     active: Boolean(payload.active),
-                                    title: payload.title || badges[sIdx].title || BADGE_DESCS[sIdx],
+                                    title: payload.title || badges[sIdx].title || BADGE_DESCS[sIdx] || `Lencana #${sIdx + 1}`,
                                     img: payload.img !== undefined ? payload.img : badges[sIdx].img
                                 };
                             }
@@ -7232,7 +7295,7 @@
             if (lblCounter) lblCounter.innerText = `${activeCount} / 25 Terbuka`;
             if (barProg) barProg.style.width = `${Math.round((activeCount / 25) * 100)}%`;
 
-            const limitCount = showAll25Badges ? 25 : 12;
+            const limitCount = showAll25Badges ? badges.length : Math.max(12, badges.filter(b => b && b.active).length);
             const cleanMe = (loggedInNis === 'admin' || loggedInNis === ADMIN_NIS) ? ADMIN_NIS : String(loggedInNis);
             const isOwnProfile = (String(nis) === cleanMe);
 
@@ -7407,99 +7470,316 @@
             tampilToastCeria(idx >= 0 ? "Lencana pilihanmu sekarang tampil berkilau di Feed SIXBOOK! ✨🏅" : "Pajangan lencana dilepas.", "success", "🏅");
         }
 
-        /* ==================== KELOLA BADGE MASSAL ==================== */
-        function bukaModalBadgeMassal() {
+        /* ==================== BERIKAN BADGE PADA SISWA (ADMIN -> NON-OVERWRITE + AUTO FEED) ==================== */
+        let tempUploadBadgeBaruBase64 = "";
+        let selectedPenerimaBadgeSet = new Set();
+
+        function bukaModalBerikanBadgeSiswa() {
             if (!isAdminMode) return;
-            const modal = document.getElementById('modalBadgeMassal');
-            const select = document.getElementById('selectMassalBadgeIndex');
-            const containerSiswa = document.getElementById('containerCentangSiswaMassal');
-            if (!modal || !select || !containerSiswa) return;
+            const modal = document.getElementById('modalBerikanBadgeSiswa');
+            if (!modal) return;
 
-            select.innerHTML = Array.from({ length: 25 }, (_, i) => `<option value="${i}">Slot #${i + 1} — ${BADGE_DESCS[i]}</option>`).join('');
-            tempMassalBase64 = "";
-            updateFormBadgeMassalPreview();
+            selectedPenerimaBadgeSet.clear();
+            tempUploadBadgeBaruBase64 = "";
 
-            containerSiswa.innerHTML = listMasterSiswa.map((s, idx) => `
-                <label class="flex items-center gap-2 bg-white p-2 rounded-xl border border-slate-200 cursor-pointer hover:bg-orange-50">
-                    <input type="checkbox" value="${s[0]}" checked class="check-massal-siswa w-4 h-4 accent-orange-500 rounded">
-                    <span class="truncate font-bold text-slate-900">${idx + 1}. ${escapeHtmlSafe(s[1])}</span>
-                </label>
-            `).join('');
+            const inpCari = document.getElementById('inputCariCalonPenerimaBadge');
+            if (inpCari) inpCari.value = "";
 
+            const inpFile = document.getElementById('inputFileGambarBadgeBaru');
+            if (inpFile) inpFile.value = "";
+
+            const inpNama = document.getElementById('inputNamaBadgeBaru');
+            if (inpNama) inpNama.value = "";
+
+            const imgPrev = document.getElementById('imgPreviewBadgeBaru');
+            const phPrev = document.getElementById('placeholderUploadBadgeBaru');
+            if (imgPrev) { imgPrev.src = ""; imgPrev.classList.add('hidden'); }
+            if (phPrev) phPrev.classList.remove('hidden');
+
+            document.getElementById('boxProgressKirimBadgeBaru')?.classList.add('hidden');
+
+            renderDaftarCalonPenerimaBadge("");
+            updateCounterPenerimaBadge();
+            pindahLangkahBerikanBadge(1);
             modal.classList.remove('hidden');
+            playBeepSound(980, 'sine', 0.14);
         }
 
-        function tutupModalBadgeMassal() {
-            document.getElementById('modalBadgeMassal')?.classList.add('hidden');
+        function tutupModalBerikanBadgeSiswa(e) {
+            if (e && e.target !== e.currentTarget) return;
+            document.getElementById('modalBerikanBadgeSiswa')?.classList.add('hidden');
         }
 
-        function pilihSemuaSiswaBadgeMassal(state) {
-            document.querySelectorAll('.check-massal-siswa').forEach(cb => { cb.checked = state; });
+        function pindahLangkahBerikanBadge(stepNum) {
+            const p1 = document.getElementById('stepPanelBadge1');
+            const p2 = document.getElementById('stepPanelBadge2');
+            const b1 = document.getElementById('btnStepBadge1');
+            const b2 = document.getElementById('btnStepBadge2');
+
+            if (stepNum === 2) {
+                if (selectedPenerimaBadgeSet.size === 0) {
+                    tampilToastCeria("Pilih minimal 1 siswa penerima badge terlebih dahulu! 🏅", "warning", "⚠️");
+                    playBeepSound(340, 'sawtooth', 0.14);
+                    return;
+                }
+                p1?.classList.add('hidden');
+                p2?.classList.remove('hidden');
+                if (b2) b2.className = "py-2 px-3 rounded-xl text-xs font-cute font-black bg-purple-700 text-white shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5";
+                if (b1) b1.className = "py-2 px-3 rounded-xl text-xs font-cute font-black text-purple-950 hover:bg-white/80 transition-all cursor-pointer flex items-center justify-center gap-1.5";
+                updateRingkasanStep2Badge();
+                updatePreviewKalimatFeedBadge();
+                setTimeout(() => document.getElementById('inputNamaBadgeBaru')?.focus(), 80);
+            } else {
+                p2?.classList.add('hidden');
+                p1?.classList.remove('hidden');
+                if (b1) b1.className = "py-2 px-3 rounded-xl text-xs font-cute font-black bg-purple-700 text-white shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5";
+                if (b2) b2.className = "py-2 px-3 rounded-xl text-xs font-cute font-black text-purple-950 hover:bg-white/80 transition-all cursor-pointer flex items-center justify-center gap-1.5";
+            }
+            playBeepSound(920, 'sine', 0.1);
         }
 
-        function updateFormBadgeMassalPreview() {
-            const idx = parseInt(document.getElementById('selectMassalBadgeIndex')?.value) || 0;
-            const inpNama = document.getElementById('inputMassalNamaBadge');
-            if (inpNama) inpNama.value = BADGE_DESCS[idx] || `Badge #${idx + 1}`;
+        function renderDaftarCalonPenerimaBadge(filterKw = "") {
+            const container = document.getElementById('containerListCalonPenerimaBadge');
+            if (!container) return;
+            const kw = String(filterKw || "").trim().toLowerCase();
+
+            const filtered = listMasterSiswa.filter((s, idx) => {
+                if (!kw) return true;
+                return s[1].toLowerCase().includes(kw) || String(s[0]).includes(kw) || String(idx + 1) === kw;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center text-xs text-slate-500 italic py-6">Tidak ada siswa yang cocok dengan pencarian.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map((s) => {
+                const nis = String(s[0]);
+                const nama = s[1];
+                const absenNo = listMasterSiswa.findIndex(item => String(item[0]) === nis) + 1;
+                const pData = dbProfilDetail[nis] || {};
+                const foto = pData.fotoProfil || DEFAULT_AVATAR;
+                const activeBadgesCount = Array.isArray(pData.badges) ? pData.badges.filter(b => b && b.active).length : 0;
+                const isChecked = selectedPenerimaBadgeSet.has(nis);
+
+                return `
+                    <label onclick="togglePilihCalonPenerimaBadge('${nis}', this)" class="flex items-center gap-2 p-2 rounded-xl border-2 ${isChecked ? 'border-purple-600 bg-amber-100/90 shadow-xs' : 'border-slate-200 bg-white hover:bg-orange-50'} cursor-pointer transition-all select-none">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="event.stopPropagation(); togglePilihCalonPenerimaBadge('${nis}', this.parentElement, this.checked)" class="w-4 h-4 accent-purple-700 rounded shrink-0 cursor-pointer">
+                        <img src="${foto}" class="w-8 h-8 rounded-full object-cover border border-orange-300 shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate font-extrabold text-[11px] text-slate-900">${absenNo}. ${escapeHtmlSafe(nama)}</p>
+                            <p class="text-[9px] font-bold text-purple-700">Koleksi: ${activeBadgesCount} Lencana</p>
+                        </div>
+                    </label>
+                `;
+            }).join('');
         }
 
-        function previewFotoBadgeMassal(event) {
+        function filterDaftarCalonPenerimaBadge(val) {
+            renderDaftarCalonPenerimaBadge(val);
+        }
+
+        function togglePilihCalonPenerimaBadge(nis, labelEl, forceChecked = null) {
+            const targetNis = String(nis);
+            const nextState = forceChecked !== null ? forceChecked : !selectedPenerimaBadgeSet.has(targetNis);
+            if (nextState) {
+                selectedPenerimaBadgeSet.add(targetNis);
+            } else {
+                selectedPenerimaBadgeSet.delete(targetNis);
+            }
+
+            if (labelEl) {
+                const cb = labelEl.querySelector('input[type="checkbox"]');
+                if (cb) cb.checked = nextState;
+                labelEl.className = `flex items-center gap-2 p-2 rounded-xl border-2 ${nextState ? 'border-purple-600 bg-amber-100/90 shadow-xs' : 'border-slate-200 bg-white hover:bg-orange-50'} cursor-pointer transition-all select-none`;
+            }
+            updateCounterPenerimaBadge();
+        }
+
+        function pilihSemuaCalonBadge(state) {
+            if (state) {
+                listMasterSiswa.forEach(s => selectedPenerimaBadgeSet.add(String(s[0])));
+            } else {
+                selectedPenerimaBadgeSet.clear();
+            }
+            renderDaftarCalonPenerimaBadge(document.getElementById('inputCariCalonPenerimaBadge')?.value || "");
+            updateCounterPenerimaBadge();
+            playBeepSound(state ? 1020 : 620, 'sine', 0.1);
+        }
+
+        function updateCounterPenerimaBadge() {
+            const lbl = document.getElementById('lblJumlahTerpilihBerikanBadge');
+            if (lbl) lbl.innerText = `${selectedPenerimaBadgeSet.size} Siswa Dipilih`;
+        }
+
+        function lanjutKeUploadBadgeSiswa() {
+            pindahLangkahBerikanBadge(2);
+        }
+
+        function updateRingkasanStep2Badge() {
+            const lbl = document.getElementById('lblRingkasanPenerimaBadgeStep2');
+            if (!lbl) return;
+            const names = Array.from(selectedPenerimaBadgeSet).map(nis => getUserDisplayInfo(nis).nama);
+            if (names.length <= 3) {
+                lbl.innerText = `${names.length} Siswa: ${names.join(', ')}`;
+            } else {
+                lbl.innerText = `${names.length} Siswa: ${names.slice(0, 3).join(', ')} & ${names.length - 3} lainnya`;
+            }
+        }
+
+        function previewUploadGambarBadgeBaru(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = async function(e) {
-                tempMassalBase64 = await kompresGambarBase64(e.target.result, 360, 0.78);
-                const img = document.getElementById('imgMassalBadgePreview');
-                const icon = document.getElementById('iconMassalBadgeDefault');
-                if (img) { img.src = tempMassalBase64; img.classList.remove('hidden'); }
-                if (icon) icon.classList.add('hidden');
+                tempUploadBadgeBaruBase64 = await kompresGambarBase64(e.target.result, 360, 0.78);
+                const img = document.getElementById('imgPreviewBadgeBaru');
+                const ph = document.getElementById('placeholderUploadBadgeBaru');
+                if (img) {
+                    img.src = tempUploadBadgeBaruBase64;
+                    img.classList.remove('hidden');
+                }
+                if (ph) ph.classList.add('hidden');
+                playBeepSound(1040, 'sine', 0.12);
             };
             reader.readAsDataURL(file);
         }
 
-        async function terapkanBadgeMassal() {
-            const idx = parseInt(document.getElementById('selectMassalBadgeIndex')?.value) || 0;
-            const namaBaru = document.getElementById('inputMassalNamaBadge')?.value.trim() || BADGE_DESCS[idx];
-            const aktifkan = Boolean(document.getElementById('checkMassalAktifkan')?.checked);
-            const selectedNis = Array.from(document.querySelectorAll('.check-massal-siswa:checked')).map(cb => cb.value);
+        function buatKalimatFeedLencanaCeria(daftarNamaSiswa, namaLencana) {
+            const tagsMention = daftarNamaSiswa.map(n => `@${n}`).join(' ');
+            const isMassal = daftarNamaSiswa.length > 1;
+            const templateList = isMassal ? [
+                `Yey, luar biasa! 🥳🎉 Selamat ${tagsMention} kalian semua berhasil meraih lencana spesial "${namaLencana}" 🏅✨! Terus pertahankan semangat belajar, kebaikan, dan prestasi hebat kalian di Kelas 6 ya! 🚀🌟💖`,
+                `Horeee, selamat ya ${tagsMention} 🎊🏆! Hari ini kalian resmi mendapatkan lencana "${namaLencana}" 🎖️🌈! Keren banget usaha dan kedisiplinan kalian, semoga makin bersinar setiap hari! ⭐🥳🎈`,
+                `Wah, hebat sekali! 🌟👏 Selamat kepada ${tagsMention} atas diraihnya lencana "${namaLencana}" 🏅💫! Jadikan lencana ini penyemangat untuk terus berkarya dan menjadi teladan bagi teman-teman! 🎉🌻✨`
+            ] : [
+                `Yey, selamat ${tagsMention} 🥳🎉! Kamu berhasil mendapatkan lencana spesial "${namaLencana}" 🏅✨! Keren banget prestasi dan semangatmu hari ini, terus pertahankan dan jadilah bintang yang makin bersinar di Kelas 6 ya! 🚀🌟💖`,
+                `Horeee, bangga sekali! 🎊🏆 Selamat ${tagsMention} kamu resmi meraih lencana "${namaLencana}" 🎖️🌈! Usaha hebatmu membuahkan hasil manis, yuk terus semangat belajar dan berbagi kebaikan! ⭐🥳🎈`,
+                `Wah, luar biasa! 🌟👏 Selamat ${tagsMention} atas pencapaian lencana "${namaLencana}" 🏅💫! Semoga lencana keren ini bikin kamu makin percaya diri dan terus menginspirasi teman-teman! 🎉🌻✨`
+            ];
+            return templateList[Math.floor(Math.random() * templateList.length)];
+        }
 
-            if (selectedNis.length === 0) {
-                tampilToastCeria("Pilih minimal 1 siswa!", "warning", "⚠️");
+        function updatePreviewKalimatFeedBadge() {
+            const lbl = document.getElementById('lblPreviewKalimatFeedBadge');
+            if (!lbl) return;
+            const namaBadge = document.getElementById('inputNamaBadgeBaru')?.value.trim() || "Lencana Bintang Kelas";
+            const names = Array.from(selectedPenerimaBadgeSet).map(nis => getUserDisplayInfo(nis).nama);
+            const sampleNames = names.length > 0 ? names : ["Nama Siswa"];
+            const tagsPreview = sampleNames.slice(0, 4).map(n => `@${n}`).join(' ') + (sampleNames.length > 4 ? ` (+${sampleNames.length - 4} siswa)` : '');
+            lbl.innerText = `"Yey, selamat ${tagsPreview} 🥳🎉! Kamu berhasil mendapatkan lencana spesial "${namaBadge}" 🏅✨! Terus semangat belajar dan makin bersinar di Kelas 6 ya! 🚀🌟💖"`;
+        }
+
+        function cariSlotKosongTanpaMenimpa(nis) {
+            const badges = pastikanArray25Badges(nis);
+            // Prioritas 1: slot yang belum aktif dan belum memiliki gambar custom
+            let emptyIdx = badges.findIndex(b => b && !b.active && !b.img);
+            // Prioritas 2: slot manapun yang masih terkunci (active === false)
+            if (emptyIdx === -1) {
+                emptyIdx = badges.findIndex(b => b && !b.active);
+            }
+            // Prioritas 3: jika ke-25 slot sudah penuh terisi, tambahkan slot baru di akhir array tanpa menimpa badge lama
+            if (emptyIdx === -1) {
+                emptyIdx = badges.length;
+                badges.push({ active: false, title: "", img: "" });
+            }
+            return emptyIdx;
+        }
+
+        async function kirimBadgeBaruKeSiswaTerpilih() {
+            if (!isAdminMode) return;
+            const selectedNisList = Array.from(selectedPenerimaBadgeSet);
+            const namaBadge = document.getElementById('inputNamaBadgeBaru')?.value.trim() || "";
+
+            if (selectedNisList.length === 0) {
+                tampilToastCeria("Pilih minimal 1 siswa penerima badge!", "warning", "⚠️");
+                pindahLangkahBerikanBadge(1);
+                return;
+            }
+            if (!tempUploadBadgeBaruBase64) {
+                tampilToastCeria("Silakan upload gambar badge terlebih dahulu! 🖼️", "warning", "🖼️");
+                playBeepSound(340, 'sawtooth', 0.14);
+                return;
+            }
+            if (!namaBadge) {
+                tampilToastCeria("Berikan nama untuk badge/lencana ini terlebih dahulu! ✏️", "warning", "✏️");
+                document.getElementById('inputNamaBadgeBaru')?.focus();
+                playBeepSound(340, 'sawtooth', 0.14);
                 return;
             }
 
-            BADGE_DESCS[idx] = namaBaru;
-            for (const nis of selectedNis) {
+            const btnKirim = document.getElementById('btnKirimBadgeKeSiswaFinal');
+            const boxProg = document.getElementById('boxProgressKirimBadgeBaru');
+            const barProg = document.getElementById('barProgressKirimBadgeBaru');
+            const lblStat = document.getElementById('lblStatusKirimBadgeBaru');
+            const lblPers = document.getElementById('lblPersenKirimBadgeBaru');
+
+            if (btnKirim) btnKirim.disabled = true;
+            if (boxProg) boxProg.classList.remove('hidden');
+
+            const total = selectedNisList.length;
+            const penerimaNames = [];
+
+            for (let i = 0; i < total; i++) {
+                const nis = selectedNisList[i];
+                const infoSiswa = getUserDisplayInfo(nis);
+                penerimaNames.push(infoSiswa.nama);
+
+                const pct = Math.round(((i + 1) / total) * 100);
+                if (barProg) barProg.style.width = `${pct}%`;
+                if (lblStat) lblStat.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-orange-500 mr-1"></i> Mengirim lencana ke <b>${escapeHtmlSafe(infoSiswa.nama)}</b>...`;
+                if (lblPers) lblPers.innerText = `${i + 1} / ${total} (${pct}%)`;
+
+                // Tambahkan ke slot kosong baru TANPA menimpa badge yang sudah dimiliki siswa
+                const targetSlotIdx = cariSlotKosongTanpaMenimpa(nis);
                 const badges = pastikanArray25Badges(nis);
-                badges[idx].title = namaBaru;
-                badges[idx].active = aktifkan;
-                if (tempMassalBase64) badges[idx].img = tempMassalBase64;
+                badges[targetSlotIdx] = {
+                    active: true,
+                    title: namaBadge,
+                    img: tempUploadBadgeBaruBase64
+                };
+                if (targetSlotIdx < BADGE_DESCS.length && !BADGE_DESCS[targetSlotIdx]) {
+                    BADGE_DESCS[targetSlotIdx] = namaBadge;
+                }
+
                 dbProfilDetail[nis].updatedAt = Date.now();
-                await kirimBadgeKeGrupSixbookMetricBadge(nis, idx, badges[idx]);
+                await kirimBadgeKeGrupSixbookMetricBadge(nis, targetSlotIdx, badges[targetSlotIdx]);
+                await new Promise(r => setTimeout(r, 80));
             }
 
-            simpanSemuaData();
-            if (currentNis) renderBadges10Box(currentNis);
-            renderLeaderboardBadgeTerbanyak();
-            tutupModalBadgeMassal();
-            tampilToastCeria(`Lencana #${idx + 1} berhasil diterapkan ke ${selectedNis.length} siswa! 🏅`, "success", "🎉");
-        }
+            // Buat status ceria & memotivasi di Feed yang otomatis mentag @ siswa penerima
+            const teksFeedCeria = buatKalimatFeedLencanaCeria(penerimaNames, namaBadge);
+            const adminInfo = getUserDisplayInfo(ADMIN_NIS);
+            const badgeFeedPost = {
+                id: `post_badge_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+                nis: ADMIN_NIS,
+                nama: adminInfo.nama,
+                waktu: getWaktuSekarangFormat(),
+                teks: teksFeedCeria,
+                foto: tempUploadBadgeBaruBase64,
+                youtubeUrl: "",
+                likes: [],
+                reposts: [],
+                isDeleted: false,
+                comments: []
+            };
 
-        async function hapusDanKunciBadgeMassal() {
-            const idx = parseInt(document.getElementById('selectMassalBadgeIndex')?.value) || 0;
-            const selectedNis = Array.from(document.querySelectorAll('.check-massal-siswa:checked')).map(cb => cb.value);
-            for (const nis of selectedNis) {
-                const badges = pastikanArray25Badges(nis);
-                badges[idx].active = false;
-                badges[idx].img = "";
-                dbProfilDetail[nis].updatedAt = Date.now();
-                await kirimBadgeKeGrupSixbookMetricBadge(nis, idx, badges[idx]);
-            }
+            listFeedsPost.unshift(badgeFeedPost);
             simpanSemuaData();
+
+            if (lblStat) lblStat.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Lencana tersimpan & otomatis diumumkan di Feed!`;
+            await kirimSinglePostKeTabSixbook(badgeFeedPost);
+
             if (currentNis) renderBadges10Box(currentNis);
             renderLeaderboardBadgeTerbanyak();
-            tutupModalBadgeMassal();
-            tampilToastCeria(`Lencana #${idx + 1} dikunci & dibersihkan untuk ${selectedNis.length} siswa.`, "info", "🔒");
+            renderFeedsStatus();
+            renderBannerBerandaAktif();
+
+            if (btnKirim) btnKirim.disabled = false;
+            tutupModalBerikanBadgeSiswa();
+            luncurkanKonfetiPemenang();
+            putarFanfareKemenanganCeria();
+            tampilToastCeria(`Lencana "${namaBadge}" berhasil diberikan ke ${total} siswa & diumumkan di Feed! 🏅🎉`, "success", "🏅");
         }
 
         /* ==================== PELANGGARAN, NILAI & KEHADIRAN ==================== */
