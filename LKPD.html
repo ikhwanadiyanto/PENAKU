@@ -1053,6 +1053,10 @@
                 <i class="fa-solid fa-comments text-pink-600"></i> Chat Admin 💬
                 <span id="badgeUnreadChatAdmin" class="hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm animate-bounce">0</span>
             </button>
+            <button onclick="gantiTabFrame('bintang-kuis')" id="tabBtnBintangKuis" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold text-slate-700 hover:bg-orange-50 flex items-center gap-1.5 relative">
+                <i class="fa-solid fa-star text-amber-500"></i> Bintang Kuis ⭐
+                <span id="badgeCountBintangKuis" class="bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs">0</span>
+            </button>
             <button onclick="gantiTabFrame('profil')" id="tabBtnProfil" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold text-slate-700 hover:bg-orange-50 flex items-center gap-1.5">
                 <i class="fa-solid fa-id-card text-purple-600"></i> Profil & Lencana 🏆
             </button>
@@ -1143,6 +1147,53 @@
                             </button>
                         </form>
                     </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- TAB SECTION: BINTANG KUIS -->
+        <div id="frameSectionBintangKuis" class="space-y-6 hidden no-print">
+            <!-- FRAME ATAS: DAFTAR LIST SISWA PERAIH BINTANG DARI KUIS AKTIF DI FEED -->
+            <div class="glass-panel p-5 sm:p-6 rounded-3xl border-2 border-amber-400 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/80 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-amber-200 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 via-orange-500 to-purple-700 text-white flex items-center justify-center text-2xl shadow-md shrink-0 logo-emoji-anim">⭐</div>
+                        <div>
+                            <h3 class="text-base sm:text-xl font-cute font-black text-slate-900 flex items-center gap-2">
+                                Daftar Siswa Peraih Bintang Kuis di Feed 🏆
+                            </h3>
+                            <p class="text-[11px] sm:text-xs text-slate-700 font-medium">Rekap siswa yang memperoleh bintang dari kuis aktif di feed (klik kartu siswa untuk membuka profil/beranda).</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap self-end sm:self-center">
+                        <span id="lblTotalBintangKuisTerkumpul" class="text-xs font-black px-3.5 py-1.5 rounded-full bg-amber-200 text-amber-950 border border-amber-400 shadow-2xs">Total: 0 ⭐</span>
+                        <button type="button" onclick="renderMenuBintangKuis()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-purple-900 font-black text-xs border border-amber-300 shadow-2xs transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-rotate text-orange-600"></i> Perbarui
+                        </button>
+                    </div>
+                </div>
+                <div id="containerListSiswaBintangKuis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="col-span-full text-center text-xs text-slate-500 italic py-6">Memuat daftar peraih bintang kuis...</div>
+                </div>
+            </div>
+
+            <!-- FRAME BAWAH: LIST KUIS YANG SUDAH MASUK KE FEED -->
+            <div class="glass-panel p-5 sm:p-6 rounded-3xl border-2 border-purple-400 bg-gradient-to-br from-purple-50/60 via-white to-indigo-50/60 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-purple-200 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-700 via-indigo-600 to-orange-500 text-white flex items-center justify-center text-2xl shadow-md shrink-0">🎯</div>
+                        <div>
+                            <h3 class="text-base sm:text-xl font-cute font-black text-slate-900 flex items-center gap-2">
+                                Daftar Kuis yang Sudah Masuk ke Feed 📋
+                            </h3>
+                            <p class="text-[11px] sm:text-xs text-slate-700 font-medium">Seluruh kuis aktif maupun yang sudah selesai di linimasa feed SIXBOOK.</p>
+                        </div>
+                    </div>
+                    <span id="lblJumlahKuisMasukFeed" class="text-xs font-black px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-950 border border-purple-300 shadow-2xs self-end sm:self-center">0 Kuis di Feed</span>
+                </div>
+                <div id="containerListKuisMasukFeed" class="space-y-3">
+                    <div class="text-center text-xs text-slate-500 italic py-6">Memuat daftar kuis di feed...</div>
                 </div>
             </div>
         </div>
@@ -2025,11 +2076,11 @@
         ];
 
         let BADGE_DESCS = [
-            "HUT-RI Event", "Aktif Pramuka", "Batik Event", "Hari Ibu Event", "Hari Ayah Event",
-            "Seniman Lukis", "Detektif Kata", "Petugas Upacara", "Pandai Menyanyi", "Bintang Kehadiran",
-            "Aktif Maju", "Petugas MBG", "Rajin Piket", "Setia Kawan", "Tambahan Pelajaran (Les)",
-            "Music Player", "Event Hari Santri", "Investor Kid (1jt)", "VIP Kid (2jt)", "VVIP Kid 3jt",
-            "KODOK Event", "Bintang Asas-1", "Loyal", "Inovatif", "Bintang Teladan"
+            "Hadir Tepat Waktu", "Pakaian Rapi", "Tugas Tuntas", "Bantu Teman", "Ketua Piket",
+            "Sopan Santun", "Jujur & Disiplin", "Pemberani", "Kreatif", "Bintang Kehadiran",
+            "Aktif Berdiskusi", "Penataan Laci", "Rajin Membaca", "Peduli Lingkungan", "Disiplin Upacara",
+            "Kerapian Catatan", "Kerjasama Tim", "Sportif", "Hemat Energi", "Karakter Pancasila",
+            "Percaya Diri", "Ketertiban Harian", "Toleransi Tinggi", "Inovatif", "Bintang Teladan"
         ];
 
         // State Global
@@ -4596,6 +4647,7 @@
             const sections = {
                 'status': 'frameSectionStatus',
                 'chat-admin': 'frameSectionChatAdmin',
+                'bintang-kuis': 'frameSectionBintangKuis',
                 'profil': 'frameSectionProfil',
                 'nilai': 'frameSectionNilai',
                 'daftar-siswa': 'frameSectionDaftarSiswa',
@@ -4604,6 +4656,7 @@
             const buttons = {
                 'status': 'tabBtnStatus',
                 'chat-admin': 'tabBtnChatAdmin',
+                'bintang-kuis': 'tabBtnBintangKuis',
                 'profil': 'tabBtnProfil',
                 'nilai': 'tabBtnNilai',
                 'daftar-siswa': 'tabBtnDaftarSiswa',
@@ -4649,6 +4702,8 @@
                 renderGridDaftarSiswa();
             } else if (tabName === 'chat-admin') {
                 inisialisasiRuangChatAdmin();
+            } else if (tabName === 'bintang-kuis') {
+                renderMenuBintangKuis();
             } else if (tabName === 'menu-admin') {
                 perbaruiBadgeAntrianAlumniAdmin();
             }
@@ -6002,8 +6057,8 @@
             ` : '';
 
             container.innerHTML = cardsHtml + paginationHtml;
+                    renderMenuBintangKuis();
         }
-
         function gantiHalamanFeed(page) {
             currentPageFeed = Math.max(1, page);
             renderFeedsStatus();
@@ -6804,6 +6859,7 @@
                 }
             } finally {
                 isPullingCloudNow = false;
+                renderMenuBintangKuis();
             }
         }
 
@@ -7662,6 +7718,182 @@
             const jam = String(now.getHours()).padStart(2, '0');
             const mnt = String(now.getMinutes()).padStart(2, '0');
             return `${tgl} ${bln}, ${jam}:${mnt}`;
+        }
+
+
+        /* ==================== MENU BINTANG KUIS (FRAME ATAS & FRAME BAWAH) ==================== */
+        function getDataKuisDanPeraihBintangFeed() {
+            const activePosts = (Array.isArray(listFeedsPost) ? listFeedsPost : []).filter(p => p && !p.isDeleted && p.quiz && p.quiz.question);
+            const winnerMap = {};
+            const quizItems = [];
+
+            activePosts.forEach((post, idx) => {
+                const quiz = normalisasiStrukturKuis(post.quiz);
+                const attempts = Array.isArray(quiz.attempts) ? quiz.attempts : [];
+                const winningAttempts = attempts.filter(a => a && a.isCorrect && a.nis);
+
+                if (winningAttempts.length === 0 && quiz.isSolved && quiz.winnerNis) {
+                    winningAttempts.push({
+                        nis: String(quiz.winnerNis),
+                        nama: quiz.winnerNama || getUserDisplayInfo(quiz.winnerNis).nama,
+                        starsEarned: parseInt(quiz.starsAwarded) || 5,
+                        waktu: post.waktu || ""
+                    });
+                }
+
+                winningAttempts.forEach(wAtt => {
+                    const canonNis = (wAtt.nis === 'admin' || wAtt.nis === ADMIN_NIS) ? ADMIN_NIS : String(wAtt.nis);
+                    const btgDidapat = parseInt(wAtt.starsEarned) || parseInt(quiz.starsAwarded) || 5;
+                    if (!winnerMap[canonNis]) {
+                        winnerMap[canonNis] = {
+                            nis: canonNis,
+                            nama: getUserDisplayInfo(canonNis).nama || wAtt.nama || "Siswa",
+                            totalBintangKuis: 0,
+                            jumlahMenangKuis: 0,
+                            riwayatKuis: []
+                        };
+                    }
+                    winnerMap[canonNis].totalBintangKuis += btgDidapat;
+                    winnerMap[canonNis].jumlahMenangKuis += 1;
+                    winnerMap[canonNis].riwayatKuis.push({
+                        postId: post.id,
+                        question: quiz.question,
+                        stars: btgDidapat,
+                        waktu: wAtt.waktu || post.waktu || ""
+                    });
+                });
+
+                const maxPlayers = quiz.maxPlayers || (quiz.type === 'isian' ? 3 : 2);
+                const isAktif = !quiz.isSolved && attempts.length < maxPlayers;
+
+                quizItems.push({
+                    nomor: idx + 1,
+                    postId: post.id,
+                    authorNama: getUserDisplayInfo(post.nis).nama || post.nama || "Admin",
+                    waktu: post.waktu || "",
+                    type: quiz.type || "abcd",
+                    question: quiz.question,
+                    isSolved: Boolean(quiz.isSolved),
+                    isAktif: isAktif,
+                    attemptsCount: attempts.length,
+                    maxPlayers: maxPlayers,
+                    winnerNama: quiz.winnerNama || (winningAttempts[0] ? winningAttempts[0].nama : ""),
+                    starsAwarded: parseInt(quiz.starsAwarded) || 0,
+                    attempts: attempts
+                });
+            });
+
+            const winnersList = Object.values(winnerMap).sort((a, b) =>
+                b.totalBintangKuis - a.totalBintangKuis || b.jumlahMenangKuis - a.jumlahMenangKuis || a.nama.localeCompare(b.nama)
+            );
+
+            return { winnersList, quizItems };
+        }
+
+        function renderMenuBintangKuis() {
+            const { winnersList, quizItems } = getDataKuisDanPeraihBintangFeed();
+
+            const badgeNav = document.getElementById('badgeCountBintangKuis');
+            if (badgeNav) badgeNav.innerText = quizItems.length;
+
+            const lblTotalBintang = document.getElementById('lblTotalBintangKuisTerkumpul');
+            const sumBintang = winnersList.reduce((acc, w) => acc + (w.totalBintangKuis || 0), 0);
+            if (lblTotalBintang) lblTotalBintang.innerText = `Total: ${sumBintang} ⭐ (${winnersList.length} Siswa)`;
+
+            const containerAtas = document.getElementById('containerListSiswaBintangKuis');
+            if (containerAtas) {
+                if (winnersList.length === 0) {
+                    containerAtas.innerHTML = `
+                        <div class="col-span-full text-center py-8 px-4 rounded-2xl bg-white/90 border border-dashed border-amber-300">
+                            <p class="text-xs sm:text-sm font-bold text-slate-700">Belum ada siswa yang memperoleh bintang dari kuis aktif di feed.</p>
+                            <p class="text-[11px] text-slate-500 mt-1">Ayo jawab kuis di <b>SIXBOOK Feed</b> untuk meraih bintang ⭐!</p>
+                        </div>
+                    `;
+                } else {
+                    const rankIcons = ['🥇', '🥈', '🥉'];
+                    containerAtas.innerHTML = winnersList.map((w, idx) => {
+                        const uInfo = getUserDisplayInfo(w.nis);
+                        const rankBadge = rankIcons[idx] || `#${idx + 1}`;
+                        const quizRingkas = w.riwayatKuis.map(r => `<span class="inline-block bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full truncate max-w-full">+${r.stars}⭐ • ${escapeHtmlSafe(r.question)}</span>`).join(' ');
+                        return `
+                            <div onclick="bukaFeedTeman('${w.nis}')" class="p-4 rounded-2xl bg-white hover:bg-amber-50/70 border-2 ${idx === 0 ? 'border-amber-400 shadow-md' : 'border-orange-200'} transition-all cursor-pointer flex flex-col justify-between gap-2.5">
+                                <div class="flex items-center justify-between gap-2.5">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="text-lg shrink-0">${rankBadge}</span>
+                                        <img src="${uInfo.foto}" class="w-11 h-11 rounded-full object-cover border-2 border-amber-400 shrink-0">
+                                        <div class="min-w-0">
+                                            <h4 class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtmlSafe(w.nama)}</h4>
+                                            <p class="text-[10px] font-bold text-purple-800">${w.jumlahMenangKuis} Kuis Terjawab Benar</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-xs shrink-0">
+                                        ${w.totalBintangKuis} ⭐
+                                    </span>
+                                </div>
+                                <div class="flex flex-wrap gap-1 pt-1 border-t border-amber-100">
+                                    ${quizRingkas}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const lblJmlKuis = document.getElementById('lblJumlahKuisMasukFeed');
+            if (lblJmlKuis) lblJmlKuis.innerText = `${quizItems.length} Kuis di Feed`;
+
+            const containerBawah = document.getElementById('containerListKuisMasukFeed');
+            if (containerBawah) {
+                if (quizItems.length === 0) {
+                    containerBawah.innerHTML = `
+                        <div class="text-center py-8 px-4 rounded-2xl bg-white/90 border border-dashed border-purple-300">
+                            <p class="text-xs sm:text-sm font-bold text-slate-700">Belum ada kuis yang masuk ke feed.</p>
+                        </div>
+                    `;
+                } else {
+                    containerBawah.innerHTML = quizItems.map(q => {
+                        let statusPill = "";
+                        if (q.isSolved) {
+                            statusPill = `<span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 shrink-0">✅ Selesai • ${escapeHtmlSafe(q.winnerNama)} (+${q.starsAwarded}⭐)</span>`;
+                        } else if (q.isAktif) {
+                            statusPill = `<span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-400 shrink-0">🔥 Kuis Aktif (${q.attemptsCount}/${q.maxPlayers})</span>`;
+                        } else {
+                            statusPill = `<span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 border border-rose-300 shrink-0">🔒 Kesempatan Habis (${q.attemptsCount}/${q.maxPlayers})</span>`;
+                        }
+
+                        const tipeLabel = q.type === 'isian' ? 'Isian Singkat (3 Siswa)' : 'Pilihan Ganda ABCD (2 Siswa)';
+
+                        return `
+                            <div class="p-4 rounded-2xl bg-white border-2 border-purple-200 hover:border-orange-400 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                                <div class="min-w-0 flex-1 space-y-1">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="w-6 h-6 rounded-full bg-purple-700 text-white font-black text-[11px] flex items-center justify-center shrink-0">${q.nomor}</span>
+                                        <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border border-indigo-200">${tipeLabel}</span>
+                                        ${statusPill}
+                                        <span class="text-[10px] text-slate-500 font-semibold">${escapeHtmlSafe(q.authorNama)} • ${escapeHtmlSafe(q.waktu)}</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm font-extrabold text-slate-900 break-words pt-0.5">${escapeHtmlSafe(q.question)}</p>
+                                </div>
+                                <button type="button" onclick="lompatKeKuisDiFeed('${q.postId}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-700 via-orange-500 to-amber-400 hover:opacity-95 text-white font-cute font-black text-xs shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5 shrink-0 cursor-pointer self-end sm:self-center">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat di Feed
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        function lompatKeKuisDiFeed(postId) {
+            gantiTabFrame('status');
+            setTimeout(() => {
+                const targetEl = document.getElementById(`feedPostCard_${postId}`);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    targetEl.classList.add('highlight-target-post');
+                    setTimeout(() => targetEl.classList.remove('highlight-target-post'), 3200);
+                }
+            }, 120);
         }
 
         function kompresGambarBase64(dataUrl, maxWidth = 800, quality = 0.75) {
