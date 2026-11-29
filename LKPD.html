@@ -395,6 +395,108 @@
             .print-card-area { background: #ffffff !important; color: #000000 !important; border: 2px solid #000 !important; box-shadow: none !important; margin: 0 !important; padding: 20px !important; width: 100% !important; max-width: 100% !important; border-radius: 0 !important; }
             .glass-panel { background: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #000000 !important; box-shadow: none !important; }
         }
+
+        /* BINTANG KUIS: BACKGROUND BINTANG CERIA & RANKING BERKILAU (DIAMOND, GOLD, SILVER, BRONZE) */
+        @keyframes rankSparkleShimmer {
+            0% { background-position: 0% 50%; filter: brightness(1) drop-shadow(0 0 3px rgba(255,255,255,0.5)); }
+            50% { background-position: 100% 50%; filter: brightness(1.18) drop-shadow(0 0 10px rgba(255,255,255,0.9)); }
+            100% { background-position: 0% 50%; filter: brightness(1) drop-shadow(0 0 3px rgba(255,255,255,0.5)); }
+        }
+        @keyframes starFloatBg {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-4px) rotate(12deg) scale(1.1); }
+        }
+        .bk-star-card-base {
+            position: relative;
+            overflow: hidden;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(253, 224, 71, 0.25) 0%, transparent 32%),
+                radial-gradient(circle at 85% 80%, rgba(251, 146, 60, 0.22) 0%, transparent 35%),
+                url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 6l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L16 6zm32 28l1.6 3.2 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L48 34z' fill='%23fbbf24' fill-opacity='0.24'/%3E%3Ccircle cx='46' cy='14' r='2' fill='%23f59e0b' fill-opacity='0.28'/%3E%3Ccircle cx='14' cy='48' r='2.2' fill='%23ec4899' fill-opacity='0.22'/%3E%3C/svg%3E");
+            background-color: #fffdf5;
+        }
+        .bk-star-card-base::before {
+            content: '✨';
+            position: absolute;
+            top: 6px;
+            right: 10px;
+            font-size: 14px;
+            opacity: 0.45;
+            pointer-events: none;
+            animation: starFloatBg 3s ease-in-out infinite;
+        }
+        /* Peringkat 1: Frame & Background Diamond */
+        .bk-rank-card-1 {
+            background-image:
+                linear-gradient(135deg, rgba(224, 242, 254, 0.96) 0%, rgba(240, 249, 255, 0.94) 40%, rgba(224, 231, 255, 0.96) 75%, rgba(207, 250, 254, 0.96) 100%),
+                url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 6l5 10 11 1.6-8 7.8 1.9 11-9.9-5.2-9.9 5.2 1.9-11-8-7.8 11-1.6L28 6z' fill='%2338bdf8' fill-opacity='0.22'/%3E%3C/svg%3E");
+            border: 2.5px solid #38bdf8 !important;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.9);
+        }
+        .bk-rank-badge-1 {
+            background: linear-gradient(120deg, #0284c7, #38bdf8, #e0f2fe, #818cf8, #0284c7);
+            background-size: 260% 260%;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(3, 105, 161, 0.85);
+            border: 2px solid #bae6fd;
+            animation: rankSparkleShimmer 2.4s ease-in-out infinite;
+        }
+        /* Peringkat 2: Frame & Background Gold */
+        .bk-rank-card-2 {
+            background-image:
+                linear-gradient(135deg, rgba(254, 249, 195, 0.96) 0%, rgba(254, 240, 138, 0.92) 45%, rgba(253, 230, 138, 0.95) 80%, rgba(255, 251, 235, 0.96) 100%),
+                url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 6l5 10 11 1.6-8 7.8 1.9 11-9.9-5.2-9.9 5.2 1.9-11-8-7.8 11-1.6L28 6z' fill='%23f59e0b' fill-opacity='0.24'/%3E%3C/svg%3E");
+            border: 2.5px solid #f59e0b !important;
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.32), inset 0 0 16px rgba(254, 243, 199, 0.9);
+        }
+        .bk-rank-badge-2 {
+            background: linear-gradient(120deg, #b45309, #f59e0b, #fef08a, #d97706, #b45309);
+            background-size: 260% 260%;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(120, 53, 15, 0.85);
+            border: 2px solid #fde68a;
+            animation: rankSparkleShimmer 2.6s ease-in-out infinite;
+        }
+        /* Peringkat 3: Frame & Background Silver */
+        .bk-rank-card-3 {
+            background-image:
+                linear-gradient(135deg, rgba(241, 245, 249, 0.97) 0%, rgba(226, 232, 240, 0.94) 50%, rgba(248, 250, 252, 0.97) 100%),
+                url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 6l5 10 11 1.6-8 7.8 1.9 11-9.9-5.2-9.9 5.2 1.9-11-8-7.8 11-1.6L28 6z' fill='%2394a3b8' fill-opacity='0.24'/%3E%3C/svg%3E");
+            border: 2.5px solid #94a3b8 !important;
+            box-shadow: 0 6px 18px rgba(148, 163, 184, 0.3), inset 0 0 14px rgba(255, 255, 255, 0.9);
+        }
+        .bk-rank-badge-3 {
+            background: linear-gradient(120deg, #475569, #94a3b8, #f8fafc, #64748b, #475569);
+            background-size: 260% 260%;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(30, 41, 59, 0.85);
+            border: 2px solid #e2e8f0;
+            animation: rankSparkleShimmer 2.8s ease-in-out infinite;
+        }
+        /* Peringkat 4: Frame & Background Bronze */
+        .bk-rank-card-4 {
+            background-image:
+                linear-gradient(135deg, rgba(255, 237, 213, 0.96) 0%, rgba(254, 215, 170, 0.92) 50%, rgba(255, 247, 237, 0.96) 100%),
+                url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 6l5 10 11 1.6-8 7.8 1.9 11-9.9-5.2-9.9 5.2 1.9-11-8-7.8 11-1.6L28 6z' fill='%23d97706' fill-opacity='0.2'/%3E%3C/svg%3E");
+            border: 2.5px solid #cd7f32 !important;
+            box-shadow: 0 6px 18px rgba(180, 83, 9, 0.25), inset 0 0 12px rgba(255, 237, 213, 0.85);
+        }
+        .bk-rank-badge-4 {
+            background: linear-gradient(120deg, #7c2d12, #c2410c, #fed7aa, #9a3412, #7c2d12);
+            background-size: 260% 260%;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(67, 20, 7, 0.85);
+            border: 2px solid #fdba74;
+            animation: rankSparkleShimmer 3s ease-in-out infinite;
+        }
+        /* Peringkat 5 dst: Frame bawaan & background bintang ceria standar + kilau lembut */
+        .bk-rank-badge-default {
+            background: linear-gradient(120deg, #fce7f3, #fef3c7, #ffffff, #f3e8ff, #fce7f3);
+            background-size: 240% 240%;
+            border: 1.5px solid #f472b6;
+            color: #581c87;
+            animation: rankSparkleShimmer 3.4s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="p-3 sm:p-5 md:p-8 relative pb-20">
@@ -1163,7 +1265,7 @@
                             <h3 class="text-base sm:text-xl font-cute font-black text-slate-900 flex items-center gap-2">
                                 Daftar Siswa Peraih Bintang Kuis di Feed 🏆
                             </h3>
-                            <p class="text-[11px] sm:text-xs text-slate-700 font-medium">Rekap siswa yang memperoleh bintang dari kuis aktif di feed (klik kartu siswa untuk membuka profil/beranda).</p>
+                            <p class="text-[11px] sm:text-xs text-slate-700 font-medium">Klik frame siswa untuk melihat atau menutup daftar soal yang berhasil dijawab.</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 flex-wrap self-end sm:self-center">
@@ -1173,7 +1275,7 @@
                         </button>
                     </div>
                 </div>
-                <div id="containerListSiswaBintangKuis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div id="containerListSiswaBintangKuis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
                     <div class="col-span-full text-center text-xs text-slate-500 italic py-6">Memuat daftar peraih bintang kuis...</div>
                 </div>
             </div>
@@ -7790,6 +7892,83 @@
             return { winnersList, quizItems };
         }
 
+        let expandedSiswaBintangKuis = new Set();
+        let pageSoalSiswaBintangKuis = {};
+
+        function getRankTierConfig(rankNumber) {
+            if (rankNumber === 1) {
+                return {
+                    cardClass: 'bk-star-card-base bk-rank-card-1',
+                    badgeClass: 'bk-rank-badge-1',
+                    icon: '💎',
+                    label: '#1'
+                };
+            }
+            if (rankNumber === 2) {
+                return {
+                    cardClass: 'bk-star-card-base bk-rank-card-2',
+                    badgeClass: 'bk-rank-badge-2',
+                    icon: '👑',
+                    label: '#2'
+                };
+            }
+            if (rankNumber === 3) {
+                return {
+                    cardClass: 'bk-star-card-base bk-rank-card-3',
+                    badgeClass: 'bk-rank-badge-3',
+                    icon: '🥈',
+                    label: '#3'
+                };
+            }
+            if (rankNumber === 4) {
+                return {
+                    cardClass: 'bk-star-card-base bk-rank-card-4',
+                    badgeClass: 'bk-rank-badge-4',
+                    icon: '🥉',
+                    label: '#4'
+                };
+            }
+            const charms = ['⭐', '🌟', '✨', '💫', '🍬', '🎈'];
+            const charm = charms[(rankNumber - 5) % charms.length];
+            return {
+                cardClass: 'bk-star-card-base border-orange-200 hover:bg-amber-50/80',
+                badgeClass: 'bk-rank-badge-default',
+                icon: charm,
+                label: `#${rankNumber}`
+            };
+        }
+
+        function formatArtNomorRankingKuis(rankNumber) {
+            const tier = getRankTierConfig(rankNumber);
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${tier.badgeClass} font-cute font-black text-xs shadow-sm shrink-0"><span>${tier.icon}</span><span>${tier.label}</span></span>`;
+        }
+
+        function gantiHalamanSoalSiswaBintangKuis(nis, delta, totalPages) {
+            const key = String(nis || '');
+            if (!key) return;
+            const cur = pageSoalSiswaBintangKuis[key] || 1;
+            const next = Math.min(Math.max(1, cur + delta), Math.max(1, totalPages));
+            if (next !== cur) {
+                pageSoalSiswaBintangKuis[key] = next;
+                playBeepSound(920, 'sine', 0.08);
+                renderMenuBintangKuis();
+            }
+        }
+
+        function toggleDetailSoalSiswaBintangKuis(nis) {
+            const key = String(nis || '');
+            if (!key) return;
+            if (expandedSiswaBintangKuis.has(key)) {
+                expandedSiswaBintangKuis.delete(key);
+                playBeepSound(740, 'sine', 0.09);
+            } else {
+                expandedSiswaBintangKuis.add(key);
+                pageSoalSiswaBintangKuis[key] = 1;
+                playBeepSound(1060, 'sine', 0.12);
+            }
+            renderMenuBintangKuis();
+        }
+
         function renderMenuBintangKuis() {
             const { winnersList, quizItems } = getDataKuisDanPeraihBintangFeed();
 
@@ -7810,29 +7989,95 @@
                         </div>
                     `;
                 } else {
-                    const rankIcons = ['🥇', '🥈', '🥉'];
                     containerAtas.innerHTML = winnersList.map((w, idx) => {
+                        const rankNumber = idx + 1;
+                        const tier = getRankTierConfig(rankNumber);
                         const uInfo = getUserDisplayInfo(w.nis);
-                        const rankBadge = rankIcons[idx] || `#${idx + 1}`;
-                        const quizRingkas = w.riwayatKuis.map(r => `<span class="inline-block bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full truncate max-w-full">+${r.stars}⭐ • ${escapeHtmlSafe(r.question)}</span>`).join(' ');
+                        const rankBadgeHtml = formatArtNomorRankingKuis(rankNumber);
+                        const isExpanded = expandedSiswaBintangKuis.has(String(w.nis));
+
+                        // Urutkan soal terbaru berada di paling atas (index 0)
+                        const sortedRiwayat = [...w.riwayatKuis].reverse();
+                        const perPage = 2;
+                        const totalSoal = sortedRiwayat.length;
+                        const totalPages = Math.max(1, Math.ceil(totalSoal / perPage));
+                        let curPage = pageSoalSiswaBintangKuis[String(w.nis)] || 1;
+                        if (curPage > totalPages) curPage = totalPages;
+                        pageSoalSiswaBintangKuis[String(w.nis)] = curPage;
+
+                        const startSlice = (curPage - 1) * perPage;
+                        const visibleRiwayat = sortedRiwayat.slice(startSlice, startSlice + perPage);
+
+                        const paginationControlsHtml = totalSoal > perPage ? `
+                            <div onclick="event.stopPropagation()" class="flex items-center justify-between gap-2 pt-1.5">
+                                <button type="button" ${curPage <= 1 ? 'disabled' : ''}
+                                    onclick="event.stopPropagation(); gantiHalamanSoalSiswaBintangKuis('${w.nis}', -1, ${totalPages})"
+                                    class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 disabled:opacity-40 disabled:pointer-events-none text-purple-900 font-black text-[10px] border border-amber-300 shadow-2xs transition-all cursor-pointer flex items-center gap-1">
+                                    <i class="fa-solid fa-chevron-left text-[9px]"></i> Sebelumnya
+                                </button>
+                                <span class="text-[10px] font-black text-purple-900 bg-white/80 px-2.5 py-0.5 rounded-full border border-purple-200">
+                                    Hal ${curPage}/${totalPages}
+                                </span>
+                                <button type="button" ${curPage >= totalPages ? 'disabled' : ''}
+                                    onclick="event.stopPropagation(); gantiHalamanSoalSiswaBintangKuis('${w.nis}', 1, ${totalPages})"
+                                    class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 disabled:opacity-40 disabled:pointer-events-none text-purple-900 font-black text-[10px] border border-amber-300 shadow-2xs transition-all cursor-pointer flex items-center gap-1">
+                                    Selanjutnya <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                                </button>
+                            </div>
+                        ` : '';
+
+                        const detailSoalHtml = isExpanded ? `
+                            <div class="pt-2.5 mt-1 border-t border-amber-200/80 space-y-2 animate-fadeIn">
+                                <div class="flex items-center justify-between gap-2 text-[10px] font-black text-purple-900">
+                                    <span><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Soal Terbaru Dijawab (${totalSoal})</span>
+                                    <button type="button" onclick="event.stopPropagation(); bukaFeedTeman('${w.nis}')" class="px-2 py-0.5 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 transition-all cursor-pointer">
+                                        Profil <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                    </button>
+                                </div>
+                                <div class="space-y-1.5">
+                                    ${visibleRiwayat.map((r, rIdx) => {
+                                        const nomorTerbaru = totalSoal - (startSlice + rIdx);
+                                        return `
+                                            <div class="p-2.5 rounded-xl bg-white/95 border border-amber-200 text-left space-y-1 shadow-2xs">
+                                                <div class="flex items-center justify-between gap-2 text-[10px]">
+                                                    <span class="font-black text-purple-800">Soal #${nomorTerbaru} ${startSlice + rIdx === 0 ? '<span class="ml-1 px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded-full text-[9px]">Terbaru</span>' : ''}</span>
+                                                    <span class="font-black px-2 py-0.5 rounded-full bg-amber-200/90 text-amber-950">+${r.stars} ⭐</span>
+                                                </div>
+                                                <p class="text-[11px] font-bold text-slate-900 leading-snug break-words">${escapeHtmlSafe(r.question)}</p>
+                                                ${r.waktu ? `<p class="text-[9px] font-semibold text-slate-500">${escapeHtmlSafe(r.waktu)}</p>` : ''}
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                                ${paginationControlsHtml}
+                            </div>
+                        ` : '';
+
                         return `
-                            <div onclick="bukaFeedTeman('${w.nis}')" class="p-4 rounded-2xl bg-white hover:bg-amber-50/70 border-2 ${idx === 0 ? 'border-amber-400 shadow-md' : 'border-orange-200'} transition-all cursor-pointer flex flex-col justify-between gap-2.5">
-                                <div class="flex items-center justify-between gap-2.5">
+                            <div onclick="toggleDetailSoalSiswaBintangKuis('${w.nis}')" class="p-4 rounded-2xl border-2 ${tier.cardClass} ${isExpanded ? 'ring-2 ring-purple-500 shadow-lg' : ''} transition-all cursor-pointer select-none flex flex-col justify-between gap-2">
+                                <div class="flex items-center justify-between gap-2.5 relative z-10">
                                     <div class="flex items-center gap-2.5 min-w-0">
-                                        <span class="text-lg shrink-0">${rankBadge}</span>
-                                        <img src="${uInfo.foto}" class="w-11 h-11 rounded-full object-cover border-2 border-amber-400 shrink-0">
+                                        ${rankBadgeHtml}
+                                        <img src="${uInfo.foto}" class="w-11 h-11 rounded-full object-cover border-2 border-amber-400 shadow-xs shrink-0">
                                         <div class="min-w-0">
                                             <h4 class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtmlSafe(w.nama)}</h4>
-                                            <p class="text-[10px] font-bold text-purple-800">${w.jumlahMenangKuis} Kuis Terjawab Benar</p>
+                                            <p class="text-[11px] font-extrabold text-purple-800 flex items-center gap-1 mt-0.5">
+                                                <i class="fa-solid fa-check-double text-emerald-600"></i>
+                                                <span>${w.jumlahMenangKuis} Soal Berhasil Dijawab</span>
+                                            </p>
                                         </div>
                                     </div>
-                                    <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-xs shrink-0">
-                                        ${w.totalBintangKuis} ⭐
-                                    </span>
+                                    <div class="text-right shrink-0">
+                                        <span class="inline-block text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-xs">
+                                            ${w.totalBintangKuis} ⭐
+                                        </span>
+                                        <p class="text-[10px] font-bold text-purple-700 mt-1 flex items-center justify-end gap-1">
+                                            <span>${isExpanded ? 'Tutup Soal' : 'Lihat Soal'}</span>
+                                            <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-[9px]"></i>
+                                        </p>
+                                    </div>
                                 </div>
-                                <div class="flex flex-wrap gap-1 pt-1 border-t border-amber-100">
-                                    ${quizRingkas}
-                                </div>
+                                ${detailSoalHtml}
                             </div>
                         `;
                     }).join('');
