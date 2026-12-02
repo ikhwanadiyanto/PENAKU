@@ -14,6 +14,8 @@
         .container { max-width: 1200px; margin: auto; background: #fff; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); padding: 25px; width: 100%; }
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #e5e7eb; padding-bottom: 20px; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
         .header-title h1 { font-size: 22px; color: #0f172a; }
+        .sync-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+        .sync-badge.pending { background: #fffbeb; color: #b45309; border-color: #fde68a; }
         .btn { padding: 10px 18px; border: none; border-radius: 12px; color: #fff; font-weight: 600; cursor: pointer; transition: all 0.2s ease; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .btn-excel { background: #16a34a; }
@@ -43,12 +45,10 @@
         .btn-tarik { background: #4f46e5; color: #fff; border: none; width: 42px; height: 42px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.2s; flex-shrink: 0; }
         .btn-tarik:hover { background: #4338ca; transform: scale(1.05); }
 
-        /* Header Filter & Tombol Mata */
         .filter-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
         .btn-toggle-filter { background: #64748b; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
         .btn-toggle-filter:hover { background: #475569; }
 
-        /* Panel Filter Container */
         .filter-panel { margin-bottom: 15px; display: flex; flex-direction: column; gap: 12px; transition: all 0.3s ease; }
         .filter-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         
@@ -63,7 +63,6 @@
         .btn-delete { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 15px; }
         .btn-delete:hover { transform: scale(1.15); }
 
-        /* Modal Custom untuk Save Susulan Rentang Tanggal */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
         .modal-box { background: #fff; padding: 25px; border-radius: 16px; width: 90%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
         .modal-box h3 { margin-bottom: 15px; font-size: 18px; color: #0f172a; }
@@ -79,7 +78,10 @@
             <a href="PENA MANTAP V6.html" class="btn" style="background: #64748b; text-decoration: none;">
                 <i class="fa-solid fa-arrow-left"></i> Kembali
             </a>
-            <h1>Sistem Manajemen Tabungan</h1>
+            <div>
+                <h1>Sistem Manajemen Tabungan</h1>
+                <span id="statusSyncBadge" class="sync-badge"><i class="fa-solid fa-database"></i> IndexedDB Aktif • Auto-Send Siap</span>
+            </div>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <button class="btn btn-pdf" onclick="cetakHarianPDF()"><i class="fa-solid fa-file-pdf"></i> PDF Harian</button>
@@ -130,7 +132,6 @@
         </div>
 
         <div>
-            <!-- Header Filter dengan Tombol Mata -->
             <div class="filter-header">
                 <span style="font-size: 14px; font-weight: 600; color: #475569;">Riwayat Transaksi</span>
                 <button class="btn-toggle-filter" id="btnToggleFilter" onclick="toggleFilterPanel()" title="Sembunyikan / Tampilkan Menu Filter">
@@ -138,7 +139,6 @@
                 </button>
             </div>
 
-            <!-- Panel Filter yang bisa Disembunyikan / Ditampilkan -->
             <div class="filter-panel" id="filterPanel">
                 <input type="text" id="filterInput" class="form-control" placeholder="Cari NIS/Nama..." onkeyup="hitungDanTampilkan()">
                 <div class="filter-row">
@@ -188,13 +188,200 @@
     let SISWA = JSON.parse(localStorage.getItem('dbMasterSiswa')) || SISWA_DEFAULT;
     let dataTransaksi = JSON.parse(localStorage.getItem('dbTabunganSiswa')) || [];
 
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz366Nf0KyMCtbQav9y7_zTLbtWshOFLlKBl0NAM_uxy7_q6H3bzBi2YZtdgZLLfEbL/exec"; 
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz366Nf0KyMCtbQav9y7_zTLbtWshOFLlKBl0NAM_uxy7_q6H3bzBi2YZtdgZLLfEbL/exec";
+    const DB_NAME = "TabunganV6_DB";
+    const DB_VERSION = 1;
+    const STORE_TRANSAKSI = "transaksi";
+    const STORE_QUEUE = "antrean_kirim";
+
+    let dbInstance = null;
+    let isFlushingQueue = false;
 
     const inputSiswa = document.getElementById('inputSiswa');
     const inputJenis = document.getElementById('inputJenis');
     const inputNominal = document.getElementById('inputNominal');
     document.getElementById('inputTanggal').valueAsDate = new Date();
 
+    /* ==========================================================================
+       MODUL INDEXEDDB & AUTO-SEND QUEUE
+       ========================================================================== */
+    function bukaIndexedDB() {
+        return new Promise((resolve, reject) => {
+            if (!('indexedDB' in window)) {
+                reject(new Error("Browser tidak mendukung IndexedDB"));
+                return;
+            }
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (event) => {
+                const db = event.target.result;
+                if (!db.objectStoreNames.contains(STORE_TRANSAKSI)) {
+                    db.createObjectStore(STORE_TRANSAKSI, { keyPath: "id" });
+                }
+                if (!db.objectStoreNames.contains(STORE_QUEUE)) {
+                    db.createObjectStore(STORE_QUEUE, { keyPath: "queueId", autoIncrement: true });
+                }
+            };
+            req.onsuccess = (event) => {
+                dbInstance = event.target.result;
+                resolve(dbInstance);
+            };
+            req.onerror = (event) => reject(event.target.error);
+        });
+    }
+
+    async function simpanTransaksiKeIndexedDB(listTransaksi) {
+        localStorage.setItem('dbTabunganSiswa', JSON.stringify(listTransaksi));
+        if (!dbInstance) return;
+
+        return new Promise((resolve, reject) => {
+            const tx = dbInstance.transaction(STORE_TRANSAKSI, "readwrite");
+            const store = tx.objectStore(STORE_TRANSAKSI);
+            store.clear();
+            listTransaksi.forEach(item => store.put(item));
+            tx.oncomplete = () => resolve();
+            tx.onerror = (e) => reject(e.target.error);
+        });
+    }
+
+    async function muatTransaksiDariIndexedDB() {
+        if (!dbInstance) return dataTransaksi;
+        return new Promise((resolve) => {
+            const tx = dbInstance.transaction(STORE_TRANSAKSI, "readonly");
+            const store = tx.objectStore(STORE_TRANSAKSI);
+            const req = store.getAll();
+            req.onsuccess = () => {
+                const rows = req.result || [];
+                if (rows.length > 0) {
+                    rows.sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
+                    dataTransaksi = rows;
+                    localStorage.setItem('dbTabunganSiswa', JSON.stringify(dataTransaksi));
+                } else if (dataTransaksi.length > 0) {
+                    simpanTransaksiKeIndexedDB(dataTransaksi);
+                }
+                resolve(dataTransaksi);
+            };
+            req.onerror = () => resolve(dataTransaksi);
+        });
+    }
+
+    async function tambahAntreanKirim(payload) {
+        if (!dbInstance) return;
+        return new Promise((resolve, reject) => {
+            const tx = dbInstance.transaction(STORE_QUEUE, "readwrite");
+            const store = tx.objectStore(STORE_QUEUE);
+            store.add({
+                payload,
+                createdAt: new Date().toISOString()
+            });
+            tx.oncomplete = async () => {
+                await perbaruiStatusSyncBadge();
+                resolve();
+            };
+            tx.onerror = (e) => reject(e.target.error);
+        });
+    }
+
+    async function ambilSemuaAntrean() {
+        if (!dbInstance) return [];
+        return new Promise((resolve) => {
+            const tx = dbInstance.transaction(STORE_QUEUE, "readonly");
+            const store = tx.objectStore(STORE_QUEUE);
+            const req = store.getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+        });
+    }
+
+    async function hapusItemAntrean(queueId) {
+        if (!dbInstance) return;
+        return new Promise((resolve) => {
+            const tx = dbInstance.transaction(STORE_QUEUE, "readwrite");
+            const store = tx.objectStore(STORE_QUEUE);
+            store.delete(queueId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+        });
+    }
+
+    async function perbaruiStatusSyncBadge(teksOverride = null, isPending = false) {
+        const badge = document.getElementById('statusSyncBadge');
+        if (!badge) return;
+
+        const antrean = await ambilSemuaAntrean();
+        if (teksOverride) {
+            badge.className = isPending ? "sync-badge pending" : "sync-badge";
+            badge.innerHTML = `<i class="fa-solid ${isPending ? 'fa-clock-rotate-left' : 'fa-database'}"></i> ${teksOverride}`;
+            return;
+        }
+
+        if (antrean.length > 0) {
+            badge.className = "sync-badge pending";
+            badge.innerHTML = `<i class="fa-solid fa-clock-rotate-left"></i> IndexedDB • ${antrean.length} Antrean Auto-Send`;
+        } else {
+            badge.className = "sync-badge";
+            badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> IndexedDB Aktif • Auto-Send Tersinkron`;
+        }
+    }
+
+    async function kirimPayloadKeGAS(payload) {
+        if (!navigator.onLine) {
+            throw new Error("Perangkat sedang offline");
+        }
+        await fetch(WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+    }
+
+    async function prosesAntreanAutoSend() {
+        if (isFlushingQueue || !navigator.onLine) return;
+        isFlushingQueue = true;
+
+        try {
+            const antrean = await ambilSemuaAntrean();
+            if (antrean.length > 0) {
+                await perbaruiStatusSyncBadge(`Mengirim ${antrean.length} data tertunda...`, true);
+                for (const item of antrean) {
+                    await kirimPayloadKeGAS(item.payload);
+                    await hapusItemAntrean(item.queueId);
+                }
+            }
+            await perbaruiStatusSyncBadge();
+        } catch (err) {
+            await perbaruiStatusSyncBadge(null, true);
+        } finally {
+            isFlushingQueue = false;
+        }
+    }
+
+    async function autoSendTransaksi(item, actionType = "create") {
+        const tglFormat = new Date(item.waktu).toLocaleDateString('id-ID');
+        const nominalFormat = formatRupiah(item.nominal);
+        const saldoFormat = formatRupiah(getSaldoSiswa(item.nama));
+
+        const payload = {
+            mode: actionType === "update" ? "update_row" : "append",
+            action: actionType,
+            data: [[ tglFormat, item.nis, item.nama, item.jenis, nominalFormat, saldoFormat ]]
+        };
+
+        try {
+            await kirimPayloadKeGAS(payload);
+            await prosesAntreanAutoSend();
+        } catch (err) {
+            await tambahAntreanKirim(payload);
+        }
+    }
+
+    window.addEventListener('online', () => {
+        prosesAntreanAutoSend();
+    });
+
+    /* ==========================================================================
+       LOGIKA APLIKASI TABUNGAN
+       ========================================================================== */
     function toggleFilterPanel() {
         const panel = document.getElementById('filterPanel');
         const icon = document.getElementById('iconEyeFilter');
@@ -257,7 +444,6 @@
         return new Date(val).toISOString();
     }
 
-    // Helper konversi string "DD/MM/YYYY" ke objek Date (mengabaikan jam)
     function parseDateDMY(dateStr) {
         const parts = dateStr.split('/');
         if (parts.length !== 3) return null;
@@ -299,7 +485,7 @@
         XLSX.writeFile(workbook, "Data_Tabungan.xlsx");
     }
 
-    function hapusSemuaRiwayat() {
+    async function hapusSemuaRiwayat() {
         if (dataTransaksi.length === 0) {
             alert("ℹ️ Riwayat transaksi memang sudah kosong.");
             return;
@@ -308,7 +494,8 @@
             const passwordInput = prompt("🔒 Masukkan Password Admin untuk otentikasi penghapusan:");
             if (passwordInput === "ikhwan22") {
                 dataTransaksi = []; 
-                localStorage.removeItem('dbTabunganSiswa'); 
+                localStorage.removeItem('dbTabunganSiswa');
+                await simpanTransaksiKeIndexedDB([]);
                 hitungDanTampilkan(); 
                 updateNominalOtomatis(); 
                 alert("✅ Sukses! Seluruh database riwayat log transaksi berhasil dibersihkan.");
@@ -324,7 +511,7 @@
         if (!file) return;
 
         const reader = new FileReader();
-        reader.onload = function(evt) {
+        reader.onload = async function(evt) {
             try {
                 const data = new Uint8Array(evt.target.result);
                 const workbook = XLSX.read(data, { type: 'array' });
@@ -363,10 +550,10 @@
                 });
 
                 if (counterBerhasil > 0) {
-                    localStorage.setItem('dbTabunganSiswa', JSON.stringify(dataTransaksi));
+                    await simpanTransaksiKeIndexedDB(dataTransaksi);
                     hitungDanTampilkan();
                     updateNominalOtomatis();
-                    alert(`✅ Berhasil mengimpor ${counterBerhasil} data transaksi ke riwayat!`);
+                    alert(`✅ Berhasil mengimpor ${counterBerhasil} data transaksi ke IndexedDB!`);
                 } else {
                     alert("❌ Tidak ada data yang cocok/valid untuk diimpor.");
                 }
@@ -422,12 +609,12 @@
         rows.forEach(row => {
             const cells = row.getElementsByTagName('td');
             if (cells.length > 0) {
-                const tanggalTabelStr = cells[0].innerText; // Format DD/MM/YYYY
+                const tanggalTabelStr = cells[0].innerText;
                 const rowDateObj = parseDateDMY(tanggalTabelStr);
 
                 let lolosFilter = true;
                 if (tglMulaiObj && tglSelesaiObj && rowDateObj) {
-                    rowDateObj.setHours(12,0,0,0); // set tengah hari untuk amankan perbandingan timezone
+                    rowDateObj.setHours(12,0,0,0);
                     if (rowDateObj < tglMulaiObj || rowDateObj > tglSelesaiObj) {
                         lolosFilter = false;
                     }
@@ -435,12 +622,12 @@
 
                 if (lolosFilter) {
                     dataKirim.push([
-                        cells[0].innerText, // Tanggal (dd/mm/yyyy)
-                        cells[1].innerText, // NIS
-                        cells[2].innerText, // Nama
-                        cells[3].innerText, // Jenis
-                        cells[4].innerText, // Nominal
-                        cells[5].innerText  // Saldo
+                        cells[0].innerText,
+                        cells[1].innerText,
+                        cells[2].innerText,
+                        cells[3].innerText,
+                        cells[4].innerText,
+                        cells[5].innerText
                     ]);
                 }
             }
@@ -451,7 +638,6 @@
             return; 
         }
         
-        // Membalikkan urutan agar data terkirim secara kronologis
         dataKirim.reverse(); 
 
         const isSaveAll = (namaTombol === "Save ke Tabungan");
@@ -489,21 +675,6 @@
                 btn.disabled = false; 
             }
         });
-    }
-
-    function kirimTransaksiBaruKeSpreadsheet(item) {
-        const tglFormat = new Date(item.waktu).toLocaleDateString('id-ID');
-        const nominalFormat = formatRupiah(item.nominal);
-        const saldoFormat = formatRupiah(getSaldoSiswa(item.nama));
-
-        const singleRowData = [[ tglFormat, item.nis, item.nama, item.jenis, nominalFormat, saldoFormat ]];
-
-        fetch(WEB_APP_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ data: singleRowData })
-        }).catch(err => console.error("Gagal sync: ", err));
     }
 
     function cetakTabungan() {
@@ -573,7 +744,7 @@
         printWindow.document.close();
     }
 
-    function tambahTransaksi(e) {
+    async function tambahTransaksi(e) {
         e.preventDefault();
         const obj = JSON.parse(inputSiswa.value);
         const tgl = document.getElementById('inputTanggal').value;
@@ -607,8 +778,10 @@
         } catch (err) {}
 
         let targetItem;
+        let actionType = "create";
 
         if (editId) {
+            actionType = "update";
             const idx = dataTransaksi.findIndex(t => t.id.toString() === editId);
             if (idx !== -1) {
                 dataTransaksi[idx].waktu = new Date(tgl).toISOString();
@@ -631,14 +804,14 @@
             dataTransaksi.unshift(targetItem);
         }
 
-        localStorage.setItem('dbTabunganSiswa', JSON.stringify(dataTransaksi));
+        await simpanTransaksiKeIndexedDB(dataTransaksi);
         inputNominal.value = ''; inputNominal.readOnly = false;
         
         hitungDanTampilkan(); 
         updateNominalOtomatis();
 
-        if (targetItem.jenis === 'SETOR') {
-            kirimTransaksiBaruKeSpreadsheet(targetItem);
+        if (targetItem) {
+            await autoSendTransaksi(targetItem, actionType);
         }
     }
 
@@ -706,8 +879,6 @@
             return { ...t, saldoAkhir: saldoBerjalan[t.nama] };
         });
 
-        dataDenganSaldo.reverse().reverse(); // Kembalikan ke urutan terbaru di atas untuk tabel
-        // Tampilkan dengan urutan terbaru di atas
         dataDenganSaldo.reverse().forEach(t => {
             const d = new Date(t.waktu);
             if (t.jenis === 'SETOR') totalSemuaSetor += t.nominal; else totalSemuaTarik += t.nominal;
@@ -738,11 +909,27 @@
         document.getElementById('nettoHariIni').innerText = formatRupiah(totalSemuaSetor - totalSemuaTarik);
     }
 
-    function hapus(id) { if(confirm("Hapus transaksi?")) { dataTransaksi = dataTransaksi.filter(t=>t.id!==id); localStorage.setItem('dbTabunganSiswa', JSON.stringify(dataTransaksi)); hitungDanTampilkan(); updateNominalOtomatis(); } }
-    
-    tarikDataSiswa();
-    updateNominalOtomatis();
-    hitungDanTampilkan();
+    async function hapus(id) {
+        if(confirm("Hapus transaksi?")) {
+            dataTransaksi = dataTransaksi.filter(t=>t.id!==id);
+            await simpanTransaksiKeIndexedDB(dataTransaksi);
+            hitungDanTampilkan();
+            updateNominalOtomatis();
+        }
+    }
+
+    (async function initApp() {
+        tarikDataSiswa();
+        try {
+            await bukaIndexedDB();
+            await muatTransaksiDariIndexedDB();
+        } catch (err) {
+            console.warn("IndexedDB tidak tersedia, menggunakan localStorage:", err);
+        }
+        updateNominalOtomatis();
+        hitungDanTampilkan();
+        await prosesAntreanAutoSend();
+    })();
 </script>
 </body>
 </html>
