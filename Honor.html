@@ -395,7 +395,7 @@
     <div class="box-upload">
       <strong style="font-size: 12px; color: #1e40af;">📊 Import File BKU (.xlsx)</strong><br>
       <label for="excelFile" class="btn-upload">Pilih File Excel BKU</label>
-      <input type="file" id="excelFile" accept=".xlsx, .xls">
+      <input type="file" id="excelFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
       <div id="fileInfo" style="font-size: 10px; color: #4b5563; margin-top: 4px;">Unggah BKU untuk membaca transaksi honor</div>
     </div>
 
@@ -865,129 +865,183 @@
     saveAndRender();
   }
 
-  // Import Excel BKU
-  document.getElementById('excelFile').addEventListener('change', function(e) {
-    let file = e.target.files[0];
-    if(!file) return;
+  // Import Excel BKU (Kompatibel .xlsx, .xls, .csv, dan fallback pembacaan SheetJS)
+  function processBkuWorkbook(workbook, fileName) {
+    bkuDataStore = {};
 
-    let reader = new FileReader();
-    reader.onload = function(e) {
-      let data = new Uint8Array(e.target.result);
-      let workbook = XLSX.read(data, {type: 'array'});
-      bkuDataStore = {};
+    if (!workbook || !Array.isArray(workbook.SheetNames) || workbook.SheetNames.length === 0) {
+      throw new Error("Sheet pada file Excel tidak ditemukan.");
+    }
 
-      workbook.SheetNames.forEach(sheetName => {
-        let sheet = workbook.Sheets[sheetName];
-        let rows = XLSX.utils.sheet_to_json(sheet, {header: 1});
+    workbook.SheetNames.forEach(sheetName => {
+      let sheet = workbook.Sheets[sheetName];
+      if (!sheet) return;
+      let rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
 
-        let idxPengeluaranHeader = -1;
-        let idxBuktiHeader = -1;
-        let idxUraianHeader = -1;
-        let idxRekeningHeader = -1;
-        let idxKegiatanHeader = -1;
+      let idxPengeluaranHeader = -1;
+      let idxBuktiHeader = -1;
+      let idxUraianHeader = -1;
+      let idxRekeningHeader = -1;
+      let idxKegiatanHeader = -1;
 
-        for(let r = 0; r < Math.min(10, rows.length); r++) {
-          let row = rows[r] || [];
+      for (let r = 0; r < Math.min(15, rows.length); r++) {
+        let row = rows[r] || [];
+        row.forEach((cell, idx) => {
+          let str = String(cell || '').toUpperCase().replace(/\s+/g, ' ').trim();
+          if (str === 'PENGELUARAN' || str.includes('PENGELUARAN')) idxPengeluaranHeader = idx;
+          if (str === 'NO. BUKTI' || str === 'NO BUKTI' || str === 'NOMOR BUKTI' || str.includes('BUKTI')) idxBuktiHeader = idx;
+          if (str === 'URAIAN' || str.includes('URAIAN')) idxUraianHeader = idx;
+          if (str === 'KODE REKENING' || str.includes('REKENING')) idxRekeningHeader = idx;
+          if (str === 'KODE KEGIATAN' || str.includes('KEGIATAN')) idxKegiatanHeader = idx;
+        });
+      }
+
+      rows.forEach(row => {
+        if (!row || row.length < 3) return;
+
+        let curBukti = "";
+        let curBuktiIdx = -1;
+
+        if (idxBuktiHeader !== -1 && row[idxBuktiHeader] !== undefined && row[idxBuktiHeader] !== null) {
+          let val = String(row[idxBuktiHeader]).trim();
+          if (/^(BPU|BPO|BKU|B\d{2,})/i.test(val)) {
+            curBukti = val;
+            curBuktiIdx = idxBuktiHeader;
+          }
+        }
+
+        if (!curBukti) {
           row.forEach((cell, idx) => {
-            let str = String(cell || '').toUpperCase().trim();
-            if(str === 'PENGELUARAN') idxPengeluaranHeader = idx;
-            if(str === 'NO. BUKTI' || str === 'NO BUKTI') idxBuktiHeader = idx;
-            if(str === 'URAIAN') idxUraianHeader = idx;
-            if(str === 'KODE REKENING') idxRekeningHeader = idx;
-            if(str === 'KODE KEGIATAN') idxKegiatanHeader = idx;
+            if (curBukti) return;
+            let val = String(cell || '').trim();
+            if (/^(BPU|BPO|B\d{2,})/i.test(val)) {
+              curBukti = val;
+              curBuktiIdx = idx;
+            }
           });
         }
 
-        rows.forEach(row => {
-          if(!row || row.length < 4) return;
+        if (curBukti && curBuktiIdx !== -1) {
+          let idxUraian = (idxUraianHeader !== -1) ? idxUraianHeader : (curBuktiIdx + 1);
+          let idxPengeluaran = (idxPengeluaranHeader !== -1) ? idxPengeluaranHeader : (curBuktiIdx + 3);
 
-          let curBukti = "";
-          let curBuktiIdx = -1;
+          let tgl = formatDate(row[0]);
+          let keg = String(row[idxKegiatanHeader !== -1 ? idxKegiatanHeader : 1] || '').trim();
+          let rek = String(row[idxRekeningHeader !== -1 ? idxRekeningHeader : Math.max(0, curBuktiIdx - 1)] || '').replace(/\n/g, ' ').trim();
 
-          if(idxBuktiHeader !== -1 && row[idxBuktiHeader]) {
-            let val = String(row[idxBuktiHeader]).trim();
-            if(val.startsWith('BPU') || val.startsWith('BPO') || /^B\d{2,}/.test(val)) {
-              curBukti = val;
-              curBuktiIdx = idxBuktiHeader;
+          let rawUraian = String(row[idxUraian] || '').trim().replace(/--/g, '');
+
+          let valPengeluaran = 0;
+          if (row[idxPengeluaran] !== undefined && row[idxPengeluaran] !== null && row[idxPengeluaran] !== '') {
+            let cleanedNum = String(row[idxPengeluaran]).replace(/[^0-9,.-]/g, '');
+            if (cleanedNum.includes(',') && !cleanedNum.includes('.')) {
+              cleanedNum = cleanedNum.replace(',', '.');
+            } else if (cleanedNum.includes('.') && cleanedNum.includes(',')) {
+              cleanedNum = cleanedNum.replace(/\./g, '').replace(',', '.');
+            } else if (/\.\d{3}$/.test(cleanedNum)) {
+              cleanedNum = cleanedNum.replace(/\./g, '');
+            }
+            let parsed = parseFloat(cleanedNum);
+            if (!isNaN(parsed) && parsed > 0) {
+              valPengeluaran = parsed;
             }
           }
-          
-          if(!curBukti) {
-            row.forEach((cell, idx) => {
-              let val = String(cell || '').trim();
-              if(val.startsWith('BPU') || val.startsWith('BPO') || /^B\d{2,}/.test(val)) {
-                curBukti = val;
-                curBuktiIdx = idx;
-              }
-            });
+
+          if (!bkuDataStore[curBukti]) {
+            bkuDataStore[curBukti] = {
+              bukti: curBukti,
+              tgl: tgl,
+              kegiatan: keg,
+              rekening: rek,
+              items: [],
+              total: 0,
+              selected: true
+            };
           }
 
-          if(curBukti && curBuktiIdx !== -1) {
-            let idxUraian = (idxUraianHeader !== -1) ? idxUraianHeader : (curBuktiIdx + 1);
-            let idxPengeluaran = (idxPengeluaranHeader !== -1) ? idxPengeluaranHeader : (curBuktiIdx + 3);
-
-            let tgl = formatDate(row[0]);
-            let keg = String(row[idxKegiatanHeader !== -1 ? idxKegiatanHeader : 1] || '').trim();
-            let rek = String(row[idxRekeningHeader !== -1 ? idxRekeningHeader : (curBuktiIdx - 1)] || '').replace('\n', ' ').trim();
-            
-            let rawUraian = String(row[idxUraian] || '').trim().replace(/--/g, '');
-
-            let valPengeluaran = 0;
-            if(row[idxPengeluaran] !== undefined) {
-              let parsed = parseFloat(row[idxPengeluaran]);
-              if(!isNaN(parsed) && parsed > 0) {
-                valPengeluaran = parsed;
-              }
+          if (rawUraian && rawUraian !== "0" && isNaN(Number(rawUraian))) {
+            if (!bkuDataStore[curBukti].items.includes(rawUraian)) {
+              bkuDataStore[curBukti].items.push(rawUraian);
             }
-
-            if(!bkuDataStore[curBukti]) {
-              bkuDataStore[curBukti] = {
-                bukti: curBukti,
-                tgl: tgl,
-                kegiatan: keg,
-                rekening: rek,
-                items: [],
-                total: 0,
-                selected: true
-              };
-            }
-
-            if(rawUraian && rawUraian !== "0" && isNaN(rawUraian)) {
-              if(!bkuDataStore[curBukti].items.includes(rawUraian)) {
-                bkuDataStore[curBukti].items.push(rawUraian);
-              }
-            }
-
-            bkuDataStore[curBukti].total += valPengeluaran;
-            if(keg && !bkuDataStore[curBukti].kegiatan) bkuDataStore[curBukti].kegiatan = keg;
-            if(rek && !bkuDataStore[curBukti].rekening) bkuDataStore[curBukti].rekening = rek;
-            if(tgl && !bkuDataStore[curBukti].tgl) bkuDataStore[curBukti].tgl = tgl;
           }
-        });
+
+          bkuDataStore[curBukti].total += valPengeluaran;
+          if (keg && !bkuDataStore[curBukti].kegiatan) bkuDataStore[curBukti].kegiatan = keg;
+          if (rek && !bkuDataStore[curBukti].rekening) bkuDataStore[curBukti].rekening = rek;
+          if (tgl && !bkuDataStore[curBukti].tgl) bkuDataStore[curBukti].tgl = tgl;
+        }
       });
+    });
 
-      let honorDetectedCount = 0;
-      let nonHonorDetectedCount = 0;
-      Object.keys(bkuDataStore).forEach(k => {
-        const detection = detectIsHonorTransaction(bkuDataStore[k]);
-        bkuDataStore[k].isHonor = detection.isHonor;
-        bkuDataStore[k].honorReason = detection.reason;
-        bkuDataStore[k].selected = detection.isHonor;
-        if (detection.isHonor) honorDetectedCount++;
-        else nonHonorDetectedCount++;
-      });
+    let honorDetectedCount = 0;
+    let nonHonorDetectedCount = 0;
+    Object.keys(bkuDataStore).forEach(k => {
+      const detection = detectIsHonorTransaction(bkuDataStore[k]);
+      bkuDataStore[k].isHonor = detection.isHonor;
+      bkuDataStore[k].honorReason = detection.reason;
+      bkuDataStore[k].selected = detection.isHonor;
+      if (detection.isHonor) honorDetectedCount++;
+      else nonHonorDetectedCount++;
+    });
 
-      currentActiveIndex = 0;
-      populateTxList();
-      saveAndRender();
-      document.getElementById('fileInfo').innerText =
-        `Total ${Object.keys(bkuDataStore).length} BPU • ${honorDetectedCount} Honor (tercentang), ${nonHonorDetectedCount} Non-Honor (evaluasi)`;
+    currentActiveIndex = 0;
+    populateTxList();
+    saveAndRender();
+    const totalKeys = Object.keys(bkuDataStore).length;
+    document.getElementById('fileInfo').innerText =
+      `${fileName ? fileName + ' • ' : ''}Total ${totalKeys} BPU • ${honorDetectedCount} Honor (tercentang), ${nonHonorDetectedCount} Non-Honor (evaluasi)`;
+  }
+
+  document.getElementById('excelFile').addEventListener('change', function(e) {
+    const inputEl = e.target;
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+
+    if (typeof XLSX === 'undefined') {
+      alert('Library pembaca Excel (SheetJS) belum termuat. Periksa koneksi internet atau muat ulang halaman.');
+      return;
+    }
+
+    const fileName = file.name || 'File BKU';
+    document.getElementById('fileInfo').innerText = `Memproses ${fileName}...`;
+
+    const reader = new FileReader();
+    reader.onerror = function() {
+      alert('Gagal membaca file Excel BKU. Silakan coba pilih ulang file.');
+      document.getElementById('fileInfo').innerText = 'Gagal membaca file BKU';
     };
 
-    reader.readAsArrayBuffer(file);
+    reader.onload = function(evt) {
+      try {
+        const rawResult = evt.target.result;
+        let workbook = null;
+
+        try {
+          workbook = XLSX.read(new Uint8Array(rawResult), { type: 'array' });
+        } catch (errArray) {
+          workbook = XLSX.read(rawResult, { type: 'binary' });
+        }
+
+        processBkuWorkbook(workbook, fileName);
+      } catch (err) {
+        console.error('Error import BKU:', err);
+        alert('Format file BKU tidak dapat diproses: ' + (err && err.message ? err.message : err));
+        document.getElementById('fileInfo').innerText = 'Gagal memproses file BKU';
+      } finally {
+        inputEl.value = '';
+      }
+    };
+
+    try {
+      if (typeof reader.readAsArrayBuffer === 'function') {
+        reader.readAsArrayBuffer(file);
+      } else {
+        reader.readAsBinaryString(file);
+      }
+    } catch (errRead) {
+      alert('Browser gagal membuka file: ' + errRead.message);
+    }
   });
-
-
   // --- Deteksi Cerdas Transaksi Honorarium ---
   function detectIsHonorTransaction(tx) {
     const combinedUraian = (Array.isArray(tx.items) ? tx.items.join(' ') : String(tx.items || '')).toLowerCase();
@@ -1454,4 +1508,23 @@
     });
 
     if (currentActiveIndex >= selectedKeys.length) {
-      currentActive
+      currentActiveIndex = 0;
+    }
+    updateNavButtons(selectedKeys.length);
+  }
+
+
+  async function handlePrintHonor() {
+    await saveToIndexedDB(currentBulan);
+    if (hasActiveTransaction()) {
+      await recordRecipientTransactionHistory({ increment: true });
+    }
+    window.print();
+  }
+
+  // Inisialisasi awal
+  refreshRecipientHistory().then(() => loadFromIndexedDB());
+</script>
+
+</body>
+</html>
