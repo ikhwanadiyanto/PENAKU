@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cetak Kwitansi Auto-BKU Presisi - SD NEGERI KRAMAT 01</title>
+  <!-- Library SheetJS untuk Membaca File Excel BKU -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background-color: #f3f4f6; margin: 0; padding: 20px; }
+    
+    .app-container {
+      display: flex;
+      gap: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Panel Kiri (Pengaturan & Upload) */
+    .control-panel {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      width: 430px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .month-box {
+      background: #fefce8;
+      border: 1.5px solid #eab308;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .month-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #854d0e;
+      margin-bottom: 6px;
+    }
+    .month-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ca8a04;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      background: #fff;
+      color: #1f2937;
+      cursor: pointer;
+    }
+    .month-hint {
+      font-size: 10px;
+      color: #713f12;
+      margin-top: 5px;
+    }
+    
+    .box-upload {
+      background: #eff6ff;
+      border: 2px dashed #3b82f6;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .box-upload input[type="file"] { display: none; }
+    
+    .btn-upload {
+      background: #2563eb; color: white; padding: 7px 12px;
+      border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;
+      display: inline-block; margin-top: 4px;
+    }
+    .btn-upload:hover { background: #1d4ed8; }
+
+    .btn-reset-logo {
+      background: #6b7280; color: white; border: none; padding: 5px 10px;
+      border-radius: 4px; cursor: pointer; font-size: 11px; margin-top: 5px;
+    }
+    .btn-reset-logo:hover { background: #4b5563; }
+
+    .tx-list {
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 5px;
+      margin-bottom: 15px;
+      background: #fafafa;
+    }
+    .tx-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 11px; font-weight: bold; margin-bottom: 3px; color: #374151; }
+    .form-group input { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; }
+
+    .btn-save {
+      width: 100%; padding: 11px; background: #1d4ed8; color: white; border: none;
+      border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 13px;
+      transition: background 0.15s ease;
+    }
+    .btn-save:hover { background: #1e40af; }
+
+    .save-status {
+      margin-top: 6px;
+      font-size: 11px;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: #f3f4f6;
+      color: #374151;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .save-status.saved {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: bold;
+    }
+    .save-status.info {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    
+    .btn-print {
+      width: 100%; padding: 12px; background: #059669; color: white; border: none;
+      border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px;
+    }
+    .btn-print:hover { background: #047857; }
+
+    /* Bubble Melayang Menu Back */
+    .floating-back-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35), 0 2px 6px rgba(0, 0, 0, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .floating-back-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      box-shadow: 0 12px 24px rgba(29, 78, 216, 0.45), 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .floating-back-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .floating-back-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Panel Kanan (Preview Kwitansi Multi Sheet) */
+    .preview-panel {
+      flex: 1;
+      background: #4b5563;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-y: auto;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .receipt {
+      width: 100%;
+      max-width: 780px;
+      border: 2px solid #000;
+      padding: 0;
+      background: #fff;
+      font-size: 13px;
+      margin: 0 auto;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      page-break-after: always;
+    }
+    
+    .header-table { width: 100%; border-collapse: collapse; border-bottom: 2px solid #000; }
+    .header-table td { border: 1px solid #000; padding: 6px 8px; }
+    .header-left { width: 60%; text-align: center; vertical-align: middle; }
+    
+    /* PENGATURAN UKURAN LOGO DIPERBESAR */
+    .header-left img { 
+      width: 75px; 
+      height: auto; 
+      float: left; 
+      margin-right: 12px; 
+      max-height: 85px; 
+      object-fit: contain; 
+    }
+    
+    .instansi { font-size: 12px; margin: 0; }
+    .sekolah { font-size: 18px; font-weight: bold; margin: 2px 0; }
+    .alamat { font-size: 9px; margin: 0; }
+    
+    .header-right { width: 40%; font-size: 12px; }
+    .header-right table { width: 100%; border-collapse: collapse; }
+    .header-right td { border: none; padding: 2px; }
+
+    .title { text-align: center; font-size: 18px; font-weight: bold; letter-spacing: 4px; margin: 12px 0; text-decoration: underline; }
+
+    .content-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    .content-table td { padding: 4px 10px; vertical-align: top; }
+    .dots { border-bottom: 1px dotted #000; display: block; min-height: 18px; line-height: 1.4; }
+
+    .nominal-box {
+      background: #d1d5db; border: 2px solid #000; padding: 6px 15px;
+      font-size: 22px; font-weight: bold; display: flex; justify-content: space-between;
+      width: 75%; margin-top: 5px;
+    }
+
+    .ttd-table { width: 100%; margin-top: 15px; border-collapse: collapse; text-align: center; font-size: 11px; margin-bottom: 15px; }
+    .ttd-table td { vertical-align: top; width: 33%; }
+    .ttd-space { height: 50px; }
+    .nip { font-size: 10px; }
+
+    /* Media Cetak / PDF */
+    @media print {
+      body { background: none; padding: 0; }
+      .control-panel, .floating-back-btn { display: none !important; }
+      .preview-panel { background: none; padding: 0; max-height: none; overflow: visible; }
+      .receipt { box-shadow: none; margin: 0; width: 100%; page-break-after: always; }
+      .receipt:last-child { page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Bubble Melayang Menu Back -->
+<a href="indexbos.html" class="floating-back-btn" title="Kembali ke Menu Utama BOS">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+  </svg>
+  <span>Back</span>
+</a>
+
+<div class="app-container">
+  <!-- Panel Kontrol -->
+  <div class="control-panel">
+    <!-- Dropdown Bulan Januari - Desember -->
+    <div class="month-box">
+      <label for="monthSelect">📅 Pilih Bulan Data (Tersimpan Terpisah di IndexedDB):</label>
+      <select id="monthSelect" class="month-select" onchange="onMonthChange(this.value)">
+        <option value="Januari">Januari</option>
+        <option value="Februari">Februari</option>
+        <option value="Maret">Maret</option>
+        <option value="April">April</option>
+        <option value="Mei">Mei</option>
+        <option value="Juni">Juni</option>
+        <option value="Juli">Juli</option>
+        <option value="Agustus">Agustus</option>
+        <option value="September">September</option>
+        <option value="Oktober">Oktober</option>
+        <option value="November">November</option>
+        <option value="Desember">Desember</option>
+      </select>
+      <div class="month-hint" id="monthHint">Data bulan aktif: Januari</div>
+    </div>
+
+    <!-- Upload Logo Sekolah -->
+    <div class="box-upload" style="background: #f0fdf4; border-color: #22c55e;">
+      <strong style="font-size: 12px; color: #15803d;">🖼️ Upload Logo Sekolah</strong><br>
+      <label for="logoFile" class="btn-upload" style="background: #16a34a;">Pilih Gambar Logo</label>
+      <input type="file" id="logoFile" accept="image/*">
+      <div id="logoInfo" style="font-size: 10px; color: #4b5563; margin-top: 4px;">Standard: Logo Kab. Brebes</div>
+      <button type="button" class="btn-reset-logo" onclick="resetLogo()">Reset Logo Default</button>
+    </div>
+
+    <!-- Upload Excel BKU -->
+    <div class="box-upload">
+      <strong style="font-size: 12px; color: #1e40af;">📊 Import File BKU (.xlsx)</strong><br>
+      <label for="excelFile" class="btn-upload">Pilih File Excel BKU</label>
+      <input type="file" id="excelFile" accept=".xlsx, .xls">
+      <div id="fileInfo" style="font-size: 10px; color: #4b5563; margin-top: 4px;">Unggah BKU untuk membaca transaksi</div>
+    </div>
+
+    <!-- Filter Checkbox BPU -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+      <strong style="font-size: 12px;">Daftar Kode Transaksi (BPU):</strong>
+      <label style="font-size: 11px; cursor: pointer;">
+        <input type="checkbox" id="checkAll" onchange="toggleSelectAll(this)"> Pilih Semua
+      </label>
+    </div>
+
+    <div class="tx-list" id="txContainer">
+      <div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Belum ada data BKU</div>
+    </div>
+
+    <hr style="margin: 15px 0;">
+    <strong style="font-size: 12px; display: block; margin-bottom: 8px;">Identitas Penandatangan (Biodata):</strong>
+    <div class="form-group"><label>Nama Sekolah</label><input type="text" id="in_sekolah" value="SD NEGERI KRAMAT 01" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Alamat Instansi</label><input type="text" id="in_alamat" value="Desa Kramat Kecamatan Jatibarang Kabupaten Brebes" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Tahun Anggaran</label><input type="text" id="in_thn" value="2026" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Telah Diterima Dari</label><input type="text" id="in_dari" value="Bendahara BOS" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Kepala Sekolah</label><input type="text" id="in_kepsek" value="Abu Salim,S.Pd.SD." oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>NIP Kepala Sekolah</label><input type="text" id="in_nip_kepsek" value="196702211988061001" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Bendahara BOS</label><input type="text" id="in_bendahara" value="Kholati,S.Pd.SD." oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>NIP Bendahara</label><input type="text" id="in_nip_bendahara" value="196809032008012008" oninput="renderKwitansi()"></div>
+
+    <button type="button" class="btn-save" id="btnSaveAll" onclick="saveCurrentMonthData(true)">💾 Simpan Semua Data (Biodata & Hasil Upload)</button>
+    <div class="save-status" id="saveStatus">Siap terhubung ke IndexedDB...</div>
+    
+    <button type="button" class="btn-print" onclick="window.print()">🖨️ Cetak Kwitansi / PDF</button>
+  </div>
+
+  <!-- Panel Preview -->
+  <div class="preview-panel" id="previewPanel"></div>
+</div>
+
+<script>
+  const DEFAULT_LOGO = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Lambang_Kabupaten_Brebes.png/431px-Lambang_Kabupaten_Brebes.png";
+  const DB_NAME = "BOS_Kwitansi_DB";
+  const DB_VERSION = 1;
+  const STORE_NAME = "monthly_data";
+  const BULAN_LIST = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+  ];
+
+  let dbInstance = null;
+  let activeMonth = "Januari";
+  let currentLogoUrl = DEFAULT_LOGO;
+  let bkuDataStore = {};
+
+  const DEFAULT_BIODATA = {
+    sekolah: "SD NEGERI KRAMAT 01",
+    alamat: "Desa Kramat Kecamatan Jatibarang Kabupaten Brebes",
+    thn: "2026",
+    dari: "Bendahara BOS",
+    kepsek: "Abu Salim,S.Pd.SD.",
+    nip_kepsek: "196702211988061001",
+    bendahara: "Kholati,S.Pd.SD.",
+    nip_bendahara: "196809032008012008"
+  };
+
+  function setStatusMessage(msg, type = "") {
+    const el = document.getElementById("saveStatus");
+    el.textContent = msg;
+    el.className = "save-status" + (type ? " " + type : "");
+  }
+
+  function openDatabase() {
+    return new Promise((resolve, reject) => {
+      if (dbInstance) return resolve(dbInstance);
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+      request.onupgradeneeded = function(event) {
+        const db = event.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: "month" });
+        }
+      };
+
+      request.onsuccess = function(event) {
+        dbInstance = event.target.result;
+        resolve(dbInstance);
+      };
+
+      request.onerror = function(event) {
+        reject(event.target.error);
+      };
+    });
+  }
+
+  function getMonthRecord(month) {
+    return openDatabase().then(db => {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.get(month);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    });
+  }
+
+  function putMonthRecord(record) {
+    return openDatabase().then(db => {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.put(record);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    });
+  }
+
+  function getBiodataFromInputs() {
+    return {
+      sekolah: document.getElementById("in_sekolah").value,
+      alamat: document.getElementById("in_alamat").value,
+      thn: document.getElementById("in_thn").value,
+      dari: document.getElementById("in_dari").value,
+      kepsek: document.getElementById("in_kepsek").value,
+      nip_kepsek: document.getElementById("in_nip_kepsek").value,
+      bendahara: document.getElementById("in_bendahara").value,
+      nip_bendahara: document.getElementById("in_nip_bendahara").value
+    };
+  }
+
+  function applyBiodataToInputs(bio) {
+    const data = Object.assign({}, DEFAULT_BIODATA, bio || {});
+    document.getElementById("in_sekolah").value = data.sekolah;
+    document.getElementById("in_alamat").value = data.alamat;
+    document.getElementById("in_thn").value = data.thn;
+    document.getElementById("in_dari").value = data.dari;
+    document.getElementById("in_kepsek").value = data.kepsek;
+    document.getElementById("in_nip_kepsek").value = data.nip_kepsek;
+    document.getElementById("in_bendahara").value = data.bendahara;
+    document.getElementById("in_nip_bendahara").value = data.nip_bendahara;
+  }
+
+  async function saveCurrentMonthData(showFeedback = true) {
+    try {
+      const record = {
+        month: activeMonth,
+        logoUrl: currentLogoUrl,
+        logoInfoText: document.getElementById("logoInfo").innerText,
+        bkuDataStore: JSON.parse(JSON.stringify(bkuDataStore)),
+        fileInfoText: document.getElementById("fileInfo").innerText,
+        biodata: getBiodataFromInputs(),
+        updatedAt: new Date().toISOString()
+      };
+
+      await putMonthRecord(record);
+
+      if (showFeedback) {
+        const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        setStatusMessage(`✓ Tersimpan di IndexedDB untuk bulan ${activeMonth} (${jam})`, "saved");
+      }
+      updateMonthHint(record);
+    } catch (err) {
+      console.error("Gagal menyimpan ke IndexedDB:", err);
+      setStatusMessage("✕ Gagal menyimpan data ke IndexedDB", "");
+    }
+  }
+
+  function updateMonthHint(record) {
+    const hintEl = document.getElementById("monthHint");
+    const count = record && record.bkuDataStore ? Object.keys(record.bkuDataStore).length : 0;
+    if (record && record.updatedAt) {
+      const tglSimpan = new Date(record.updatedAt).toLocaleString("id-ID", {
+        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+      hintEl.textContent = `Bulan ${activeMonth}: ${count} kode BKU tersimpan (Update: ${tglSimpan})`;
+    } else {
+      hintEl.textContent = `Bulan ${activeMonth}: Belum ada data tersimpan di IndexedDB`;
+    }
+  }
+
+  async function loadMonthData(month) {
+    activeMonth = month;
+    document.getElementById("monthSelect").value = month;
+    document.getElementById("btnSaveAll").textContent = `💾 Simpan Semua Data (${month})`;
+
+    try {
+      const record = await getMonthRecord(month);
+      if (record) {
+        currentLogoUrl = record.logoUrl || DEFAULT_LOGO;
+        document.getElementById("logoInfo").innerText = record.logoInfoText || "Standard: Logo Kab. Brebes";
+        bkuDataStore = record.bkuDataStore ? JSON.parse(JSON.stringify(record.bkuDataStore)) : {};
+        document.getElementById("fileInfo").innerText = record.fileInfoText || "Unggah BKU untuk membaca transaksi";
+        applyBiodataToInputs(record.biodata);
+        setStatusMessage(`Data bulan ${month} dimuat dari IndexedDB`, "info");
+      } else {
+        // Jika bulan belum pernah disimpan, kosongkan transaksi BKU bulan tersebut
+        bkuDataStore = {};
+        document.getElementById("fileInfo").innerText = `Belum ada file BKU tersimpan untuk bulan ${month}`;
+        setStatusMessage(`Bulan ${month} kosong. Unggah BKU / isi biodata lalu klik Simpan.`, "");
+      }
+
+      updateMonthHint(record);
+      populateTxList();
+      renderKwitansi();
+    } catch (err) {
+      console.error("Gagal memuat data bulan dari IndexedDB:", err);
+      setStatusMessage("✕ Gagal membaca IndexedDB", "");
+    }
+  }
+
+  async function onMonthChange(newMonth) {
+    await loadMonthData(newMonth);
+  }
+
+  function terbilang(angka) {
+    var bil = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas"];
+    if (angka < 12) return " " + bil[angka];
+    else if (angka < 20) return terbilang(angka - 10) + " Belas";
+    else if (angka < 100) return terbilang(Math.floor(angka / 10)) + " Puluh" + terbilang(angka % 10);
+    else if (angka < 200) return " Seratus" + terbilang(angka - 100);
+    else if (angka < 1000) return terbilang(Math.floor(angka / 100)) + " Ratus" + terbilang(angka % 100);
+    else if (angka < 2000) return " Seribu" + terbilang(angka - 1000);
+    else if (angka < 1000000) return terbilang(Math.floor(angka / 1000)) + " Ribu" + terbilang(angka % 1000);
+    else if (angka < 1000000000) return terbilang(Math.floor(angka / 1000000)) + " Juta" + terbilang(angka % 1000000);
+    return "";
+  }
+
+  function formatRupiah(angka) {
+    return new Intl.NumberFormat('id-ID').format(angka);
+  }
+
+  function formatDate(dVal) {
+    if(!dVal) return "";
+    const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+    let num = parseFloat(dVal);
+    if (!isNaN(num) && num > 30000 && num < 60000) {
+      let excelEpoch = new Date(1899, 11, 30);
+      let dateObj = new Date(excelEpoch.getTime() + num * 86400000);
+      let day = dateObj.getDate();
+      let month = namaBulan[dateObj.getMonth()];
+      let year = dateObj.getFullYear();
+      return `${day} ${month} ${year}`;
+    }
+
+    let dStr = String(dVal).trim();
+    if (dStr.includes("00:00:00")) dStr = dStr.split(" ")[0];
+    let parts = dStr.replace(/\//g, '-').split("-");
+
+    if (parts.length === 3) {
+      if (parts[0].length === 4) {
+        let y = parseInt(parts[0]);
+        let m = parseInt(parts[1]) - 1;
+        let d = parseInt(parts[2]);
+        if (m >= 0 && m < 12) return `${d} ${namaBulan[m]} ${y}`;
+      } else if (parts[2].length === 4) {
+        let d = parseInt(parts[0]);
+        let m = parseInt(parts[1]) - 1;
+        let y = parseInt(parts[2]);
+        if (m >= 0 && m < 12) return `${d} ${namaBulan[m]} ${y}`;
+      }
+    }
+
+    return dStr;
+  }
+
+  document.getElementById('logoFile').addEventListener('change', function(e) {
+    let file = e.target.files[0];
+    if(!file) return;
+
+    let reader = new FileReader();
+    reader.onload = function(evt) {
+      currentLogoUrl = evt.target.result;
+      document.getElementById('logoInfo').innerText = "Logo Kustom: " + file.name;
+      renderKwitansi();
+      setStatusMessage(`Logo dipilih untuk bulan ${activeMonth}. Klik "Simpan Semua Data" untuk menyimpan.`, "info");
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function resetLogo() {
+    currentLogoUrl = DEFAULT_LOGO;
+    document.getElementById('logoFile').value = "";
+    document.getElementById('logoInfo').innerText = "Standard: Logo Kab. Brebes";
+    renderKwitansi();
+    setStatusMessage(`Logo direset untuk bulan ${activeMonth}. Klik "Simpan Semua Data" untuk menyimpan.`, "info");
+  }
+
+  document.getElementById('excelFile').addEventListener('change', function(e) {
+    let file = e.target.files[0];
+    if(!file) return;
+
+    let reader = new FileReader();
+    reader.onload = function(e) {
+      let data = new Uint8Array(e.target.result);
+      let workbook = XLSX.read(data, {type: 'array'});
+      bkuDataStore = {};
+
+      workbook.SheetNames.forEach(sheetName => {
+        let sheet = workbook.Sheets[sheetName];
+        let rows = XLSX.utils.sheet_to_json(sheet, {header: 1});
+
+        let idxPengeluaranHeader = -1;
+        let idxBuktiHeader = -1;
+        let idxUraianHeader = -1;
+        let idxRekeningHeader = -1;
+        let idxKegiatanHeader = -1;
+
+        for(let r = 0; r < Math.min(10, rows.length); r++) {
+          let row = rows[r] || [];
+          row.forEach((cell, idx) => {
+            let str = String(cell || '').toUpperCase().trim();
+            if(str === 'PENGELUARAN') idxPengeluaranHeader = idx;
+            if(str === 'NO. BUKTI' || str === 'NO BUKTI') idxBuktiHeader = idx;
+            if(str === 'URAIAN') idxUraianHeader = idx;
+            if(str === 'KODE REKENING') idxRekeningHeader = idx;
+            if(str === 'KODE KEGIATAN') idxKegiatanHeader = idx;
+          });
+        }
+
+        rows.forEach(row => {
+          if(!row || row.length < 4) return;
+
+          let curBukti = "";
+          let curBuktiIdx = -1;
+
+          if(idxBuktiHeader !== -1 && row[idxBuktiHeader]) {
+            let val = String(row[idxBuktiHeader]).trim();
+            if(val.startsWith('BPU') || val.startsWith('BPO') || /^B\d{2,}/.test(val)) {
+              curBukti = val;
+              curBuktiIdx = idxBuktiHeader;
+            }
+          }
+          
+          if(!curBukti) {
+            row.forEach((cell, idx) => {
+              let val = String(cell || '').trim();
+              if(val.startsWith('BPU') || val.startsWith('BPO') || /^B\d{2,}/.test(val)) {
+                curBukti = val;
+                curBuktiIdx = idx;
+              }
+            });
+          }
+
+          if(curBukti && curBuktiIdx !== -1) {
+            let idxUraian = (idxUraianHeader !== -1) ? idxUraianHeader : (curBuktiIdx + 1);
+            let idxPengeluaran = (idxPengeluaranHeader !== -1) ? idxPengeluaranHeader : (curBuktiIdx + 3);
+
+            let tgl = formatDate(row[0]);
+            let keg = String(row[idxKegiatanHeader !== -1 ? idxKegiatanHeader : 1] || '').trim();
+            let rek = String(row[idxRekeningHeader !== -1 ? idxRekeningHeader : (curBuktiIdx - 1)] || '').replace('\n', ' ').trim();
+            
+            let rawUraian = String(row[idxUraian] || '').trim().replace(/--/g, '');
+
+            let valPengeluaran = 0;
+            if(row[idxPengeluaran] !== undefined) {
+              let parsed = parseFloat(row[idxPengeluaran]);
+              if(!isNaN(parsed) && parsed > 0) {
+                valPengeluaran = parsed;
+              }
+            }
+
+            if(!bkuDataStore[curBukti]) {
+              bkuDataStore[curBukti] = {
+                bukti: curBukti,
+                tgl: tgl,
+                kegiatan: keg,
+                rekening: rek,
+                items: [],
+                total: 0,
+                selected: true
+              };
+            }
+
+            if(rawUraian && rawUraian !== "0" && isNaN(rawUraian)) {
+              if(!bkuDataStore[curBukti].items.includes(rawUraian)) {
+                bkuDataStore[curBukti].items.push(rawUraian);
+              }
+            }
+
+            bkuDataStore[curBukti].total += valPengeluaran;
+            if(keg && !bkuDataStore[curBukti].kegiatan) bkuDataStore[curBukti].kegiatan = keg;
+            if(rek && !bkuDataStore[curBukti].rekening) bkuDataStore[curBukti].rekening = rek;
+            if(tgl && !bkuDataStore[curBukti].tgl) bkuDataStore[curBukti].tgl = tgl;
+          }
+        });
+      });
+
+      populateTxList();
+      renderKwitansi();
+      document.getElementById('fileInfo').innerText = `Terbaca ${Object.keys(bkuDataStore).length} Kode Bukti Presisi (${file.name})`;
+      setStatusMessage(`File ${file.name} dibaca untuk ${activeMonth}. Klik "Simpan Semua Data" untuk menyimpan.`, "info");
+    };
+
+    reader.readAsArrayBuffer(file);
+    e.target.value = "";
+  });
+
+  function populateTxList() {
+    let container = document.getElementById('txContainer');
+    container.innerHTML = "";
+    let keys = Object.keys(bkuDataStore).sort();
+
+    if(keys.length === 0) {
+      container.innerHTML = `<div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Belum ada data BKU untuk bulan ${activeMonth}</div>`;
+      document.getElementById('checkAll').checked = false;
+      return;
+    }
+
+    let allSelected = true;
+    keys.forEach(k => {
+      let item = bkuDataStore[k];
+      if (!item.selected) allSelected = false;
+      let div = document.createElement('div');
+      div.className = 'tx-item';
+      div.innerHTML = `
+        <input type="checkbox" id="chk_${k}" ${item.selected ? 'checked' : ''} onchange="updateSelection('${k}', this.checked)">
+        <label for="chk_${k}" style="cursor:pointer; width:100%;">
+          <b>${k}</b> - Rp ${formatRupiah(item.total)}
+        </label>
+      `;
+      container.appendChild(div);
+    });
+    document.getElementById('checkAll').checked = allSelected;
+  }
+
+  function toggleSelectAll(chk) {
+    Object.keys(bkuDataStore).forEach(k => {
+      bkuDataStore[k].selected = chk.checked;
+      let el = document.getElementById(`chk_${k}`);
+      if(el) el.checked = chk.checked;
+    });
+    renderKwitansi();
+  }
+
+  function updateSelection(k, isChecked) {
+    if(bkuDataStore[k]) {
+      bkuDataStore[k].selected = isChecked;
+      let keys = Object.keys(bkuDataStore);
+      document.getElementById('checkAll').checked = keys.every(key => bkuDataStore[key].selected);
+      renderKwitansi();
+    }
+  }
+
+  function renderKwitansi() {
+    let previewPanel = document.getElementById('previewPanel');
+    previewPanel.innerHTML = "";
+
+    let selectedKeys = Object.keys(bkuDataStore).filter(k => bkuDataStore[k].selected).sort();
+
+    let namaSekolah = document.getElementById('in_sekolah').value;
+    let alamatInstansi = document.getElementById('in_alamat').value;
+    let thn = document.getElementById('in_thn').value;
+    let dari = document.getElementById('in_dari').value;
+    let kepsek = document.getElementById('in_kepsek').value;
+    let nipKepsek = document.getElementById('in_nip_kepsek').value;
+    let bendahara = document.getElementById('in_bendahara').value;
+    let nipBendahara = document.getElementById('in_nip_bendahara').value;
+
+    if(selectedKeys.length === 0) {
+      previewPanel.innerHTML = `
+        <div class="receipt">
+          <table class="header-table">
+            <tr>
+              <td class="header-left">
+                <img src="${currentLogoUrl}" alt="Logo Sekolah">
+                <div class="instansi">PEMERINTAH KABUPATEN BREBES<br>DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
+                <div class="sekolah">${namaSekolah}</div>
+                <div class="alamat">Alamat Instansi : ${alamatInstansi}</div>
+              </td>
+              <td class="header-right">
+                <table>
+                  <tr><td>Tahun Anggaran</td><td>:</td><td>${thn}</td></tr>
+                  <tr><td>No Bukti</td><td>:</td><td><b>BPU39</b></td></tr>
+                  <tr><td>Tanggal Transaksi</td><td>:</td><td>4 Februari 2026</td></tr>
+                  <tr><td>Kode Rekening</td><td>:</td><td>5.1.02.01.01.0024</td></tr>
+                  <tr><td>Kode Kegiatan</td><td>:</td><td>06.05.08.</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <div class="title">KWITANSI</div>
+          <table class="content-table">
+            <tr>
+              <td style="width: 23%;">Telah di terima dari</td>
+              <td style="width: 2%;">:</td>
+              <td style="width: 75%; font-weight: bold;">${dari}</td>
+            </tr>
+            <tr>
+              <td>Terbilang</td>
+              <td>:</td>
+              <td><span class="dots">Satu Juta Tiga Ratus Tiga Ribu Lima Ratus Rupiah</span></td>
+            </tr>
+            <tr>
+              <td>Untuk Pembayaran</td>
+              <td>:</td>
+              <td><span class="dots">Pembelian ATK Bulanan</span></td>
+            </tr>
+            <tr>
+              <td>Jumlah</td>
+              <td>:</td>
+              <td>
+                <div class="nominal-box">
+                  <span>Rp</span>
+                  <span>1.303.500</span>
+                </div>
+              </td>
+            </tr>
+          </table>
+          <div style="text-align: right; padding-right: 40px; margin-top: 10px;">
+            Kab.Brebes, 4 Februari 2026
+          </div>
+          <table class="ttd-table">
+            <tr>
+              <td>
+                Setuju dibayarkan<br>Kepala Sekolah
+                <div class="ttd-space"></div>
+                <b>${kepsek}</b><br>
+                <span class="nip">NIP. ${nipKepsek}</span>
+              </td>
+              <td>
+                Bendahara BOS
+                <div class="ttd-space"></div>
+                <b>${bendahara}</b><br>
+                <span class="nip">NIP. ${nipBendahara}</span>
+              </td>
+              <td>
+                Yang Menerima
+                <div class="ttd-space"></div>
+                <b>....................................</b>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+      return;
+    }
+
+    selectedKeys.forEach(k => {
+      let data = bkuDataStore[k];
+      let uraianText = data.items.join(', ');
+      if(!uraianText) uraianText = "Pembelian Barang / Jasa BKU";
+
+      let html = `
+        <div class="receipt">
+          <table class="header-table">
+            <tr>
+              <td class="header-left">
+                <img src="${currentLogoUrl}" alt="Logo Sekolah">
+                <div class="instansi">PEMERINTAH KABUPATEN BREBES<br>DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
+                <div class="sekolah">${namaSekolah}</div>
+                <div class="alamat">Alamat Instansi : ${alamatInstansi}</div>
+              </td>
+              <td class="header-right">
+                <table>
+                  <tr><td>Tahun Anggaran</td><td>:</td><td>${thn}</td></tr>
+                  <tr><td>No Bukti</td><td>:</td><td><b>${data.bukti}</b></td></tr>
+                  <tr><td>Tanggal Transaksi</td><td>:</td><td>${data.tgl}</td></tr>
+                  <tr><td>Kode Rekening</td><td>:</td><td>${data.rekening}</td></tr>
+                  <tr><td>Kode Kegiatan</td><td>:</td><td>${data.kegiatan}</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <div class="title">KWITANSI</div>
+
+          <table class="content-table">
+            <tr>
+              <td style="width: 23%;">Telah di terima dari</td>
+              <td style="width: 2%;">:</td>
+              <td style="width: 75%; font-weight: bold;">${dari}</td>
+            </tr>
+            <tr>
+              <td>Terbilang</td>
+              <td>:</td>
+              <td><span class="dots">${terbilang(data.total).trim()} Rupiah</span></td>
+            </tr>
+            <tr>
+              <td>Untuk Pembayaran</td>
+              <td>:</td>
+              <td><span class="dots">${uraianText}</span></td>
+            </tr>
+            <tr>
+              <td>Jumlah</td>
+              <td>:</td>
+              <td>
+                <div class="nominal-box">
+                  <span>Rp</span>
+                  <span>${formatRupiah(data.total)}</span>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <div style="text-align: right; padding-right: 40px; margin-top: 10px;">
+            Kab.Brebes, ${data.tgl ? data.tgl : '....................'}
+          </div>
+
+          <table class="ttd-table">
+            <tr>
+              <td>
+                Setuju dibayarkan<br>Kepala Sekolah
+                <div class="ttd-space"></div>
+                <b>${kepsek}</b><br>
+                <span class="nip">NIP. ${nipKepsek}</span>
+              </td>
+              <td>
+                Bendahara BOS
+                <div class="ttd-space"></div>
+                <b>${bendahara}</b><br>
+                <span class="nip">NIP. ${nipBendahara}</span>
+              </td>
+              <td>
+                Yang Menerima
+                <div class="ttd-space"></div>
+                <b>....................................</b>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      previewPanel.innerHTML += html;
+    });
+  }
+
+  // Inisialisasi saat halaman dibuka
+  (async function initApp() {
+    renderKwitansi();
+    try {
+      await openDatabase();
+      await loadMonthData(activeMonth);
+    } catch (err) {
+      console.error("IndexedDB tidak tersedia:", err);
+      setStatusMessage("IndexedDB tidak didukung di browser ini.", "");
+    }
+  })();
+</script>
+
+</body>
+</html>
