@@ -1059,11 +1059,10 @@
     let honorCount = 0;
     Object.keys(bkuDataStore).forEach(k => {
       const tx = bkuDataStore[k];
-      if (tx.isHonor === undefined) {
-        const res = detectIsHonorTransaction(tx);
-        tx.isHonor = res.isHonor;
-        tx.honorReason = res.reason;
-      }
+      const res = detectIsHonorTransaction(tx);
+      tx.isHonor = res.isHonor;
+      tx.honorReason = res.reason;
+      tx.manualOverride = false;
       tx.selected = Boolean(tx.isHonor);
       if (tx.selected) honorCount++;
     });
@@ -1146,20 +1145,35 @@
 
   function toggleSelectAll(chk) {
     Object.keys(bkuDataStore).forEach(k => {
-      bkuDataStore[k].selected = chk.checked;
-      let el = document.getElementById(`chk_${k}`);
-      if(el) el.checked = chk.checked;
+      const tx = bkuDataStore[k];
+      tx.selected = chk.checked;
+      tx.manualOverride = true;
+      tx.isHonor = Boolean(chk.checked);
+      tx.honorReason = chk.checked
+        ? 'Ditandai manual sebagai HONOR (Pilih Semua)'
+        : 'Centang dihapus manual menjadi NON-HONOR';
     });
     currentActiveIndex = 0;
-    updateSyncCheckAllState();
+    populateTxList();
     saveAndRender();
   }
 
   function updateSelection(k, isChecked) {
     if(bkuDataStore[k]) {
-      bkuDataStore[k].selected = isChecked;
+      const tx = bkuDataStore[k];
+      tx.selected = isChecked;
+      tx.manualOverride = true;
+
+      if (isChecked) {
+        tx.isHonor = true;
+        tx.honorReason = 'Ditandai manual sebagai HONOR';
+      } else {
+        tx.isHonor = false;
+        tx.honorReason = 'Centang dihapus manual (NON-HONOR)';
+      }
+
       currentActiveIndex = 0;
-      updateSyncCheckAllState();
+      populateTxList();
       saveAndRender();
     }
   }
@@ -1440,23 +1454,4 @@
     });
 
     if (currentActiveIndex >= selectedKeys.length) {
-      currentActiveIndex = 0;
-    }
-    updateNavButtons(selectedKeys.length);
-  }
-
-
-  async function handlePrintHonor() {
-    await saveToIndexedDB(currentBulan);
-    if (hasActiveTransaction()) {
-      await recordRecipientTransactionHistory({ increment: true });
-    }
-    window.print();
-  }
-
-  // Inisialisasi awal
-  refreshRecipientHistory().then(() => loadFromIndexedDB());
-</script>
-
-</body>
-</html>
+      currentActive
