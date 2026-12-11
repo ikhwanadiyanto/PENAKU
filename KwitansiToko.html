@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Kwitansi Toko</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Tata letak dasar & tipografi terukur */
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Kanvas latar luar yang kontras terhadap frame menu */
+    .outer-canvas {
+      background-color: #dce4ee;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .dark .outer-canvas {
+      background-color: #070b14;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    /* Pembatas deskripsi 2 baris agar tinggi kartu seragam dan sejajar */
+    .line-clamp-2-clean {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.5rem;
+    }
+  </style>
+</head>
+<body class="outer-canvas min-h-screen flex flex-col text-slate-900 dark:text-slate-100 antialiased transition-colors duration-150">
+
+  <!-- Notifikasi Toast Ringkas -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden">
+    <div id="toastCard" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium shadow-lg border bg-slate-900 dark:bg-slate-800 text-white border-slate-700">
+      <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="toastMessage">Tersimpan</span>
+    </div>
+  </div>
+
+  <!-- Header Ringkas di Bagian Atas -->
+  <header class="sticky top-0 z-20 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm border-b border-slate-300/90 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Judul Portal di Kiri -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="portalTitle" class="text-base sm:text-lg font-extrabold tracking-tight truncate">
+            Portal Kwitansi Toko
+          </h1>
+          <p id="portalSubtitle" class="hidden sm:block text-xs text-slate-500 dark:text-slate-400 truncate">
+            Navigasi cepat pembuatan kwitansi &amp; bukti transaksi
+          </p>
+        </div>
+      </div>
+
+      <!-- Status Singkat & Tombol Aksi di Kanan -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="lastOpenedPill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 max-w-[240px] truncate">
+          <!-- Diisi via JS -->
+        </span>
+
+        <button
+          type="button"
+          id="themeBtn"
+          onclick="toggleTheme()"
+          title="Ganti tema Terang / Gelap"
+          aria-label="Ganti tema Terang / Gelap"
+          class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="openSettingsModal()"
+          class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Atur Tautan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+    <!-- Frame Utama Menu (Panel Terangkat di Atas Kanvas Latar) -->
+    <div class="bg-white dark:bg-[#111827] border-2 border-slate-300/90 dark:border-slate-700/80 rounded-2xl shadow-[0_18px_40px_-15px_rgba(15,23,42,0.16)] dark:shadow-[0_20px_45px_-15px_rgba(0,0,0,0.65)] p-5 sm:p-7 space-y-6">
+      <!-- Header Frame & Bilah Pencarian + Pintasan Keyboard -->
+      <section aria-label="Pencarian dan Pintasan" class="bg-slate-100/90 dark:bg-slate-800/75 border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <!-- Input Pencarian -->
+        <div class="relative w-full md:max-w-sm">
+          <label for="searchInput" class="sr-only">Cari kategori kwitansi</label>
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Cari kategori atau nama file..."
+            class="w-full h-9 pl-9 pr-8 text-sm rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          >
+          <button
+            type="button"
+            id="clearSearchBtn"
+            onclick="resetSearch()"
+            aria-label="Bersihkan pencarian"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Info Pintasan Keyboard 1 - 5 -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <span class="mr-1 font-semibold text-slate-700 dark:text-slate-300">Pintasan:</span>
+          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-2xs">
+            <kbd class="font-bold">1</kbd> ATK
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-2xs">
+            <kbd class="font-bold">2</kbd> Kebersihan
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-2xs">
+            <kbd class="font-bold">3</kbd> Laundry
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-2xs">
+            <kbd class="font-bold">4</kbd> Bangunan
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-2xs">
+            <kbd class="font-bold">5</kbd> Obat
+          </span>
+        </div>
+      </section>
+
+      <!-- Grid 5 Kartu Menu Utama -->
+      <section aria-label="Menu Kwitansi">
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Kartu dirender secara konsisten lewat JS -->
+        </div>
+
+        <!-- Pesan Kosong Saat Pencarian Tidak Cocok -->
+        <div id="emptyState" class="hidden bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-10 text-center">
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Tidak ada menu yang sesuai dengan pencarian.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coba kata kunci lain atau tampilkan kembali seluruh menu.</p>
+          <button
+            type="button"
+            onclick="resetSearch()"
+            class="mt-4 inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-indigo-600 text-white hover:bg-slate-800 dark:hover:bg-indigo-500 transition"
+          >
+            Tampilkan Semua (5 Menu)
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer Ringkas -->
+  <footer class="border-t border-slate-300/90 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Pengaturan tautan &amp; riwayat tersimpan otomatis di <strong class="font-semibold text-slate-700 dark:text-slate-300">localStorage</strong>.</span>
+      <span>5 Kategori Kwitansi Terhubung</span>
+    </div>
+  </footer>
+
+  <!-- Modal Pengaturan Tautan (1 Baris per Menu) -->
+  <div id="settingsModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <!-- Header Modal -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 id="modalHeading" class="text-base font-bold text-slate-900 dark:text-white">Pengaturan Tautan Menu</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sesuaikan judul portal atau nama file tujuan tiap kategori.</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeSettingsModal()"
+          aria-label="Tutup pengaturan"
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition text-base font-semibold"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Form Modal -->
+      <form id="settingsForm" onsubmit="handleSaveSettings(event)" class="p-5 space-y-3.5 max-h-[75vh] overflow-y-auto">
+        <!-- Judul Portal -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <label for="input_title" class="sm:col-span-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            Judul Portal
+          </label>
+          <input
+            type="text"
+            id="input_title"
+            required
+            class="sm:col-span-8 h-9 px-3 text-sm rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+        </div>
+
+        <!-- 5 Baris Menu -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+          <label for="input_atk" class="sm:col-span-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            01. Alat Tulis Kantor
+          </label>
+          <input
+            type="text"
+            id="input_atk"
+            required
+            class="sm:col-span-8 h-9 px-3 text-xs sm:text-sm font-mono rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+          <label for="input_kebersihan" class="sm:col-span-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            02. Peralatan Kebersihan
+          </label>
+          <input
+            type="text"
+            id="input_kebersihan"
+            required
+            class="sm:col-span-8 h-9 px-3 text-xs sm:text-sm font-mono rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+          <label for="input_laundry" class="sm:col-span-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            03. Kwitansi Laundry
+          </label>
+          <input
+            type="text"
+            id="input_laundry"
+            required
+            class="sm:col-span-8 h-9 px-3 text-xs sm:text-sm font-mono rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+          <label for="input_bangunan" class="sm:col-span-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            04. Bahan Bangunan
+          </label>
+          <input
+            type="text"
+            id="input_bangunan"
+            required
+            class="sm:col-span-8 h-9 px-3 text-xs sm:text-sm font-mono rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+          <label for="input_obat" class="sm:col-span-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            05. Obat-obatan
+          </label>
+          <input
+            type="text"
+            id="input_obat"
+            required
+            class="sm:col-span-8 h-9 px-3 text-xs sm:text-sm font-mono rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+        </div>
+
+        <!-- Footer Modal -->
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="handleResetSettings()"
+            class="h-9 px-3.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+          >
+            Reset Default
+          </button>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="closeSettingsModal()"
+              class="h-9 px-3.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="h-9 px-4 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition"
+            >
+              Simpan
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Kunci penyimpanan lokal
+    const CONFIG_KEY = 'portal_kwitansi_config_v3';
+    const LAST_OPEN_KEY = 'portal_kwitansi_last_open_v3';
+    const THEME_KEY = 'portal_kwitansi_theme_v3';
+
+    const DEFAULT_STATE = {
+      title: 'Portal Kwitansi Toko',
+      links: {
+        atk: 'ATK.html',
+        kebersihan: 'Kebersihan.html',
+        laundry: 'Laundry.html',
+        bangunan: 'Bangunan.html',
+        obat: 'Obat.html',
+      },
+    };
+
+    // Definisi 5 menu utama dengan struktur dan warna aksen yang terukur
+    const MENU_CATALOG = [
+      {
+        id: 'atk',
+        code: '01',
+        shortcut: '1',
+        title: 'Kwitansi Alat Tulis Kantor',
+        description: 'Nota belanja alat tulis, kertas, tinta cetak, dan perlengkapan administrasi.',
+        keywords: 'atk alat tulis kantor kertas tinta pulpen buku',
+        iconWrap: 'bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border-blue-200/80 dark:border-blue-800/70',
+        btnStyle: 'bg-blue-600 hover:bg-blue-700 text-white',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />',
+      },
+      {
+        id: 'kebersihan',
+        code: '02',
+        shortcut: '2',
+        title: 'Kwitansi Peralatan Kebersihan',
+        description: 'Kwitansi pengadaan alat kebersihan, cairan pembersih, dan perlengkapan sanitasi.',
+        keywords: 'kebersihan sapu pel sabun pembersih sanitasi',
+        iconWrap: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/70',
+        btnStyle: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />',
+      },
+      {
+        id: 'laundry',
+        code: '03',
+        shortcut: '3',
+        title: 'Kwitansi Laundry',
+        description: 'Bukti pembayaran jasa cuci, setrika, dan perawatan kain maupun tekstil.',
+        keywords: 'laundry cuci setrika kain tekstil pakaian',
+        iconWrap: 'bg-cyan-50 dark:bg-cyan-950/70 text-cyan-600 dark:text-cyan-400 border-cyan-200/80 dark:border-cyan-800/70',
+        btnStyle: 'bg-cyan-600 hover:bg-cyan-700 text-white',
+        icon: '<rect x="4" y="3" width="16" height="18" rx="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="12" cy="13" r="3.5" stroke-linecap="round" stroke-linejoin="round" />',
+      },
+      {
+        id: 'bangunan',
+        code: '04',
+        shortcut: '4',
+        title: 'Kwitansi Bahan Bangunan',
+        description: 'Administrasi nota material bangunan, cat, perkakas, dan pemeliharaan sarana.',
+        keywords: 'bangunan material cat perkakas semen paku kayu',
+        iconWrap: 'bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 border-amber-200/80 dark:border-amber-800/70',
+        btnStyle: 'bg-amber-600 hover:bg-amber-700 text-white',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63" />',
+      },
+      {
+        id: 'obat',
+        code: '05',
+        shortcut: '5',
+        title: 'Kwitansi Obat-obatan',
+        description: 'Kwitansi pembelian obat-obatan, perlengkapan P3K, dan kebutuhan medis ringan.',
+        keywords: 'obat obatan p3k medis apotek kesehatan',
+        iconWrap: 'bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 border-rose-200/80 dark:border-rose-800/70',
+        btnStyle: 'bg-rose-600 hover:bg-rose-700 text-white',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />',
+      },
+    ];
+
+    let state = {
+      title: DEFAULT_STATE.title,
+      links: { ...DEFAULT_STATE.links },
+    };
+    let lastOpened = null;
+    let searchKeyword = '';
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimeout);
+      window.__toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    // Pengaturan Tema Terang / Gelap
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved ? saved === 'dark' : prefersDark);
+      } catch (_) {
+        applyTheme(false);
+      }
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', Boolean(isDark));
+      document.getElementById('sunIcon')?.classList.toggle('hidden', !isDark);
+      document.getElementById('moonIcon')?.classList.toggle('hidden', Boolean(isDark));
+    }
+
+    function toggleTheme() {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      applyTheme(nextDark);
+      try {
+        localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+      } catch (_) {
+        // Abaikan jika penyimpanan dibatasi
+      }
+    }
+
+    // Muat state dari localStorage
+    function loadSavedState() {
+      try {
+        const rawConfig = localStorage.getItem(CONFIG_KEY);
+        if (rawConfig) {
+          const parsed = JSON.parse(rawConfig);
+          state = {
+            title: (parsed.title || '').trim() || DEFAULT_STATE.title,
+            links: {
+              atk: (parsed.links?.atk || '').trim() || DEFAULT_STATE.links.atk,
+              kebersihan: (parsed.links?.kebersihan || '').trim() || DEFAULT_STATE.links.kebersihan,
+              laundry: (parsed.links?.laundry || '').trim() || DEFAULT_STATE.links.laundry,
+              bangunan: (parsed.links?.bangunan || '').trim() || DEFAULT_STATE.links.bangunan,
+              obat: (parsed.links?.obat || '').trim() || DEFAULT_STATE.links.obat,
+            },
+          };
+        }
+
+        const rawLast = localStorage.getItem(LAST_OPEN_KEY);
+        if (rawLast) {
+          lastOpened = JSON.parse(rawLast);
+        }
+      } catch (_) {
+        state = { title: DEFAULT_STATE.title, links: { ...DEFAULT_STATE.links } };
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(state));
+      } catch (_) {
+        // Abaikan jika penyimpanan dibatasi
+      }
+    }
+
+    function recordLastOpened(menuItem) {
+      const now = new Date();
+      const timeLabel = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      lastOpened = {
+        id: menuItem.id,
+        code: menuItem.code,
+        label: `${menuItem.code}. ${menuItem.title.replace(/^Kwitansi\s+/i, '')}`,
+        time: timeLabel,
+      };
+      try {
+        localStorage.setItem(LAST_OPEN_KEY, JSON.stringify(lastOpened));
+      } catch (_) {
+        // Abaikan jika penyimpanan dibatasi
+      }
+    }
+
+    function renderHeaderMeta() {
+      document.title = state.title;
+      const titleEl = document.getElementById('portalTitle');
+      if (titleEl) titleEl.textContent = state.title;
+
+      const pill = document.getElementById('lastOpenedPill');
+      if (!pill) return;
+      if (lastOpened && lastOpened.label) {
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span><span>Terakhir: <strong>${escapeHtml(lastOpened.label)}</strong> (${escapeHtml(lastOpened.time)})</span>`;
+        pill.classList.remove('hidden');
+        pill.classList.add('inline-flex');
+      } else {
+        pill.classList.add('hidden');
+        pill.classList.remove('inline-flex');
+      }
+    }
+
+    // Render 5 kartu menu dengan struktur isi yang seragam & sejajar
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const emptyState = document.getElementById('emptyState');
+      if (!grid || !emptyState) return;
+
+      const q = searchKeyword.trim().toLowerCase();
+      const items = MENU_CATALOG.filter((item) => {
+        if (!q) return true;
+        const fileTarget = (state.links[item.id] || '').toLowerCase();
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.keywords.toLowerCase().includes(q) ||
+          item.code.includes(q) ||
+          fileTarget.includes(q)
+        );
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = items.map((item) => {
+        const href = escapeHtml(state.links[item.id] || DEFAULT_STATE.links[item.id]);
+        const isRecent = lastOpened && lastOpened.id === item.id;
+
+        return `
+          <article class="bg-slate-50/90 dark:bg-slate-800/70 rounded-xl border border-slate-200/95 dark:border-slate-700/90 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-md p-5 flex flex-col justify-between gap-5 transition-all duration-150">
+            <!-- Bagian Atas: Ikon + Kode Nomor + Status Terakhir -->
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${item.iconWrap}">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    ${item.icon}
+                  </svg>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  ${isRecent ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Terakhir dibuka</span>` : ''}
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    ${item.code}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Judul & Deskripsi Padat 2 Baris -->
+              <div>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                  ${escapeHtml(item.title)}
+                </h2>
+                <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed mt-1.5 line-clamp-2-clean">
+                  ${escapeHtml(item.description)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Bagian Bawah: Badge Nama File Tujuan + Tombol Buka -->
+            <div class="pt-3.5 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3">
+              <span title="${href}" class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 truncate max-w-[175px]">
+                ${href}
+              </span>
+
+              <a
+                href="${href}"
+                onclick="handleOpenMenu(event, '${item.id}')"
+                class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg text-xs font-semibold transition shrink-0 shadow-2xs ${item.btnStyle}"
+              >
+                <span>Buka</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleOpenMenu(event, menuId) {
+      const target = (state.links[menuId] || '').trim();
+      if (!target) {
+        event.preventDefault();
+        openSettingsModal();
+        showToast('Atur nama file tujuan terlebih dahulu');
+        return;
+      }
+      const item = MENU_CATALOG.find((m) => m.id === menuId);
+      if (item) {
+        recordLastOpened(item);
+        renderHeaderMeta();
+        renderCards();
+      }
+    }
+
+    // Pencarian langsung
+    function handleSearch(val) {
+      searchKeyword = val || '';
+      document.getElementById('clearSearchBtn')?.classList.toggle('hidden', searchKeyword.length === 0);
+      renderCards();
+    }
+
+    function resetSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      handleSearch('');
+    }
+
+    // Modal Pengaturan Tautan
+    function openSettingsModal() {
+      document.getElementById('input_title').value = state.title;
+      document.getElementById('input_atk').value = state.links.atk;
+      document.getElementById('input_kebersihan').value = state.links.kebersihan;
+      document.getElementById('input_laundry').value = state.links.laundry;
+      document.getElementById('input_bangunan').value = state.links.bangunan;
+      document.getElementById('input_obat').value = state.links.obat;
+
+      const modal = document.getElementById('settingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSaveSettings(event) {
+      event.preventDefault();
+      state = {
+        title: document.getElementById('input_title').value.trim() || DEFAULT_STATE.title,
+        links: {
+          atk: document.getElementById('input_atk').value.trim() || DEFAULT_STATE.links.atk,
+          kebersihan: document.getElementById('input_kebersihan').value.trim() || DEFAULT_STATE.links.kebersihan,
+          laundry: document.getElementById('input_laundry').value.trim() || DEFAULT_STATE.links.laundry,
+          bangunan: document.getElementById('input_bangunan').value.trim() || DEFAULT_STATE.links.bangunan,
+          obat: document.getElementById('input_obat').value.trim() || DEFAULT_STATE.links.obat,
+        },
+      };
+      persistState();
+      renderHeaderMeta();
+      renderCards();
+      closeSettingsModal();
+      showToast('Pengaturan tautan tersimpan');
+    }
+
+    function handleResetSettings() {
+      state = {
+        title: DEFAULT_STATE.title,
+        links: { ...DEFAULT_STATE.links },
+      };
+      persistState();
+      openSettingsModal();
+      renderHeaderMeta();
+      renderCards();
+      showToast('Tautan dikembalikan ke default');
+    }
+
+    // Pintasan keyboard angka 1 - 5 dan Escape
+    document.addEventListener('keydown', (event) => {
+      const modal = document.getElementById('settingsModal');
+      const modalOpen = modal && !modal.classList.contains('hidden');
+
+      if (event.key === 'Escape' && modalOpen) {
+        closeSettingsModal();
+        return;
+      }
+
+      const tag = event.target && event.target.tagName ? event.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || modalOpen) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+      const mapByKey = {
+        '1': 'atk',
+        '2': 'kebersihan',
+        '3': 'laundry',
+        '4': 'bangunan',
+        '5': 'obat',
+      };
+      const id = mapByKey[event.key];
+      if (!id) return;
+
+      const item = MENU_CATALOG.find((m) => m.id === id);
+      const target = (state.links[id] || '').trim();
+      if (item && target) {
+        recordLastOpened(item);
+        window.location.href = target;
+      }
+    });
+
+    document.getElementById('settingsModal')?.addEventListener('click', (event) => {
+      if (event.target === event.currentTarget) {
+        closeSettingsModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadSavedState();
+      renderHeaderMeta();
+      renderCards();
+    });
+  </script>
+</body>
+</html>
