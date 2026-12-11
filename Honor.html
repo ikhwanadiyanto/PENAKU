@@ -220,7 +220,7 @@
     /* Media Cetak / PDF */
     @media print {
       body { background: none; padding: 0; }
-      .control-panel { display: none; }
+      .control-panel, .floating-home-btn { display: none !important; }
       .preview-panel { background: none; padding: 0; max-height: none; overflow: visible; }
       .receipt { box-shadow: none; margin: 0; width: 100%; page-break-after: always; }
       .receipt:last-child { page-break-after: avoid; }
@@ -259,9 +259,50 @@
       margin-top: 3px;
     }
 
+  
+    /* Tombol Bubble Mengambang Home */
+    .floating-home-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #1e3799, #2563eb);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(30, 55, 153, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .floating-home-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(30, 55, 153, 0.45);
+      background: linear-gradient(135deg, #0c2461, #1d4ed8);
+    }
+    .floating-home-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
+
+<!-- Tombol Bubble Mengambang Home -->
+<a href="indexbos.html" class="floating-home-btn" title="Kembali ke Menu Pengelolaan BOS">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3.172 2.293 12.88a1 1 0 1 0 1.414 1.414L5 13.001V20a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-6.999l1.293 1.293a1 1 0 0 0 1.414-1.414L12 3.172z"/>
+  </svg>
+  <span>Home</span>
+</a>
 
 <div class="app-container">
   <!-- Panel Kontrol -->
