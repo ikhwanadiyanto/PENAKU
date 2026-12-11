@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kwitansi & Bukti Serah Terima Barang Pro (IndexedDB Januari–Desember)</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #f1f5f9; margin: 0; padding: 20px; position: relative; color: #0f172a; }
+
+    .app-container {
+      display: flex; gap: 20px; max-width: 1440px; margin: 0 auto; align-items: flex-start;
+    }
+
+    /* Panel Pengaturan (Kiri) */
+    .control-panel {
+      background: #ffffff; padding: 18px; border-radius: 12px; width: 475px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12); max-height: 93vh; overflow-y: auto;
+      border-top: 5px solid #059669; flex-shrink: 0;
+    }
+
+    /* Kotak Pemilihan Bulan & Penyimpanan IndexedDB */
+    .month-storage-box {
+      background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 100%);
+      border: 1.5px solid #34d399; border-radius: 10px; padding: 12px; margin-bottom: 12px;
+    }
+    .month-storage-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+    }
+    .month-storage-title {
+      font-size: 11.5px; font-weight: 800; color: #065f46;
+    }
+    .db-pill {
+      font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7;
+    }
+    .month-select-row {
+      display: flex; gap: 8px; align-items: center; margin-bottom: 8px;
+    }
+    .month-select {
+      flex: 1; padding: 7px 10px; border: 1.5px solid #10b981; border-radius: 6px;
+      font-size: 12px; font-weight: 700; color: #064e3b; background: #ffffff; cursor: pointer;
+    }
+    .month-status-chip {
+      font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px;
+      background: #ffffff; border: 1px solid #a7f3d0; color: #047857; white-space: nowrap;
+    }
+    .month-status-chip.unsaved {
+      background: #fef3c7; border-color: #f59e0b; color: #92400e;
+    }
+    .month-summary-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(255, 255, 255, 0.8); border: 1px solid #a7f3d0; border-radius: 7px;
+      padding: 7px 8px; margin-bottom: 9px; font-size: 9.5px; color: #334155;
+    }
+    .month-summary-cell b { display: block; font-size: 10.5px; color: #0f172a; margin-top: 1px; }
+
+    .btn-save-input {
+      width: 100%; padding: 9px 12px; background: linear-gradient(180deg, #059669 0%, #047857 100%);
+      color: #ffffff; border: none; border-radius: 7px; font-weight: 800; font-size: 12px;
+      cursor: pointer; box-shadow: 0 4px 10px -2px rgba(5, 150, 105, 0.4);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn-save-input:hover { filter: brightness(1.05); }
+    .btn-save-input:active { transform: scale(0.99); }
+
+    .month-sub-actions {
+      display: flex; gap: 6px; margin-top: 7px;
+    }
+    .btn-mini-outline {
+      flex: 1; padding: 5px 8px; font-size: 10px; font-weight: 700; border-radius: 5px;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer;
+    }
+    .btn-mini-outline:hover { background: #f8fafc; }
+    .btn-mini-danger {
+      padding: 5px 8px; font-size: 10px; font-weight: 700; border-radius: 5px;
+      border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; cursor: pointer;
+    }
+    .btn-mini-danger:hover { background: #fee2e2; }
+
+    .box-upload {
+      background: #f0fdf4; border: 2px dashed #10b981; padding: 10px;
+      border-radius: 8px; margin-bottom: 10px; text-align: center;
+    }
+    .box-upload input[type="file"] { display: none; }
+
+    .btn-upload {
+      background: #059669; color: white; padding: 6px 12px;
+      border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: bold;
+      display: inline-block; margin-top: 4px;
+    }
+
+    .btn-tax-manage {
+      width: 100%; background: #4f46e5; color: white; border: none; padding: 8px;
+      border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11px; margin-bottom: 10px;
+    }
+
+    .tx-list {
+      border: 1px solid #e2e8f0; border-radius: 6px; max-height: 230px;
+      overflow-y: auto; padding: 5px; margin-bottom: 12px; background: #f8fafc;
+    }
+    .tx-item {
+      display: flex; flex-direction: column; gap: 6px; font-size: 11px;
+      padding: 8px; border-bottom: 1px solid #cbd5e1; background: #fff;
+      margin-bottom: 5px; border-radius: 4px;
+    }
+    .tx-header { display: flex; align-items: center; gap: 8px; }
+    .tx-row-setting {
+      display: flex; gap: 6px; align-items: center; background: #f1f5f9;
+      padding: 4px; border-radius: 4px; margin-top: 2px;
+    }
+    .tx-row-setting select, .tx-row-setting input {
+      font-size: 10px; padding: 3px; border: 1px solid #cbd5e1; border-radius: 3px;
+    }
+    .tx-unit-select {
+      width: 78px; background: #ffffff; font-weight: 600; color: #0f172a;
+    }
+    .tx-unit-custom {
+      width: 68px; background: #fffbeb; border-color: #f59e0b !important; color: #78350f;
+    }
+
+    .form-group { margin-bottom: 8px; }
+    .form-group label { display: block; font-size: 10.5px; font-weight: bold; margin-bottom: 2px; color: #334155; }
+    .form-group input { width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 11px; }
+
+    .shortcut-box {
+      background: #fef3c7; border: 1px solid #f59e0b; padding: 9px 10px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .btn-shortcut-a2 {
+      width: 100%; background: #d97706; color: white; border: none; padding: 7px;
+      border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 11px; margin-top: 4px;
+    }
+
+    .action-buttons { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .btn-save { flex: 1; padding: 9px; background: #2563eb; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11.5px; }
+    .btn-print { flex: 1; padding: 9px; background: #047857; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11.5px; }
+
+    /* Panel Preview (Kanan) */
+    .preview-container { flex: 1; display: flex; flex-direction: column; max-height: 93vh; min-width: 0; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; background: #1e293b; padding: 10px; border-radius: 10px 10px 0 0; align-items: center; }
+    .tab-btn { background: #334155; color: #cbd5e1; border: none; padding: 6px 11px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11px; }
+    .tab-btn.active { background: #059669; color: white; }
+    .active-month-banner {
+      margin-left: auto; background: #0f172a; color: #6ee7b7; border: 1px solid #10b981;
+      padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    }
+
+    .preview-panel {
+      flex: 1; background: #334155; padding: 20px; border-radius: 0 0 10px 10px;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 20px; scroll-behavior: smooth;
+    }
+
+    /* TIPOGRAFI & TAMPILAN PRO KUITANSI */
+    .receipt {
+      width: 100%; max-width: 820px; border: 1.5px solid #0f172a; padding: 20px 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdfd 100%);
+      font-size: 11px; margin: 0 auto;
+      box-shadow: 0 22px 38px -12px rgba(15, 23, 42, 0.35);
+      page-break-after: always; position: relative; color: #0f172a;
+      border-radius: 2px;
+    }
+    .receipt-top-band {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2.5px solid #0f172a; padding-bottom: 10px; margin-bottom: 12px;
+      gap: 14px;
+    }
+    .receipt-brand-left {
+      display: flex; align-items: center; gap: 13px; width: 62%;
+    }
+    .receipt-logo-frame {
+      width: 68px; height: 68px; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 4px; background: #ffffff; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .receipt-logo-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .shop-title {
+      font-size: 19px; font-weight: 900; letter-spacing: 0.4px; line-height: 1.15;
+      color: #0f172a; text-transform: uppercase;
+    }
+    .shop-subtitle {
+      font-size: 9.2px; font-weight: 700; color: #065f46; letter-spacing: 0.3px;
+      margin: 3px 0 2px 0; text-transform: uppercase;
+    }
+    .shop-address { font-size: 8.8px; color: #475569; line-height: 1.35; }
+    .receipt-doc-box {
+      width: 35%; border: 1.5px solid #0f172a; border-radius: 6px;
+      background: #f8fafc; padding: 8px 10px; font-size: 10px; line-height: 1.45;
+    }
+    .receipt-doc-badge {
+      display: inline-block; background: #0f172a; color: #ffffff;
+      font-size: 8.5px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 3px; margin-bottom: 4px;
+    }
+    .receipt-meta-row { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px dashed #cbd5e1; padding: 2px 0; }
+    .receipt-meta-row:last-child { border-bottom: none; }
+    .receipt-meta-label { color: #475569; font-weight: 600; }
+    .receipt-meta-val { font-weight: 700; color: #0f172a; text-align: right; }
+
+    .receipt-buyer-strip {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px;
+      padding: 7px 10px; margin-bottom: 10px; font-size: 10px;
+    }
+
+    .items-table { width: 100%; border-collapse: collapse; border: 1.5px solid #0f172a; margin-top: 4px; }
+    .items-table th {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff; border: 1px solid #0f172a; padding: 6px 6px;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; text-align: center;
+    }
+    .items-table td {
+      border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #e2e8f0; padding: 5px 7px; font-size: 10px; height: 23px;
+    }
+    .items-table tbody tr:nth-child(even) td { background-color: #fafbfc; }
+    .items-table tr.empty-row td { height: 22px; background-color: #ffffff; }
+    .items-table tr.border-bottom td { border-bottom: 1.5px solid #0f172a; }
+
+    .footer-layout { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 10px; gap: 12px; }
+    .warning-box {
+      border: 1px solid #0f172a; border-left: 4px solid #059669; border-radius: 4px;
+      background: #f8fafc; padding: 7px 8px; width: 29%; text-align: left;
+      font-size: 8.5px; line-height: 1.4; color: #334155;
+    }
+    .warning-box strong { color: #0f172a; font-size: 9px; display: block; margin-bottom: 2px; }
+    .ttd-box { width: 34%; text-align: center; font-size: 10px; color: #0f172a; }
+    .ttd-space { height: 44px; }
+    .ttd-line { border-top: 1px solid #334155; display: inline-block; min-width: 150px; padding-top: 3px; font-weight: 700; }
+    .summary-table { width: 33%; border-collapse: collapse; border: 1.5px solid #0f172a; }
+    .summary-table td { border: 1px solid #0f172a; padding: 4px 8px; font-size: 10px; }
+    .summary-table td.label-col { font-weight: 700; text-align: right; background-color: #f1f5f9; color: #1e293b; }
+    .summary-table tr.grand-row td { background-color: #ecfdf5; font-size: 11px; font-weight: 900; color: #065f46; }
+
+    /* LEMBAR FOTO BARANG YANG DIBELI */
+    .photo-sheet-card {
+      width: 100%; max-width: 820px; border: 1.5px solid #0f172a; padding: 20px 24px;
+      background: #ffffff; font-size: 11px; margin: 0 auto;
+      box-shadow: 0 22px 38px -12px rgba(15, 23, 42, 0.35);
+      page-break-after: always; color: #0f172a; border-radius: 2px;
+    }
+    .photo-sheet-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2.5px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px;
+      gap: 12px;
+    }
+    .photo-sheet-title h2 {
+      margin: 0; font-size: 15px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.5px; color: #0f172a;
+    }
+    .photo-sheet-title p { margin: 3px 0 0 0; font-size: 10px; color: #475569; }
+    .photo-grid-2 {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px;
+    }
+    .photo-slot-box {
+      border: 1.5px dashed #64748b; border-radius: 8px; background: #f8fafc;
+      padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 235px; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .photo-slot-box.has-photo {
+      border: 1.5px solid #0f172a; border-style: solid; background: #ffffff;
+    }
+    .photo-upload-trigger {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; cursor: pointer; border-radius: 6px; padding: 10px;
+      min-height: 175px; position: relative; overflow: hidden;
+      background: #ffffff; border: 1px solid #e2e8f0;
+    }
+    .photo-upload-trigger:hover {
+      background: #eff6ff; border-color: #2563eb;
+    }
+    .photo-upload-trigger img {
+      max-width: 100%; max-height: 180px; object-fit: contain; border-radius: 4px;
+      display: block;
+    }
+    .photo-placeholder-icon { font-size: 26px; margin-bottom: 6px; }
+    .photo-placeholder-title { font-size: 11px; font-weight: 800; color: #1e3a8a; }
+    .photo-placeholder-sub { font-size: 9px; color: #64748b; margin-top: 3px; }
+    .photo-slot-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 6px; margin-top: 8px; font-size: 9.5px; color: #334155;
+    }
+    .photo-caption-input {
+      flex: 1; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 6px;
+      font-size: 9.5px; color: #0f172a; background: #f8fafc;
+    }
+    .btn-remove-photo {
+      background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;
+      border-radius: 4px; padding: 4px 7px; font-size: 9px; font-weight: 700; cursor: pointer;
+    }
+    .btn-remove-photo:hover { background: #fecaca; }
+    .photo-compress-note {
+      font-size: 9px; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0;
+      border-radius: 5px; padding: 6px 10px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+
+    /* DESAIN KWITANSI A2 PAJAK */
+    .a2-card {
+      width: 100%; max-width: 800px; border: 3px solid #f59e0b; padding: 15px;
+      background: #fff; font-size: 10.5px; margin: 0 auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+      page-break-after: always; color: #000; position: relative;
+    }
+    .a2-badge { position: absolute; top: 10px; right: 10px; color: white; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 10px; }
+    .a2-header { text-align: center; font-weight: bold; border-bottom: 2px double #000; padding-bottom: 5px; margin-bottom: 10px; }
+    .a2-header h2 { margin: 0; font-size: 14px; text-transform: uppercase; }
+
+    .a2-grid { display: grid; grid-template-columns: 130px 10px 1fr; gap: 3px; margin-bottom: 4px; font-size: 10.5px; }
+    .a2-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    .a2-table th, .a2-table td { border: 1px solid #000; padding: 5px; font-size: 10px; }
+    .a2-table th { background: #e2e8f0; text-align: center; }
+
+    .a2-ttd-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; text-align: center; margin-top: 15px; font-size: 9.5px; }
+    .a2-ttd-space { height: 45px; }
+
+    /* MODAL POP-UP TAX MANAGEMENT */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); display: none; justify-content: center;
+      align-items: center; z-index: 1000;
+    }
+    .modal-content {
+      background: #fff; width: 550px; max-width: 90%; border-radius: 10px;
+      padding: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; }
+    .modal-header h3 { margin: 0; font-size: 16px; color: #1e293b; }
+    .close-btn { cursor: pointer; font-size: 18px; font-weight: bold; color: #64748b; }
+
+    .tax-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 15px; }
+    .tax-table th, .tax-table td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+    .tax-table th { background: #f1f5f9; }
+
+    .toast-notification {
+      position: fixed; top: 20px; right: 20px; background: #059669; color: white;
+      padding: 10px 18px; border-radius: 8px; display: none; font-size: 12px; font-weight: bold;
+      z-index: 1200; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    .toast-notification.error { background: #dc2626; }
+
+    .atk-filter-box {
+      background: #eff6ff; border: 1px solid #93c5fd; padding: 10px;
+      border-radius: 6px; margin-bottom: 10px;
+    }
+    .atk-filter-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; gap: 6px;
+    }
+    .atk-filter-chips {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px;
+    }
+    .atk-chip-btn {
+      border: 1px solid #93c5fd; background: #ffffff; color: #1e3a8a;
+      border-radius: 999px; padding: 3px 9px; font-size: 10px; font-weight: bold;
+      cursor: pointer;
+    }
+    .atk-chip-btn.active {
+      background: #1d4ed8; color: #ffffff; border-color: #1d4ed8;
+    }
+    .atk-badge {
+      display: inline-block; font-size: 9px; font-weight: bold; padding: 1px 6px;
+      border-radius: 999px; margin-left: 4px;
+    }
+    .atk-badge.is-atk {
+      background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;
+    }
+    .atk-badge.non-atk {
+      background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1;
+    }
+
+    /* DESAIN BUKTI SERAH TERIMA BARANG */
+    .bast-card {
+      width: 100%; max-width: 800px; border: 2px solid #1e293b; padding: 18px 20px;
+      background: #fff; font-size: 11px; margin: 0 auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+      page-break-after: always; color: #000; position: relative;
+    }
+    .bast-header {
+      display: flex; align-items: center; gap: 14px;
+      border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px;
+    }
+    .bast-header img { width: 62px; height: 62px; object-fit: contain; }
+    .bast-title-wrap { flex: 1; text-align: center; }
+    .bast-title-wrap h2 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .bast-title-wrap p { margin: 2px 0 0 0; font-size: 10px; color: #334155; }
+    .bast-meta-grid {
+      display: grid; grid-template-columns: 145px 12px 1fr; gap: 4px;
+      margin-bottom: 10px; font-size: 10.5px;
+    }
+    .bast-table {
+      width: 100%; border-collapse: collapse; margin: 10px 0 12px 0; font-size: 10.5px;
+    }
+    .bast-table th, .bast-table td {
+      border: 1px solid #000; padding: 5px 7px;
+    }
+    .bast-table th { background: #e2e8f0; text-align: center; font-size: 10px; }
+    .bast-ttd-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      text-align: center; margin-top: 18px; font-size: 10.5px;
+    }
+    .bast-ttd-space { height: 52px; }
+
+    /* REKAP DATA BULANAN INDEXEDDB */
+    .rekap-card {
+      width: 100%; max-width: 820px; background: #ffffff; border: 1.5px solid #0f172a;
+      border-radius: 6px; padding: 20px 24px; margin: 0 auto;
+      box-shadow: 0 22px 38px -12px rgba(15, 23, 42, 0.35);
+    }
+    .rekap-table {
+      width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 10.5px;
+    }
+    .rekap-table th, .rekap-table td {
+      border: 1px solid #cbd5e1; padding: 7px 8px;
+    }
+    .rekap-table th { background: #0f172a; color: #ffffff; text-align: left; }
+    .btn-rekap-select {
+      background: #059669; color: #ffffff; border: none; border-radius: 4px;
+      padding: 4px 8px; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+
+    @media (max-width: 980px) {
+      .app-container { flex-direction: column; }
+      .control-panel { width: 100%; max-height: none; }
+      .preview-container { width: 100%; max-height: none; }
+    }
+
+    @media print {
+      body { background: none; padding: 0; }
+      .control-panel, .tab-bar, .toast-notification, .a2-badge, .modal-overlay { display: none !important; }
+      .preview-panel { background: none; padding: 0; max-height: none; overflow: visible; }
+      .receipt, .a2-card, .bast-card, .photo-sheet-card, .rekap-card { box-shadow: none; margin: 0; width: 100%; border: 1.5px solid #000; page-break-after: always; }
+      .btn-remove-photo, .photo-compress-note, .btn-rekap-select { display: none !important; }
+      .photo-slot-box, .photo-upload-trigger { border-style: solid !important; border-color: #cbd5e1 !important; }
+      .photo-caption-input { border: none !important; background: transparent !important; padding: 0 !important; }
+      .receipt:last-child, .a2-card:last-child, .bast-card:last-child, .photo-sheet-card:last-child, .rekap-card:last-child { page-break-after: avoid; }
+      .items-table th, .a2-table th, .bast-table th, .rekap-table th { background-color: #e2e8f0 !important; color: #000 !important; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="saveToast" class="toast-notification">✓ Data Berhasil Disimpan ke IndexedDB!</div>
+
+<!-- POP-UP MODAL MANAJEMEN PAJAK -->
+<div class="modal-overlay" id="taxModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>⚙️ Manajemen Kategori & Tarif Pajak BOS</h3>
+      <span class="close-btn" onclick="toggleTaxModal(false)">&times;</span>
+    </div>
+
+    <table class="tax-table">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Nama Pajak</th>
+          <th>Jenis Potongan</th>
+          <th>Tarif (%)</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="taxTableBody"></tbody>
+    </table>
+
+    <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+      <strong style="font-size: 11px; display: block; margin-bottom: 8px;">➕ Tambah / Edit Jenis Pajak Baru:</strong>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+        <div>
+          <label style="font-size: 10px; font-weight: bold;">Kode Pajak (Unik)</label>
+          <input type="text" id="m_tax_id" placeholder="cth: pph23_jasa" style="width: 100%; padding: 4px; font-size: 11px;">
+        </div>
+        <div>
+          <label style="font-size: 10px; font-weight: bold;">Nama Pajak</label>
+          <input type="text" id="m_tax_name" placeholder="cth: PPh 23 Cetak Spanduk" style="width: 100%; padding: 4px; font-size: 11px;">
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+        <div>
+          <label style="font-size: 10px; font-weight: bold;">Jenis Potongan</label>
+          <select id="m_tax_type" style="width: 100%; padding: 4px; font-size: 11px;">
+            <option value="PPN">PPN / Tambahan Nilai</option>
+            <option value="PPh 21">PPh 21 Honorarium / Pegawai</option>
+            <option value="PPh 22">PPh 22 Belanja Barang</option>
+            <option value="PPh 23">PPh 23 Jasa & Sewa</option>
+            <option value="PPh 4(2)">PPh Pasal 4(2) Final / Sewa Gedung</option>
+            <option value="UMKM">PPh Final UMKM (PP 23/2018)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 10px; font-weight: bold;">Persentase (%)</label>
+          <input type="number" step="0.01" id="m_tax_rate" placeholder="cth: 2.0" style="width: 100%; padding: 4px; font-size: 11px;">
+        </div>
+      </div>
+      <button onclick="saveTaxCategory()" style="width: 100%; background: #059669; color: white; border: none; padding: 6px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 11px;">Simpan Jenis Pajak</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-container">
+  <!-- PANEL KIRI (PENGATURAN) -->
+  <div class="control-panel">
+    <!-- BLOK PILIHAN BULAN JANUARI - DESEMBER & SIMPAN DATA INPUT KE INDEXEDDB -->
+    <div class="month-storage-box">
+      <div class="month-storage-top">
+        <span class="month-storage-title">📅 Periode Bulan &amp; Database IndexedDB</span>
+        <span class="db-pill" id="idbStatusBadge">IndexedDB: Siap</span>
+      </div>
+
+      <div class="month-select-row">
+        <select id="sel_bulan" class="month-select" onchange="onMonthDropdownChange(this.value)">
+          <option value="Januari">Januari</option>
+          <option value="Februari">Februari</option>
+          <option value="Maret">Maret</option>
+          <option value="April">April</option>
+          <option value="Mei">Mei</option>
+          <option value="Juni">Juni</option>
+          <option value="Juli">Juli</option>
+          <option value="Agustus">Agustus</option>
+          <option value="September">September</option>
+          <option value="Oktober">Oktober</option>
+          <option value="November">November</option>
+          <option value="Desember">Desember</option>
+        </select>
+        <span class="month-status-chip" id="monthSaveIndicator">Tersimpan</span>
+      </div>
+
+      <div class="month-summary-bar">
+        <div>Bulan Tersimpan<b id="sumSavedMonths">0 / 12 bln</b></div>
+        <div>BPU Terpilih<b id="sumSelectedBpu">0 BPU</b></div>
+        <div>Total Bulan Ini<b id="sumMonthTotal">Rp 0</b></div>
+      </div>
+
+      <button type="button" class="btn-save-input" id="btnSimpanDataInput" onclick="saveCurrentMonthInputToDB()">
+        💾 Simpan Data Input (Bulan Terpilih)
+      </button>
+
+      <div class="month-sub-actions">
+        <button type="button" class="btn-mini-outline" onclick="setPreviewMode('rekap_bulanan')">📊 Lihat Rekap 12 Bulan</button>
+        <button type="button" class="btn-mini-danger" onclick="resetCurrentMonthData()">🗑️ Reset Bulan Ini</button>
+      </div>
+      <div id="lastSavedInfo" style="font-size: 9px; color: #475569; margin-top: 6px;">Belum ada riwayat simpan untuk bulan ini.</div>
+    </div>
+
+    <button class="btn-tax-manage" onclick="toggleTaxModal(true)">⚙️ Kelola Menu & Kategori Pajak BOS</button>
+
+    <div class="box-upload">
+      <strong style="font-size: 11px; color: #047857;">🖼️ Upload Logo Toko / Instansi</strong><br>
+      <label for="logoFile" class="btn-upload">Pilih Logo</label>
+      <input type="file" id="logoFile" accept="image/*">
+      <div id="logoInfo" style="font-size: 9.5px; color: #64748b; margin-top: 3px;">Default Logo Kustom</div>
+    </div>
+
+    <div class="box-upload" style="background: #f1f5f9; border-color: #64748b;">
+      <strong style="font-size: 11px; color: #334155;">📊 Import Data BKU (.xlsx) ke Bulan Aktif</strong><br>
+      <label for="excelFile" class="btn-upload" style="background: #475569;">Pilih Excel BKU</label>
+      <input type="file" id="excelFile" accept=".xlsx, .xls">
+      <div id="fileInfo" style="font-size: 9.5px; color: #64748b; margin-top: 3px;">Unggah file BKU untuk bulan terpilih</div>
+    </div>
+
+    <div class="shortcut-box">
+      <strong style="font-size: 10.5px; color: #92400e;">⚡ Navigasi Tampilan:</strong>
+      <button class="btn-shortcut-a2" onclick="setPreviewMode('a2_only')">📜 TAMPILKAN LEMBAR PAJAK A2 SAJA</button>
+    </div>
+
+    <div class="atk-filter-box">
+      <div class="atk-filter-header">
+        <strong style="font-size: 11px; color: #1e3a8a;">✏️ Filter Khusus Belanja ATK:</strong>
+        <button type="button" class="atk-chip-btn" onclick="selectOnlyAtkTransactions()" style="background:#dbeafe;">Centang ATK Saja</button>
+      </div>
+      <div class="atk-filter-chips">
+        <button type="button" class="atk-chip-btn active" id="btn_filter_atk_only" onclick="setAtkFilterMode('atk_only')">Hanya Belanja ATK</button>
+        <button type="button" class="atk-chip-btn" id="btn_filter_non_atk_only" onclick="setAtkFilterMode('non_atk_only')">Hanya NON-ATK</button>
+        <button type="button" class="atk-chip-btn" id="btn_filter_all_tx" onclick="setAtkFilterMode('all')">Semua Transaksi</button>
+      </div>
+      <input type="text" id="in_atk_search" placeholder="Filter kata kunci ATK (misal: kertas, tinta, pulpen, spidol, map...)" oninput="onAtkSearchChange()" style="width:100%; padding:5px 7px; font-size:10.5px; border:1px solid #93c5fd; border-radius:4px; background:#fff;">
+      <div id="atkFilterSummary" style="font-size:9.5px; color:#1e3a8a; margin-top:5px;">Mode aktif: <b>Hanya Belanja ATK</b></div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <strong style="font-size: 11px;">Daftar Transaksi (<span id="lblTxMonth">Januari</span>):</strong>
+      <label style="font-size: 10.5px; cursor: pointer;">
+        <input type="checkbox" id="checkAll" onchange="toggleSelectAll(this)"> Semua
+      </label>
+    </div>
+
+    <div class="tx-list" id="txContainer">
+      <div style="font-size: 10.5px; color: #888; text-align: center; padding: 10px;">Belum ada data BKU pada bulan ini</div>
+    </div>
+
+    <hr style="margin: 8px 0; border: none; border-top: 1px solid #e2e8f0;">
+    <strong style="font-size: 11px; display: block; margin-bottom: 6px; color: #065f46;">🏪 Identitas Toko / Penyedia Barang (Kop Surat) (<span id="lblFormMonth">Januari</span>):</strong>
+    <div class="form-group"><label>Nama Toko / Penyedia Barang</label><input type="text" id="in_toko" value="TOKO &quot;ILHAM&quot;" oninput="onFormInputEdited()"></div>
+    <div class="form-group"><label>NPWP Toko / Penyedia</label><input type="text" id="in_npwp" value="84.392.102.4-501.000" oninput="onFormInputEdited()"></div>
+    <div class="form-group"><label>Bidang Usaha / Layanan Toko</label><input type="text" id="in_layanan" value="MENJUAL ATK, FOTO COPY, JILID &amp; ANEKA KEBUTUHAN LAINNYA" oninput="onFormInputEdited()"></div>
+    <div class="form-group"><label>Alamat &amp; Kontak Toko</label><input type="text" id="in_alamat" value="Desa Tembong Kramat Kec. Jatibarang Kab. Brebes" oninput="onFormInputEdited()"></div>
+    <div class="form-group"><label>Nama Pemilik Toko / Penyerah Barang</label><input type="text" id="in_pemilik" value="TOKO ILHAM" oninput="onFormInputEdited()"></div>
+
+    <hr style="margin: 8px 0; border: none; border-top: 1px solid #e2e8f0;">
+    <strong style="font-size: 11px; display: block; margin-bottom: 6px; color: #1e3a8a;">🏫 Pihak Penerima / Instansi Pembeli:</strong>
+    <div class="form-group"><label>Instansi / Penerima Barang (Kepada Yth.)</label><input type="text" id="in_dari" value="Bendahara BOS SD NEGERI KRAMAT 01" oninput="onFormInputEdited()"></div>
+    <div class="form-group"><label>Nama Kepala Sekolah / Pejabat Penerima</label><input type="text" id="in_kepala" value="H. SUTRISNO, S.Pd." oninput="onFormInputEdited()"></div>
+
+    <div class="action-buttons">
+      <button type="button" class="btn-save" onclick="saveCurrentMonthInputToDB()">💾 Simpan Data Input</button>
+      <button type="button" class="btn-print" onclick="window.print()">🖨️ Cetak</button>
+    </div>
+  </div>
+
+  <!-- PANEL PREVIEW (KANAN) -->
+  <div class="preview-container">
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab_all" onclick="setPreviewMode('all')">📄 Semua Lembar</button>
+      <button class="tab-btn" id="tab_nota" onclick="setPreviewMode('nota_only')">🛒 Kwitansi / Nota Saja</button>
+      <button class="tab-btn" id="tab_bast" onclick="setPreviewMode('bast_only')">📦 Bukti Serah Terima Barang</button>
+      <button class="tab-btn" id="tab_foto" onclick="setPreviewMode('foto_only')">📷 Foto Barang</button>
+      <button class="tab-btn" id="tab_a2" onclick="setPreviewMode('a2_only')">📜 Lembar Pajak A2 Saja</button>
+      <button class="tab-btn" id="tab_rekap" onclick="setPreviewMode('rekap_bulanan')">📊 Rekap Bulanan</button>
+      <span class="active-month-banner" id="previewMonthBanner">Bulan: Januari</span>
+    </div>
+
+    <div class="preview-panel" id="previewPanel"></div>
+  </div>
+</div>
+
+<script>
+  const MONTHS = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+  ];
+
+  const DEFAULT_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23059669'/><path d='M30 30 L50 70 L70 30' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='50' cy='22' r='6' fill='white'/></svg>";
+
+  const DEFAULT_STORE_INFO = {
+    toko: 'TOKO "ILHAM"',
+    npwp: '84.392.102.4-501.000',
+    layanan: 'MENJUAL ATK, FOTO COPY, JILID & ANEKA KEBUTUHAN LAINNYA',
+    alamat: 'Desa Tembong Kramat Kec. Jatibarang Kab. Brebes',
+    dari: 'Bendahara BOS SD NEGERI KRAMAT 01',
+    kepala: 'H. SUTRISNO, S.Pd.',
+    pemilik: 'TOKO ILHAM'
+  };
+
+  // Konfigurasi IndexedDB
+  const DB_NAME = 'KwitansiATK_MonthlyDB';
+  const DB_VERSION = 1;
+  const STORE_MONTHS = 'monthly_inputs';
+  const STORE_SETTINGS = 'app_settings';
+
+  let dbInstance = null;
+  let currentMonth = MONTHS[0];
+  let currentLogoUrl = DEFAULT_LOGO;
+  let currentMode = 'all';
+  let atkFilterMode = 'atk_only';
+  let isDirtyMonth = false;
+
+  // Penyimpanan data terpisah per bulan (Januari - Desember)
+  let monthlyDataMap = {};
+
+  let masterTaxList = {
+    'barang': { name: 'Belanja Barang (PPN 11% & PPh 22 1.5%)', type: 'PPh 22', rate: 12.5, badgeBg: '#d97706' },
+    'jasa': { name: 'Jasa & Sewa (PPh 23 - 2%)', type: 'PPh 23', rate: 2.0, badgeBg: '#7c3aed' },
+    'umkm_05': { name: 'PPh Final UMKM (0.5%)', type: 'UMKM', rate: 0.5, badgeBg: '#059669' },
+    'pegawai': { name: 'Honor Pegawai (PPh 21 Berjenjang)', type: 'PPh 21', rate: 0, badgeBg: '#2563eb' },
+    'sewa_gedung': { name: 'Sewa Bangunan/Gedung (PPh 4(2) - 10%)', type: 'PPh 4(2)', rate: 10.0, badgeBg: '#dc2626' }
+  };
+
+  function createDefaultMonthRecord(monthName) {
+    return {
+      month: monthName,
+      storeInfo: { ...DEFAULT_STORE_INFO },
+      bkuDataStore: {},
+      atkSearchQuery: '',
+      atkFilterMode: 'atk_only',
+      fileInfoText: 'Unggah file BKU untuk bulan ' + monthName,
+      savedAt: null,
+      hasSavedRecord: false
+    };
+  }
+
+  function initEmptyMonthsMap() {
+    const map = {};
+    MONTHS.forEach(m => {
+      map[m] = createDefaultMonthRecord(m);
+    });
+    return map;
+  }
+
+  function getActiveMonthRecord() {
+    if (!monthlyDataMap[currentMonth]) {
+      monthlyDataMap[currentMonth] = createDefaultMonthRecord(currentMonth);
+    }
+    return monthlyDataMap[currentMonth];
+  }
+
+  // ==================== INDEXEDDB LAYER ====================
+  function openIndexedDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) {
+        reject(new Error('Browser tidak mendukung IndexedDB.'));
+        return;
+      }
+      const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+
+      req.onupgradeneeded = function(event) {
+        const db = event.target.result;
+        if (!db.objectStoreNames.contains(STORE_MONTHS)) {
+          db.createObjectStore(STORE_MONTHS, { keyPath: 'month' });
+        }
+        if (!db.objectStoreNames.contains(STORE_SETTINGS)) {
+          db.createObjectStore(STORE_SETTINGS, { keyPath: 'key' });
+        }
+      };
+
+      req.onsuccess = function(event) {
+        dbInstance = event.target.result;
+        resolve(dbInstance);
+      };
+
+      req.onerror = function(event) {
+        reject(event.target.error || new Error('Gagal membuka IndexedDB.'));
+      };
+    });
+  }
+
+  function idbPutMonthRecord(record) {
+    return new Promise((resolve, reject) => {
+      if (!dbInstance) {
+        reject(new Error('Koneksi IndexedDB belum siap.'));
+        return;
+      }
+      const tx = dbInstance.transaction([STORE_MONTHS], 'readwrite');
+      const store = tx.objectStore(STORE_MONTHS);
+      const putReq = store.put(record);
+      putReq.onsuccess = () => resolve(true);
+      putReq.onerror = () => reject(putReq.error || new Error('Gagal menyimpan data bulan ke IndexedDB.'));
+    });
+  }
+
+  function idbGetAllMonthRecords() {
+    return new Promise((resolve, reject) => {
+      if (!dbInstance) {
+        reject(new Error('Koneksi IndexedDB belum siap.'));
+        return;
+      }
+      const tx = dbInstance.transaction([STORE_MONTHS], 'readonly');
+      const store = tx.objectStore(STORE_MONTHS);
+      const getAllReq = store.getAll();
+      getAllReq.onsuccess = () => resolve(getAllReq.result || []);
+      getAllReq.onerror = () => reject(getAllReq.error || new Error('Gagal membaca data bulan dari IndexedDB.'));
+    });
+  }
+
+  function idbPutSetting(key, value) {
+    return new Promise((resolve, reject) => {
+      if (!dbInstance) {
+        reject(new Error('Koneksi IndexedDB belum siap.'));
+        return;
+      }
+      const tx = dbInstance.transaction([STORE_SETTINGS], 'readwrite');
+      const store = tx.objectStore(STORE_SETTINGS);
+      const putReq = store.put({ key, value });
+      putReq.onsuccess = () => resolve(true);
+      putReq.onerror = () => reject(putReq.error || new Error('Gagal menyimpan pengaturan ke IndexedDB.'));
+    });
+  }
+
+  function idbGetAllSettings() {
+    return new Promise((resolve, reject) => {
+      if (!dbInstance) {
+        reject(new Error('Koneksi IndexedDB belum siap.'));
+        return;
+      }
+      const tx = dbInstance.transaction([STORE_SETTINGS], 'readonly');
+      const store = tx.objectStore(STORE_SETTINGS);
+      const getAllReq = store.getAll();
+      getAllReq.onsuccess = () => resolve(getAllReq.result || []);
+      getAllReq.onerror = () => reject(getAllReq.error || new Error('Gagal membaca pengaturan dari IndexedDB.'));
+    });
+  }
+
+  function showToast(message, isError = false) {
+    const toast = document.getElementById('saveToast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.toggle('error', Boolean(isError));
+    toast.style.display = 'block';
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => {
+      toast.style.display = 'none';
+    }, 2400);
+  }
+
+  function updateIdbBadge(text, isError = false) {
+    const badge = document.getElementById('idbStatusBadge');
+    if (!badge) return;
+    badge.textContent = text;
+    badge.style.background = isError ? '#fee2e2' : '#d1fae5';
+    badge.style.color = isError ? '#991b1b' : '#065f46';
+    badge.style.borderColor = isError ? '#fca5a5' : '#6ee7b7';
+  }
+
+  function updateMonthSummaryUI() {
+    const rec = getActiveMonthRecord();
+    const savedCount = MONTHS.filter(m => monthlyDataMap[m] && monthlyDataMap[m].hasSavedRecord).length;
+    const bkuMap = rec.bkuDataStore || {};
+    const selectedKeys = Object.keys(bkuMap).filter(k => bkuMap[k].selected && matchesAtkFilter(bkuMap[k]));
+    const totalNominal = selectedKeys.reduce((acc, k) => acc + (parseFloat(bkuMap[k].total) || 0), 0);
+
+    document.getElementById('sumSavedMonths').textContent = `${savedCount} / 12 bln`;
+    document.getElementById('sumSelectedBpu').textContent = `${selectedKeys.length} BPU`;
+    document.getElementById('sumMonthTotal').textContent = `Rp ${formatRupiah(totalNominal)}`;
+
+    document.getElementById('lblTxMonth').textContent = currentMonth;
+    document.getElementById('lblFormMonth').textContent = currentMonth;
+    document.getElementById('previewMonthBanner').textContent = `Bulan: ${currentMonth}`;
+
+    const ind = document.getElementById('monthSaveIndicator');
+    if (isDirtyMonth) {
+      ind.textContent = 'Belum Disimpan';
+      ind.classList.add('unsaved');
+    } else if (rec.hasSavedRecord) {
+      ind.textContent = 'Tersimpan di DB';
+      ind.classList.remove('unsaved');
+    } else {
+      ind.textContent = 'Siap Diisi';
+      ind.classList.remove('unsaved');
+    }
+
+    const lastInfo = document.getElementById('lastSavedInfo');
+    if (rec.savedAt) {
+      lastInfo.textContent = `Tersimpan (${currentMonth}): ${rec.savedAt}`;
+    } else {
+      lastInfo.textContent = `Belum ada riwayat simpan untuk bulan ${currentMonth}.`;
+    }
+  }
+
+  function applyFormValuesFromMonthRecord(rec) {
+    const info = rec.storeInfo || DEFAULT_STORE_INFO;
+    document.getElementById('in_toko').value = info.toko ?? DEFAULT_STORE_INFO.toko;
+    document.getElementById('in_npwp').value = info.npwp ?? DEFAULT_STORE_INFO.npwp;
+    document.getElementById('in_layanan').value = info.layanan ?? DEFAULT_STORE_INFO.layanan;
+    document.getElementById('in_alamat').value = info.alamat ?? DEFAULT_STORE_INFO.alamat;
+    document.getElementById('in_dari').value = info.dari ?? DEFAULT_STORE_INFO.dari;
+    document.getElementById('in_kepala').value = info.kepala ?? DEFAULT_STORE_INFO.kepala;
+    document.getElementById('in_pemilik').value = info.pemilik ?? DEFAULT_STORE_INFO.pemilik;
+    document.getElementById('in_atk_search').value = rec.atkSearchQuery || '';
+    document.getElementById('fileInfo').textContent = rec.fileInfoText || ('Unggah file BKU untuk bulan ' + currentMonth);
+
+    atkFilterMode = rec.atkFilterMode || 'atk_only';
+    const btnAtk = document.getElementById('btn_filter_atk_only');
+    const btnNonAtk = document.getElementById('btn_filter_non_atk_only');
+    const btnAll = document.getElementById('btn_filter_all_tx');
+    if (btnAtk) btnAtk.classList.toggle('active', atkFilterMode === 'atk_only');
+    if (btnNonAtk) btnNonAtk.classList.toggle('active', atkFilterMode === 'non_atk_only');
+    if (btnAll) btnAll.classList.toggle('active', atkFilterMode === 'all');
+  }
+
+  function syncCurrentUIIntoMonthRecord() {
+    const rec = getActiveMonthRecord();
+    rec.storeInfo = {
+      toko: document.getElementById('in_toko').value,
+      npwp: document.getElementById('in_npwp').value,
+      layanan: document.getElementById('in_layanan').value,
+      alamat: document.getElementById('in_alamat').value,
+      dari: document.getElementById('in_dari').value,
+      kepala: document.getElementById('in_kepala').value,
+      pemilik: document.getElementById('in_pemilik').value
+    };
+    rec.atkSearchQuery = document.getElementById('in_atk_search').value;
+    rec.atkFilterMode = atkFilterMode;
+    rec.fileInfoText = document.getElementById('fileInfo').textContent;
+    return rec;
+  }
+
+  async function onMonthDropdownChange(nextMonth) {
+    if (!MONTHS.includes(nextMonth)) return;
+    // Simpan snapshot perubahan bulan sebelumnya ke memori state
+    syncCurrentUIIntoMonthRecord();
+    if (isDirtyMonth) {
+      try {
+        const prevRec = getActiveMonthRecord();
+        prevRec.savedAt = new Date().toLocaleString('id-ID');
+        prevRec.hasSavedRecord = true;
+        await idbPutMonthRecord(prevRec);
+      } catch (err) {
+        console.error('Auto-save sebelum ganti bulan gagal:', err);
+      }
+    }
+
+    currentMonth = nextMonth;
+    isDirtyMonth = false;
+    const nextRec = getActiveMonthRecord();
+    applyFormValuesFromMonthRecord(nextRec);
+    try {
+      await idbPutSetting('lastActiveMonth', currentMonth);
+    } catch (e) {
+      console.error(e);
+    }
+
+    populateTxList();
+    updateMonthSummaryUI();
+    renderKwitansi();
+    showToast(`Beralih ke bulan ${currentMonth}`);
+  }
+
+  function onFormInputEdited() {
+    isDirtyMonth = true;
+    syncCurrentUIIntoMonthRecord();
+    updateMonthSummaryUI();
+    renderKwitansi();
+  }
+
+  async function saveCurrentMonthInputToDB() {
+    const rec = syncCurrentUIIntoMonthRecord();
+    rec.savedAt = new Date().toLocaleString('id-ID');
+    rec.hasSavedRecord = true;
+
+    try {
+      await idbPutMonthRecord(rec);
+      await idbPutSetting('lastActiveMonth', currentMonth);
+      await idbPutSetting('logoUrl', currentLogoUrl);
+      await idbPutSetting('masterTaxList', masterTaxList);
+      isDirtyMonth = false;
+      updateIdbBadge('IndexedDB: Tersimpan', false);
+      updateMonthSummaryUI();
+      if (currentMode === 'rekap_bulanan') {
+        renderKwitansi();
+      }
+      showToast(`✓ Data input bulan ${currentMonth} tersimpan ke IndexedDB!`);
+    } catch (err) {
+      console.error(err);
+      updateIdbBadge('IndexedDB: Gagal', true);
+      showToast('Gagal menyimpan ke IndexedDB: ' + (err.message || err), true);
+    }
+  }
+
+  async function resetCurrentMonthData() {
+    monthlyDataMap[currentMonth] = createDefaultMonthRecord(currentMonth);
+    isDirtyMonth = false;
+    applyFormValuesFromMonthRecord(monthlyDataMap[currentMonth]);
+    try {
+      await idbPutMonthRecord(monthlyDataMap[currentMonth]);
+      populateTxList();
+      updateMonthSummaryUI();
+      renderKwitansi();
+      showToast(`Data bulan ${currentMonth} telah direset.`);
+    } catch (err) {
+      showToast('Gagal mereset data bulan: ' + (err.message || err), true);
+    }
+  }
+
+  // ==================== FILTER & DETEKSI ATK ====================
+  const STRONG_ATK_PATTERNS = [
+    /\batk\b/i,
+    /alat\s+tulis(\s+kantor)?/i,
+    /kertas(\s+(hvs|folio|kuarto|buram|f4|a4|plano|manila|bergaris|jilid))?/i,
+    /\bhvs\b/i,
+    /tinta(\s+(printer|spidol|stempel|isi\s+ulang))?/i,
+    /\btoner\b/i,
+    /\bcatridge\b|\bcartridge\b/i,
+    /\bpulpen\b|\bbolpoin\b|\bballpoint\b|\bpensil\b/i,
+    /\bpenghapus\b|\bpenggaris\b|\bspidol\b|\bstabilo\b/i,
+    /\bmap(\s+(plastik|kertas|snell|snelhecter|gantung))?\b/i,
+    /\bstopmap\b|\bsnelhecter\b|\bordner\b|\bamplop\b/i,
+    /\blem(\s+(kertas|stick|stik|castol|povinal))?\b/i,
+    /\blakban\b|\bisolasi\b|\bselotip\b/i,
+    /\bstapler\b|\bstaples\b|\bisi\s+staples\b|\bhekter\b/i,
+    /\bcutter\b|\bgunting\b|\bperforator\b|\bpelubang\s+kertas\b/i,
+    /buku\s+(tulis|folio|kas|agenda|ekspedisi|gambar|kwitansi)/i,
+    /\bbinder(\s+clip)?\b|\bpaper\s*clip\b|\bclip\s+kertas\b/i,
+    /\bcorrection(\s+tape|\s+pen)?\b|\btip[-\s]?ex\b|\btipe[-\s]?x\b/i,
+    /foto\s*copy|\bfotokopi\b|\bpenggandaan\b/i,
+    /\bjilid(\s+(buku|lakban|spiral|mika))?\b|\bkertas\s+mika\b|\bplastik\s+mika\b/i
+  ];
+
+  const STRONG_NON_ATK_PATTERNS = [
+    /buku\s+(teks|pelajaran|bacaan|perpustakaan|panduan|paket|siswa|guru)/i,
+    /makan(\s+(dan|&)?\s*minum)?|konsumsi|snack|nasi\s+(kotak|bungkus)|prasarana/i,
+    /listrik|pln|token|internet|wifi|indihome|telepon|pulsa|paket\s+data|air\s+(pdam|galon|minum)/i,
+    /honor(\s+guru|\s+operator|\s+penjaga)?|honorarium|gaji|insentif|lembur|narasumber|pelatih/i,
+    /perjalanan\s+dinas|sppd|transport(asi)?|bbm|bensin|pertalite|solar|parkir/i,
+    /cat\s+(tembok|dinding|kayu|besi|minyak)|semen|pasir|keramik|paku|kuas\s+cat|perbaikan\s+( gedung|bangunan|ruang|atap|wc)/i,
+    /sapu|pel|ember|gayung|sabun|detergen|karbol|pembersih|keset|tempat\s+sampah/i,
+    /obat|p3k|masker|handsanitizer|hand\s*sanitizer|uks|kesehatan/i,
+    /laptop|komputer|printer|proyektor|lcd|speaker|sound\s+system|kabel|stop\s+kontak|lampu/i,
+    /meja|kursi|lemari|rak(\s+buku|\s+sepatu)?|papan\s+tulis|whiteboard/i,
+    /seragam|kaos(\s+olahraga)?|sepatu|topi|dasi|batik|pramuka/i
+  ];
+
+  function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function getCustomAtkPatterns() {
+    const customInput = (document.getElementById('in_atk_search')?.value || '').trim();
+    if (!customInput) return [];
+    return customInput
+      .split(/[,;]+/)
+      .map(s => s.trim().toLowerCase())
+      .filter(Boolean)
+      .map(term => new RegExp(`\\b${escapeRegex(term)}(\\b|s|es)?`, 'i'));
+  }
+
+  function detectIsAtkTransaction(tx) {
+    if (!tx) {
+      return { isAtk: false, matched: [] };
+    }
+    if (tx.manualAtkOverride === true) {
+      return { isAtk: true, matched: ['ditetapkan manual sebagai ATK'] };
+    }
+
+    const itemNames = Array.isArray(tx.itemList)
+      ? tx.itemList.map(it => it.nama || '').join(' ')
+      : String(tx.itemList || '');
+    const text = `${itemNames}`.trim();
+    if (!text) {
+      return { isAtk: false, matched: [], reason: 'Uraian kosong' };
+    }
+
+    const customPatterns = getCustomAtkPatterns();
+    const atkHits = [];
+    STRONG_ATK_PATTERNS.forEach(rx => {
+      const m = text.match(rx);
+      if (m && m[0]) atkHits.push(m[0].trim());
+    });
+    customPatterns.forEach(rx => {
+      const m = text.match(rx);
+      if (m && m[0]) atkHits.push(m[0].trim());
+    });
+
+    const nonAtkHits = [];
+    STRONG_NON_ATK_PATTERNS.forEach(rx => {
+      const m = text.match(rx);
+      if (m && m[0]) nonAtkHits.push(m[0].trim());
+    });
+
+    const uniqueAtk = [...new Set(atkHits.map(s => s.toLowerCase()))];
+    const uniqueNonAtk = [...new Set(nonAtkHits.map(s => s.toLowerCase()))];
+
+    let isAtk = false;
+    if (uniqueAtk.length > 0 && uniqueNonAtk.length === 0) {
+      isAtk = true;
+    } else if (uniqueAtk.length > 0 && uniqueNonAtk.length > 0) {
+      isAtk = uniqueAtk.some(w => !w.startsWith('buku'));
+    }
+
+    return {
+      isAtk,
+      matched: isAtk ? uniqueAtk : uniqueNonAtk
+    };
+  }
+
+  function matchesAtkFilter(tx) {
+    const res = detectIsAtkTransaction(tx);
+    if (atkFilterMode === 'all') return true;
+    if (atkFilterMode === 'non_atk_only') return !Boolean(res.isAtk);
+    return Boolean(res.isAtk);
+  }
+
+  function setAtkFilterMode(mode) {
+    atkFilterMode = mode;
+    const btnAtk = document.getElementById('btn_filter_atk_only');
+    const btnNonAtk = document.getElementById('btn_filter_non_atk_only');
+    const btnAll = document.getElementById('btn_filter_all_tx');
+    if (btnAtk) btnAtk.classList.toggle('active', mode === 'atk_only');
+    if (btnNonAtk) btnNonAtk.classList.toggle('active', mode === 'non_atk_only');
+    if (btnAll) btnAll.classList.toggle('active', mode === 'all');
+    isDirtyMonth = true;
+    syncCurrentUIIntoMonthRecord();
+    updateAtkFilterSummary();
+    populateTxList();
+    updateMonthSummaryUI();
+    renderKwitansi();
+  }
+
+  function onAtkSearchChange() {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    Object.keys(bkuDataStore).forEach(k => {
+      const res = detectIsAtkTransaction(bkuDataStore[k]);
+      bkuDataStore[k].isAtk = res.isAtk;
+      bkuDataStore[k].atkMatched = res.matched;
+    });
+    isDirtyMonth = true;
+    syncCurrentUIIntoMonthRecord();
+    updateAtkFilterSummary();
+    populateTxList();
+    updateMonthSummaryUI();
+    renderKwitansi();
+  }
+
+  function selectOnlyAtkTransactions() {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    let atkCount = 0;
+    Object.keys(bkuDataStore).forEach(k => {
+      const res = detectIsAtkTransaction(bkuDataStore[k]);
+      bkuDataStore[k].isAtk = res.isAtk;
+      bkuDataStore[k].atkMatched = res.matched;
+      bkuDataStore[k].selected = Boolean(res.isAtk);
+      if (bkuDataStore[k].selected) atkCount++;
+    });
+    isDirtyMonth = true;
+    updateAtkFilterSummary();
+    populateTxList();
+    updateMonthSummaryUI();
+    renderKwitansi();
+    if (atkCount === 0) {
+      showToast('Tidak ada transaksi ATK terdeteksi pada bulan ' + currentMonth, true);
+    }
+  }
+
+  const PRESET_UNITS = [
+    'buah', 'eksemplar', 'lembar', 'rim', 'pak', 'dos',
+    'unit', 'pcs', 'set', 'meter', 'botol', 'roll', 'buku', 'Paket'
+  ];
+
+  function buildUnitOptionsHtml(currentSatuan) {
+    const val = (currentSatuan || 'Paket').trim();
+    const matchedPreset = PRESET_UNITS.find(u => u.toLowerCase() === val.toLowerCase());
+    const options = PRESET_UNITS.map(u => {
+      const isSel = matchedPreset ? (u.toLowerCase() === matchedPreset.toLowerCase()) : false;
+      return `<option value="${u}" ${isSel ? 'selected' : ''}>${u}</option>`;
+    });
+    const isCustom = !matchedPreset;
+    options.push(`<option value="__custom__" ${isCustom ? 'selected' : ''}>Lainnya...</option>`);
+    return { html: options.join(''), isCustom, resolvedValue: val || 'Paket' };
+  }
+
+  function updateItemSatuanFromSelect(k, idx, selectedVal) {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (!bkuDataStore[k] || !bkuDataStore[k].itemList[idx]) return;
+    if (selectedVal === '__custom__') {
+      const cur = bkuDataStore[k].itemList[idx].satuan || '';
+      bkuDataStore[k].itemList[idx].satuan = PRESET_UNITS.some(u => u.toLowerCase() === cur.toLowerCase()) ? '' : cur;
+      isDirtyMonth = true;
+      populateTxList();
+      updateMonthSummaryUI();
+      renderKwitansi();
+      return;
+    }
+    bkuDataStore[k].itemList[idx].satuan = selectedVal;
+    isDirtyMonth = true;
+    populateTxList();
+    updateMonthSummaryUI();
+    renderKwitansi();
+  }
+
+  function updateItemSatuanCustom(k, idx, customVal) {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (!bkuDataStore[k] || !bkuDataStore[k].itemList[idx]) return;
+    bkuDataStore[k].itemList[idx].satuan = customVal;
+    isDirtyMonth = true;
+    updateMonthSummaryUI();
+    renderKwitansi();
+  }
+
+  function updateAtkFilterSummary() {
+    const summaryEl = document.getElementById('atkFilterSummary');
+    if (!summaryEl) return;
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    const allKeys = Object.keys(bkuDataStore);
+    const atkKeys = allKeys.filter(k => detectIsAtkTransaction(bkuDataStore[k]).isAtk);
+    const visibleKeys = allKeys.filter(k => matchesAtkFilter(bkuDataStore[k]));
+    const nonAtkCount = allKeys.length - atkKeys.length;
+    const modeLabel = atkFilterMode === 'atk_only'
+      ? 'Hanya Belanja ATK'
+      : (atkFilterMode === 'non_atk_only' ? 'Hanya NON-ATK' : 'Semua Transaksi');
+    summaryEl.innerHTML = `Mode aktif: <b>${modeLabel}</b> • Tampil <b>${visibleKeys.length}/${allKeys.length}</b> BPU (ATK: <b>${atkKeys.length}</b> • NON-ATK: <b>${nonAtkCount}</b>)`;
+  }
+
+  // ==================== KOMPRESI FOTO BARANG ====================
+  function compressImageFile(file, maxDimension = 1100, initialQuality = 0.78) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith('image/')) {
+        reject(new Error('File bukan gambar valid.'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Gagal memuat gambar ke canvas.'));
+        img.onload = function() {
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDimension || height > maxDimension) {
+            if (width >= height) {
+              height = Math.round((height * maxDimension) / width);
+              width = maxDimension;
+            } else {
+              width = Math.round((width * maxDimension) / height);
+              height = maxDimension;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, width);
+          canvas.height = Math.max(1, height);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          let quality = initialQuality;
+          let dataUrl = canvas.toDataURL('image/jpeg', quality);
+          const maxBytes = 220 * 1024;
+
+          while (dataUrl.length * 0.75 > maxBytes && quality > 0.52) {
+            quality = Math.max(0.52, Number((quality - 0.08).toFixed(2)));
+            dataUrl = canvas.toDataURL('image/jpeg', quality);
+          }
+
+          const origKB = Math.max(1, Math.round(file.size / 1024));
+          const compKB = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
+
+          resolve({
+            dataUrl,
+            width: canvas.width,
+            height: canvas.height,
+            origKB,
+            compKB,
+            quality
+          });
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function ensureTxPhotoSlots(tx) {
+    if (!Array.isArray(tx.photoSlots) || tx.photoSlots.length < 4) {
+      const existing = Array.isArray(tx.photoSlots) ? tx.photoSlots : [];
+      tx.photoSlots = [0, 1, 2, 3].map(idx => existing[idx] || {
+        dataUrl: '',
+        caption: (tx.itemList && tx.itemList[idx] && tx.itemList[idx].nama) ? tx.itemList[idx].nama : `Foto Barang #${idx + 1}`,
+        meta: ''
+      });
+    }
+    return tx.photoSlots;
+  }
+
+  async function handleSlotPhotoUpload(bpuKey, slotIdx, fileInputEl) {
+    const file = fileInputEl && fileInputEl.files && fileInputEl.files[0];
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (!file || !bkuDataStore[bpuKey]) return;
+    try {
+      const compressed = await compressImageFile(file, 1100, 0.78);
+      const slots = ensureTxPhotoSlots(bkuDataStore[bpuKey]);
+      const prevCaption = slots[slotIdx]?.caption || file.name.replace(/\.[^/.]+$/, '');
+      slots[slotIdx] = {
+        dataUrl: compressed.dataUrl,
+        caption: prevCaption,
+        meta: `${compressed.width}x${compressed.height}px • ${compressed.origKB}KB → ${compressed.compKB}KB`
+      };
+      isDirtyMonth = true;
+      updateMonthSummaryUI();
+      renderKwitansi();
+    } catch (err) {
+      showToast('Gagal memproses foto barang: ' + (err.message || err), true);
+    } finally {
+      fileInputEl.value = '';
+    }
+  }
+
+  function removeSlotPhoto(bpuKey, slotIdx) {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (!bkuDataStore[bpuKey]) return;
+    const slots = ensureTxPhotoSlots(bkuDataStore[bpuKey]);
+    if (slots[slotIdx]) {
+      slots[slotIdx].dataUrl = '';
+      slots[slotIdx].meta = '';
+    }
+    isDirtyMonth = true;
+    updateMonthSummaryUI();
+    renderKwitansi();
+  }
+
+  function updateSlotCaption(bpuKey, slotIdx, val) {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (!bkuDataStore[bpuKey]) return;
+    const slots = ensureTxPhotoSlots(bkuDataStore[bpuKey]);
+    if (slots[slotIdx]) {
+      slots[slotIdx].caption = val;
+      isDirtyMonth = true;
+      updateMonthSummaryUI();
+    }
+  }
+
+  // ==================== FORMAT & MODAL PAJAK ====================
+  function generateRandomNotaNumber() { return `ILM-${Math.floor(1000 + Math.random() * 9000)}`; }
+  function formatRupiah(a) { return (!a && a !== 0) ? "0" : new Intl.NumberFormat('id-ID').format(Math.round(a)); }
+
+  function formatDate(dVal) {
+    if (!dVal) return "";
+    const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    let num = parseFloat(dVal);
+    if (!isNaN(num) && num > 30000 && num < 60000) {
+      let d = new Date(new Date(1899, 11, 30).getTime() + num * 86400000);
+      return `${d.getDate()} ${namaBulan[d.getMonth()]} ${d.getFullYear()}`;
+    }
+    let dStr = String(dVal).trim().split(" ")[0].replace(/\//g, '-');
+    let p = dStr.split("-");
+    if (p.length === 3) {
+      if (p[0].length === 4) return `${parseInt(p[2])} ${namaBulan[parseInt(p[1]) - 1]} ${p[0]}`;
+      if (p[2].length === 4) return `${parseInt(p[0])} ${namaBulan[parseInt(p[1]) - 1]} ${p[2]}`;
+    }
+    return dStr;
+  }
+
+  function toggleTaxModal(show) {
+    document.getElementById('taxModal').style.display = show ? 'flex' : 'none';
+    if (show) renderTaxModalTable();
+  }
+
+  function renderTaxModalTable() {
+    let tbody = document.getElementById('taxTableBody');
+    tbody.innerHTML = "";
+    Object.keys(masterTaxList).forEach(id => {
+      let item = masterTaxList[id];
+      tbody.innerHTML += `
+        <tr>
+          <td><b>${id}</b></td>
+          <td>${item.name}</td>
+          <td><span style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:bold;">${item.type}</span></td>
+          <td>${item.rate}%</td>
+          <td>
+            <button onclick="deleteTaxCategory('${id}')" style="background:#ef4444; color:white; border:none; padding:2px 6px; border-radius:3px; cursor:pointer; font-size:10px;">Hapus</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  async function saveTaxCategory() {
+    let id = document.getElementById('m_tax_id').value.trim().toLowerCase().replace(/\s+/g, '_');
+    let name = document.getElementById('m_tax_name').value.trim();
+    let type = document.getElementById('m_tax_type').value;
+    let rate = parseFloat(document.getElementById('m_tax_rate').value) || 0;
+
+    if (!id || !name) { showToast("ID dan Nama Pajak wajib diisi!", true); return; }
+
+    masterTaxList[id] = { name, type, rate, badgeBg: '#4f46e5' };
+    document.getElementById('m_tax_id').value = "";
+    document.getElementById('m_tax_name').value = "";
+    document.getElementById('m_tax_rate').value = "";
+
+    try {
+      await idbPutSetting('masterTaxList', masterTaxList);
+    } catch (e) { console.error(e); }
+
+    renderTaxModalTable();
+    populateTxList();
+    renderKwitansi();
+  }
+
+  async function deleteTaxCategory(id) {
+    if (Object.keys(masterTaxList).length <= 1) { showToast("Minimal harus ada 1 jenis pajak!", true); return; }
+    delete masterTaxList[id];
+    try {
+      await idbPutSetting('masterTaxList', masterTaxList);
+    } catch (e) { console.error(e); }
+    renderTaxModalTable();
+    populateTxList();
+    renderKwitansi();
+  }
+
+  function setPreviewMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (mode === 'all') document.getElementById('tab_all').classList.add('active');
+    if (mode === 'nota_only') document.getElementById('tab_nota').classList.add('active');
+    if (mode === 'bast_only') document.getElementById('tab_bast').classList.add('active');
+    if (mode === 'foto_only') document.getElementById('tab_foto').classList.add('active');
+    if (mode === 'a2_only') document.getElementById('tab_a2').classList.add('active');
+    if (mode === 'rekap_bulanan') document.getElementById('tab_rekap').classList.add('active');
+    renderKwitansi();
+  }
+
+  document.getElementById('logoFile').addEventListener('change', async function(e) {
+    let file = e.target.files[0];
+    if (!file) return;
+    let reader = new FileReader();
+    reader.onload = async function(evt) {
+      currentLogoUrl = evt.target.result;
+      document.getElementById('logoInfo').innerText = "Logo Loaded";
+      try {
+        await idbPutSetting('logoUrl', currentLogoUrl);
+      } catch (err) { console.error(err); }
+      renderKwitansi();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('excelFile').addEventListener('change', function(e) {
+    let file = e.target.files[0];
+    if (!file) return;
+    let reader = new FileReader();
+    reader.onload = function(evt) {
+      let data = new Uint8Array(evt.target.result);
+      let workbook = XLSX.read(data, { type: 'array' });
+      let newBkuMap = {};
+
+      workbook.SheetNames.forEach(sheetName => {
+        let sheet = workbook.Sheets[sheetName];
+        let rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+        let idxPengeluaranHeader = -1, idxBuktiHeader = -1, idxUraianHeader = -1;
+
+        for (let r = 0; r < Math.min(10, rows.length); r++) {
+          (rows[r] || []).forEach((cell, idx) => {
+            let str = String(cell || '').toUpperCase().trim();
+            if (str === 'PENGELUARAN') idxPengeluaranHeader = idx;
+            if (str.includes('BUKTI')) idxBuktiHeader = idx;
+            if (str === 'URAIAN') idxUraianHeader = idx;
+          });
+        }
+
+        rows.forEach(row => {
+          if (!row || row.length < 4) return;
+          let curBukti = "", curBuktiIdx = -1;
+
+          if (idxBuktiHeader !== -1 && row[idxBuktiHeader]) {
+            let val = String(row[idxBuktiHeader]).trim();
+            if (val.startsWith('BPU') || val.startsWith('BPO') || /^B\d{2,}/.test(val)) {
+              curBukti = val; curBuktiIdx = idxBuktiHeader;
+            }
+          }
+          if (!curBukti) {
+            row.forEach((cell, idx) => {
+              let val = String(cell || '').trim();
+              if (val.startsWith('BPU') || val.startsWith('BPO') || /^B\d{2,}/.test(val)) {
+                curBukti = val; curBuktiIdx = idx;
+              }
+            });
+          }
+
+          if (curBukti && curBuktiIdx !== -1) {
+            let idxUraian = (idxUraianHeader !== -1) ? idxUraianHeader : (curBuktiIdx + 1);
+            let idxPengeluaran = (idxPengeluaranHeader !== -1) ? idxPengeluaranHeader : (curBuktiIdx + 3);
+            let tgl = formatDate(row[0]);
+            let rawUraian = String(row[idxUraian] || '').trim().replace(/--/g, '');
+            let valPengeluaran = parseFloat(row[idxPengeluaran]) || 0;
+
+            if (!newBkuMap[curBukti]) {
+              newBkuMap[curBukti] = {
+                bukti: curBukti, noNotaRandom: generateRandomNotaNumber(),
+                tgl: tgl, itemList: [], total: 0, selected: true, kategori: 'barang'
+              };
+            }
+
+            if (rawUraian && rawUraian !== "0" && isNaN(rawUraian)) {
+              let lower = rawUraian.toLowerCase();
+              if (lower.includes('honor') || lower.includes('insentif')) newBkuMap[curBukti].kategori = 'pegawai';
+              else if (lower.includes('sewa') || lower.includes('jasa') || lower.includes('service')) newBkuMap[curBukti].kategori = 'jasa';
+
+              newBkuMap[curBukti].itemList.push({
+                nama: rawUraian, harga: valPengeluaran, qty: 1, satuan: 'Paket', golongan: 'III'
+              });
+            }
+            newBkuMap[curBukti].total += valPengeluaran;
+            if (tgl && !newBkuMap[curBukti].tgl) newBkuMap[curBukti].tgl = tgl;
+          }
+        });
+      });
+
+      const rec = getActiveMonthRecord();
+      rec.bkuDataStore = newBkuMap;
+
+      let atkDetectedCount = 0;
+      Object.keys(newBkuMap).forEach(k => {
+        const det = detectIsAtkTransaction(newBkuMap[k]);
+        newBkuMap[k].isAtk = det.isAtk;
+        newBkuMap[k].atkMatched = det.matched;
+        if (atkFilterMode === 'atk_only') {
+          newBkuMap[k].selected = det.isAtk;
+        }
+        if (det.isAtk) atkDetectedCount++;
+      });
+
+      const infoText = `Terbaca ${Object.keys(newBkuMap).length} Transaksi (${atkDetectedCount} ATK) • Bulan ${currentMonth}`;
+      document.getElementById('fileInfo').textContent = infoText;
+      rec.fileInfoText = infoText;
+      isDirtyMonth = true;
+
+      updateAtkFilterSummary();
+      populateTxList();
+      updateMonthSummaryUI();
+      renderKwitansi();
+    };
+    reader.readAsArrayBuffer(file);
+  });
+
+  function populateTxList() {
+    updateAtkFilterSummary();
+    let container = document.getElementById('txContainer');
+    container.innerHTML = "";
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    let allKeys = Object.keys(bkuDataStore).sort();
+    let keys = allKeys.filter(k => matchesAtkFilter(bkuDataStore[k]));
+
+    if (allKeys.length === 0) {
+      container.innerHTML = `<div style="font-size: 10.5px; color: #888; text-align: center; padding: 10px;">Belum ada data BKU pada bulan ${currentMonth}</div>`;
+      return;
+    }
+    if (keys.length === 0) {
+      container.innerHTML = '<div style="font-size: 10.5px; color: #64748b; text-align: center; padding: 10px;">Tidak ada transaksi belanja ATK yang cocok. Klik <b>Semua Transaksi</b> atau ubah kata kunci.</div>';
+      return;
+    }
+
+    let taxOptionsHtml = "";
+    Object.keys(masterTaxList).forEach(tKey => {
+      taxOptionsHtml += `<option value="${tKey}">${masterTaxList[tKey].name}</option>`;
+    });
+
+    let fragment = document.createDocumentFragment();
+    keys.forEach(k => {
+      let item = bkuDataStore[k];
+      let itemInputsHtml = "";
+
+      item.itemList.forEach((it, idx) => {
+        const unitMeta = buildUnitOptionsHtml(it.satuan || 'Paket');
+        itemInputsHtml += `
+          <div class="tx-row-setting">
+            <span style="font-size: 9.5px; width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${String(it.nama || '').replace(/"/g, '&quot;')}">${idx + 1}. ${it.nama}</span>
+            <input type="number" min="1" value="${it.qty}" style="width: 38px;" onchange="updateItemQty('${k}', ${idx}, this.value)">
+            <select class="tx-unit-select" title="Satuan barang" onchange="updateItemSatuanFromSelect('${k}', ${idx}, this.value)">
+              ${unitMeta.html}
+            </select>
+            ${unitMeta.isCustom ? `
+              <input type="text" class="tx-unit-custom" value="${String(it.satuan || '').replace(/"/g, '&quot;')}" placeholder="Satuan..." oninput="updateItemSatuanCustom('${k}', ${idx}, this.value)">
+            ` : ''}
+            ${item.kategori === 'pegawai' ? `
+              <select style="width: 82px;" onchange="updateItemGolongan('${k}', ${idx}, this.value)">
+                <option value="I_II" ${it.golongan === 'I_II' ? 'selected' : ''}>Gol I/II (0%)</option>
+                <option value="III" ${it.golongan === 'III' ? 'selected' : ''}>Gol III (5%)</option>
+                <option value="IV" ${it.golongan === 'IV' ? 'selected' : ''}>Gol IV (15%)</option>
+              </select>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      let div = document.createElement('div');
+      div.className = `tx-item`;
+      const atkRes = detectIsAtkTransaction(item);
+      const atkBadge = atkRes.isAtk
+        ? `<span class="atk-badge is-atk">ATK${item.manualAtkOverride ? ' • Manual' : ''}</span>`
+        : `<span class="atk-badge non-atk">NON-ATK</span>`;
+      div.innerHTML = `
+        <div class="tx-header">
+          <input type="checkbox" id="chk_${k}" ${item.selected ? 'checked' : ''} onchange="updateSelection('${k}', this.checked)">
+          <label for="chk_${k}" style="cursor:pointer; width:100%;"><b>${item.bukti}</b> - Rp ${formatRupiah(item.total)} ${atkBadge}</label>
+        </div>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <span style="font-size:10px; font-weight:bold;">Kategori Pajak:</span>
+          <select style="font-size:10px; padding:2px;" id="sel_tax_${k}" onchange="updateCategory('${k}', this.value)">
+            ${taxOptionsHtml}
+          </select>
+        </div>
+        ${itemInputsHtml}
+      `;
+      fragment.appendChild(div);
+    });
+    container.appendChild(fragment);
+
+    keys.forEach(k => {
+      let selectEl = document.getElementById(`sel_tax_${k}`);
+      if (selectEl && bkuDataStore[k].kategori) selectEl.value = bkuDataStore[k].kategori;
+    });
+  }
+
+  function updateCategory(k, val) {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (bkuDataStore[k]) {
+      bkuDataStore[k].kategori = val;
+      isDirtyMonth = true;
+      populateTxList();
+      updateMonthSummaryUI();
+      renderKwitansi();
+    }
+  }
+
+  function updateItemGolongan(k, idx, val) {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (bkuDataStore[k] && bkuDataStore[k].itemList[idx]) {
+      bkuDataStore[k].itemList[idx].golongan = val;
+      isDirtyMonth = true;
+      updateMonthSummaryUI();
+      renderKwitansi();
+    }
+  }
+
+  function updateItemQty(k, idx, val) {
+    let q = parseFloat(val) || 1;
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (bkuDataStore[k] && bkuDataStore[k].itemList[idx]) {
+      bkuDataStore[k].itemList[idx].qty = q;
+      isDirtyMonth = true;
+      updateMonthSummaryUI();
+      renderKwitansi();
+    }
+  }
+
+  function toggleSelectAll(chk) {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    Object.keys(bkuDataStore).forEach(k => {
+      if (!matchesAtkFilter(bkuDataStore[k])) return;
+      bkuDataStore[k].selected = chk.checked;
+      let el = document.getElementById(`chk_${k}`);
+      if (el) el.checked = chk.checked;
+    });
+    isDirtyMonth = true;
+    updateMonthSummaryUI();
+    renderKwitansi();
+  }
+
+  function updateSelection(k, isChecked) {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (bkuDataStore[k]) {
+      const tx = bkuDataStore[k];
+      const wasAutoAtk = (() => {
+        const prevOverride = tx.manualAtkOverride;
+        tx.manualAtkOverride = false;
+        const det = detectIsAtkTransaction(tx);
+        tx.manualAtkOverride = prevOverride;
+        return Boolean(det.isAtk);
+      })();
+
+      tx.selected = isChecked;
+
+      if (isChecked && !wasAutoAtk) {
+        tx.manualAtkOverride = true;
+        tx.isAtk = true;
+        tx.atkMatched = ['ditetapkan manual sebagai ATK'];
+        showToast(`${tx.bukti} diubah menjadi Belanja ATK & masuk ke kelompok ATK.`);
+      } else if (!isChecked && tx.manualAtkOverride) {
+        tx.manualAtkOverride = false;
+        const det = detectIsAtkTransaction(tx);
+        tx.isAtk = det.isAtk;
+        tx.atkMatched = det.matched;
+      }
+
+      isDirtyMonth = true;
+      populateTxList();
+      updateMonthSummaryUI();
+      renderKwitansi();
+    }
+  }
+
+  function renderMonthlyRecapCard(fragment) {
+    let totalAllMonths = 0;
+    let totalSelectedAllMonths = 0;
+
+    const rowsHtml = MONTHS.map(m => {
+      const rec = monthlyDataMap[m] || createDefaultMonthRecord(m);
+      const bkuMap = rec.bkuDataStore || {};
+      const allTxCount = Object.keys(bkuMap).length;
+      const selectedKeys = Object.keys(bkuMap).filter(k => bkuMap[k].selected);
+      const monthSum = selectedKeys.reduce((acc, k) => acc + (parseFloat(bkuMap[k].total) || 0), 0);
+      totalAllMonths += monthSum;
+      totalSelectedAllMonths += selectedKeys.length;
+
+      const statusLabel = rec.hasSavedRecord
+        ? `<span style="color:#047857; font-weight:700;">✓ Tersimpan</span>`
+        : `<span style="color:#64748b;">Belum Disimpan</span>`;
+
+      const isCurrent = m === currentMonth ? 'style="background:#ecfdf5;"' : '';
+      return `
+        <tr ${isCurrent}>
+          <td><b>${m}</b> ${m === currentMonth ? '<span class="atk-badge is-atk">Aktif</span>' : ''}</td>
+          <td>${statusLabel}</td>
+          <td style="text-align:center;">${selectedKeys.length} / ${allTxCount}</td>
+          <td style="text-align:right; font-weight:700;">Rp ${formatRupiah(monthSum)}</td>
+          <td style="font-size:9.5px; color:#475569;">${rec.savedAt || '-'}</td>
+          <td style="text-align:center;">
+            <button type="button" class="btn-rekap-select" onclick="jumpToMonthFromRecap('${m}')">Pilih</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    const rekapDiv = document.createElement('div');
+    rekapDiv.className = 'rekap-card';
+    rekapDiv.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f172a; padding-bottom:10px;">
+        <div>
+          <h2 style="margin:0; font-size:15px; font-weight:900; text-transform:uppercase;">Rekap Data Input Bulanan (Januari – Desember)</h2>
+          <p style="margin:3px 0 0 0; font-size:10px; color:#475569;">Penyimpanan lokal terstruktur di IndexedDB (<b>${DB_NAME}</b>)</p>
+        </div>
+        <div style="text-align:right; font-size:10.5px;">
+          <div>Total BPU Terpilih: <b>${totalSelectedAllMonths}</b></div>
+          <div>Akumulasi Setahun: <b style="color:#047857;">Rp ${formatRupiah(totalAllMonths)}</b></div>
+        </div>
+      </div>
+
+      <table class="rekap-table">
+        <thead>
+          <tr>
+            <th>Bulan</th>
+            <th>Status IndexedDB</th>
+            <th style="text-align:center;">BPU Terpilih</th>
+            <th style="text-align:right;">Total Nominal</th>
+            <th>Waktu Simpan</th>
+            <th style="text-align:center;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
+    fragment.appendChild(rekapDiv);
+  }
+
+  async function jumpToMonthFromRecap(monthName) {
+    document.getElementById('sel_bulan').value = monthName;
+    await onMonthDropdownChange(monthName);
+    setPreviewMode('all');
+  }
+
+  function renderKwitansi() {
+    let previewPanel = document.getElementById('previewPanel');
+    previewPanel.innerHTML = "";
+    let fragment = document.createDocumentFragment();
+
+    if (currentMode === 'rekap_bulanan') {
+      renderMonthlyRecapCard(fragment);
+      previewPanel.appendChild(fragment);
+      return;
+    }
+
+    const activeRec = getActiveMonthRecord();
+    const bkuDataStore = activeRec.bkuDataStore || {};
+    let selectedKeys = Object.keys(bkuDataStore)
+      .filter(k => bkuDataStore[k].selected && matchesAtkFilter(bkuDataStore[k]))
+      .sort();
+
+    let namaToko = document.getElementById('in_toko').value;
+    let npwpToko = document.getElementById('in_npwp').value;
+    let layananToko = document.getElementById('in_layanan').value;
+    let alamatToko = document.getElementById('in_alamat').value;
+    let dari = document.getElementById('in_dari').value;
+    let namaKepala = document.getElementById('in_kepala').value;
+    let pemilik = document.getElementById('in_pemilik').value;
+
+    if (selectedKeys.length === 0) {
+      previewPanel.innerHTML = `
+        <div style="color: white; text-align: center; padding: 40px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Belum ada BPU terpilih pada bulan <b>${currentMonth}</b>.</div>
+          <div style="font-size: 11px; color: #cbd5e1;">Unggah Excel BKU untuk bulan ${currentMonth} atau centang transaksi di panel kiri, lalu klik <b>Simpan Data Input</b>.</div>
+        </div>`;
+      return;
+    }
+
+    selectedKeys.forEach((k) => {
+      let data = bkuDataStore[k];
+      let currentTaxConfig = masterTaxList[data.kategori] || masterTaxList['barang'];
+
+      // 1. KWITANSI / NOTA PENJUALAN PRO
+      if (currentMode === 'all' || currentMode === 'nota_only') {
+        let rowsHtml = "";
+        (data.itemList.length ? data.itemList : [{ nama: 'Belanja ATK', qty: 1, satuan: 'Paket', harga: data.total }]).forEach((it, itemIdx) => {
+          let hSatuan = it.harga / (it.qty || 1);
+          rowsHtml += `
+            <tr>
+              <td style="text-align:center; font-weight:600;">${itemIdx + 1}</td>
+              <td>${it.nama} ${data.kategori === 'pegawai' ? `(Gol. ${it.golongan || 'III'})` : ''}</td>
+              <td style="text-align:center;">${it.qty} ${it.satuan || 'Paket'}</td>
+              <td style="text-align:right;">Rp ${formatRupiah(hSatuan)}</td>
+              <td style="text-align:right; font-weight:700;">Rp ${formatRupiah(it.harga)}</td>
+            </tr>`;
+        });
+
+        for (let i = (data.itemList.length || 1); i < 6; i++) {
+          rowsHtml += `<tr class="${i === 5 ? 'border-bottom' : 'empty-row'}"><td></td><td></td><td></td><td></td><td></td></tr>`;
+        }
+
+        let receiptDiv = document.createElement('div');
+        receiptDiv.className = "receipt";
+        receiptDiv.innerHTML = `
+          <div class="receipt-top-band">
+            <div class="receipt-brand-left">
+              <div class="receipt-logo-frame">
+                <img src="${currentLogoUrl}" alt="Logo">
+              </div>
+              <div>
+                <div class="shop-title">${namaToko}</div>
+                <div class="shop-subtitle">${layananToko}</div>
+                <div class="shop-address">${alamatToko}</div>
+              </div>
+            </div>
+            <div class="receipt-doc-box">
+              <div class="receipt-doc-badge">Kwitansi &amp; Nota (${currentMonth})</div>
+              <div class="receipt-meta-row">
+                <span class="receipt-meta-label">No. Nota</span>
+                <span class="receipt-meta-val">${data.noNotaRandom}</span>
+              </div>
+              <div class="receipt-meta-row">
+                <span class="receipt-meta-label">Tanggal</span>
+                <span class="receipt-meta-val">Brebes, ${data.tgl || '....................'}</span>
+              </div>
+              <div class="receipt-meta-row">
+                <span class="receipt-meta-label">NPWP</span>
+                <span class="receipt-meta-val">${npwpToko || '-'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-buyer-strip">
+            <div><span style="color:#475569; font-weight:600;">Kepada Yth. (Penerima / Pembeli):</span><br><b style="font-size:11px; color:#0f172a;">${dari}</b></div>
+            <div><span style="color:#475569; font-weight:600;">Kategori / Klasifikasi:</span><br><b style="font-size:10.5px; color:#065f46;">${currentTaxConfig.name}</b></div>
+          </div>
+
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th style="width: 6%;">NO</th>
+                <th>URAIAN BARANG / TRANSAKSI</th>
+                <th style="width: 15%;">BANYAKNYA</th>
+                <th style="width: 19%;">HARGA SATUAN</th>
+                <th style="width: 22%;">JUMLAH (RP)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          <div class="footer-layout">
+            <div class="warning-box">
+              <strong>KETERANGAN RESMI</strong>
+              Dokumen bukti transaksi belanja ATK bulan ${currentMonth} sah untuk administrasi &amp; pertanggungjawaban Dana BOS / Instansi.
+            </div>
+            <div class="ttd-box">
+              <div>Brebes, ${data.tgl || '....................'}</div>
+              <div>Hormat Kami / Penjual,</div>
+              <div class="ttd-space"></div>
+              <div class="ttd-line">${pemilik}</div>
+            </div>
+            <table class="summary-table">
+              <tr>
+                <td class="label-col">SUBTOTAL</td>
+                <td style="text-align: right; font-weight: 700;">Rp ${formatRupiah(data.total)}</td>
+              </tr>
+              <tr class="grand-row">
+                <td class="label-col">JUMLAH</td>
+                <td style="text-align: right;">Rp ${formatRupiah(data.total)}</td>
+              </tr>
+            </table>
+          </div>
+        `;
+        fragment.appendChild(receiptDiv);
+      }
+
+      // 1B. BUKTI SERAH TERIMA BARANG (KOP RESMI TOKO / PENYEDIA BARANG)
+      if (currentMode === 'all' || currentMode === 'bast_only') {
+        let bastRowsHtml = "";
+        const sourceItems = data.itemList.length ? data.itemList : [{ nama: 'Belanja ATK', qty: 1, satuan: 'Paket', harga: data.total }];
+        sourceItems.forEach((it, itemIdx) => {
+          let hSatuan = it.harga / (it.qty || 1);
+          bastRowsHtml += `
+            <tr>
+              <td style="text-align:center;">${itemIdx + 1}</td>
+              <td>${it.nama}</td>
+              <td style="text-align:center;">${it.qty}</td>
+              <td style="text-align:center;">${it.satuan || 'Paket'}</td>
+              <td style="text-align:right;">Rp ${formatRupiah(hSatuan)}</td>
+              <td style="text-align:right;">Rp ${formatRupiah(it.harga)}</td>
+              <td style="text-align:center;">Baik / Lengkap</td>
+            </tr>`;
+        });
+
+        let bastDiv = document.createElement('div');
+        bastDiv.className = "bast-card";
+        bastDiv.innerHTML = `
+          <div class="bast-header">
+            <div class="receipt-logo-frame">
+              <img src="${currentLogoUrl}" alt="Logo ${namaToko}">
+            </div>
+            <div class="bast-title-wrap">
+              <div class="shop-title" style="font-size:16px;">${namaToko}</div>
+              <div class="shop-subtitle">${layananToko}</div>
+              <div class="shop-address">${alamatToko}${npwpToko ? ` • NPWP: ${npwpToko}` : ''}</div>
+              <div style="margin-top:5px; font-size:11.5px; font-weight:900; text-decoration:underline; letter-spacing:0.6px; color:#0f172a;">
+                BUKTI SERAH TERIMA BARANG (PERIODE ${currentMonth.toUpperCase()})
+              </div>
+            </div>
+          </div>
+
+          <div class="bast-meta-grid">
+            <span>Nomor Bukti</span><span>:</span><b>${data.noNotaRandom}</b>
+            <span>Tanggal Serah Terima</span><span>:</span><b>${data.tgl || '....................'}</b>
+            <span>Pihak Penyerah (Toko)</span><span>:</span><b>${namaToko} — ${pemilik}</b>
+            <span>Pihak Penerima (Pembeli)</span><span>:</span><b>${dari} (${namaKepala})</b>
+          </div>
+
+          <div style="font-size:10.5px; margin-bottom:6px; line-height:1.45;">
+            Pada hari ini, tanggal <b>${data.tgl || '....................'}</b>, pihak penjual / penyedia barang <b>${namaToko}</b> telah menyerahkan barang kepada pihak pembeli / penerima <b>${dari}</b> dengan rincian sebagai berikut:
+          </div>
+
+          <table class="bast-table">
+            <thead>
+              <tr>
+                <th style="width:5%;">No</th>
+                <th>Uraian / Nama Barang</th>
+                <th style="width:9%;">Jumlah</th>
+                <th style="width:10%;">Satuan</th>
+                <th style="width:15%;">Harga Satuan</th>
+                <th style="width:16%;">Total Harga</th>
+                <th style="width:13%;">Kondisi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${bastRowsHtml}
+              <tr style="background:#f8fafc; font-weight:bold;">
+                <td colspan="5" style="text-align:right;">JUMLAH TOTAL :</td>
+                <td style="text-align:right;">Rp ${formatRupiah(data.total)}</td>
+                <td style="text-align:center;">Sesuai Nota</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="bast-ttd-grid">
+            <div>
+              Pihak Penerima (Pembeli),<br>
+              <b>${dari}</b>
+              <div class="bast-ttd-space"></div>
+              <b>( ${namaKepala} )</b>
+            </div>
+            <div>
+              Tanggal: ${data.tgl || '....................'}<br>
+              Pihak Penyerah (Penjual),<br>
+              <b>${namaToko}</b>
+              <div class="bast-ttd-space"></div>
+              <b>( ${pemilik} )</b>
+            </div>
+          </div>
+        `;
+        fragment.appendChild(bastDiv);
+      }
+
+      // 1C. LEMBAR FOTO BARANG YANG DIBELI (KOP RESMI TOKO / PENYEDIA BARANG)
+      if (currentMode === 'all' || currentMode === 'foto_only') {
+        const slots = ensureTxPhotoSlots(data);
+        const safeKey = String(k).replace(/'/g, "\\'");
+        const slotsHtml = slots.map((slot, sIdx) => {
+          const inputId = `photo_input_${k.replace(/[^a-zA-Z0-9_-]/g, '_')}_${sIdx}`;
+          const safeCaption = String(slot.caption || '').replace(/"/g, '&quot;');
+          const hasImg = Boolean(slot.dataUrl);
+          return `
+            <div class="photo-slot-box ${hasImg ? 'has-photo' : ''}">
+              <input type="file" id="${inputId}" accept="image/*" style="display:none;" onchange="handleSlotPhotoUpload('${safeKey}', ${sIdx}, this)">
+              <label for="${inputId}" class="photo-upload-trigger" title="Klik untuk mengunggah foto barang (otomatis dikompres)">
+                ${hasImg
+                  ? `<img src="${slot.dataUrl}" alt="${safeCaption}">`
+                  : `<div class="photo-placeholder-icon">📷</div>
+                     <div class="photo-placeholder-title">Klik untuk Unggah Foto Barang</div>
+                     <div class="photo-placeholder-sub">Otomatis dikompres • Tajam &amp; hemat penyimpanan</div>`
+                }
+              </label>
+              <div class="photo-slot-footer">
+                <input type="text" class="photo-caption-input" value="${safeCaption}" placeholder="Nama / keterangan barang..." oninput="updateSlotCaption('${safeKey}', ${sIdx}, this.value)">
+                ${hasImg ? `<button type="button" class="btn-remove-photo" onclick="removeSlotPhoto('${safeKey}', ${sIdx})" title="Hapus foto">Hapus</button>` : ''}
+              </div>
+              ${slot.meta ? `<div style="font-size:8.5px; color:#047857; margin-top:4px; text-align:right;">✓ ${slot.meta}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        let fotoDiv = document.createElement('div');
+        fotoDiv.className = "photo-sheet-card";
+        fotoDiv.innerHTML = `
+          <div class="photo-sheet-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="receipt-logo-frame"><img src="${currentLogoUrl}" alt="Logo ${namaToko}"></div>
+              <div class="photo-sheet-title">
+                <div class="shop-title" style="font-size:14px;">${namaToko}</div>
+                <div class="shop-address">${alamatToko}${npwpToko ? ` • NPWP: ${npwpToko}` : ''}</div>
+                <h2 style="margin-top:4px;">Lampiran Foto Barang yang Dibeli</h2>
+                <p>No. Bukti: <b>${data.noNotaRandom}</b> • Bulan: <b>${currentMonth}</b> • Penerima: <b>${dari}</b></p>
+              </div>
+            </div>
+            <div style="text-align:right; font-size:10px; line-height:1.45;">
+              <div><b>Penjual / Toko:</b> ${namaToko}</div>
+              <div><b>Penyerah:</b> ${pemilik}</div>
+              <div><b>Penerima:</b> ${dari}</div>
+            </div>
+          </div>
+
+          <div class="photo-compress-note">
+            <span>⚡ <b>Kompresi Otomatis Aktif:</b> Foto yang diunggah otomatis disesuaikan resolusi &amp; kualitasnya agar tetap jernih namun hemat ruang penyimpanan.</span>
+            <span><b>Total Nilai:</b> Rp ${formatRupiah(data.total)}</span>
+          </div>
+
+          <div class="photo-grid-2">
+            ${slotsHtml}
+          </div>
+
+          <div class="bast-ttd-grid" style="margin-top: 10px;">
+            <div>
+              Pihak Penerima (Pembeli),<br>
+              <b>${dari}</b>
+              <div class="bast-ttd-space"></div>
+              <b>( ${namaKepala} )</b>
+            </div>
+            <div>
+              Tanggal: ${data.tgl || '....................'}<br>
+              Pihak Penyerah (Penjual),<br>
+              <b>${namaToko}</b>
+              <div class="bast-ttd-space"></div>
+              <b>( ${pemilik} )</b>
+            </div>
+          </div>
+        `;
+        fragment.appendChild(fotoDiv);
+      }
+
+      // 2. LEMBAR PAJAK A2 DINAMIS
+      if (currentMode === 'all' || currentMode === 'a2_only') {
+        let a2Div = document.createElement('div');
+        a2Div.className = "a2-card";
+
+        if (data.kategori === 'pegawai') {
+          let rowsPajakPegawai = "";
+          let totalPajakPegawai = 0;
+
+          data.itemList.forEach(it => {
+            let tarif = 0;
+            let ketGol = "Gol I & II";
+            if (it.golongan === 'III') { tarif = 0.05; ketGol = "Golongan III"; }
+            else if (it.golongan === 'IV') { tarif = 0.15; ketGol = "Golongan IV"; }
+            else { tarif = 0; ketGol = "Gol I & II / Non-ASN"; }
+
+            let nominalPajak = Math.round(it.harga * tarif);
+            totalPajakPegawai += nominalPajak;
+
+            rowsPajakPegawai += `
+              <tr>
+                <td>${it.nama}</td>
+                <td style="text-align:center;">${ketGol}</td>
+                <td style="text-align:right;">${formatRupiah(it.harga)}</td>
+                <td style="text-align:center;">${(tarif * 100)}%</td>
+                <td style="text-align:right;">${formatRupiah(nominalPajak)}</td>
+              </tr>
+            `;
+          });
+
+          a2Div.innerHTML = `
+            <div class="a2-badge" style="background:${currentTaxConfig.badgeBg || '#2563eb'};">${currentTaxConfig.name}</div>
+            <div class="a2-header">
+              <h2>FORMAT A2 - BUKTI POTONG PAJAK PPh 21 PEGAWAI (${currentMonth})</h2>
+              <p>Pemotongan Pajak Honorarium / Uang Makan ASN Berdasarkan Golongan</p>
+            </div>
+            <div class="a2-grid"><span>No. Bukti</span><span>:</span><b>${data.noNotaRandom}</b></div>
+            <div class="a2-grid"><span>Tanggal Transaksi</span><span>:</span><span>${data.tgl || '-'}</span></div>
+            <div class="a2-grid"><span>Nama Instansi/Sekolah</span><span>:</span><span>${dari}</span></div>
+            <div class="a2-grid"><span>Bendahara Pengeluaran</span><span>:</span><b>${namaToko}</b></div>
+
+            <table class="a2-table">
+              <thead>
+                <tr>
+                  <th>Nama Penerima / Uraian Honor</th>
+                  <th style="width: 20%;">Golongan</th>
+                  <th style="width: 20%;">Jumlah Honor (Rp)</th>
+                  <th style="width: 12%;">Tarif PPh</th>
+                  <th style="width: 22%;">Potongan PPh 21</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsPajakPegawai}
+                <tr style="background:#f8fafc; font-weight:bold;">
+                  <td colspan="4" style="text-align:right;">TOTAL PPh 21 DIPOTONG / DISETOR :</td>
+                  <td style="text-align:right; color:#b91c1c;">${formatRupiah(totalPajakPegawai)}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="font-size: 9px; font-style: italic; color: #475569;">* Sesuai ketentuan PP No. 80 Tahun 2010.</div>
+
+            <div class="a2-ttd-grid">
+              <div>Setuju Dibayar,<br>Kepala Sekolah / Pimpinan<div class="a2-ttd-space"></div><b>( ${namaKepala} )</b></div>
+              <div>Telah Diverifikasi,<br>Bendahara Pengeluaran<div class="a2-ttd-space"></div><b>( .................................... )</b></div>
+              <div>Penerima Honor,<br>Perwakilan Pegawai<div class="a2-ttd-space"></div><b>( .................................... )</b></div>
+            </div>
+          `;
+        } else if (data.kategori === 'barang') {
+          let isTaxable = data.total >= 2000000;
+          let dpp = isTaxable ? Math.round(data.total / 1.11) : data.total;
+          let ppn = isTaxable ? Math.round(dpp * 0.11) : 0;
+          let pph22 = isTaxable ? Math.round(dpp * 0.015) : 0;
+          let totalPajak = ppn + pph22;
+
+          a2Div.innerHTML = `
+            <div class="a2-badge" style="background:${currentTaxConfig.badgeBg || '#d97706'};">${currentTaxConfig.name}</div>
+            <div class="a2-header">
+              <h2>FORMAT A2 - BUKTI PEMOTONGAN PAJAK BELANJA BARANG (${currentMonth})</h2>
+              <p>Khusus Belanja Barang / Material APBD dan Dana BOS</p>
+            </div>
+            <div class="a2-grid"><span>No. Bukti</span><span>:</span><b>${data.noNotaRandom}</b></div>
+            <div class="a2-grid"><span>Tanggal Transaksi</span><span>:</span><span>${data.tgl || '-'}</span></div>
+            <div class="a2-grid"><span>Nama Instansi/Sekolah</span><span>:</span><span>${dari}</span></div>
+            <div class="a2-grid"><span>Nama Penyedia/Toko</span><span>:</span><b>${namaToko}</b></div>
+            <div class="a2-grid"><span>NPWP Toko</span><span>:</span><span>${npwpToko}</span></div>
+
+            <table class="a2-table">
+              <thead>
+                <tr>
+                  <th>Uraian Jenis Pajak Belanja Barang</th>
+                  <th style="width: 25%;">DPP (Rp)</th>
+                  <th style="width: 15%;">Tarif</th>
+                  <th style="width: 25%;">Jumlah Pajak (Rp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>PPN (Pajak Pertambahan Nilai)</b></td>
+                  <td style="text-align:right;">${formatRupiah(dpp)}</td>
+                  <td style="text-align:center;">11%</td>
+                  <td style="text-align:right;">${formatRupiah(ppn)}</td>
+                </tr>
+                <tr>
+                  <td><b>PPh Pasal 22 (Pembelian Barang)</b></td>
+                  <td style="text-align:right;">${formatRupiah(dpp)}</td>
+                  <td style="text-align:center;">1,5%</td>
+                  <td style="text-align:right;">${formatRupiah(pph22)}</td>
+                </tr>
+                <tr style="background:#f8fafc; font-weight:bold;">
+                  <td colspan="3" style="text-align:right;">TOTAL PAJAK DIPOTONG / DISETOR :</td>
+                  <td style="text-align:right; color:#b91c1c;">${formatRupiah(totalPajak)}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="font-size: 9px; font-style: italic; color: #475569;">* Pembelian &ge; Rp 2.000.000 dikenakan PPN 11% & PPh 22 (1.5%).</div>
+
+            <div class="a2-ttd-grid">
+              <div>Setuju Dibayar,<br>Kepala Sekolah / Pimpinan<div class="a2-ttd-space"></div><b>( ${namaKepala} )</b></div>
+              <div>Telah Diverifikasi,<br>Bendahara Pengeluaran<div class="a2-ttd-space"></div><b>( .................................... )</b></div>
+              <div>Penerima / Rekanan,<br>${namaToko}<div class="a2-ttd-space"></div><b>( ${pemilik} )</b></div>
+            </div>
+          `;
+        } else {
+          let ratePajak = currentTaxConfig.rate || 0;
+          let nominalPajak = Math.round(data.total * (ratePajak / 100));
+
+          a2Div.innerHTML = `
+            <div class="a2-badge" style="background:${currentTaxConfig.badgeBg || '#4f46e5'};">${currentTaxConfig.name}</div>
+            <div class="a2-header">
+              <h2>FORMAT A2 - BUKTI PEMOTONGAN PAJAK (${currentTaxConfig.type.toUpperCase()}) • ${currentMonth}</h2>
+              <p>Bukti Pemotongan Pajak Transaksi BOS / Instansi</p>
+            </div>
+            <div class="a2-grid"><span>No. Bukti</span><span>:</span><b>${data.noNotaRandom}</b></div>
+            <div class="a2-grid"><span>Tanggal Transaksi</span><span>:</span><span>${data.tgl || '-'}</span></div>
+            <div class="a2-grid"><span>Nama Instansi/Sekolah</span><span>:</span><span>${dari}</span></div>
+            <div class="a2-grid"><span>Nama Penyedia/Pemberi Layanan</span><span>:</span><b>${namaToko}</b></div>
+            <div class="a2-grid"><span>NPWP Penyedia</span><span>:</span><span>${npwpToko}</span></div>
+
+            <table class="a2-table">
+              <thead>
+                <tr>
+                  <th>Uraian Jenis Potongan Pajak</th>
+                  <th style="width: 25%;">Dasar Pengenaan (Rp)</th>
+                  <th style="width: 15%;">Tarif</th>
+                  <th style="width: 25%;">Potongan Pajak (Rp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>${currentTaxConfig.name} (${currentTaxConfig.type})</b></td>
+                  <td style="text-align:right;">${formatRupiah(data.total)}</td>
+                  <td style="text-align:center;">${ratePajak}%</td>
+                  <td style="text-align:right; color:#b91c1c;">${formatRupiah(nominalPajak)}</td>
+                </tr>
+                <tr style="background:#f8fafc; font-weight:bold;">
+                  <td colspan="3" style="text-align:right;">TOTAL PAJAK DIPOTONG / DISETOR :</td>
+                  <td style="text-align:right;">${formatRupiah(nominalPajak)}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="font-size: 9px; font-style: italic; color: #475569;">* Dihitung berdasarkan tarif ${ratePajak}% dari total transaksi.</div>
+
+            <div class="a2-ttd-grid">
+              <div>Setuju Dibayar,<br>Kepala Sekolah / Pimpinan<div class="a2-ttd-space"></div><b>( ${namaKepala} )</b></div>
+              <div>Telah Diverifikasi,<br>Bendahara Pengeluaran<div class="a2-ttd-space"></div><b>( .................................... )</b></div>
+              <div>Penerima / Rekanan,<br>${namaToko}<div class="a2-ttd-space"></div><b>( ${pemilik} )</b></div>
+            </div>
+          `;
+        }
+
+        fragment.appendChild(a2Div);
+      }
+    });
+
+    previewPanel.appendChild(fragment);
+  }
+
+  async function bootstrapApp() {
+    monthlyDataMap = initEmptyMonthsMap();
+    currentMonth = MONTHS[0];
+    document.getElementById('sel_bulan').value = currentMonth;
+
+    try {
+      await openIndexedDB();
+      updateIdbBadge('IndexedDB: Aktif', false);
+
+      const [savedMonths, savedSettings] = await Promise.all([
+        idbGetAllMonthRecords(),
+        idbGetAllSettings()
+      ]);
+
+      savedSettings.forEach(item => {
+        if (!item || !item.key) return;
+        if (item.key === 'logoUrl' && item.value) currentLogoUrl = item.value;
+        if (item.key === 'masterTaxList' && item.value) masterTaxList = item.value;
+        if (item.key === 'lastActiveMonth' && MONTHS.includes(item.value)) {
+          currentMonth = item.value;
+        }
+      });
+
+      savedMonths.forEach(rec => {
+        if (rec && MONTHS.includes(rec.month)) {
+          monthlyDataMap[rec.month] = {
+            ...createDefaultMonthRecord(rec.month),
+            ...rec,
+            storeInfo: { ...DEFAULT_STORE_INFO, ...(rec.storeInfo || {}) },
+            bkuDataStore: rec.bkuDataStore || {}
+          };
+        }
+      });
+
+      document.getElementById('sel_bulan').value = currentMonth;
+      applyFormValuesFromMonthRecord(getActiveMonthRecord());
+    } catch (err) {
+      console.error('Inisialisasi IndexedDB gagal:', err);
+      updateIdbBadge('IndexedDB: Error', true);
+      showToast('IndexedDB tidak dapat diakses, mode memori aktif.', true);
+    }
+
+    isDirtyMonth = false;
+    populateTxList();
+    updateMonthSummaryUI();
+    renderKwitansi();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    bootstrapApp();
+  });
+</script>
+
+</body>
+</html>
