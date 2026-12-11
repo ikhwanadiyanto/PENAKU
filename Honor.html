@@ -119,14 +119,66 @@
       margin-bottom: 15px;
       background: #fafafa;
     }
+
     .tx-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       font-size: 12px;
-      padding: 6px;
+      padding: 7px 6px;
       border-bottom: 1px solid #eee;
+      border-radius: 4px;
+      margin-bottom: 3px;
     }
+    .tx-item.is-honor {
+      background: #f0fdf4;
+      border-left: 3px solid #16a34a;
+    }
+    .tx-item.is-non-honor {
+      background: #fffbeb;
+      border-left: 3px solid #d97706;
+      opacity: 0.92;
+    }
+    .tx-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .tx-badge.honor {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .tx-badge.non-honor {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+    .tx-uraian-preview {
+      display: block;
+      font-size: 10px;
+      color: #4b5563;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    .btn-filter-mini {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-filter-mini:hover {
+      background: #bae6fd;
+    }
+
 
     .section-title {
       font-size: 12px;
@@ -351,7 +403,8 @@
     <div class="bpu-header-nav">
       <strong style="font-size: 12px;">Daftar Transaksi (BPU):</strong>
       <div class="nav-btn-group">
-        <label style="font-size: 11px; cursor: pointer; margin-right: 4px;">
+        <button type="button" class="btn-filter-mini" onclick="selectOnlyHonor()" title="Centang otomatis hanya transaksi yang terdeteksi Honor">Hanya Honor</button>
+        <label style="font-size: 11px; cursor: pointer; margin-right: 2px;">
           <input type="checkbox" id="checkAll" onchange="toggleSelectAll(this)"> Semua
         </label>
         <button class="btn-nav-scroll" id="btnPrevSheet" onclick="navigateReceipt(-1)" title="Lembar Sebelumnya">&lt;</button>
@@ -359,6 +412,7 @@
         <button class="btn-nav-scroll" id="btnNextSheet" onclick="navigateReceipt(1)" title="Lembar Berikutnya">&gt;</button>
       </div>
     </div>
+    <div id="filterSummaryBar" style="font-size: 10px; color: #374151; margin-bottom: 6px; display: none; background: #f8fafc; padding: 5px 8px; border-radius: 4px; border: 1px solid #e2e8f0;"></div>
 
     <div class="tx-list" id="txContainer">
       <div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Belum ada data BKU</div>
@@ -912,14 +966,140 @@
         });
       });
 
+      let honorDetectedCount = 0;
+      let nonHonorDetectedCount = 0;
+      Object.keys(bkuDataStore).forEach(k => {
+        const detection = detectIsHonorTransaction(bkuDataStore[k]);
+        bkuDataStore[k].isHonor = detection.isHonor;
+        bkuDataStore[k].honorReason = detection.reason;
+        bkuDataStore[k].selected = detection.isHonor;
+        if (detection.isHonor) honorDetectedCount++;
+        else nonHonorDetectedCount++;
+      });
+
       currentActiveIndex = 0;
       populateTxList();
       saveAndRender();
-      document.getElementById('fileInfo').innerText = `Terbaca ${Object.keys(bkuDataStore).length} Kode Bukti Presisi`;
+      document.getElementById('fileInfo').innerText =
+        `Total ${Object.keys(bkuDataStore).length} BPU • ${honorDetectedCount} Honor (tercentang), ${nonHonorDetectedCount} Non-Honor (evaluasi)`;
     };
 
     reader.readAsArrayBuffer(file);
   });
+
+
+  // --- Deteksi Cerdas Transaksi Honorarium ---
+  function detectIsHonorTransaction(tx) {
+    const combinedUraian = (Array.isArray(tx.items) ? tx.items.join(' ') : String(tx.items || '')).toLowerCase();
+    const rek = String(tx.rekening || '').toLowerCase();
+    const keg = String(tx.kegiatan || '').toLowerCase();
+    const allText = `${combinedUraian} ${rek} ${keg}`;
+
+    // Kata kunci kuat honorarium / jasa tenaga / narasumber / pelatih / pembina / panitia / operator
+    const honorKeywords = [
+      'honor', 'honorarium', 'insentif', 'narasumber', 'nara sumber',
+      'pelatih', 'pembina', 'ekstrakurikuler', 'ekskul', 'pramuka',
+      'guru tidak tetap', 'gtt', 'pegawai tidak tetap', 'ptt',
+      'tenaga kependidikan', 'tenaga administrasi', 'operator sekolah',
+      'penjaga sekolah', 'pustakawan', 'jasa mengajar', 'jasa tenaga',
+      'upah kerja', 'upah tukang', 'panitia', 'pengawas ujian',
+      'korektor', 'proktor', 'teknisi', 'penceramah', 'rohaniawan'
+    ];
+
+    // Kode rekening belanja jasa / honorarium (Standar Rekening Permendagri / BOSP 5.1.02.02.01.xxxx)
+    const honorRekeningPatterns = [
+      '5.1.02.02.01',
+      '5.1.02.02.02',
+      'belanja jasa',
+      'honorarium'
+    ];
+
+    // Kata kunci pengecualian kuat (belanja barang/modal/langganan non-honor) jika tidak ada kata honor eksplisit
+    const nonHonorStrongKeywords = [
+      'atk', 'alat tulis', 'kertas', 'tinta', 'toner', 'fotokopi', 'foto copy', 'penggandaan',
+      'cetak banner', 'spanduk', 'makan minum', 'konsumsi', 'snack', 'nasi kotak',
+      'listrik', 'internet', 'wifi', 'indihome', 'air pdam', 'pulsa', 'paket data',
+      'buku teks', 'buku pelajaran', 'buku bacaan', 'rak buku', 'lemari', 'meja', 'kursi',
+      'laptop', 'printer', 'proyektor', 'kipas angin', 'cat tembok', 'semen', 'pasir',
+      'sapu', 'pel', 'sabun', 'tisu', 'obat', 'p3k', 'bensin', 'pertalite', 'transportasi', 'sppd'
+    ];
+
+    const matchedKeywords = [];
+    honorKeywords.forEach(kw => {
+      if (allText.includes(kw)) matchedKeywords.push(kw);
+    });
+
+    const matchedRek = honorRekeningPatterns.some(pat => rek.includes(pat) || combinedUraian.includes(pat));
+    const hasExplicitHonorWord = matchedKeywords.length > 0;
+    const hasNonHonorWord = nonHonorStrongKeywords.some(kw => combinedUraian.includes(kw));
+
+    if (hasExplicitHonorWord) {
+      return {
+        isHonor: true,
+        reason: `Cocok kata kunci: "${matchedKeywords.slice(0, 2).join(', ')}"`
+      };
+    }
+
+    if (matchedRek && !hasNonHonorWord) {
+      return {
+        isHonor: true,
+        reason: `Cocok kode rekening jasa/honor (${tx.rekening || '5.1.02.02'})`
+      };
+    }
+
+    return {
+      isHonor: false,
+      reason: hasNonHonorWord
+        ? 'Terdeteksi belanja barang/jasa non-honor (evaluasi manual bila perlu)'
+        : 'Tidak ditemukan kata kunci/rekening honor'
+    };
+  }
+
+  function selectOnlyHonor() {
+    let honorCount = 0;
+    Object.keys(bkuDataStore).forEach(k => {
+      const tx = bkuDataStore[k];
+      if (tx.isHonor === undefined) {
+        const res = detectIsHonorTransaction(tx);
+        tx.isHonor = res.isHonor;
+        tx.honorReason = res.reason;
+      }
+      tx.selected = Boolean(tx.isHonor);
+      if (tx.selected) honorCount++;
+    });
+    currentActiveIndex = 0;
+    populateTxList();
+    saveAndRender();
+    if (honorCount === 0) {
+      alert('Tidak ada transaksi yang terdeteksi otomatis sebagai honor. Silakan centang manual item yang diinginkan pada daftar BPU.');
+    }
+  }
+
+  function updateSyncCheckAllState() {
+    const keys = Object.keys(bkuDataStore);
+    const checkAllEl = document.getElementById('checkAll');
+    const summaryEl = document.getElementById('filterSummaryBar');
+
+    if (keys.length === 0) {
+      if (checkAllEl) checkAllEl.checked = false;
+      if (summaryEl) summaryEl.style.display = 'none';
+      return;
+    }
+
+    const selectedCount = keys.filter(k => bkuDataStore[k].selected).length;
+    const honorCount = keys.filter(k => bkuDataStore[k].isHonor).length;
+    const nonHonorCount = keys.length - honorCount;
+
+    if (checkAllEl) {
+      checkAllEl.checked = (selectedCount === keys.length);
+      checkAllEl.indeterminate = (selectedCount > 0 && selectedCount < keys.length);
+    }
+
+    if (summaryEl) {
+      summaryEl.style.display = 'block';
+      summaryEl.innerHTML = `✅ <b>${honorCount}</b> Honor | ⚠️ <b>${nonHonorCount}</b> Non-Honor (tidak tercentang, cek jika ada kesalahan filter) • Terpilih: <b>${selectedCount}/${keys.length}</b>`;
+    }
+  }
 
   function populateTxList() {
     let container = document.getElementById('txContainer');
@@ -928,22 +1108,40 @@
 
     if(keys.length === 0) {
       container.innerHTML = '<div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Tidak ada transaksi terdeteksi</div>';
+      updateSyncCheckAllState();
       return;
     }
 
     keys.forEach(k => {
       let item = bkuDataStore[k];
+      if (item.isHonor === undefined) {
+        const detection = detectIsHonorTransaction(item);
+        item.isHonor = detection.isHonor;
+        item.honorReason = detection.reason;
+      }
+
+      const badgeHtml = item.isHonor
+        ? `<span class="tx-badge honor">HONOR</span>`
+        : `<span class="tx-badge non-honor">NON-HONOR</span>`;
+
+      const uraianRingkas = (item.items && item.items.length > 0)
+        ? item.items.join(', ')
+        : '(Tanpa uraian)';
+
       let div = document.createElement('div');
-      div.className = 'tx-item';
+      div.className = `tx-item ${item.isHonor ? 'is-honor' : 'is-non-honor'}`;
+      div.title = item.honorReason || '';
       div.innerHTML = `
-        <input type="checkbox" id="chk_${k}" ${item.selected ? 'checked' : ''} onchange="updateSelection('${k}', this.checked)">
+        <input type="checkbox" id="chk_${k}" style="margin-top: 2px;" ${item.selected ? 'checked' : ''} onchange="updateSelection('${k}', this.checked)">
         <label for="chk_${k}" style="cursor:pointer; width:100%;">
-          <b>${k}</b> - Rp ${formatRupiah(item.total)}
+          <div><b>${k}</b> - Rp ${formatRupiah(item.total)} ${badgeHtml}</div>
+          <span class="tx-uraian-preview">${uraianRingkas}</span>
         </label>
       `;
       container.appendChild(div);
     });
-    document.getElementById('checkAll').checked = true;
+
+    updateSyncCheckAllState();
   }
 
   function toggleSelectAll(chk) {
@@ -953,6 +1151,7 @@
       if(el) el.checked = chk.checked;
     });
     currentActiveIndex = 0;
+    updateSyncCheckAllState();
     saveAndRender();
   }
 
@@ -960,6 +1159,7 @@
     if(bkuDataStore[k]) {
       bkuDataStore[k].selected = isChecked;
       currentActiveIndex = 0;
+      updateSyncCheckAllState();
       saveAndRender();
     }
   }
