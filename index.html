@@ -319,21 +319,6 @@
             align-items: center;
         }
 
-        /* LOGO STYLING */
-        .app-logo {
-            width: 100px;
-            height: 100px;
-            object-fit: contain;
-            margin-bottom: 14px;
-            filter: drop-shadow(0 6px 12px rgba(30, 55, 153, 0.15));
-            animation: floatLogo 4s ease-in-out infinite;
-        }
-
-        @keyframes floatLogo {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
-        }
-
         .app-badge-tag {
             display: inline-flex;
             align-items: center;
@@ -858,7 +843,6 @@
             .subtitle { font-size: 0.92rem; }
             .footer-bar { justify-content: center; }
             .slide-drawer { width: 300px; left: -320px; }
-            .app-logo { width: 80px; height: 80px; }
         }
 
         /* Interactive Flat Panel (IFP) Touch Optimization */
@@ -867,7 +851,6 @@
             .card-kelas, .card-music, .card-epr { padding: 30px 36px; }
             .card-kelas span.title, .card-music span.title { font-size: 1.8rem; }
             .card-kelas i.main-icon, .card-music i.main-icon { font-size: 3.2rem; }
-            .app-logo { width: 120px; height: 120px; }
         }
     </style>
 </head>
@@ -922,6 +905,9 @@
                 <a href="e-PR.html" onclick="checkDrawerNavigation(event, 'e-PR.html')"><i class="fa-solid fa-book-open-reader"></i> e-PR (Pelaporan)</a>
             </li>
             <li class="drawer-menu-item">
+                <a href="indexbos.html" onclick="checkDrawerNavigation(event, 'indexbos.html')"><i class="fa-solid fa-wallet"></i> Pengelolaan BOS</a>
+            </li>
+            <li class="drawer-menu-item">
                 <a href="#" onclick="toggleDrawer(); handleAuthAction();"><i class="fa-solid fa-user-gear"></i> <span id="drawerAuthLabel">Login Guru</span></a>
             </li>
         </ul>
@@ -930,7 +916,6 @@
     <!-- Main Content Container -->
     <div class="container">
         <div class="header-brand">
-            <img src="logo.png" alt="Logo SDN Kramat 01" class="app-logo">
             <div class="app-badge-tag"><i class="fa-solid fa-award"></i> SDN Kramat 01</div>
             <h1>PENA-KU SYSTEM</h1>
             <p class="subtitle">Pengelolaan Nilai & Administrasi Kelas Unggulan Interaktif</p>
