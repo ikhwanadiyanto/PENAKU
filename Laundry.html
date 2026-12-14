@@ -451,7 +451,7 @@
         margin: 10mm;
       }
       body { background: none; padding: 0; }
-      .control-panel { display: none; }
+      .control-panel, .home-bubble-btn { display: none; }
       .preview-panel { background: none; padding: 0; max-height: none; overflow: visible; }
       .receipt { 
         box-shadow: none; 
@@ -466,6 +466,41 @@
       .items-table th { background-color: #e0f2fe !important; -webkit-print-color-adjust: exact; }
       .summary-table td.label-col { background-color: #f1f5f9 !important; -webkit-print-color-adjust: exact; }
     }
+  
+    /* Tombol Bubble HOME */
+    .home-bubble-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      border-radius: 999px;
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.55), 0 4px 10px -2px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .home-bubble-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 28px -6px rgba(2, 132, 199, 0.7), 0 6px 14px -2px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    }
+    .home-bubble-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .home-bubble-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+
   </style>
 </head>
 <body>
@@ -1374,39 +1409,4 @@
               <div class="ttd-space"></div>
               ( <b>${pemilik}</b> )
             </div>
-            <table class="summary-table">
-              <tr>
-                <td class="label-col">TOTAL :</td>
-                <td style="text-align: right; font-weight: bold;">Rp ${formatRupiah(data.total)}</td>
-              </tr>
-              <tr>
-                <td class="label-col">DP :</td>
-                <td style="text-align: right;">${statusPembayaran === 'LUNAS' ? 'Rp ' + formatRupiah(data.total) : 'Rp 0'}</td>
-              </tr>
-              <tr>
-                <td class="label-col">SISA :</td>
-                <td style="text-align: right; font-weight: bold; color: ${statusPembayaran === 'LUNAS' ? '#000' : '#dc2626'};">
-                  ${statusPembayaran === 'LUNAS' ? 'Rp 0' : 'Rp ' + formatRupiah(data.total)}
-                </td>
-              </tr>
-            </table>
-          </div>
-        </div>
-      `;
-
-      fragmentReceipts.appendChild(receiptDiv);
-    });
-
-    previewPanel.appendChild(fragmentReceipts);
-
-    if (currentActiveIndex >= selectedKeys.length) {
-      currentActiveIndex = 0;
-    }
-    updateNavButtons(selectedKeys.length);
-  }
-
-  loadFromIndexedDB();
-</script>
-
-</body>
-</html
+            <table class="summary-tabl
