@@ -515,7 +515,7 @@
       <strong style="font-size: 12px;">Daftar Transaksi / Kwitansi:</strong>
       <div class="nav-btn-group">
         <button type="button" class="btn-filter-mini" onclick="selectOnlyLaundry()" title="Centang otomatis hanya transaksi belanja Laundry">Hanya Laundry</button>
-        <button type="button" class="btn-filter-mini" onclick="regenerateAllKwitansiNumbers()" title="Acak ulang seluruh Nomor Kwitansi toko">Acak No.</button>
+        <button type="button" class="btn-filter-mini" onclick="regenerateAllKwitansiNumbers()" title="Acak ulang Nomor Kwitansi (pada lembar kwitansi)">Acak No.</button>
         <label style="font-size: 11px; cursor: pointer; margin-right: 4px;">
           <input type="checkbox" id="checkAll" onchange="toggleSelectAll(this)"> Semua
         </label>
@@ -1043,7 +1043,7 @@
         <div class="tx-header">
           <input type="checkbox" id="chk_${k}" ${item.selected ? 'checked' : ''} onchange="updateSelection('${k}', this.checked)">
           <label for="chk_${k}" style="cursor:pointer; width:100%;">
-            <div><b>No. ${item.noKwitansi}</b> - Rp ${formatRupiah(item.total)} ${badgeHtml}</div>
+            <div><b>${item.bukti}</b> - Rp ${formatRupiah(item.total)} ${badgeHtml}</div>
             <span class="tx-uraian-preview">${uraianRingkas}</span>
           </label>
         </div>
@@ -1409,4 +1409,4 @@
 </script>
 
 </body>
-</html>
+</html
