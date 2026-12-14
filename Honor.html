@@ -2630,4 +2630,295 @@
     let alamatInstansi = document.getElementById('in_alamat').value;
     let thn = document.getElementById('in_thn').value;
     let dari = document.getElementById('in_dari').value;
-    let kepsek = document.getElementById('in_kep
+    let kepsek = document.getElementById('in_kepsek').value;
+    let nipKepsek = document.getElementById('in_nip_kepsek').value;
+    let bendahara = document.getElementById('in_bendahara').value;
+    let nipBendahara = document.getElementById('in_nip_bendahara').value;
+
+    const gCfg = getGlobalRecipientAndTaxConfig();
+    let penerima = (gCfg.penerima && gCfg.penerima.trim()) ? gCfg.penerima.trim() : "....................";
+    let ktp = (gCfg.ktp && gCfg.ktp.trim()) ? gCfg.ktp.trim() : "....................";
+    let jenisHonor = document.getElementById('in_jenis_honor').value || "Honorarium PPPK Paruh Waktu (Non ASN)";
+
+    let renderedCount = 0;
+
+    if (activeSheetMode === 'daftar_hadir') {
+      if (selectedKeys.length === 0) {
+        previewPanel.innerHTML = buildDaftarHadirHtml(0, penerima, ktp, gCfg.statusPegawai, "", currentBulan, "");
+        renderedCount = 1;
+      } else {
+        const entries = buildDaftarHadirEntriesForSelected(selectedKeys, penerima, ktp, gCfg.statusPegawai);
+        entries.forEach(rec => {
+          previewPanel.innerHTML += buildDaftarHadirHtml(
+            renderedCount++,
+            rec.nama,
+            rec.nip,
+            rec.status,
+            rec.tgl,
+            rec.bulanKey,
+            rec.noteBadge
+          );
+        });
+      }
+
+      if (currentActiveIndex >= renderedCount) currentActiveIndex = 0;
+      updateNavButtons(renderedCount);
+      return;
+    }
+
+    if (selectedKeys.length === 0) {
+      let nominalBrutoDefault = 0;
+      let pphDefault = hitungPph(nominalBrutoDefault, gCfg);
+      let nettoDefault = nominalBrutoDefault - pphDefault;
+
+      previewPanel.innerHTML = `
+        <div class="receipt" id="receipt_0">
+          <table class="header-table">
+            <tr>
+              <td class="header-left">
+                <img src="${currentLogoUrl}" alt="Logo Sekolah">
+                <div class="instansi">PEMERINTAH KABUPATEN BREBES<br>DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
+                <div class="sekolah">${namaSekolah}</div>
+                <div class="alamat">Alamat Instansi : ${alamatInstansi}</div>
+              </td>
+              <td class="header-right">
+                <table>
+                  <tr><td>Tahun Anggaran</td><td>:</td><td>${thn}</td></tr>
+                  <tr><td>No Bukti</td><td>:</td><td><b>BPU/PPPK-PW/..</b></td></tr>
+                  <tr><td>Tanggal Transaksi</td><td>:</td><td>....................</td></tr>
+                  <tr><td>Kode Rekening</td><td>:</td><td>....................</td></tr>
+                  <tr><td>Kode Kegiatan</td><td>:</td><td>....................</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <div class="title">BUKTI PENERIMAAN</div>
+
+          <table class="content-table">
+            <tr>
+              <td style="width: 25%;">Telah Diterima Dari</td>
+              <td style="width: 2%;">:</td>
+              <td style="width: 73%; font-weight: bold;">${dari}</td>
+            </tr>
+            <tr>
+              <td>Nama Penerima Honor</td>
+              <td>:</td>
+              <td><b>${penerima}</b> <span style="font-size: 11px; font-weight: bold; color: #0f766e;">(${gCfg.statusPegawai})</span></td>
+            </tr>
+            <tr>
+              <td>NIP / No. KTP / NIK</td>
+              <td>:</td>
+              <td>${ktp}</td>
+            </tr>
+            <tr>
+              <td>Jenis Honorarium</td>
+              <td>:</td>
+              <td>${jenisHonor}</td>
+            </tr>
+            <tr>
+              <td>Terbilang (Diterima)</td>
+              <td>:</td>
+              <td><span class="dots"><b>${terbilang(nettoDefault).trim() || 'Nol'} Rupiah</b></span></td>
+            </tr>
+          </table>
+
+          <table class="tax-table">
+            <thead>
+              <tr>
+                <th>Honorarium Kotor (Bruto)</th>
+                <th>Potongan Pajak PPh 21</th>
+                <th>Jumlah Honor Bersih (Diterima Netto)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="text-align: center; font-weight: bold;">
+                <td>Rp ${formatRupiah(nominalBrutoDefault)}</td>
+                <td style="color: #dc2626;">Rp ${formatRupiah(pphDefault)}</td>
+                <td style="color: #16a34a; font-size: 14px;">Rp ${formatRupiah(nettoDefault)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="text-align: right; padding-right: 40px; margin-top: 10px;">
+            Kab. Brebes, ....................
+          </div>
+
+          <table class="ttd-table">
+            <tr>
+              <td>
+                Setuju dibayarkan<br>Kepala Sekolah
+                <div class="ttd-space"></div>
+                <b>${kepsek}</b><br>
+                <span class="nip">NIP. ${nipKepsek}</span>
+              </td>
+              <td>
+                Bendahara BOS
+                <div class="ttd-space"></div>
+                <b>${bendahara}</b><br>
+                <span class="nip">NIP. ${nipBendahara}</span>
+              </td>
+              <td>
+                Penerima Honorarium
+                <div class="ttd-space"></div>
+                <b>${penerima}</b><br>
+                <span class="nip">NIP/NIK. ${ktp}</span>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+      renderedCount = 1;
+      if (activeSheetMode === 'semua') {
+        previewPanel.innerHTML += buildDaftarHadirHtml(1, penerima, ktp, gCfg.statusPegawai, "", currentBulan, "");
+        renderedCount = 2;
+      }
+      updateNavButtons(renderedCount);
+      return;
+    }
+
+    selectedKeys.forEach((k) => {
+      let data = bkuDataStore[k];
+      const cfgTx = getTxRecipientAndTax(data);
+      const txPenerima = (cfgTx.penerima && cfgTx.penerima.trim()) ? cfgTx.penerima.trim() : "....................";
+      const txKtp = (cfgTx.ktp && cfgTx.ktp.trim()) ? cfgTx.ktp.trim() : "....................";
+      let bruto = data.total;
+      let pph = hitungPph(bruto, cfgTx);
+      let netto = bruto - pph;
+
+      let uraianText = data.items.join(', ');
+      if (!uraianText) uraianText = jenisHonor;
+
+      let html = `
+        <div class="receipt" id="receipt_${renderedCount++}">
+          <table class="header-table">
+            <tr>
+              <td class="header-left">
+                <img src="${currentLogoUrl}" alt="Logo Sekolah">
+                <div class="instansi">PEMERINTAH KABUPATEN BREBES<br>DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
+                <div class="sekolah">${namaSekolah}</div>
+                <div class="alamat">Alamat Instansi : ${alamatInstansi}</div>
+              </td>
+              <td class="header-right">
+                <table>
+                  <tr><td>Tahun Anggaran</td><td>:</td><td>${thn}</td></tr>
+                  <tr><td>No Bukti</td><td>:</td><td><b>${data.bukti || '....................'}</b></td></tr>
+                  <tr><td>Tanggal Transaksi</td><td>:</td><td>${data.tgl || '....................'}</td></tr>
+                  <tr><td>Kode Rekening</td><td>:</td><td><b>${data.rekening || '....................'}</b></td></tr>
+                  <tr><td>Kode Kegiatan</td><td>:</td><td>${data.kegiatan || '....................'}</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <div class="title">BUKTI PENERIMAAN</div>
+
+          <table class="content-table">
+            <tr>
+              <td style="width: 25%;">Telah Diterima Dari</td>
+              <td style="width: 2%;">:</td>
+              <td style="width: 73%; font-weight: bold;">${dari}</td>
+            </tr>
+            <tr>
+              <td>Nama Penerima Honor</td>
+              <td>:</td>
+              <td><b>${txPenerima}</b> <span style="font-size: 11px; font-weight: bold; color: #0f766e;">(${cfgTx.statusPegawai})</span></td>
+            </tr>
+            <tr>
+              <td>NIP / No. KTP / NIK</td>
+              <td>:</td>
+              <td>${txKtp}</td>
+            </tr>
+            <tr>
+              <td>Jenis Honorarium</td>
+              <td>:</td>
+              <td>${uraianText} <span style="font-size: 10px; color: #0f766e; font-weight: bold;">[Honor PPPK Paruh Waktu]</span></td>
+            </tr>
+            <tr>
+              <td>Terbilang (Diterima)</td>
+              <td>:</td>
+              <td><span class="dots"><b>${terbilang(netto).trim()} Rupiah</b></span></td>
+            </tr>
+          </table>
+
+          <table class="tax-table">
+            <thead>
+              <tr>
+                <th>Honorarium Kotor (Bruto)</th>
+                <th>Potongan Pajak PPh 21</th>
+                <th>Jumlah Honor Bersih (Diterima Netto)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="text-align: center; font-weight: bold;">
+                <td>Rp ${formatRupiah(bruto)}</td>
+                <td style="color: #dc2626;">Rp ${formatRupiah(pph)}</td>
+                <td style="color: #16a34a; font-size: 14px;">Rp ${formatRupiah(netto)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="text-align: right; padding-right: 40px; margin-top: 10px;">
+            Kab. Brebes, ${data.tgl ? data.tgl : '....................'}
+          </div>
+
+          <table class="ttd-table">
+            <tr>
+              <td>
+                Setuju dibayarkan<br>Kepala Sekolah
+                <div class="ttd-space"></div>
+                <b>${kepsek}</b><br>
+                <span class="nip">NIP. ${nipKepsek}</span>
+              </td>
+              <td>
+                Bendahara BOS
+                <div class="ttd-space"></div>
+                <b>${bendahara}</b><br>
+                <span class="nip">NIP. ${nipBendahara}</span>
+              </td>
+              <td>
+                Penerima Honorarium
+                <div class="ttd-space"></div>
+                <b>${txPenerima}</b><br>
+                <span class="nip">NIP/NIK. ${txKtp}</span>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      previewPanel.innerHTML += html;
+    });
+
+    if (activeSheetMode === 'semua') {
+      const entries = buildDaftarHadirEntriesForSelected(selectedKeys, penerima, ktp, gCfg.statusPegawai);
+      entries.forEach(rec => {
+        previewPanel.innerHTML += buildDaftarHadirHtml(
+          renderedCount++,
+          rec.nama,
+          rec.nip,
+          rec.status,
+          rec.tgl,
+          rec.bulanKey,
+          rec.noteBadge
+        );
+      });
+    }
+
+    if (currentActiveIndex >= renderedCount) {
+      currentActiveIndex = 0;
+    }
+    updateNavButtons(renderedCount);
+  }
+
+  async function handlePrintHonor() {
+    await saveToIndexedDB(currentBulan);
+    window.print();
+  }
+
+  // Inisialisasi awal
+  loadFromIndexedDB();
+</script>
+
+</body>
+</html>
