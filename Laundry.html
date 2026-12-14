@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kwitansi Laundry - GILANG LAUNDRY</title>
+  <!-- Library SheetJS untuk Membaca File Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #0f172a; margin: 0; padding: 20px; color: #334155; }
+    
+    .app-container {
+      display: flex;
+      gap: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+
+    .btn-save {
+      width: 100%;
+      padding: 10px;
+      background: #0284c7;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 12px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-save:hover { background: #0369a1; }
+
+    .btn-filter-mini {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-filter-mini:hover { background: #bae6fd; }
+
+    .tx-item.is-laundry {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+    }
+    .tx-item.is-non-laundry {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+    }
+    .tx-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .tx-badge.laundry {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .tx-badge.non-laundry {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+    .tx-uraian-preview {
+      display: block;
+      font-size: 10px;
+      color: #475569;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* Panel Pengaturan */
+    .control-panel {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      width: 440px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-top: 6px solid #0284c7;
+    }
+    
+    .box-upload {
+      background: #f0f9ff;
+      border: 2px dashed #0284c7;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .box-upload input[type="file"] { display: none; }
+    
+    .btn-upload {
+      background: #0284c7; color: white; padding: 8px 14px;
+      border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold;
+      display: inline-block; margin-top: 5px; transition: all 0.2s;
+    }
+    .btn-upload:hover { background: #0369a1; }
+
+    .btn-reset-logo {
+      background: #64748b; color: white; border: none; padding: 5px 10px;
+      border-radius: 4px; cursor: pointer; font-size: 11px; margin-top: 6px;
+    }
+    .btn-reset-logo:hover { background: #475569; }
+
+    /* Navigasi Control & Filter Checkbox */
+    .bpu-header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 5px;
+    }
+
+    .nav-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-nav-scroll {
+      background: #0284c7;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      width: 26px;
+      height: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .btn-nav-scroll:hover { background: #0369a1; }
+    .btn-nav-scroll:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+    .nav-page-indicator {
+      font-size: 11px;
+      font-weight: bold;
+      color: #334155;
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .tx-list {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 6px;
+      margin-bottom: 15px;
+      background: #f8fafc;
+    }
+    .tx-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      margin-bottom: 6px;
+      border-radius: 6px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .tx-item.unselected {
+      opacity: 0.5;
+      background: #f1f5f9;
+    }
+
+    .tx-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tx-inputs {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+      padding-left: 22px;
+    }
+    .tx-inputs input {
+      padding: 4px 6px;
+      font-size: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 11px; font-weight: bold; margin-bottom: 3px; color: #334155; }
+    .form-group input, .form-group select { width: 100%; padding: 7px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 12px; }
+    
+    .btn-print {
+      width: 100%; padding: 12px; background: #0284c7; color: white; border: none;
+      border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      transition: background 0.2s;
+    }
+    .btn-print:hover { background: #0369a1; }
+
+    /* Panel Preview Nota */
+    .preview-panel {
+      flex: 1;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      overflow-y: auto;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    /* DESAIN KWITANSI LAUNDRY (PORTRAIT) */
+    .receipt {
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      border: 2px solid #0f172a;
+      padding: 20px 24px;
+      background: #ffffff;
+      font-size: 11px;
+      margin: 0 auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+      page-break-after: always;
+      position: relative;
+      color: #000;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    
+    .header-layout {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      align-items: flex-start;
+      border-bottom: 2px double #0284c7;
+      padding-bottom: 8px;
+    }
+
+    .header-left-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 65%;
+    }
+
+    .header-left-box img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    .shop-title {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      color: #0284c7;
+      text-transform: uppercase;
+    }
+
+    .shop-subtitle {
+      font-size: 9.5px;
+      font-weight: bold;
+      margin: 2px 0;
+      color: #0369a1;
+      letter-spacing: 0.3px;
+    }
+
+    .shop-address {
+      font-size: 8.5px;
+      color: #334155;
+      line-height: 1.3;
+    }
+
+    .header-right-box {
+      width: 33%;
+      font-size: 10.5px;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .header-right-box .line-input {
+      border-bottom: 1px dotted #000;
+      display: block;
+      width: 100%;
+      min-height: 15px;
+      margin-top: 2px;
+    }
+
+    .receipt-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin: 4px 0 8px 0;
+      text-decoration: underline;
+      color: #0f172a;
+    }
+
+    /* TABEL NOTA LAUNDRY */
+    .table-container {
+      position: relative;
+      margin-top: 2px;
+    }
+
+    .watermark-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #000;
+      position: relative;
+      z-index: 2;
+      background: transparent;
+    }
+
+    .items-table th {
+      background-color: #e0f2fe;
+      border: 1px solid #000;
+      padding: 6px;
+      font-size: 10px;
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+    }
+
+    .items-table td {
+      border-left: 1px solid #000;
+      border-right: 1px solid #000;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: none;
+      padding: 5px 8px;
+      font-size: 10.5px;
+      height: 24px;
+    }
+
+    .items-table tr.empty-row td {
+      height: 24px;
+    }
+
+    .items-table tr.border-bottom td {
+      border-bottom: 1px solid #000;
+    }
+
+    /* FOOTER NOTA */
+    .footer-layout {
+      margin-top: 10px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      font-weight: bold;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border: 1px solid #000;
+      border-radius: 4px;
+      background: #f1f5f9;
+    }
+
+    .footer-columns {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .warning-box {
+      border: 1px solid #000;
+      padding: 6px 8px;
+      width: 38%;
+      font-size: 8.5px;
+      line-height: 1.3;
+      background-color: #fafafa;
+    }
+
+    .warning-box strong {
+      display: block;
+      margin-bottom: 2px;
+      text-decoration: underline;
+    }
+
+    .ttd-box {
+      width: 28%;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    .ttd-space {
+      height: 38px;
+    }
+
+    .summary-table {
+      width: 32%;
+      border-collapse: collapse;
+    }
+
+    .summary-table td {
+      border: 1px solid #000;
+      padding: 4px 6px;
+      font-size: 10px;
+    }
+
+    .summary-table td.label-col {
+      font-weight: bold;
+      text-align: right;
+      width: 45%;
+      background-color: #f1f5f9;
+    }
+
+    @media print {
+      @page {
+        size: portrait;
+        margin: 10mm;
+      }
+      body { background: none; padding: 0; }
+      .control-panel { display: none; }
+      .preview-panel { background: none; padding: 0; max-height: none; overflow: visible; }
+      .receipt { 
+        box-shadow: none; 
+        margin: 0 auto; 
+        width: 100%; 
+        max-width: 100%;
+        border: 1px solid #000; 
+        page-break-after: always;
+        page-break-inside: avoid;
+      }
+      .receipt:last-child { page-break-after: avoid; }
+      .items-table th { background-color: #e0f2fe !important; -webkit-print-color-adjust: exact; }
+      .summary-table td.label-col { background-color: #f1f5f9 !important; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Panel Pengaturan -->
+  <div class="control-panel">
+    <!-- Pilih Bulan & Simpan ke IndexedDB -->
+    <div class="form-group" style="background: #e0f2fe; padding: 10px; border-radius: 8px; border: 1px solid #bae6fd; margin-bottom: 10px;">
+      <label style="color: #0369a1; font-size: 12px;">📅 Pilih Bulan Transaksi (IndexedDB):</label>
+      <select id="sel_bulan" onchange="switchBulan()" style="font-weight: bold; color: #0369a1;">
+        <option value="januari">Januari</option>
+        <option value="februari">Februari</option>
+        <option value="maret">Maret</option>
+        <option value="april">April</option>
+        <option value="mei">Mei</option>
+        <option value="juni">Juni</option>
+        <option value="juli">Juli</option>
+        <option value="agustus">Agustus</option>
+        <option value="september">September</option>
+        <option value="oktober">Oktober</option>
+        <option value="november">November</option>
+        <option value="desember">Desember</option>
+      </select>
+    </div>
+    <button type="button" class="btn-save" onclick="manualSave()">💾 Simpan Data & Pengaturan ke IndexedDB</button>
+
+    <!-- Upload Logo Toko -->
+    <div class="box-upload">
+      <strong style="font-size: 12px; color: #0284c7;">🧺 Upload Logo Laundry</strong><br>
+      <label for="logoFile" class="btn-upload">Pilih Logo Laundry</label>
+      <input type="file" id="logoFile" accept="image/*">
+      <div id="logoInfo" style="font-size: 10px; color: #64748b; margin-top: 4px;">Default: Logo Gilang Laundry</div>
+      <button class="btn-reset-logo" onclick="resetLogo()">Reset Logo Default</button>
+    </div>
+
+    <!-- Upload Excel Data -->
+    <div class="box-upload" style="background: #f8fafc; border-color: #64748b;">
+      <strong style="font-size: 12px; color: #334155;">📊 Import Data Layanan / Excel (.xlsx)</strong><br>
+      <label for="excelFile" class="btn-upload" style="background: #475569;">Pilih File Excel</label>
+      <input type="file" id="excelFile" accept=".xlsx, .xls">
+      <div id="fileInfo" style="font-size: 10px; color: #64748b; margin-top: 4px;">Jumlah melacak PENGELUARAN / Kolom Ke-7</div>
+    </div>
+
+    <!-- Filter Checkbox & Menu Rolling < dan > -->
+    <div class="bpu-header-nav">
+      <strong style="font-size: 12px;">Daftar Transaksi / Kwitansi:</strong>
+      <div class="nav-btn-group">
+        <button type="button" class="btn-filter-mini" onclick="selectOnlyLaundry()" title="Centang otomatis hanya transaksi belanja Laundry">Hanya Laundry</button>
+        <label style="font-size: 11px; cursor: pointer; margin-right: 4px;">
+          <input type="checkbox" id="checkAll" onchange="toggleSelectAll(this)"> Semua
+        </label>
+        <button class="btn-nav-scroll" id="btnPrevSheet" onclick="navigateReceipt(-1)" title="Kwitansi Sebelumnya">&lt;</button>
+        <span class="nav-page-indicator" id="pageIndicator">0/0</span>
+        <button class="btn-nav-scroll" id="btnNextSheet" onclick="navigateReceipt(1)" title="Kwitansi Berikutnya">&gt;</button>
+      </div>
+    </div>
+
+    <div id="filterSummaryBar" style="font-size: 10px; color: #334155; margin-bottom: 6px; display: none; background: #f8fafc; padding: 5px 8px; border-radius: 6px; border: 1px solid #cbd5e1;"></div>
+    <div class="tx-list" id="txContainer">
+      <div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Belum ada data BPU diimport</div>
+    </div>
+
+    <hr style="margin: 15px 0; border: none; border-top: 1px solid #e2e8f0;">
+    <strong style="font-size: 12px; display: block; margin-bottom: 8px; color: #0f172a;">Informasi Laundry & Transaksi:</strong>
+    <div class="form-group"><label>Nama Laundry</label><input type="text" id="in_toko" oninput="saveAndRender()" value="GILANG LAUNDRY" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Jasa / Layanan</label><input type="text" id="in_layanan" oninput="saveAndRender()" value="Cuci Komplit, Cuci Kering, Setrika, Bedcover, Karpet, dll." oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Alamat</label><input type="text" id="in_alamat" oninput="saveAndRender()" value="Jl. Raden Patah RT.06/04 Gg. Cemara Limbangan Wetan - Brebes" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Telepon / WA</label><input type="text" id="in_telp" oninput="saveAndRender()" value="0814 7664 2602" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Pelanggan (Kepada Yth.)</label><input type="text" id="in_dari" oninput="saveAndRender()" value="Ibu / Bapak Pelanggan" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Status Pembayaran</label>
+      <select id="in_status" onchange="saveAndRender()">
+        <option value="LUNAS">LUNAS</option>
+        <option value="BELUM LUNAS">BELUM LUNAS</option>
+        <option value="DP (UANG MUKA)">DP (UANG MUKA)</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Nama Kasir / Pengelola</label><input type="text" id="in_pemilik" oninput="saveAndRender()" value="Gilang Laundry" oninput="renderKwitansi()"></div>
+    
+    <button class="btn-print" onclick="handlePrintLaundry()">🖨️ Cetak Kwitansi (Portrait PDF)</button>
+  </div>
+
+  <!-- Panel Preview Nota -->
+  <div class="preview-panel" id="previewPanel"></div>
+</div>
+
+<script>
+  // SVG Logo Laundry Default (Washing Machine Icon)
+  const DEFAULT_LOGO = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="15" y="10" width="70" height="80" rx="10" fill="%230284c7"/><circle cx="50" cy="55" r="24" fill="white"/><circle cx="50" cy="55" r="18" fill="%23e0f2fe"/><path d="M 38 55 Q 44 48 50 55 T 62 55" fill="none" stroke="%230284c7" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="24" r="4" fill="white"/><circle cx="44" cy="24" r="4" fill="white"/><rect x="58" y="22" width="16" height="4" rx="2" fill="white"/></svg>`;
+  
+  let currentLogoUrl = DEFAULT_LOGO;
+  let bkuDataStore = {};
+  let currentActiveIndex = 0;
+  let currentBulan = "januari";
+
+  // --- Konfigurasi & Helper IndexedDB ---
+  const DB_NAME = 'KwitansiLaundryDB';
+  const DB_VERSION = 1;
+  const STORE_NAME = 'bulan_laundry_data';
+  let dbInstance = null;
+
+  function openLaundryDB() {
+    return new Promise((resolve, reject) => {
+      if (dbInstance) return resolve(dbInstance);
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+      request.onupgradeneeded = function(event) {
+        const db = event.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: 'bulan' });
+        }
+      };
+
+      request.onsuccess = function(event) {
+        dbInstance = event.target.result;
+        resolve(dbInstance);
+      };
+
+      request.onerror = function(event) {
+        console.error('IndexedDB Laundry error:', event.target.error);
+        reject(event.target.error);
+      };
+    });
+  }
+
+  function idbGetBulan(bulan) {
+    return openLaundryDB().then(db => new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.get(bulan);
+      req.onsuccess = () => resolve(req.result ? req.result.payload : null);
+      req.onerror = () => reject(req.error);
+    }));
+  }
+
+  function idbPutBulan(bulan, payload) {
+    return openLaundryDB().then(db => new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.put({ bulan: bulan, payload: payload });
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    }));
+  }
+
+  function buildCurrentPayload() {
+    const fields = ['in_toko', 'in_layanan', 'in_alamat', 'in_telp', 'in_dari', 'in_status', 'in_pemilik'];
+    const dataToSave = {};
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) dataToSave[id] = el.value;
+    });
+    dataToSave['logoUrl'] = currentLogoUrl;
+    dataToSave['bkuDataStore'] = bkuDataStore;
+    return dataToSave;
+  }
+
+  function applyBulanPayload(parsed) {
+    bkuDataStore = {};
+    currentLogoUrl = DEFAULT_LOGO;
+    document.getElementById('logoFile').value = "";
+    document.getElementById('excelFile').value = "";
+    document.getElementById('logoInfo').innerText = "Default: Logo Gilang Laundry";
+    document.getElementById('fileInfo').innerText = "Jumlah melacak PENGELUARAN / Kolom Ke-7";
+
+    if (parsed) {
+      Object.keys(parsed).forEach(id => {
+        if (id === 'logoUrl') {
+          currentLogoUrl = parsed[id] || DEFAULT_LOGO;
+          if (currentLogoUrl !== DEFAULT_LOGO) {
+            document.getElementById('logoInfo').innerText = "Logo Tersimpan di IndexedDB";
+          }
+        } else if (id === 'bkuDataStore') {
+          bkuDataStore = parsed[id] || {};
+          const keysCount = Object.keys(bkuDataStore).length;
+          if (keysCount > 0) {
+            document.getElementById('fileInfo').innerText = `Terbaca ${keysCount} Transaksi BPU Tersimpan`;
+          }
+        } else {
+          const el = document.getElementById(id);
+          if (el) el.value = parsed[id];
+        }
+      });
+    }
+
+    currentActiveIndex = 0;
+    populateTxList();
+    renderKwitansi();
+  }
+
+  function saveToIndexedDB(targetBulan = currentBulan) {
+    const payload = buildCurrentPayload();
+    return idbPutBulan(targetBulan, payload).catch(err => {
+      console.error('Gagal menyimpan ke IndexedDB:', err);
+    });
+  }
+
+  function loadFromIndexedDB() {
+    const bulanToLoad = currentBulan;
+    return idbGetBulan(bulanToLoad).then(parsed => {
+      if (currentBulan !== bulanToLoad) return;
+      applyBulanPayload(parsed);
+    }).catch(err => {
+      console.error('Gagal memuat dari IndexedDB:', err);
+      applyBulanPayload(null);
+    });
+  }
+
+  async function switchBulan() {
+    await saveToIndexedDB(currentBulan);
+    currentBulan = document.getElementById('sel_bulan').value;
+    await loadFromIndexedDB();
+  }
+
+  async function manualSave() {
+    await saveToIndexedDB(currentBulan);
+    alert(`✅ Data dan pengaturan Laundry bulan ${currentBulan.toUpperCase()} tersimpan ke IndexedDB!`);
+  }
+
+  function saveAndRender() {
+    saveToIndexedDB(currentBulan);
+    renderKwitansi();
+  }
+
+  async function handlePrintLaundry() {
+    await saveToIndexedDB(currentBulan);
+    window.print();
+  }
+
+  // --- Deteksi Cerdas Belanja "Jasa Laundry" ---
+  function detectIsLaundryTransaction(tx) {
+    const itemNames = Array.isArray(tx.itemList)
+      ? tx.itemList.map(it => String(it.nama || '')).join(' ')
+      : '';
+    const normalizedText = `${itemNames} ${String(tx.bukti || '')}`
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    // Hanya cocok jika frasa utuh "jasa laundry" muncul
+    const isJasaLaundry = /(?:^|\s)jasa\s+laundry(?:\s|$)/.test(normalizedText);
+
+    if (isJasaLaundry) {
+      return {
+        isLaundry: true,
+        reason: 'Cocok jenis belanja: "Jasa Laundry"'
+      };
+    }
+
+    return {
+      isLaundry: false,
+      reason: 'Bukan jenis belanja "Jasa Laundry" (centang manual bila perlu)'
+    };
+  }
+
+  function selectOnlyLaundry() {
+    let laundryCount = 0;
+    Object.keys(bkuDataStore).forEach(k => {
+      const tx = bkuDataStore[k];
+      const res = detectIsLaundryTransaction(tx);
+      tx.isLaundry = res.isLaundry;
+      tx.laundryReason = res.reason;
+      tx.selected = Boolean(tx.isLaundry);
+      if (tx.selected) laundryCount++;
+    });
+    currentActiveIndex = 0;
+    populateTxList();
+    saveAndRender();
+    if (laundryCount === 0) {
+      alert('Tidak ada transaksi yang terdeteksi otomatis sebagai belanja Laundry. Silakan centang manual transaksi yang diinginkan.');
+    }
+  }
+
+  function updateSyncCheckAllState() {
+    const keys = Object.keys(bkuDataStore);
+    const checkAllEl = document.getElementById('checkAll');
+    const summaryEl = document.getElementById('filterSummaryBar');
+
+    if (keys.length === 0) {
+      if (checkAllEl) {
+        checkAllEl.checked = false;
+        checkAllEl.indeterminate = false;
+      }
+      if (summaryEl) summaryEl.style.display = 'none';
+      return;
+    }
+
+    const selectedCount = keys.filter(k => bkuDataStore[k].selected).length;
+    const laundryCount = keys.filter(k => bkuDataStore[k].isLaundry).length;
+    const nonLaundryCount = keys.length - laundryCount;
+
+    if (checkAllEl) {
+      checkAllEl.checked = (selectedCount === keys.length);
+      checkAllEl.indeterminate = (selectedCount > 0 && selectedCount < keys.length);
+    }
+
+    if (summaryEl) {
+      summaryEl.style.display = 'block';
+      summaryEl.innerHTML = `🧺 <b>${laundryCount}</b> LAUNDRY | ⚠️ <b>${nonLaundryCount}</b> NON-LAUNDRY • Terpilih: <b>${selectedCount}/${keys.length}</b>`;
+    }
+  }
+
+  function formatRupiah(angka) {
+    if(!angka && angka !== 0) return "0";
+    return new Intl.NumberFormat('id-ID').format(Math.round(angka));
+  }
+
+  function formatDate(dVal) {
+    if(!dVal) return "";
+    const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+    let num = parseFloat(dVal);
+    if (!isNaN(num) && num > 30000 && num < 60000) {
+      let excelEpoch = new Date(1899, 11, 30);
+      let dateObj = new Date(excelEpoch.getTime() + num * 86400000);
+      let day = dateObj.getDate();
+      let month = namaBulan[dateObj.getMonth()];
+      let year = dateObj.getFullYear();
+      return `${day} ${month} ${year}`;
+    }
+
+    let dStr = String(dVal).trim();
+    if (dStr.includes("00:00:00")) dStr = dStr.split(" ")[0];
+    let parts = dStr.replace(/\//g, '-').split("-");
+
+    if (parts.length === 3) {
+      if (parts[0].length === 4) {
+        let y = parseInt(parts[0]);
+        let m = parseInt(parts[1]) - 1;
+        let d = parseInt(parts[2]);
+        if (m >= 0 && m < 12) return `${d} ${namaBulan[m]} ${y}`;
+      } else if (parts[2].length === 4) {
+        let d = parseInt(parts[0]);
+        let m = parseInt(parts[1]) - 1;
+        let y = parseInt(parts[2]);
+        if (m >= 0 && m < 12) return `${d} ${namaBulan[m]} ${y}`;
+      }
+    }
+
+    return dStr;
+  }
+
+  document.getElementById('logoFile').addEventListener('change', function(e) {
+    let file = e.target.files[0];
+    if(!file) return;
+
+    let reader = new FileReader();
+    reader.onload = function(evt) {
+      currentLogoUrl = evt.target.result;
+      document.getElementById('logoInfo').innerText = "Logo Kustom: " + file.name;
+      saveAndRender();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function resetLogo() {
+    currentLogoUrl = DEFAULT_LOGO;
+    document.getElementById('logoFile').value = "";
+    document.getElementById('logoInfo').innerText = "Default: Logo Gilang Laundry";
+    saveAndRender();
+  }
+
+  document.getElementById('excelFile').addEventListener('change', function(e) {
+    let file = e.target.files[0];
+    if(!file) return;
+
+    let reader = new FileReader();
+    reader.onload = function(e) {
+      let data = new Uint8Array(e.target.result);
+      let workbook = XLSX.read(data, {type: 'array'});
+      bkuDataStore = {};
+
+      workbook.SheetNames.forEach(sheetName => {
+        let sheet = workbook.Sheets[sheetName];
+        let rows = XLSX.utils.sheet_to_json(sheet, {header: 1});
+
+        let idxPengeluaranHeader = -1;
+        let idxBuktiHeader = -1;
+        let idxUraianHeader = -1;
+
+        for(let r = 0; r < Math.min(10, rows.length); r++) {
+          let row = rows[r] || [];
+          row.forEach((cell, idx) => {
+            let str = String(cell || '').toUpperCase().replace(/[\s\._-]/g, '');
+            if(str.includes('PENGELUARAN') || str.includes('HARGA') || str.includes('TOTAL') || str.includes('DEBET') || str.includes('KREDIT')) idxPengeluaranHeader = idx;
+            if(str === 'NOBUKTI' || str === 'BUKTI' || str === 'NOBPU' || str === 'BPU') idxBuktiHeader = idx;
+            if(str.includes('URAIAN') || str.includes('LAYANAN') || str.includes('DESKRIPSI') || str.includes('NAMA') || str.includes('KETERANGAN')) idxUraianHeader = idx;
+          });
+        }
+
+        rows.forEach(row => {
+          if(!row || row.length < 2) return;
+
+          let curBukti = "";
+          let curBuktiIdx = -1;
+
+          if(idxBuktiHeader !== -1 && row[idxBuktiHeader] !== undefined && row[idxBuktiHeader] !== null) {
+            let val = String(row[idxBuktiHeader]).trim();
+            if(val.toUpperCase().startsWith('BPU')) {
+              curBukti = val;
+              curBuktiIdx = idxBuktiHeader;
+            }
+          }
+          
+          if(!curBukti) {
+            row.forEach((cell, idx) => {
+              if(curBukti) return;
+              let val = String(cell || '').trim();
+              if(val.toUpperCase().startsWith('BPU')) {
+                curBukti = val;
+                curBuktiIdx = idx;
+              }
+            });
+          }
+
+          if(!curBukti || !curBukti.toUpperCase().startsWith('BPU')) {
+            return;
+          }
+
+          let idxUraian = (idxUraianHeader !== -1) ? idxUraianHeader : (curBuktiIdx + 1);
+          let idxPengeluaran = (idxPengeluaranHeader !== -1) ? idxPengeluaranHeader : 6;
+
+          let tgl = formatDate(row[0]);
+          let rawUraian = String(row[idxUraian] || '').trim().replace(/--/g, '');
+
+          let valPengeluaran = 0;
+          if(row[idxPengeluaran] !== undefined && row[idxPengeluaran] !== null) {
+            let parsed = parseFloat(String(row[idxPengeluaran]).replace(/[^0-9.-]/g, ''));
+            if(!isNaN(parsed) && parsed > 0) {
+              valPengeluaran = parsed;
+            }
+          }
+
+          if(!bkuDataStore[curBukti]) {
+            bkuDataStore[curBukti] = {
+              bukti: curBukti,
+              noNotaRandom: curBukti,
+              tgl: tgl,
+              itemList: [],
+              total: 0,
+              selected: false,
+              isLaundry: false,
+              laundryReason: ''
+            };
+          }
+
+          if(rawUraian && rawUraian !== "0" && isNaN(rawUraian)) {
+            bkuDataStore[curBukti].itemList.push({
+              nama: rawUraian,
+              harga: valPengeluaran,
+              qty: 1,
+              satuan: 'Kg'
+            });
+          }
+
+          bkuDataStore[curBukti].total += valPengeluaran;
+          if(tgl && !bkuDataStore[curBukti].tgl) bkuDataStore[curBukti].tgl = tgl;
+        });
+      });
+
+      let laundryDetectedCount = 0;
+      let nonLaundryDetectedCount = 0;
+      Object.keys(bkuDataStore).forEach(k => {
+        const det = detectIsLaundryTransaction(bkuDataStore[k]);
+        bkuDataStore[k].isLaundry = det.isLaundry;
+        bkuDataStore[k].laundryReason = det.reason;
+        bkuDataStore[k].selected = det.isLaundry;
+        if (det.isLaundry) laundryDetectedCount++;
+        else nonLaundryDetectedCount++;
+      });
+
+      currentActiveIndex = 0;
+      populateTxList();
+      saveAndRender();
+      document.getElementById('fileInfo').innerText =
+        `Terbaca ${Object.keys(bkuDataStore).length} BPU • ${laundryDetectedCount} LAUNDRY, ${nonLaundryDetectedCount} NON-LAUNDRY`;
+    };
+
+    reader.readAsArrayBuffer(file);
+  });
+
+  function populateTxList() {
+    let container = document.getElementById('txContainer');
+    container.innerHTML = "";
+    let keys = Object.keys(bkuDataStore).sort();
+
+    if(keys.length === 0) {
+      container.innerHTML = '<div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Tidak ada transaksi dengan kode BPU terdeteksi</div>';
+      updateSyncCheckAllState();
+      return;
+    }
+
+    let fragment = document.createDocumentFragment();
+
+    keys.forEach(k => {
+      let item = bkuDataStore[k];
+      if (item.isLaundry === undefined) {
+        const det = detectIsLaundryTransaction(item);
+        item.isLaundry = det.isLaundry;
+        item.laundryReason = det.reason;
+      }
+
+      const badgeHtml = item.isLaundry
+        ? `<span class="tx-badge laundry">LAUNDRY</span>`
+        : `<span class="tx-badge non-laundry">NON-LAUNDRY</span>`;
+
+      const uraianRingkas = (item.itemList && item.itemList.length > 0)
+        ? item.itemList.map(it => it.nama).join(', ')
+        : '(Tanpa uraian)';
+
+      let itemInputsHtml = "";
+      item.itemList.forEach((it, idx) => {
+        itemInputsHtml += `
+          <div class="tx-inputs">
+            <span style="font-size: 10px; width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${it.nama}">${idx+1}. ${it.nama}</span>
+            <input type="number" step="0.1" min="0.1" value="${it.qty}" style="width: 50px;" placeholder="Qty" onchange="updateItemQty('${k}', ${idx}, this.value)">
+            <input type="text" value="${it.satuan}" style="width: 55px;" placeholder="Satuan" onchange="updateItemSatuan('${k}', ${idx}, this.value)">
+          </div>
+        `;
+      });
+
+      let div = document.createElement('div');
+      div.id = `item_box_${k}`;
+      div.className = `tx-item ${item.isLaundry ? 'is-laundry' : 'is-non-laundry'} ${item.selected ? '' : 'unselected'}`;
+      div.title = item.laundryReason || '';
+      div.innerHTML = `
+        <div class="tx-header">
+          <input type="checkbox" id="chk_${k}" ${item.selected ? 'checked' : ''} onchange="updateSelection('${k}', this.checked)">
+          <label for="chk_${k}" style="cursor:pointer; width:100%;">
+            <div><b>${item.noNotaRandom}</b> - Rp ${formatRupiah(item.total)} ${badgeHtml}</div>
+            <span class="tx-uraian-preview">${uraianRingkas}</span>
+          </label>
+        </div>
+        ${itemInputsHtml}
+      `;
+      fragment.appendChild(div);
+    });
+
+    container.appendChild(fragment);
+    updateSyncCheckAllState();
+  }
+
+  function updateItemQty(k, idx, val) {
+    let q = parseFloat(val);
+    if(isNaN(q) || q <= 0) q = 1;
+    if(bkuDataStore[k] && bkuDataStore[k].itemList[idx]) {
+      bkuDataStore[k].itemList[idx].qty = q;
+      saveAndRender();
+    }
+  }
+
+  function updateItemSatuan(k, idx, val) {
+    if(bkuDataStore[k] && bkuDataStore[k].itemList[idx]) {
+      bkuDataStore[k].itemList[idx].satuan = val;
+      saveAndRender();
+    }
+  }
+
+  function toggleSelectAll(chk) {
+    Object.keys(bkuDataStore).forEach(k => {
+      const tx = bkuDataStore[k];
+      tx.selected = Boolean(chk.checked);
+      tx.isLaundry = Boolean(chk.checked);
+      tx.laundryReason = chk.checked
+        ? 'Ditandai manual sebagai LAUNDRY (Pilih Semua)'
+        : 'Centang dihapus manual menjadi NON-LAUNDRY';
+    });
+    currentActiveIndex = 0;
+    populateTxList();
+    saveAndRender();
+  }
+
+  function updateSelection(k, isChecked) {
+    if(bkuDataStore[k]) {
+      const tx = bkuDataStore[k];
+      tx.selected = Boolean(isChecked);
+      if (isChecked) {
+        tx.isLaundry = true;
+        tx.laundryReason = 'Ditandai manual sebagai LAUNDRY';
+      } else {
+        tx.isLaundry = false;
+        tx.laundryReason = 'Centang dihapus manual (NON-LAUNDRY)';
+      }
+      currentActiveIndex = 0;
+      populateTxList();
+      saveAndRender();
+    }
+  }
+
+  function navigateReceipt(direction) {
+    let receipts = document.querySelectorAll('.preview-panel .receipt');
+    if (receipts.length === 0) return;
+
+    currentActiveIndex += direction;
+    if (currentActiveIndex < 0) currentActiveIndex = 0;
+    if (currentActiveIndex >= receipts.length) currentActiveIndex = receipts.length - 1;
+
+    receipts[currentActiveIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateNavButtons(receipts.length);
+  }
+
+  function updateNavButtons(total) {
+    let btnPrev = document.getElementById('btnPrevSheet');
+    let btnNext = document.getElementById('btnNextSheet');
+    let indicator = document.getElementById('pageIndicator');
+
+    if (total === 0) {
+      indicator.innerText = "0/0";
+      btnPrev.disabled = true;
+      btnNext.disabled = true;
+      return;
+    }
+
+    indicator.innerText = `${currentActiveIndex + 1}/${total}`;
+    btnPrev.disabled = (currentActiveIndex === 0);
+    btnNext.disabled = (currentActiveIndex === total - 1);
+  }
+
+  function renderKwitansi() {
+    let previewPanel = document.getElementById('previewPanel');
+    previewPanel.innerHTML = "";
+
+    let selectedKeys = Object.keys(bkuDataStore).filter(k => bkuDataStore[k].selected).sort();
+
+    let namaToko = document.getElementById('in_toko').value;
+    let layananToko = document.getElementById('in_layanan').value;
+    let alamatToko = document.getElementById('in_alamat').value;
+    let telpToko = document.getElementById('in_telp').value;
+    let dari = document.getElementById('in_dari').value;
+    let statusPembayaran = document.getElementById('in_status').value;
+    let pemilik = document.getElementById('in_pemilik').value;
+
+    const MIN_ROWS = 12;
+
+    if(selectedKeys.length === 0) {
+      if(Object.keys(bkuDataStore).length > 0) {
+        previewPanel.innerHTML = `
+          <div style="color: white; text-align: center; padding: 40px; font-size: 14px;">
+            Tidak ada transaksi yang dipilih. Centang salah satu transaksi untuk menampilkan kwitansi.
+          </div>
+        `;
+        updateNavButtons(0);
+        return;
+      }
+
+      let dummyItems = [
+        { nama: 'Cuci Komplit Reguler (Cuci, Kering, Lipat)', qty: 5, satuan: 'Kg', harga: 30000 },
+        { nama: 'Cuci + Setrika Express', qty: 3, satuan: 'Kg', harga: 27000 },
+        { nama: 'Cuci Bedcover Size Besar', qty: 1, satuan: 'Pcs', harga: 25000 },
+        { nama: 'Setrika Pakaian', qty: 2, satuan: 'Kg', harga: 10000 }
+      ];
+
+      let rowsHtml = "";
+      let total = 0;
+      dummyItems.forEach((it, idx) => {
+        total += it.harga;
+        rowsHtml += `
+          <tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td><b>${it.nama}</b></td>
+            <td style="text-align:center;">${it.qty} ${it.satuan}</td>
+            <td style="text-align:right;">Rp ${formatRupiah(it.harga / it.qty)}</td>
+            <td style="text-align:right;">Rp ${formatRupiah(it.harga)}</td>
+          </tr>
+        `;
+      });
+
+      for (let i = dummyItems.length; i < MIN_ROWS; i++) {
+        let isLast = (i === MIN_ROWS - 1) ? 'border-bottom' : 'empty-row';
+        rowsHtml += `<tr class="${isLast}"><td></td><td></td><td></td><td></td><td></td></tr>`;
+      }
+
+      let todayStr = formatDate(new Date().toISOString().split('T')[0]);
+
+      previewPanel.innerHTML = `
+        <div class="receipt" id="receipt_0">
+          <div>
+            <div class="header-layout">
+              <div class="header-left-box">
+                <img src="${currentLogoUrl}" alt="Logo Laundry">
+                <div>
+                  <div class="shop-title">${namaToko}</div>
+                  <div class="shop-subtitle">${layananToko}</div>
+                  <div class="shop-address">${alamatToko}<br><b>Telp/WA: ${telpToko}</b></div>
+                </div>
+              </div>
+              <div class="header-right-box">
+                <b>Kode BPU:</b> BPU-001<br>
+                <b>Tanggal:</b> ${todayStr}<br>
+                <b>Pelanggan:</b>
+                <div class="line-input"><b>${dari}</b></div>
+              </div>
+            </div>
+
+            <div class="receipt-title">KWITANSI LAUNDRY</div>
+
+            <div class="table-container">
+              <img src="${currentLogoUrl}" class="watermark-logo" alt="Watermark">
+              <table class="items-table">
+                <thead>
+                  <tr>
+                    <th style="width: 7%;">NO</th>
+                    <th>RINCIAN LAYANAN / BARANG</th>
+                    <th style="width: 18%;">BANYAKNYA</th>
+                    <th style="width: 22%;">HARGA / SATUAN</th>
+                    <th style="width: 22%;">JUMLAH</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="footer-layout">
+            <div class="status-row">
+              <div>Status Layanan: <span class="status-badge" style="color:#0284c7;">Selesai</span></div>
+              <div>Status Bayar: <span class="status-badge" style="color:${statusPembayaran === 'LUNAS' ? '#059669' : '#d97706'};">${statusPembayaran}</span></div>
+            </div>
+            
+            <div class="footer-columns">
+              <div class="warning-box">
+                <strong>SYARAT & KETENTUAN:</strong>
+                1. Pengambilan barang wajib menyertakan kwitansi ini.<br>
+                2. Kerusakan/kelunturan karena sifat kain diluar tanggung jawab kami.<br>
+                3. Komplain maksimal 1x24 jam setelah barang diambil.
+              </div>
+              <div class="ttd-box">
+                Hormat Kami,
+                <div class="ttd-space"></div>
+                ( <b>${pemilik}</b> )
+              </div>
+              <table class="summary-table">
+                <tr>
+                  <td class="label-col">TOTAL :</td>
+                  <td style="text-align: right; font-weight: bold;">Rp ${formatRupiah(total)}</td>
+                </tr>
+                <tr>
+                  <td class="label-col">DP :</td>
+                  <td style="text-align: right;">${statusPembayaran === 'LUNAS' ? 'Rp ' + formatRupiah(total) : 'Rp 0'}</td>
+                </tr>
+                <tr>
+                  <td class="label-col">SISA :</td>
+                  <td style="text-align: right; font-weight: bold; color: ${statusPembayaran === 'LUNAS' ? '#000' : '#dc2626'};">
+                    ${statusPembayaran === 'LUNAS' ? 'Rp 0' : 'Rp ' + formatRupiah(total)}
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+      updateNavButtons(1);
+      return;
+    }
+
+    let fragmentReceipts = document.createDocumentFragment();
+
+    selectedKeys.forEach((k, idx) => {
+      let data = bkuDataStore[k];
+      let rowsHtml = "";
+
+      if (data.itemList.length > 0) {
+        data.itemList.forEach((it, itemIdx) => {
+          let nilJumlah = it.harga;
+          let hargaSatuan = nilJumlah / (it.qty || 1);
+
+          rowsHtml += `
+            <tr>
+              <td style="text-align:center;">${itemIdx + 1}</td>
+              <td><b>${it.nama}</b></td>
+              <td style="text-align:center;">${it.qty} ${it.satuan}</td>
+              <td style="text-align:right;">Rp ${formatRupiah(hargaSatuan)}</td>
+              <td style="text-align:right;">Rp ${formatRupiah(nilJumlah)}</td>
+            </tr>
+          `;
+        });
+      } else {
+        rowsHtml = `
+          <tr>
+            <td style="text-align:center;">1</td>
+            <td><b>Layanan Laundry</b></td>
+            <td style="text-align:center;">1 Kg/Paket</td>
+            <td style="text-align:right;">Rp ${formatRupiah(data.total)}</td>
+            <td style="text-align:right;">Rp ${formatRupiah(data.total)}</td>
+          </tr>
+        `;
+      }
+
+      let actualCount = data.itemList.length || 1;
+      for (let i = actualCount; i < MIN_ROWS; i++) {
+        let isLast = (i === MIN_ROWS - 1) ? 'border-bottom' : 'empty-row';
+        rowsHtml += `<tr class="${isLast}"><td></td><td></td><td></td><td></td><td></td></tr>`;
+      }
+
+      let receiptDiv = document.createElement('div');
+      receiptDiv.className = "receipt";
+      receiptDiv.id = `receipt_${idx}`;
+      receiptDiv.innerHTML = `
+        <div>
+          <div class="header-layout">
+            <div class="header-left-box">
+              <img src="${currentLogoUrl}" alt="Logo Laundry">
+              <div>
+                <div class="shop-title">${namaToko}</div>
+                <div class="shop-subtitle">${layananToko}</div>
+                <div class="shop-address">${alamatToko}<br><b>Telp/WA: ${telpToko}</b></div>
+              </div>
+            </div>
+            <div class="header-right-box">
+              <b>Kode BPU:</b> ${data.noNotaRandom}<br>
+              <b>Tanggal:</b> ${data.tgl ? data.tgl : '....................'}<br>
+              <b>Pelanggan:</b>
+              <div class="line-input"><b>${dari}</b></div>
+            </div>
+          </div>
+
+          <div class="receipt-title">KWITANSI LAUNDRY</div>
+
+          <div class="table-container">
+            <img src="${currentLogoUrl}" class="watermark-logo" alt="Watermark">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th style="width: 7%;">NO</th>
+                  <th>RINCIAN LAYANAN / BARANG</th>
+                  <th style="width: 18%;">BANYAKNYA</th>
+                  <th style="width: 22%;">HARGA / SATUAN</th>
+                  <th style="width: 22%;">JUMLAH</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="footer-layout">
+          <div class="status-row">
+            <div>Status Layanan: <span class="status-badge" style="color:#0284c7;">Proses / Selesai</span></div>
+            <div>Status Bayar: <span class="status-badge" style="color:${statusPembayaran === 'LUNAS' ? '#059669' : '#d97706'};">${statusPembayaran}</span></div>
+          </div>
+
+          <div class="footer-columns">
+            <div class="warning-box">
+              <strong>SYARAT & KETENTUAN:</strong>
+              1. Pengambilan barang wajib menyertakan kwitansi ini.<br>
+              2. Kerusakan/kelunturan karena sifat kain diluar tanggung jawab kami.<br>
+              3. Komplain maksimal 1x24 jam setelah barang diambil.
+            </div>
+            <div class="ttd-box">
+              Hormat Kami,
+              <div class="ttd-space"></div>
+              ( <b>${pemilik}</b> )
+            </div>
+            <table class="summary-table">
+              <tr>
+                <td class="label-col">TOTAL :</td>
+                <td style="text-align: right; font-weight: bold;">Rp ${formatRupiah(data.total)}</td>
+              </tr>
+              <tr>
+                <td class="label-col">DP :</td>
+                <td style="text-align: right;">${statusPembayaran === 'LUNAS' ? 'Rp ' + formatRupiah(data.total) : 'Rp 0'}</td>
+              </tr>
+              <tr>
+                <td class="label-col">SISA :</td>
+                <td style="text-align: right; font-weight: bold; color: ${statusPembayaran === 'LUNAS' ? '#000' : '#dc2626'};">
+                  ${statusPembayaran === 'LUNAS' ? 'Rp 0' : 'Rp ' + formatRupiah(data.total)}
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      `;
+
+      fragmentReceipts.appendChild(receiptDiv);
+    });
+
+    previewPanel.appendChild(fragmentReceipts);
+
+    if (currentActiveIndex >= selectedKeys.length) {
+      currentActiveIndex = 0;
+    }
+    updateNavButtons(selectedKeys.length);
+  }
+
+  loadFromIndexedDB();
+</script>
+
+</body>
+</html>
