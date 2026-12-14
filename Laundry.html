@@ -500,7 +500,6 @@
       font-size: 15px;
       line-height: 1;
     }
-
   </style>
 </head>
 <body>
@@ -534,14 +533,14 @@
       <label for="logoFile" class="btn-upload">Pilih Logo Laundry</label>
       <input type="file" id="logoFile" accept="image/*">
       <div id="logoInfo" style="font-size: 10px; color: #64748b; margin-top: 4px;">Default: Logo Gilang Laundry</div>
-      <button class="btn-reset-logo" onclick="resetLogo()">Reset Logo Default</button>
+      <button type="button" class="btn-reset-logo" onclick="resetLogo()">Reset Logo Default</button>
     </div>
 
     <!-- Upload Excel Data -->
     <div class="box-upload" style="background: #f8fafc; border-color: #64748b;">
-      <strong style="font-size: 12px; color: #334155;">📊 Import Data Layanan / Excel (.xlsx)</strong><br>
-      <label for="excelFile" class="btn-upload" style="background: #475569;">Pilih File Excel</label>
-      <input type="file" id="excelFile" accept=".xlsx, .xls">
+      <strong style="font-size: 12px; color: #334155;">📊 Import Data BKU / Excel (.xlsx / .xls)</strong><br>
+      <label for="excelFile" class="btn-upload" style="background: #475569;">Pilih File Excel BKU</label>
+      <input type="file" id="excelFile" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
       <div id="fileInfo" style="font-size: 10px; color: #64748b; margin-top: 4px;">Jumlah melacak PENGELUARAN / Kolom Ke-7</div>
     </div>
 
@@ -554,9 +553,9 @@
         <label style="font-size: 11px; cursor: pointer; margin-right: 4px;">
           <input type="checkbox" id="checkAll" onchange="toggleSelectAll(this)"> Semua
         </label>
-        <button class="btn-nav-scroll" id="btnPrevSheet" onclick="navigateReceipt(-1)" title="Kwitansi Sebelumnya">&lt;</button>
+        <button type="button" class="btn-nav-scroll" id="btnPrevSheet" onclick="navigateReceipt(-1)" title="Kwitansi Sebelumnya">&lt;</button>
         <span class="nav-page-indicator" id="pageIndicator">0/0</span>
-        <button class="btn-nav-scroll" id="btnNextSheet" onclick="navigateReceipt(1)" title="Kwitansi Berikutnya">&gt;</button>
+        <button type="button" class="btn-nav-scroll" id="btnNextSheet" onclick="navigateReceipt(1)" title="Kwitansi Berikutnya">&gt;</button>
       </div>
     </div>
 
@@ -581,7 +580,7 @@
     </div>
     <div class="form-group"><label>Nama Kasir / Pengelola</label><input type="text" id="in_pemilik" oninput="saveAndRender()" value="Gilang Laundry"></div>
     
-    <button class="btn-print" onclick="handlePrintLaundry()">🖨️ Cetak Kwitansi (Portrait PDF)</button>
+    <button type="button" class="btn-print" onclick="handlePrintLaundry()">🖨️ Cetak Kwitansi (Portrait PDF)</button>
   </div>
 
   <!-- Panel Preview Nota -->
@@ -602,8 +601,8 @@
     let candidate = "";
     let attempts = 0;
     do {
-      const randNum = Math.floor(100000 + Math.random() * 900000); // 6 digit acak
-      const randSuffix = Math.floor(10 + Math.random() * 90); // 2 digit tambahan
+      const randNum = Math.floor(100000 + Math.random() * 900000);
+      const randSuffix = Math.floor(10 + Math.random() * 90);
       candidate = `KW-${randNum}/${randSuffix}`;
       attempts++;
     } while (existingSet.has(candidate) && attempts < 100);
@@ -708,7 +707,6 @@
           }
         } else if (id === 'bkuDataStore') {
           bkuDataStore = parsed[id] || {};
-          // Migrasi otomatis data lama yang masih memakai kode BPU agar memiliki Nomor Kwitansi acak
           Object.keys(bkuDataStore).forEach(k => {
             const item = bkuDataStore[k];
             if (!item.noKwitansi || String(item.noKwitansi).toUpperCase().startsWith('BPU')) {
@@ -784,7 +782,6 @@
       .replace(/\s+/g, ' ')
       .trim();
 
-    // Hanya cocok jika frasa utuh "jasa laundry" muncul
     const isJasaLaundry = /(?:^|\s)jasa\s+laundry(?:\s|$)/.test(normalizedText);
 
     if (isJasaLaundry) {
@@ -852,11 +849,62 @@
     return new Intl.NumberFormat('id-ID').format(Math.round(angka));
   }
 
+  // Parser Angka Rupiah & Internasional yang akurat (menangani "800.000", "800,000", "800.000,00", "800000.00", dll.)
+  function parseNominalExcel(rawVal) {
+    if (rawVal === undefined || rawVal === null || rawVal === '') return 0;
+    if (typeof rawVal === 'number') {
+      return isFinite(rawVal) && rawVal > 0 ? rawVal : 0;
+    }
+
+    let str = String(rawVal).trim();
+    if (!str || str === '-' || str === '0') return 0;
+
+    // Buang simbol mata uang dan spasi
+    str = str.replace(/Rp\.?/gi, '').replace(/\s+/g, '');
+
+    // Hanya ambil karakter angka, titik, koma, minus
+    str = str.replace(/[^0-9.,-]/g, '');
+    if (!str || str === '-') return 0;
+
+    const hasComma = str.includes(',');
+    const hasDot = str.includes('.');
+
+    if (hasComma && hasDot) {
+      // Contoh Indonesia: 1.250.000,00 -> titik pemisah ribuan, koma desimal
+      if (str.lastIndexOf(',') > str.lastIndexOf('.')) {
+        str = str.replace(/\./g, '').replace(',', '.');
+      } else {
+        // Contoh US: 1,250,000.00 -> koma pemisah ribuan, titik desimal
+        str = str.replace(/,/g, '');
+      }
+    } else if (hasDot) {
+      const parts = str.split('.');
+      // Jika titik diikuti 3 digit (misal 800.000 atau 1.250.000), itu pemisah ribuan Indonesia
+      if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
+        str = str.replace(/\./g, '');
+      }
+    } else if (hasComma) {
+      const parts = str.split(',');
+      if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
+        str = str.replace(/,/g, '');
+      } else {
+        str = str.replace(',', '.');
+      }
+    }
+
+    const num = parseFloat(str);
+    return (!isNaN(num) && isFinite(num) && num > 0) ? num : 0;
+  }
+
   function formatDate(dVal) {
     if(!dVal) return "";
     const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
-    let num = parseFloat(dVal);
+    if (dVal instanceof Date && !isNaN(dVal.getTime())) {
+      return `${dVal.getDate()} ${namaBulan[dVal.getMonth()]} ${dVal.getFullYear()}`;
+    }
+
+    let num = Number(dVal);
     if (!isNaN(num) && num > 30000 && num < 60000) {
       let excelEpoch = new Date(1899, 11, 30);
       let dateObj = new Date(excelEpoch.getTime() + num * 86400000);
@@ -872,14 +920,14 @@
 
     if (parts.length === 3) {
       if (parts[0].length === 4) {
-        let y = parseInt(parts[0]);
-        let m = parseInt(parts[1]) - 1;
-        let d = parseInt(parts[2]);
+        let y = parseInt(parts[0], 10);
+        let m = parseInt(parts[1], 10) - 1;
+        let d = parseInt(parts[2], 10);
         if (m >= 0 && m < 12) return `${d} ${namaBulan[m]} ${y}`;
       } else if (parts[2].length === 4) {
-        let d = parseInt(parts[0]);
-        let m = parseInt(parts[1]) - 1;
-        let y = parseInt(parts[2]);
+        let d = parseInt(parts[0], 10);
+        let m = parseInt(parts[1], 10) - 1;
+        let y = parseInt(parts[2], 10);
         if (m >= 0 && m < 12) return `${d} ${namaBulan[m]} ${y}`;
       }
     }
@@ -907,121 +955,233 @@
     saveAndRender();
   }
 
+  // Handler Unggah File BKU Excel (Mendukung .xlsx, .xls, .csv, HTML-xls, dan berbagai variasi kolom BPU)
   document.getElementById('excelFile').addEventListener('change', function(e) {
-    let file = e.target.files[0];
-    if(!file) return;
+    const fileInput = e.target;
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
 
-    let reader = new FileReader();
-    reader.onload = function(e) {
-      let data = new Uint8Array(e.target.result);
-      let workbook = XLSX.read(data, {type: 'array'});
-      bkuDataStore = {};
-      const usedKwitansiNumbers = new Set();
+    const fileInfoEl = document.getElementById('fileInfo');
+    fileInfoEl.innerText = `⏳ Membaca file: ${file.name}...`;
 
-      workbook.SheetNames.forEach(sheetName => {
-        let sheet = workbook.Sheets[sheetName];
-        let rows = XLSX.utils.sheet_to_json(sheet, {header: 1});
+    if (typeof XLSX === 'undefined') {
+      fileInfoEl.innerText = '❌ Library Excel (SheetJS) gagal dimuat. Periksa koneksi internet.';
+      alert('Library pembaca Excel (SheetJS) belum termuat. Pastikan perangkat terhubung ke internet lalu muat ulang halaman.');
+      fileInput.value = "";
+      return;
+    }
 
-        let idxPengeluaranHeader = -1;
-        let idxBuktiHeader = -1;
-        let idxUraianHeader = -1;
+    const reader = new FileReader();
 
-        for(let r = 0; r < Math.min(10, rows.length); r++) {
-          let row = rows[r] || [];
-          row.forEach((cell, idx) => {
-            let str = String(cell || '').toUpperCase().replace(/[\s\._-]/g, '');
-            if(str.includes('PENGELUARAN') || str.includes('HARGA') || str.includes('TOTAL') || str.includes('DEBET') || str.includes('KREDIT')) idxPengeluaranHeader = idx;
-            if(str === 'NOBUKTI' || str === 'BUKTI' || str === 'NOBPU' || str === 'BPU') idxBuktiHeader = idx;
-            if(str.includes('URAIAN') || str.includes('LAYANAN') || str.includes('DESKRIPSI') || str.includes('NAMA') || str.includes('KETERANGAN')) idxUraianHeader = idx;
-          });
+    reader.onerror = function() {
+      fileInfoEl.innerText = '❌ Gagal membaca file dari perangkat.';
+      alert('Terjadi kesalahan saat membaca file BKU. Pastikan file tidak sedang dibuka/dikunci oleh program lain.');
+      fileInput.value = "";
+    };
+
+    reader.onload = function(evt) {
+      try {
+        const arrayBuffer = evt.target.result;
+        const data = new Uint8Array(arrayBuffer);
+
+        // Deteksi apakah file .xls sebenarnya berformat teks HTML/XML/CSV (umum pada ekspor aplikasi web/ARKAS)
+        let workbook;
+        const headSample = new TextDecoder('utf-8', { fatal: false }).decode(data.slice(0, 512)).trim();
+        if (headSample.startsWith('<') || headSample.toLowerCase().includes('<table') || headSample.toLowerCase().includes('<html')) {
+          const textContent = new TextDecoder('utf-8', { fatal: false }).decode(data);
+          workbook = XLSX.read(textContent, { type: 'string', raw: false });
+        } else {
+          workbook = XLSX.read(data, { type: 'array', cellDates: false });
         }
 
-        rows.forEach(row => {
-          if(!row || row.length < 2) return;
+        if (!workbook || !workbook.SheetNames || workbook.SheetNames.length === 0) {
+          throw new Error('Sheet tidak ditemukan di dalam file.');
+        }
 
-          let curBukti = "";
-          let curBuktiIdx = -1;
+        const parsedStore = {};
+        const usedKwitansiNumbers = new Set();
 
-          if(idxBuktiHeader !== -1 && row[idxBuktiHeader] !== undefined && row[idxBuktiHeader] !== null) {
-            let val = String(row[idxBuktiHeader]).trim();
-            if(val.toUpperCase().startsWith('BPU')) {
-              curBukti = val;
-              curBuktiIdx = idxBuktiHeader;
-            }
-          }
-          
-          if(!curBukti) {
+        workbook.SheetNames.forEach(sheetName => {
+          const sheet = workbook.Sheets[sheetName];
+          if (!sheet) return;
+
+          const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', blankrows: false });
+          if (!rows || rows.length === 0) return;
+
+          let idxTanggalHeader = -1;
+          let idxPengeluaranHeader = -1;
+          let idxBuktiHeader = -1;
+          let idxUraianHeader = -1;
+
+          // Pindai hingga 25 baris pertama untuk mencari baris judul kolom
+          for (let r = 0; r < Math.min(25, rows.length); r++) {
+            const row = rows[r] || [];
             row.forEach((cell, idx) => {
-              if(curBukti) return;
-              let val = String(cell || '').trim();
-              if(val.toUpperCase().startsWith('BPU')) {
-                curBukti = val;
-                curBuktiIdx = idx;
+              const str = String(cell || '').toUpperCase().replace(/[\s\._-]/g, '');
+              if (!str) return;
+              if (idxTanggalHeader === -1 && (str === 'TANGGAL' || str === 'TGL' || str.includes('TGLTRANSAKSI'))) {
+                idxTanggalHeader = idx;
+              }
+              if (
+                str.includes('PENGELUARAN') ||
+                str === 'KREDIT' ||
+                str.includes('JUMLAHPENGELUARAN') ||
+                str.includes('REALISASI') ||
+                str.includes('NOMINAL') ||
+                str.includes('HARGA') ||
+                str.includes('TOTAL')
+              ) {
+                idxPengeluaranHeader = idx;
+              }
+              if (
+                str === 'NOBUKTI' ||
+                str === 'BUKTI' ||
+                str === 'NOBPU' ||
+                str === 'BPU' ||
+                str === 'KODEBPU' ||
+                str.includes('NOMORBUKTI') ||
+                str.includes('NOMORBPU')
+              ) {
+                idxBuktiHeader = idx;
+              }
+              if (
+                str.includes('URAIAN') ||
+                str.includes('LAYANAN') ||
+                str.includes('DESKRIPSI') ||
+                str.includes('NAMA') ||
+                str.includes('KETERANGAN') ||
+                str.includes('TRANSAKSI')
+              ) {
+                idxUraianHeader = idx;
               }
             });
           }
 
-          if(!curBukti || !curBukti.toUpperCase().startsWith('BPU')) {
-            return;
-          }
+          let lastValidTanggal = '';
 
-          let idxUraian = (idxUraianHeader !== -1) ? idxUraianHeader : (curBuktiIdx + 1);
-          let idxPengeluaran = (idxPengeluaranHeader !== -1) ? idxPengeluaranHeader : 6;
+          rows.forEach(row => {
+            if (!Array.isArray(row) || row.length < 2) return;
 
-          let tgl = formatDate(row[0]);
-          let rawUraian = String(row[idxUraian] || '').trim().replace(/--/g, '');
-
-          let valPengeluaran = 0;
-          if(row[idxPengeluaran] !== undefined && row[idxPengeluaran] !== null) {
-            let parsed = parseFloat(String(row[idxPengeluaran]).replace(/[^0-9.-]/g, ''));
-            if(!isNaN(parsed) && parsed > 0) {
-              valPengeluaran = parsed;
+            // Perbarui tanggal terakhir jika baris memiliki tanggal (berguna bila baris lanjutan BPU tanggalnya dikosongkan)
+            const idxTgl = idxTanggalHeader !== -1 ? idxTanggalHeader : 0;
+            if (row[idxTgl] !== undefined && row[idxTgl] !== null && String(row[idxTgl]).trim() !== '') {
+              const candidateTgl = formatDate(row[idxTgl]);
+              if (candidateTgl && !candidateTgl.toUpperCase().startsWith('TANGGAL') && !candidateTgl.toUpperCase().startsWith('TGL')) {
+                lastValidTanggal = candidateTgl;
+              }
             }
-          }
 
-          if(!bkuDataStore[curBukti]) {
-            bkuDataStore[curBukti] = {
-              bukti: curBukti,
-              noKwitansi: generateRandomKwitansiNo(usedKwitansiNumbers),
-              tgl: tgl,
-              itemList: [],
-              total: 0,
-              selected: false,
-              isLaundry: false,
-              laundryReason: ''
-            };
-          }
+            let curBukti = "";
+            let curBuktiIdx = -1;
 
-          if(rawUraian && rawUraian !== "0" && isNaN(rawUraian)) {
-            bkuDataStore[curBukti].itemList.push({
-              nama: rawUraian,
-              harga: valPengeluaran,
-              qty: 1,
-              satuan: 'Kg'
-            });
-          }
+            // 1. Cek kolom header bukti terlebih dahulu
+            if (idxBuktiHeader !== -1 && row[idxBuktiHeader] !== undefined && row[idxBuktiHeader] !== null) {
+              const val = String(row[idxBuktiHeader]).trim();
+              const matchBpu = val.match(/\bBPU[\s\-_\/]*[0-9A-Z\-_\/]+/i);
+              if (matchBpu) {
+                curBukti = matchBpu[0].toUpperCase();
+                curBuktiIdx = idxBuktiHeader;
+              }
+            }
 
-          bkuDataStore[curBukti].total += valPengeluaran;
-          if(tgl && !bkuDataStore[curBukti].tgl) bkuDataStore[curBukti].tgl = tgl;
+            // 2. Fallback: cari sel mana pun di baris tersebut yang mengandung kode BPU
+            if (!curBukti) {
+              for (let idx = 0; idx < row.length; idx++) {
+                const val = String(row[idx] || '').trim();
+                const matchBpu = val.match(/\bBPU[\s\-_\/]*[0-9A-Z\-_\/]+/i);
+                if (matchBpu) {
+                  curBukti = matchBpu[0].toUpperCase();
+                  curBuktiIdx = idx;
+                  break;
+                }
+              }
+            }
+
+            if (!curBukti) return;
+
+            const idxUraian = (idxUraianHeader !== -1 && idxUraianHeader !== curBuktiIdx)
+              ? idxUraianHeader
+              : (curBuktiIdx + 1);
+            const idxPengeluaran = (idxPengeluaranHeader !== -1) ? idxPengeluaranHeader : 6;
+
+            const tgl = lastValidTanggal;
+            const rawUraian = String(row[idxUraian] || '').trim().replace(/--/g, '').trim();
+
+            let valPengeluaran = parseNominalExcel(row[idxPengeluaran]);
+
+            // Fallback nominal jika kolom pengeluaran utama kosong/0: cek kolom angka setelah uraian
+            if (valPengeluaran === 0) {
+              for (let c = row.length - 1; c > idxUraian; c--) {
+                if (c === curBuktiIdx || c === idxTgl) continue;
+                const cand = parseNominalExcel(row[c]);
+                if (cand >= 100) {
+                  valPengeluaran = cand;
+                  break;
+                }
+              }
+            }
+
+            if (!parsedStore[curBukti]) {
+              parsedStore[curBukti] = {
+                bukti: curBukti,
+                noKwitansi: generateRandomKwitansiNo(usedKwitansiNumbers),
+                tgl: tgl,
+                itemList: [],
+                total: 0,
+                selected: false,
+                isLaundry: false,
+                laundryReason: ''
+              };
+            }
+
+            if (rawUraian && rawUraian !== "0" && isNaN(rawUraian)) {
+              parsedStore[curBukti].itemList.push({
+                nama: rawUraian,
+                harga: valPengeluaran,
+                qty: 1,
+                satuan: 'Kg'
+              });
+            }
+
+            parsedStore[curBukti].total += valPengeluaran;
+            if (tgl && !parsedStore[curBukti].tgl) parsedStore[curBukti].tgl = tgl;
+          });
         });
-      });
 
-      let laundryDetectedCount = 0;
-      let nonLaundryDetectedCount = 0;
-      Object.keys(bkuDataStore).forEach(k => {
-        const det = detectIsLaundryTransaction(bkuDataStore[k]);
-        bkuDataStore[k].isLaundry = det.isLaundry;
-        bkuDataStore[k].laundryReason = det.reason;
-        bkuDataStore[k].selected = det.isLaundry;
-        if (det.isLaundry) laundryDetectedCount++;
-        else nonLaundryDetectedCount++;
-      });
+        const totalDetected = Object.keys(parsedStore).length;
+        if (totalDetected === 0) {
+          fileInfoEl.innerText = '⚠️ Tidak ditemukan baris transaksi berkode BPU pada file ini.';
+          alert('File terbaca, tetapi tidak ditemukan transaksi dengan kode "BPU" di dalamnya. Pastikan Anda memilih file BKU pengeluaran yang benar.');
+          fileInput.value = "";
+          return;
+        }
 
-      currentActiveIndex = 0;
-      populateTxList();
-      saveAndRender();
-      document.getElementById('fileInfo').innerText =
-        `Terbaca ${Object.keys(bkuDataStore).length} Transaksi • ${laundryDetectedCount} LAUNDRY, ${nonLaundryDetectedCount} NON-LAUNDRY`;
+        bkuDataStore = parsedStore;
+
+        let laundryDetectedCount = 0;
+        let nonLaundryDetectedCount = 0;
+        Object.keys(bkuDataStore).forEach(k => {
+          const det = detectIsLaundryTransaction(bkuDataStore[k]);
+          bkuDataStore[k].isLaundry = det.isLaundry;
+          bkuDataStore[k].laundryReason = det.reason;
+          bkuDataStore[k].selected = det.isLaundry;
+          if (det.isLaundry) laundryDetectedCount++;
+          else nonLaundryDetectedCount++;
+        });
+
+        currentActiveIndex = 0;
+        populateTxList();
+        saveAndRender();
+        fileInfoEl.innerText =
+          `✅ Terbaca ${totalDetected} BPU • ${laundryDetectedCount} LAUNDRY, ${nonLaundryDetectedCount} NON-LAUNDRY`;
+      } catch (err) {
+        console.error('Error parsing file BKU:', err);
+        fileInfoEl.innerText = `❌ Gagal memproses file: ${err.message || 'Format tidak didukung'}`;
+        alert(`Gagal memproses file Excel BKU (${err.message || 'format tidak dikenali'}). Coba simpan ulang file sebagai .xlsx lalu unggah kembali.`);
+      } finally {
+        // Reset value input agar file yang sama bisa dipilih ulang kapan saja
+        fileInput.value = "";
+      }
     };
 
     reader.readAsArrayBuffer(file);
@@ -1409,4 +1569,44 @@
               <div class="ttd-space"></div>
               ( <b>${pemilik}</b> )
             </div>
-            <table class="summary-tabl
+            <table class="summary-table">
+              <tr>
+                <td class="label-col">TOTAL :</td>
+                <td style="text-align: right; font-weight: bold;">Rp ${formatRupiah(data.total)}</td>
+              </tr>
+              <tr>
+                <td class="label-col">DP :</td>
+                <td style="text-align: right;">${statusPembayaran === 'LUNAS' ? 'Rp ' + formatRupiah(data.total) : 'Rp 0'}</td>
+              </tr>
+              <tr>
+                <td class="label-col">SISA :</td>
+                <td style="text-align: right; font-weight: bold; color: ${statusPembayaran === 'LUNAS' ? '#000' : '#dc2626'};">
+                  ${statusPembayaran === 'LUNAS' ? 'Rp 0' : 'Rp ' + formatRupiah(data.total)}
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      `;
+
+      fragmentReceipts.appendChild(receiptDiv);
+    });
+
+    previewPanel.appendChild(fragmentReceipts);
+
+    if (currentActiveIndex >= selectedKeys.length) {
+      currentActiveIndex = 0;
+    }
+    updateNavButtons(selectedKeys.length);
+  }
+
+  loadFromIndexedDB();
+</script>
+
+<a href="KwitansiToko.html" class="home-bubble-btn" title="Kembali ke KwitansiToko.html">
+  <span class="home-bubble-icon">🏠</span>
+  <span>HOME</span>
+</a>
+
+</body>
+</html>
