@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bukti Penerimaan (PPh 21) - SD NEGERI KRAMAT 01</title>
+  <title>Bukti Penerimaan Honor PPPK Paruh Waktu (PPh 21) - SD NEGERI KRAMAT 01</title>
   <!-- Library SheetJS untuk Membaca File Excel BKU -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
@@ -26,6 +26,21 @@
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       max-height: 92vh;
       overflow-y: auto;
+    }
+
+    .mode-banner {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      box-shadow: 0 2px 4px rgba(13, 148, 136, 0.25);
+    }
+    .mode-banner strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
     }
 
     .box-upload {
@@ -112,23 +127,18 @@
       text-align: center;
     }
 
-    /* 3 Bagian Panel Filter Kategori Honor */
-    .filter-3parts-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .filter-part-card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+    /* Filter Khusus PPPK Paruh Waktu */
+    .filter-pppk-card {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
       border-radius: 6px;
       padding: 8px 10px;
+      margin-bottom: 10px;
     }
     .filter-part-title {
       font-size: 11px;
       font-weight: bold;
-      color: #0f172a;
+      color: #115e59;
       margin-bottom: 6px;
       display: flex;
       align-items: center;
@@ -139,8 +149,8 @@
       font-size: 9px;
       padding: 2px 6px;
       border-radius: 999px;
-      background: #dbeafe;
-      color: #1d4ed8;
+      background: #ccfbf1;
+      color: #0f766e;
       font-weight: bold;
     }
     .filter-grid-2 {
@@ -151,9 +161,9 @@
     .filter-chip-btn {
       width: 100%;
       text-align: left;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #99f6e4;
       background: #ffffff;
-      color: #1e293b;
+      color: #134e4a;
       border-radius: 5px;
       padding: 6px 8px;
       font-size: 10px;
@@ -166,12 +176,12 @@
       transition: all 0.15s ease;
     }
     .filter-chip-btn:hover {
-      border-color: #2563eb;
-      background: #eff6ff;
+      border-color: #0d9488;
+      background: #ccfbf1;
     }
     .filter-chip-btn.active {
-      border-color: #1d4ed8;
-      background: #2563eb;
+      border-color: #0f766e;
+      background: #0f766e;
       color: #ffffff;
     }
     .filter-count-pill {
@@ -196,15 +206,14 @@
     .filter-inline-control label {
       font-size: 10px;
       font-weight: bold;
-      color: #334155;
+      color: #115e59;
     }
-    .filter-inline-control select,
     .filter-inline-control input {
       flex: 1;
       min-width: 110px;
       padding: 4px 6px;
       font-size: 10px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #99f6e4;
       border-radius: 4px;
       background: #ffffff;
     }
@@ -289,8 +298,8 @@
       margin-bottom: 3px;
     }
     .tx-item.is-honor {
-      background: #f0fdf4;
-      border-left: 3px solid #16a34a;
+      background: #f0fdfa;
+      border-left: 3px solid #0d9488;
     }
     .tx-item.is-non-honor {
       background: #fffbeb;
@@ -307,19 +316,14 @@
       vertical-align: middle;
     }
     .tx-badge.honor {
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #86efac;
+      background: #ccfbf1;
+      color: #0f766e;
+      border: 1px solid #5eead4;
     }
     .tx-badge.non-honor {
       background: #fef3c7;
       color: #b45309;
       border: 1px solid #fcd34d;
-    }
-    .tx-badge.kategori {
-      background: #e0e7ff;
-      color: #3730a3;
-      border: 1px solid #c7d2fe;
     }
     .tx-uraian-preview {
       display: block;
@@ -329,9 +333,9 @@
       line-height: 1.3;
     }
     .btn-filter-mini {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
+      background: #ccfbf1;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
       border-radius: 4px;
       padding: 3px 6px;
       font-size: 10px;
@@ -339,13 +343,13 @@
       cursor: pointer;
     }
     .btn-filter-mini:hover {
-      background: #bae6fd;
+      background: #99f6e4;
     }
 
     .section-title {
       font-size: 12px;
       font-weight: bold;
-      color: #1e40af;
+      color: #0f766e;
       margin: 15px 0 8px 0;
       padding-bottom: 4px;
       border-bottom: 2px solid #e5e7eb;
@@ -354,6 +358,14 @@
     .form-group { margin-bottom: 10px; }
     .form-group label { display: block; font-size: 11px; font-weight: bold; margin-bottom: 3px; color: #374151; }
     .form-group input, .form-group select { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; }
+
+    .manual-recipient-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 5px;
+      padding: 8px;
+      margin-top: 6px;
+    }
 
     .btn-print {
       width: 100%; padding: 12px; background: #059669; color: white; border: none;
@@ -431,46 +443,147 @@
     .ttd-space { height: 50px; }
     .nip { font-size: 10px; }
 
+
+    /* Tab Navigasi Lembar: Kwitansi vs Daftar Hadir */
+    .sheet-mode-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 6px;
+    }
+    .sheet-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 7px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sheet-tab-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    /* Styling Lembar Daftar Hadir PPPK Paruh Waktu */
+    .attendance-sheet {
+      width: 100%;
+      max-width: 800px;
+      border: 2px solid #000;
+      padding: 18px 20px;
+      background: #fff;
+      font-size: 12px;
+      margin: 0 auto;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      page-break-after: always;
+    }
+    .att-kop {
+      display: flex;
+      align-items: center;
+      border-bottom: 3px double #000;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .att-kop img {
+      width: 65px;
+      height: auto;
+      max-height: 75px;
+      object-fit: contain;
+    }
+    .att-kop-text {
+      flex: 1;
+      text-align: center;
+    }
+    .att-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin: 6px 0 2px 0;
+      text-decoration: underline;
+    }
+    .att-subtitle {
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .att-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+    .att-meta-table td {
+      padding: 2px 4px;
+      vertical-align: top;
+    }
+    .att-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+    .att-grid-table th, .att-grid-table td {
+      border: 1px solid #000;
+      padding: 3px 5px;
+    }
+    .att-grid-table th {
+      background-color: #f3f4f6;
+      text-align: center;
+      font-weight: bold;
+    }
+    .att-weekend-row {
+      background-color: #fee2e2 !important;
+      color: #991b1b;
+    }
+    .att-sign-cell {
+      height: 20px;
+      position: relative;
+      font-size: 9.5px;
+    }
+    .att-sign-odd {
+      text-align: left;
+      padding-left: 8px !important;
+    }
+    .att-sign-even {
+      text-align: right;
+      padding-right: 12px !important;
+    }
+    .att-rekap-box {
+      margin-top: 8px;
+      border: 1px solid #000;
+      padding: 6px 10px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+    .att-ttd-table {
+      width: 100%;
+      margin-top: 14px;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 11px;
+    }
+    .att-ttd-table td {
+      width: 50%;
+      vertical-align: top;
+    }
+
     /* Media Cetak / PDF */
     @media print {
       body { background: none; padding: 0; }
       .control-panel, .floating-home-btn { display: none !important; }
       .preview-panel { background: none; padding: 0; max-height: none; overflow: visible; }
-      .receipt { box-shadow: none; margin: 0; width: 100%; page-break-after: always; }
-      .receipt:last-child { page-break-after: avoid; }
-    }
-
-    .history-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 5px;
-      align-items: center;
-    }
-    .history-row select {
-      flex: 1;
-      padding: 5px;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      font-size: 11px;
-      background: #f8fafc;
-    }
-    .btn-mini-del {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fecaca;
-      border-radius: 4px;
-      padding: 5px 8px;
-      font-size: 11px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .btn-mini-del:hover {
-      background: #fecaca;
-    }
-    .history-hint {
-      font-size: 10px;
-      color: #64748b;
-      margin-top: 3px;
+      .receipt, .attendance-sheet { box-shadow: none; margin: 0; width: 100%; page-break-after: always; }
+      .receipt:last-child, .attendance-sheet:last-child { page-break-after: avoid; }
     }
 
     /* Tombol Bubble Mengambang Home */
@@ -482,21 +595,21 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, #1e3799, #2563eb);
+      background: linear-gradient(135deg, #0f766e, #0d9488);
       color: #ffffff;
       text-decoration: none;
       padding: 12px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: bold;
-      box-shadow: 0 10px 25px rgba(30, 55, 153, 0.35);
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.35);
       border: 2px solid rgba(255, 255, 255, 0.85);
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     .floating-home-btn:hover {
       transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 14px 30px rgba(30, 55, 153, 0.45);
-      background: linear-gradient(135deg, #0c2461, #1d4ed8);
+      box-shadow: 0 14px 30px rgba(15, 118, 110, 0.45);
+      background: linear-gradient(135deg, #115e59, #0f766e);
     }
     .floating-home-btn svg {
       width: 16px;
@@ -520,10 +633,22 @@
   <!-- Panel Kontrol -->
   <div class="control-panel">
 
+    <div class="mode-banner">
+      <strong>📋 Versi Khusus: Honor PPPK Paruh Waktu</strong>
+      <span>Kwitansi Bukti Penerimaan & Daftar Hadir PPPK Paruh Waktu (Non ASN)</span>
+    </div>
+
+    <!-- Tab Navigasi Lembar -->
+    <div class="sheet-mode-tabs">
+      <button type="button" class="sheet-tab-btn active" id="tab_btn_kwitansi" onclick="switchViewSheet('kwitansi')">🧾 Kwitansi Honor</button>
+      <button type="button" class="sheet-tab-btn" id="tab_btn_daftar_hadir" onclick="switchViewSheet('daftar_hadir')">📅 Daftar Hadir PPPK PW</button>
+      <button type="button" class="sheet-tab-btn" id="tab_btn_semua_sheet" onclick="switchViewSheet('semua')">📑 Semua Sheet</button>
+    </div>
+
     <!-- Pilih Bulan / Jendela Data -->
-    <div class="form-group" style="background: #e0f2fe; padding: 10px; border-radius: 6px; border: 1px solid #bae6fd; margin-bottom: 12px;">
-      <label style="color: #0369a1; font-size: 12px;">📅 Pilih Bulan Transaksi:</label>
-      <select id="sel_bulan" onchange="switchBulan()" style="font-weight: bold; color: #0369a1;">
+    <div class="form-group" style="background: #f0fdfa; padding: 10px; border-radius: 6px; border: 1px solid #99f6e4; margin-bottom: 12px;">
+      <label style="color: #0f766e; font-size: 12px;">📅 Pilih Bulan Transaksi:</label>
+      <select id="sel_bulan" onchange="switchBulan()" style="font-weight: bold; color: #0f766e;">
         <option value="januari">Januari</option>
         <option value="februari">Februari</option>
         <option value="maret">Maret</option>
@@ -556,78 +681,29 @@
       <strong style="font-size: 12px; color: #1e40af;">📊 Import File BKU (.xlsx)</strong><br>
       <label for="excelFile" class="btn-upload">Pilih File Excel BKU</label>
       <input type="file" id="excelFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
-      <div id="fileInfo" style="font-size: 10px; color: #4b5563; margin-top: 4px;">Unggah BKU untuk membaca transaksi honor</div>
+      <div id="fileInfo" style="font-size: 10px; color: #4b5563; margin-top: 4px;">Unggah BKU untuk membaca transaksi honor PPPK Paruh Waktu</div>
     </div>
 
-    <!-- 3 BAGIAN FILTER KATEGORI HONOR -->
-    <div class="section-title" style="margin-top: 4px;">🗂️ Filter Kategori Honor (3 Bagian)</div>
-    <div class="filter-3parts-wrapper">
-      <!-- Bagian 1: ASN & PPPK -->
-      <div class="filter-part-card">
-        <div class="filter-part-title">
-          <span>Bagian 1 • Pegawai ASN / PPPK</span>
-          <span class="filter-part-badge">PPPK &amp; Lembur PNS</span>
-        </div>
-        <div class="filter-grid-2">
-          <button type="button" class="filter-chip-btn" id="chip_pppk_pw" onclick="setHonorFilterCategory('pppk_paruh_waktu')">
-            <span>1. Honor PPPK Paruh Waktu</span>
-            <span class="filter-count-pill" id="cnt_pppk_pw">0</span>
-          </button>
-          <button type="button" class="filter-chip-btn" id="chip_lembur_pns" onclick="setHonorFilterCategory('lembur_asn_pns')">
-            <span>2. Honor Lembur ASN-PNS</span>
-            <span class="filter-count-pill" id="cnt_lembur_pns">0</span>
-          </button>
-        </div>
-        <div class="filter-inline-control">
-          <label for="sel_golongan_pns">Golongan ASN-PNS:</label>
-          <select id="sel_golongan_pns" onchange="onGolonganFilterChange()">
-            <option value="SEMUA">Semua Golongan</option>
-            <option value="Golongan I">Golongan I</option>
-            <option value="Golongan II">Golongan II</option>
-            <option value="Golongan III" selected>Golongan III</option>
-            <option value="Golongan IV">Golongan IV</option>
-          </select>
-        </div>
+    <!-- FILTER KHUSUS PPPK PARUH WAKTU -->
+    <div class="section-title" style="margin-top: 4px;">🗂️ Filter Transaksi PPPK Paruh Waktu</div>
+    <div class="filter-pppk-card">
+      <div class="filter-part-title">
+        <span>Khusus Honor PPPK Paruh Waktu</span>
+        <span class="filter-part-badge">PPPK PW</span>
       </div>
-
-      <!-- Bagian 2: Pelatih Ekstrakurikuler -->
-      <div class="filter-part-card">
-        <div class="filter-part-title">
-          <span>Bagian 2 • Pelatih Ekstrakurikuler</span>
-          <span class="filter-part-badge">Pramuka &amp; Marching Band</span>
-        </div>
-        <div class="filter-grid-2">
-          <button type="button" class="filter-chip-btn" id="chip_pramuka" onclick="setHonorFilterCategory('pelatih_pramuka')">
-            <span>3. Honor Pelatih Pramuka</span>
-            <span class="filter-count-pill" id="cnt_pramuka">0</span>
-          </button>
-          <button type="button" class="filter-chip-btn" id="chip_marching" onclick="setHonorFilterCategory('pelatih_marching_band')">
-            <span>4. Honor Pelatih Marching Band</span>
-            <span class="filter-count-pill" id="cnt_marching">0</span>
-          </button>
-        </div>
+      <div class="filter-grid-2">
+        <button type="button" class="filter-chip-btn active" id="chip_pppk_only" onclick="setPppkViewFilter('pppk_only')">
+          <span>PPPK Paruh Waktu</span>
+          <span class="filter-count-pill" id="cnt_pppk_only">0</span>
+        </button>
+        <button type="button" class="filter-chip-btn" id="chip_semua_bpu" onclick="setPppkViewFilter('semua')">
+          <span>Semua BPU (Evaluasi)</span>
+          <span class="filter-count-pill" id="cnt_semua_bpu">0</span>
+        </button>
       </div>
-
-      <!-- Bagian 3: Honor Lainnya & Pencarian Bebas -->
-      <div class="filter-part-card">
-        <div class="filter-part-title">
-          <span>Bagian 3 • Honor Lainnya &amp; Pencarian</span>
-          <span class="filter-part-badge">Semua / Custom</span>
-        </div>
-        <div class="filter-grid-2">
-          <button type="button" class="filter-chip-btn" id="chip_lainnya" onclick="setHonorFilterCategory('honor_lainnya')">
-            <span>5. Honor Lainnya</span>
-            <span class="filter-count-pill" id="cnt_lainnya">0</span>
-          </button>
-          <button type="button" class="filter-chip-btn active" id="chip_semua_kat" onclick="setHonorFilterCategory('semua')">
-            <span>Tampilkan Semua</span>
-            <span class="filter-count-pill" id="cnt_semua_kat">0</span>
-          </button>
-        </div>
-        <div class="filter-inline-control">
-          <label for="in_filter_kata_kunci">Kata Kunci:</label>
-          <input type="text" id="in_filter_kata_kunci" placeholder="Ketik kata kunci/nama/BPU..." oninput="onCustomKeywordFilterChange()">
-        </div>
+      <div class="filter-inline-control">
+        <label for="in_filter_kata_kunci">Cari BPU/Uraian:</label>
+        <input type="text" id="in_filter_kata_kunci" placeholder="Ketik nama/BPU/uraian..." oninput="onCustomKeywordFilterChange()">
       </div>
     </div>
 
@@ -635,8 +711,8 @@
     <div class="bpu-header-nav">
       <strong style="font-size: 12px;">Daftar Transaksi (BPU):</strong>
       <div class="nav-btn-group">
-        <button type="button" class="btn-filter-mini" onclick="selectOnlyHonor()" title="Centang otomatis hanya transaksi yang terdeteksi Honor">Hanya Honor</button>
-        <button type="button" class="btn-apply-all-tx" onclick="applyGlobalRecipientAndTaxToAll()" title="Salin nama, NIK, status, dan tarif PPh 21 saat ini ke seluruh transaksi BPU">Samakan Semua</button>
+        <button type="button" class="btn-filter-mini" onclick="selectOnlyPppkHonor()" title="Centang otomatis hanya transaksi Honor PPPK Paruh Waktu">Hanya PPPK PW</button>
+        <button type="button" class="btn-apply-all-tx" onclick="applyGlobalRecipientAndTaxToAll()" title="Salin nama, NIP/NIK, status, dan tarif PPh 21 saat ini ke seluruh transaksi BPU">Samakan Semua</button>
         <label style="font-size: 11px; cursor: pointer; margin-right: 2px;">
           <input type="checkbox" id="checkAll" onchange="toggleSelectAll(this)"> Semua
         </label>
@@ -651,48 +727,67 @@
       <div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Belum ada data BKU</div>
     </div>
 
-    <!-- Data Penerima Honor -->
-    <div class="section-title">👤 Identitas Penerima Honor (Per Transaksi BPU)</div>
+    <!-- Data Penerima Honor PPPK Paruh Waktu -->
+    <div class="section-title">👤 Penerima Honor PPPK Paruh Waktu</div>
     <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
       <button type="button" class="btn-apply-all-tx" onclick="applyGlobalToActiveTx()">Isi ke BPU Aktif</button>
       <button type="button" class="btn-apply-all-tx" onclick="applyGlobalRecipientAndTaxToAll()">Samakan ke Semua BPU</button>
     </div>
+
     <div class="form-group">
-      <label>Nama Penerima Honor</label>
-      <input type="text" id="in_penerima" value="Ahmad Subagja, S.Pd." oninput="saveAndRender()">
-      <div class="history-row">
-        <select id="sel_riwayat_penerima" onchange="applySelectedRecipientHistory()">
-          <option value="">-- Riwayat Penerima Honor Tersimpan --</option>
-        </select>
-        <button type="button" class="btn-mini-del" onclick="deleteSelectedRecipientHistory()" title="Hapus Riwayat Terpilih">Hapus</button>
-      </div>
-      <div class="history-hint" id="riwayatInfo">Otomatis tersimpan permanen setelah transaksi disimpan/dicetak/dipilih.</div>
+      <label>Pilih Penerima Honor (Drop Down)</label>
+      <select id="sel_penerima_preset" onchange="onRecipientDropdownChange()">
+        <option value="amir_nurokhim" selected>1. Amir Nurokhim NIP.198605312025211056 (Non ASN)</option>
+        <option value="lainnya">2. Lainnya (edit nama manual)</option>
+      </select>
     </div>
-    <div class="form-group"><label>No. KTP / NIK</label><input type="text" id="in_ktp" value="3329101508850002" oninput="saveAndRender()"></div>
-    <div class="form-group"><label>Jenis Honor / Peruntukan</label><input type="text" id="in_jenis_honor" value="Honorarium Guru / Narasumber Kegiatan" oninput="saveAndRender()"></div>
+
+    <div id="box_manual_recipient" class="manual-recipient-box" style="display: none;">
+      <div class="form-group">
+        <label>Nama Penerima Honor (Manual)</label>
+        <input type="text" id="in_penerima" value="Amir Nurokhim" placeholder="Ketik nama penerima honor..." oninput="onManualRecipientInput()">
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label>NIP / No. KTP / NIK</label>
+        <input type="text" id="in_ktp" value="198605312025211056" placeholder="Ketik NIP atau NIK..." oninput="onManualRecipientInput()">
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top: 10px;">
+      <label>Jenis Honor / Peruntukan</label>
+      <input type="text" id="in_jenis_honor" value="Honorarium PPPK Paruh Waktu (Non ASN)" oninput="saveAndRender()">
+    </div>
+
+    <div class="form-group">
+      <label>Jabatan / Tugas (untuk Daftar Hadir)</label>
+      <input type="text" id="in_jabatan_pppk" value="Guru / Tenaga Kependidikan PPPK Paruh Waktu" oninput="saveAndRender()">
+    </div>
+    <div class="form-group">
+      <label>Jam Kerja Standar (Daftar Hadir)</label>
+      <input type="text" id="in_jam_kerja" value="Sen-Kam 07.00-14.30 | Jum 07.00-11.00 | Sab 07.00-13.00" oninput="saveAndRender()">
+    </div>
 
     <!-- Pengaturan Pajak PPh 21 -->
-    <div class="section-title">💰 Pengaturan Pajak PPh 21 (Default / BPU Aktif)</div>
+    <div class="section-title">💰 Pengaturan Pajak PPh 21 (PPPK Paruh Waktu)</div>
     <div class="form-group">
       <label>Status Pegawai Penerima</label>
-      <select id="in_status_pegawai" onchange="const st=this.value; document.getElementById('in_tarif_pph').value=getDefaultTarifByStatus(st); toggleCustomPph(); const selectedKeys=Object.keys(bkuDataStore).filter(k=>bkuDataStore[k].selected).sort(); const activeKey=selectedKeys[currentActiveIndex]||selectedKeys[0]||null; if(activeKey && bkuDataStore[activeKey]){ bkuDataStore[activeKey].statusPegawai=st; bkuDataStore[activeKey].tarifPph=document.getElementById('in_tarif_pph').value; populateTxList(); } saveAndRender();">
-        <option value="NON-PNS" selected>NON-PNS / Pegawai Tidak Tetap / Narasumber</option>
-        <option value="PNS">PNS / ASN</option>
+      <select id="in_status_pegawai" onchange="const st=this.value; document.getElementById('in_tarif_pph').value=getDefaultTarifByStatus(st); toggleCustomPph(); syncActiveTxTaxFromGlobal(); saveAndRender();">
+        <option value="PPPK Paruh Waktu (Non ASN)" selected>PPPK Paruh Waktu (Non ASN)</option>
+        <option value="NON-PNS / Pegawai Tidak Tetap">NON-PNS / Pegawai Tidak Tetap</option>
       </select>
     </div>
     <div class="form-group">
       <label>Tarif PPh 21</label>
-      <select id="in_tarif_pph" onchange="toggleCustomPph(); saveAndRender();">
-        <option value="0">0% (Tanpa Potongan PPh 21)</option>
-        <option value="5" selected>5% (PNS Gol. III / Non-PNS/Pegawai Tetap)</option>
-        <option value="6">6% (Bukan Pegawai / Non-NPWP)</option>
-        <option value="15">15% (PNS Gol. IV)</option>
+      <select id="in_tarif_pph" onchange="toggleCustomPph(); syncActiveTxTaxFromGlobal(); saveAndRender();">
+        <option value="0" selected>0% (Tanpa Potongan PPh 21)</option>
+        <option value="5">5% (Tarif PPh 21 Pasal 21)</option>
+        <option value="6">6% (Non-NPWP)</option>
         <option value="custom">Nominal Kustom (Rp)</option>
       </select>
     </div>
     <div class="form-group" id="group_pph_custom" style="display: none;">
       <label>Nominal Potongan PPh 21 (Rp)</label>
-      <input type="number" id="in_pph_custom" value="0" oninput="saveAndRender()">
+      <input type="number" id="in_pph_custom" value="0" oninput="syncActiveTxTaxFromGlobal(); saveAndRender();">
     </div>
 
     <!-- Identitas Penandatangan -->
@@ -706,7 +801,7 @@
     <div class="form-group"><label>Bendahara BOS</label><input type="text" id="in_bendahara" value="Kholati, S.Pd.SD." oninput="saveAndRender()"></div>
     <div class="form-group"><label>NIP Bendahara</label><input type="text" id="in_nip_bendahara" value="196809032008012008" oninput="saveAndRender()"></div>
 
-    <button class="btn-print" onclick="handlePrintHonor()">🖨️ Cetak Bukti Honor / PDF</button>
+    <button class="btn-print" onclick="handlePrintHonor()">🖨️ Cetak Bukti Honor PPPK Paruh Waktu / PDF</button>
   </div>
 
   <!-- Panel Preview -->
@@ -715,81 +810,281 @@
 
 <script>
   const DEFAULT_LOGO = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Lambang_Kabupaten_Brebes.png/431px-Lambang_Kabupaten_Brebes.png";
+  const PRESET_RECIPIENTS = {
+    amir_nurokhim: {
+      nama: "Amir Nurokhim",
+      nip: "198605312025211056",
+      status: "PPPK Paruh Waktu (Non ASN)",
+      labelOption: "1. Amir Nurokhim NIP.198605312025211056 (Non ASN)"
+    }
+  };
+
   let currentLogoUrl = DEFAULT_LOGO;
   let bkuDataStore = {};
   let currentActiveIndex = 0;
   let currentBulan = "januari";
-  let activeHonorFilterCategory = "semua";
+  let activePppkViewFilter = "pppk_only";
+  let activeSheetMode = "kwitansi";
 
-  const HONOR_CATEGORY_LABELS = {
-    semua: "Semua Kategori Honor",
-    pppk_paruh_waktu: "Honor PPPK Paruh Waktu",
-    lembur_asn_pns: "Honor Lembur ASN-PNS",
-    pelatih_pramuka: "Honor Pelatih Pramuka",
-    pelatih_marching_band: "Honor Pelatih Marching Band",
-    honor_lainnya: "Honor Lainnya"
-  };
+  function switchViewSheet(mode) {
+    activeSheetMode = mode;
+    const btnK = document.getElementById('tab_btn_kwitansi');
+    const btnD = document.getElementById('tab_btn_daftar_hadir');
+    const btnS = document.getElementById('tab_btn_semua_sheet');
+    if (btnK) btnK.classList.toggle('active', mode === 'kwitansi');
+    if (btnD) btnD.classList.toggle('active', mode === 'daftar_hadir');
+    if (btnS) btnS.classList.toggle('active', mode === 'semua');
+    currentActiveIndex = 0;
+    renderKwitansi();
+  }
 
-  function getSelectedGolonganFilter() {
-    return document.getElementById('sel_golongan_pns')?.value || "Golongan III";
+  function getBulanInfo(bulanKey, tahunStr) {
+    const mapBulan = {
+      januari: { idx: 0, nama: "Januari" },
+      februari: { idx: 1, nama: "Februari" },
+      maret: { idx: 2, nama: "Maret" },
+      april: { idx: 3, nama: "April" },
+      mei: { idx: 4, nama: "Mei" },
+      juni: { idx: 5, nama: "Juni" },
+      juli: { idx: 6, nama: "Juli" },
+      agustus: { idx: 7, nama: "Agustus" },
+      september: { idx: 8, nama: "September" },
+      oktober: { idx: 9, nama: "Oktober" },
+      november: { idx: 10, nama: "November" },
+      desember: { idx: 11, nama: "Desember" }
+    };
+    const info = mapBulan[String(bulanKey || "januari").toLowerCase()] || { idx: 0, nama: "Januari" };
+    const thnNum = parseInt(tahunStr, 10) || 2026;
+    const jumlahHari = new Date(thnNum, info.idx + 1, 0).getDate();
+    return {
+      monthIndex: info.idx,
+      namaBulan: info.nama,
+      tahun: thnNum,
+      jumlahHari: jumlahHari
+    };
+  }
+
+  function buildDaftarHadirHtml(sheetIndex, recipientName, recipientNip, statusPegawai, tanggalTtd) {
+    const namaSekolah = document.getElementById('in_sekolah').value;
+    const alamatInstansi = document.getElementById('in_alamat').value;
+    const thn = document.getElementById('in_thn').value;
+    const kepsek = document.getElementById('in_kepsek').value;
+    const nipKepsek = document.getElementById('in_nip_kepsek').value;
+    const jabatan = document.getElementById('in_jabatan_pppk')?.value || "Guru / Tenaga Kependidikan PPPK Paruh Waktu";
+    const jamKerja = document.getElementById('in_jam_kerja')?.value || "Sen-Kam 07.00-14.30 | Jum 07.00-11.00 | Sab 07.00-13.00";
+
+    const bInfo = getBulanInfo(currentBulan, thn);
+    const namaHariArr = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jum'at", "Sabtu"];
+
+    let rowsHtml = "";
+
+    for (let d = 1; d <= bInfo.jumlahHari; d++) {
+      const dateObj = new Date(bInfo.tahun, bInfo.monthIndex, d);
+      const dayOfWeek = dateObj.getDay(); // 0 = Minggu, 1-4 = Sen-Kam, 5 = Jum'at, 6 = Sabtu
+      const namaHari = namaHariArr[dayOfWeek];
+      const isSunday = (dayOfWeek === 0);
+
+      const tglStr = `${String(d).padStart(2, '0')} ${bInfo.namaBulan} ${bInfo.tahun}`;
+
+      let jamMasuk = "-";
+      let jamPulang = "-";
+      let statusKet = "";
+
+      if (isSunday) {
+        statusKet = "Libur Hari Minggu";
+      } else if (dayOfWeek >= 1 && dayOfWeek <= 4) {
+        jamMasuk = "07.00";
+        jamPulang = "14.30";
+        statusKet = "";
+      } else if (dayOfWeek === 5) {
+        jamMasuk = "07.00";
+        jamPulang = "11.00";
+        statusKet = "";
+      } else if (dayOfWeek === 6) {
+        jamMasuk = "07.00";
+        jamPulang = "13.00";
+        statusKet = "";
+      }
+
+      const parafHtml = isSunday
+        ? `<td style="text-align:center; color:#991b1b; font-style:italic;">LIBUR</td>`
+        : (d % 2 === 1
+            ? `<td class="att-sign-cell att-sign-odd">${d}. .................</td>`
+            : `<td class="att-sign-cell att-sign-even">${d}. .................</td>`);
+
+      rowsHtml += `
+        <tr class="${isSunday ? 'att-weekend-row' : ''}">
+          <td style="text-align:center;">${d}</td>
+          <td>${namaHari}, ${tglStr}</td>
+          <td style="text-align:center;">${jamMasuk}</td>
+          <td style="text-align:center;">${jamPulang}</td>
+          ${parafHtml}
+          <td style="text-align:center;">${statusKet}</td>
+        </tr>
+      `;
+    }
+
+    const tglCetak = tanggalTtd || `${bInfo.jumlahHari} ${bInfo.namaBulan} ${bInfo.tahun}`;
+
+    return `
+      <div class="receipt attendance-sheet" id="receipt_${sheetIndex}">
+        <div class="att-kop">
+          <img src="${currentLogoUrl}" alt="Logo Sekolah">
+          <div class="att-kop-text">
+            <div class="instansi">PEMERINTAH KABUPATEN BREBES<br>DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
+            <div class="sekolah">${namaSekolah}</div>
+            <div class="alamat">Alamat Instansi : ${alamatInstansi}</div>
+          </div>
+        </div>
+
+        <div class="att-title">DAFTAR HADIR PPPK PARUH WAKTU</div>
+        <div class="att-subtitle">BULAN : ${bInfo.namaBulan.toUpperCase()} ${bInfo.tahun}</div>
+
+        <table class="att-meta-table">
+          <tr>
+            <td style="width: 22%;"><b>Nama Pegawai</b></td>
+            <td style="width: 2%;">:</td>
+            <td style="width: 40%;"><b>${recipientName}</b></td>
+            <td style="width: 16%;"><b>Unit Kerja</b></td>
+            <td style="width: 2%;">:</td>
+            <td style="width: 18%;">${namaSekolah}</td>
+          </tr>
+          <tr>
+            <td><b>NIP / NI PPPK</b></td>
+            <td>:</td>
+            <td>${recipientNip}</td>
+            <td><b>Status</b></td>
+            <td>:</td>
+            <td>${statusPegawai}</td>
+          </tr>
+          <tr>
+            <td><b>Jabatan / Tugas</b></td>
+            <td>:</td>
+            <td>${jabatan}</td>
+            <td><b>Jam Kerja</b></td>
+            <td>:</td>
+            <td>${jamKerja}</td>
+          </tr>
+        </table>
+
+        <table class="att-grid-table">
+          <thead>
+            <tr>
+              <th style="width: 5%;">No</th>
+              <th style="width: 27%;">Hari / Tanggal</th>
+              <th style="width: 13%;">Jam Datang</th>
+              <th style="width: 13%;">Jam Pulang</th>
+              <th style="width: 22%;">Paraf / Tanda Tangan</th>
+              <th style="width: 20%;">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+
+        <div class="att-rekap-box" style="flex-direction: column; gap: 6px; padding: 8px 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span><b>Rekapitulasi Bulan ${bInfo.namaBulan} ${bInfo.tahun}:</b></span>
+            <span>Hari Kerja Efektif : <b>............</b> Hari</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 2px; border-top: 1px dashed #cbd5e1;">
+            <span>Hadir : <b>........</b> Hari</span>
+            <span>Izin : <b>........</b> Hari</span>
+            <span>Sakit : <b>........</b> Hari</span>
+            <span>Alpa : <b>........</b> Hari</span>
+          </div>
+        </div>
+
+        <table class="att-ttd-table">
+          <tr>
+            <td>
+              Mengetahui,<br>Kepala Sekolah
+              <div class="ttd-space"></div>
+              <b>${kepsek}</b><br>
+              <span class="nip">NIP. ${nipKepsek}</span>
+            </td>
+            <td>
+              Kab. Brebes, ${tglCetak}<br>Pegawai PPPK Paruh Waktu
+              <div class="ttd-space"></div>
+              <b>${recipientName}</b><br>
+              <span class="nip">NIP. ${recipientNip}</span>
+            </td>
+          </tr>
+        </table>
+      </div>
+    `;
   }
 
   function getCustomKeywordFilter() {
     return (document.getElementById('in_filter_kata_kunci')?.value || "").trim().toLowerCase();
   }
 
-  function classifyHonorCategory(tx) {
-    const combinedUraian = (Array.isArray(tx.items) ? tx.items.join(' ') : String(tx.items || '')).toLowerCase();
-    const penerima = String(tx.penerima || '').toLowerCase();
-    const rek = String(tx.rekening || '').toLowerCase();
-    const keg = String(tx.kegiatan || '').toLowerCase();
-    const allText = `${combinedUraian} ${penerima} ${rek} ${keg}`;
-
-    if (allText.includes('pppk') && (allText.includes('paruh waktu') || allText.includes('pw'))) {
-      return 'pppk_paruh_waktu';
-    }
-    if (allText.includes('lembur') && (allText.includes('asn') || allText.includes('pns') || allText.includes('golongan') || allText.includes('gol.'))) {
-      return 'lembur_asn_pns';
-    }
-    if (allText.includes('pramuka')) {
-      return 'pelatih_pramuka';
-    }
-    if (allText.includes('marching band') || allText.includes('marchingband') || allText.includes('drumben') || allText.includes('drum band')) {
-      return 'pelatih_marching_band';
-    }
-    return 'honor_lainnya';
+  function normalizeSearchText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9.]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
-  function detectGolonganPns(tx) {
-    if (tx && tx.golonganPns) return tx.golonganPns;
-    const combinedUraian = (Array.isArray(tx.items) ? tx.items.join(' ') : String(tx.items || '')).toLowerCase();
-    const penerima = String(tx.penerima || '').toLowerCase();
-    const text = `${combinedUraian} ${penerima}`;
+  function detectIsPppkParuhWaktuTransaction(tx) {
+    const itemsArr = Array.isArray(tx.items) ? tx.items : [String(tx.items || '')];
+    const uraianNorm = normalizeSearchText(itemsArr.join(' '));
+    const rekNorm = normalizeSearchText(tx.rekening || '');
+    const kegNorm = normalizeSearchText(tx.kegiatan || '');
+    const bkuTextNorm = normalizeSearchText(`${uraianNorm} ${rekNorm} ${kegNorm}`);
 
-    if (/\bgol\.?\s*(iv|4)\b|\bgolongan\s*(iv|4)\b/i.test(text)) return "Golongan IV";
-    if (/\bgol\.?\s*(iii|3)\b|\bgolongan\s*(iii|3)\b/i.test(text)) return "Golongan III";
-    if (/\bgol\.?\s*(ii|2)\b|\bgolongan\s*(ii|2)\b/i.test(text)) return "Golongan II";
-    if (/\bgol\.?\s*(i|1)\b|\bgolongan\s*(i|1)\b/i.test(text)) return "Golongan I";
-    return "Golongan III";
+    // Indikator sangat kuat bahwa transaksi ini memang Honor PPPK Paruh Waktu
+    const hasPppkParuhWaktuPhrase =
+      /\bpppk\s+paruh\s+waktu\b/.test(bkuTextNorm) ||
+      /\bpppk\s*[-/]?\s*pw\b/.test(bkuTextNorm) ||
+      /\bparuh\s+waktu\b/.test(bkuTextNorm);
+
+    const hasPppkAndHonor =
+      /\bpppk\b/.test(bkuTextNorm) &&
+      /\b(honor|honorarium|gaji|upah|insentif|tunjangan|non\s*asn)\b/.test(bkuTextNorm);
+
+    const hasRecipientMatch =
+      /\bamir\s+nurokhim\b/.test(uraianNorm) ||
+      /\b198605312025211056\b/.test(uraianNorm);
+
+    // Kata kunci non-PPPK / honor kategori lain agar tidak salah centang
+    const otherHonorOrExpensePattern =
+      /\b(pramuka|marching\s*band|marchingband|drumben|drum\s*band|lembur\s*(asn|pns|pegawai)|pns|golongan\s*(i|ii|iii|iv)|gol\s*\.\s*(i|ii|iii|iv)|atk|alat\s*tulis|kertas|tinta|toner|fotokopi|foto\s*copy|penggandaan|banner|spanduk|konsumsi|makan\s*minum|snack|nasi\s*kotak|listrik|internet|wifi|indihome|pdam|pulsa|paket\s*data|buku\s*teks|buku\s*pelajaran|laptop|printer|proyektor|cat\s*tembok|semen|pasir|sapu|pel|sabun|tisu|obat|p3k|bensin|pertalite|sppd|perjalanan\s*dinas)\b/;
+
+    if (hasPppkParuhWaktuPhrase || hasPppkAndHonor || hasRecipientMatch) {
+      if (otherHonorOrExpensePattern.test(uraianNorm) && !hasPppkParuhWaktuPhrase && !hasRecipientMatch) {
+        return {
+          isPppkHonor: false,
+          reason: 'Uraian mengarah ke kategori lain / belanja non-PPPK PW'
+        };
+      }
+      return {
+        isPppkHonor: true,
+        reason: hasRecipientMatch
+          ? 'Cocok penerima/NIP PPPK Paruh Waktu (Amir Nurokhim)'
+          : 'Cocok uraian/kode Honor PPPK Paruh Waktu'
+      };
+    }
+
+    return {
+      isPppkHonor: false,
+      reason: 'Bukan transaksi Honor PPPK Paruh Waktu'
+    };
   }
 
   function matchesActiveFilter(key, tx) {
-    const golFilter = getSelectedGolonganFilter();
     const kwFilter = getCustomKeywordFilter();
-    const cat = tx.honorCategory || classifyHonorCategory(tx);
-    const golTx = detectGolonganPns(tx);
+    const isPppk = Boolean(tx.isHonor);
 
-    if (activeHonorFilterCategory !== "semua" && cat !== activeHonorFilterCategory) {
+    if (activePppkViewFilter === "pppk_only" && !isPppk) {
       return false;
-    }
-
-    if (activeHonorFilterCategory === "lembur_asn_pns" && golFilter !== "SEMUA") {
-      if (golTx !== golFilter) return false;
     }
 
     if (kwFilter) {
       const uraian = (Array.isArray(tx.items) ? tx.items.join(' ') : String(tx.items || '')).toLowerCase();
-      const hay = `${key} ${tx.bukti || ''} ${tx.penerima || ''} ${tx.rekening || ''} ${tx.kegiatan || ''} ${uraian} ${golTx} ${HONOR_CATEGORY_LABELS[cat] || ''}`.toLowerCase();
+      const hay = `${key} ${tx.bukti || ''} ${tx.penerima || ''} ${tx.ktp || ''} ${tx.rekening || ''} ${tx.kegiatan || ''} ${uraian}`.toLowerCase();
       if (!hay.includes(kwFilter)) return false;
     }
 
@@ -798,72 +1093,24 @@
 
   function updateFilterChipsUi() {
     const keys = Object.keys(bkuDataStore);
-    const counts = {
-      semua: keys.length,
-      pppk_paruh_waktu: 0,
-      lembur_asn_pns: 0,
-      pelatih_pramuka: 0,
-      pelatih_marching_band: 0,
-      honor_lainnya: 0
-    };
+    const pppkCount = keys.filter(k => Boolean(bkuDataStore[k].isHonor)).length;
+    const totalCount = keys.length;
 
-    const golFilter = getSelectedGolonganFilter();
+    const elPppk = document.getElementById('cnt_pppk_only');
+    const elAll = document.getElementById('cnt_semua_bpu');
+    if (elPppk) elPppk.textContent = String(pppkCount);
+    if (elAll) elAll.textContent = String(totalCount);
 
-    keys.forEach(k => {
-      const tx = bkuDataStore[k];
-      const cat = tx.honorCategory || classifyHonorCategory(tx);
-      tx.honorCategory = cat;
-      counts[cat] = (counts[cat] || 0) + 1;
-    });
-
-    const setCnt = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = String(val);
-    };
-    setCnt('cnt_pppk_pw', counts.pppk_paruh_waktu);
-    setCnt('cnt_lembur_pns', counts.lembur_asn_pns);
-    setCnt('cnt_pramuka', counts.pelatih_pramuka);
-    setCnt('cnt_marching', counts.pelatih_marching_band);
-    setCnt('cnt_lainnya', counts.honor_lainnya);
-    setCnt('cnt_semua_kat', counts.semua);
-
-    const chipMap = {
-      pppk_paruh_waktu: 'chip_pppk_pw',
-      lembur_asn_pns: 'chip_lembur_pns',
-      pelatih_pramuka: 'chip_pramuka',
-      pelatih_marching_band: 'chip_marching',
-      honor_lainnya: 'chip_lainnya',
-      semua: 'chip_semua_kat'
-    };
-
-    Object.keys(chipMap).forEach(catKey => {
-      const btn = document.getElementById(chipMap[catKey]);
-      if (btn) {
-        if (catKey === activeHonorFilterCategory) btn.classList.add('active');
-        else btn.classList.remove('active');
-      }
-    });
-
-    const labelLemburEl = document.querySelector('#chip_lembur_pns span:first-child');
-    if (labelLemburEl) {
-      labelLemburEl.textContent = golFilter === "SEMUA"
-        ? "2. Honor Lembur ASN-PNS (Semua Gol.)"
-        : `2. Honor Lembur ASN-PNS ${golFilter}`;
+    const chipPppk = document.getElementById('chip_pppk_only');
+    const chipAll = document.getElementById('chip_semua_bpu');
+    if (chipPppk && chipAll) {
+      chipPppk.classList.toggle('active', activePppkViewFilter === 'pppk_only');
+      chipAll.classList.toggle('active', activePppkViewFilter === 'semua');
     }
   }
 
-  function setHonorFilterCategory(cat) {
-    activeHonorFilterCategory = cat;
-    currentActiveIndex = 0;
-    updateFilterChipsUi();
-    populateTxList();
-    renderKwitansi();
-  }
-
-  function onGolonganFilterChange() {
-    if (activeHonorFilterCategory === "semua") {
-      activeHonorFilterCategory = "lembur_asn_pns";
-    }
+  function setPppkViewFilter(mode) {
+    activePppkViewFilter = mode;
     currentActiveIndex = 0;
     updateFilterChipsUi();
     populateTxList();
@@ -875,6 +1122,61 @@
     updateFilterChipsUi();
     populateTxList();
     renderKwitansi();
+  }
+
+  function onRecipientDropdownChange() {
+    const presetVal = document.getElementById('sel_penerima_preset').value;
+    const manualBox = document.getElementById('box_manual_recipient');
+    const inPenerima = document.getElementById('in_penerima');
+    const inKtp = document.getElementById('in_ktp');
+    const inStatus = document.getElementById('in_status_pegawai');
+
+    if (presetVal === 'amir_nurokhim') {
+      manualBox.style.display = 'none';
+      inPenerima.value = PRESET_RECIPIENTS.amir_nurokhim.nama;
+      inKtp.value = PRESET_RECIPIENTS.amir_nurokhim.nip;
+      inStatus.value = PRESET_RECIPIENTS.amir_nurokhim.status;
+    } else {
+      manualBox.style.display = 'block';
+      if (inPenerima.value === PRESET_RECIPIENTS.amir_nurokhim.nama) {
+        inPenerima.value = "";
+        inKtp.value = "";
+      }
+      inPenerima.focus();
+    }
+
+    syncActiveTxRecipientFromGlobal();
+    saveAndRender();
+  }
+
+  function onManualRecipientInput() {
+    syncActiveTxRecipientFromGlobal();
+    saveAndRender();
+  }
+
+  function syncActiveTxRecipientFromGlobal() {
+    const selectedKeys = Object.keys(bkuDataStore).filter(k => bkuDataStore[k].selected).sort();
+    const activeKey = selectedKeys[currentActiveIndex] || selectedKeys[0] || null;
+    if (activeKey && bkuDataStore[activeKey]) {
+      const g = getGlobalRecipientAndTaxConfig();
+      bkuDataStore[activeKey].recipientMode = g.recipientMode;
+      bkuDataStore[activeKey].penerima = g.penerima;
+      bkuDataStore[activeKey].ktp = g.ktp;
+      bkuDataStore[activeKey].statusPegawai = g.statusPegawai;
+      populateTxList();
+    }
+  }
+
+  function syncActiveTxTaxFromGlobal() {
+    const selectedKeys = Object.keys(bkuDataStore).filter(k => bkuDataStore[k].selected).sort();
+    const activeKey = selectedKeys[currentActiveIndex] || selectedKeys[0] || null;
+    if (activeKey && bkuDataStore[activeKey]) {
+      const g = getGlobalRecipientAndTaxConfig();
+      bkuDataStore[activeKey].statusPegawai = g.statusPegawai;
+      bkuDataStore[activeKey].tarifPph = g.tarifPph;
+      bkuDataStore[activeKey].pphCustom = g.pphCustom;
+      populateTxList();
+    }
   }
 
   function terbilang(angka) {
@@ -941,27 +1243,50 @@
   }
 
   function getGlobalRecipientAndTaxConfig() {
+    const mode = document.getElementById('sel_penerima_preset')?.value || "amir_nurokhim";
+    if (mode === "amir_nurokhim") {
+      return {
+        recipientMode: "amir_nurokhim",
+        penerima: PRESET_RECIPIENTS.amir_nurokhim.nama,
+        ktp: PRESET_RECIPIENTS.amir_nurokhim.nip,
+        statusPegawai: document.getElementById('in_status_pegawai')?.value || PRESET_RECIPIENTS.amir_nurokhim.status,
+        tarifPph: document.getElementById('in_tarif_pph')?.value || "0",
+        pphCustom: parseFloat(document.getElementById('in_pph_custom')?.value) || 0
+      };
+    }
     return {
-      penerima: document.getElementById('in_penerima')?.value || "....................",
-      ktp: document.getElementById('in_ktp')?.value || "....................",
-      statusPegawai: document.getElementById('in_status_pegawai')?.value || "NON-PNS",
-      tarifPph: document.getElementById('in_tarif_pph')?.value || "5",
+      recipientMode: "lainnya",
+      penerima: document.getElementById('in_penerima')?.value || "",
+      ktp: document.getElementById('in_ktp')?.value || "",
+      statusPegawai: document.getElementById('in_status_pegawai')?.value || "PPPK Paruh Waktu (Non ASN)",
+      tarifPph: document.getElementById('in_tarif_pph')?.value || "0",
       pphCustom: parseFloat(document.getElementById('in_pph_custom')?.value) || 0
     };
   }
 
   function getTxRecipientAndTax(tx) {
     const g = getGlobalRecipientAndTaxConfig();
-    if (!tx) {
+    if (!tx) return g;
+
+    const mode = tx.recipientMode || (
+      (tx.penerima === PRESET_RECIPIENTS.amir_nurokhim.nama || (!tx.penerima && g.recipientMode === "amir_nurokhim"))
+        ? "amir_nurokhim"
+        : "lainnya"
+    );
+
+    if (mode === "amir_nurokhim") {
       return {
-        penerima: "",
-        ktp: "",
-        statusPegawai: g.statusPegawai,
-        tarifPph: g.tarifPph,
-        pphCustom: g.pphCustom
+        recipientMode: "amir_nurokhim",
+        penerima: PRESET_RECIPIENTS.amir_nurokhim.nama,
+        ktp: PRESET_RECIPIENTS.amir_nurokhim.nip,
+        statusPegawai: tx.statusPegawai || PRESET_RECIPIENTS.amir_nurokhim.status,
+        tarifPph: (tx.tarifPph !== undefined && tx.tarifPph !== null && String(tx.tarifPph) !== '') ? String(tx.tarifPph) : g.tarifPph,
+        pphCustom: (tx.pphCustom !== undefined && tx.pphCustom !== null && !isNaN(parseFloat(tx.pphCustom))) ? parseFloat(tx.pphCustom) : g.pphCustom
       };
     }
+
     return {
+      recipientMode: "lainnya",
       penerima: (tx.penerima !== undefined && tx.penerima !== null) ? tx.penerima : "",
       ktp: (tx.ktp !== undefined && tx.ktp !== null) ? tx.ktp : "",
       statusPegawai: tx.statusPegawai || g.statusPegawai,
@@ -971,12 +1296,12 @@
   }
 
   function getDefaultTarifByStatus(statusPegawai) {
-    return statusPegawai === 'PNS' ? '15' : '5';
+    return "0";
   }
 
   function hitungPph(bruto, cfg = null) {
     const activeCfg = cfg || getGlobalRecipientAndTaxConfig();
-    const opt = String(activeCfg.tarifPph ?? '5');
+    const opt = String(activeCfg.tarifPph ?? '0');
     if (opt === 'custom') {
       return Math.max(0, Math.round(parseFloat(activeCfg.pphCustom) || 0));
     }
@@ -985,7 +1310,7 @@
   }
 
   function formatTarifLabel(cfg) {
-    const opt = String(cfg.tarifPph ?? '5');
+    const opt = String(cfg.tarifPph ?? '0');
     if (opt === 'custom') return `Kustom (Rp ${formatRupiah(Math.round(parseFloat(cfg.pphCustom) || 0))})`;
     return `${opt}%`;
   }
@@ -993,19 +1318,41 @@
   function syncGlobalInputsFromTx(tx) {
     if (!tx) return;
     const cfg = getTxRecipientAndTax(tx);
+    const elPreset = document.getElementById('sel_penerima_preset');
+    const manualBox = document.getElementById('box_manual_recipient');
     const elPenerima = document.getElementById('in_penerima');
     const elKtp = document.getElementById('in_ktp');
     const elStatus = document.getElementById('in_status_pegawai');
     const elTarif = document.getElementById('in_tarif_pph');
     const elCustom = document.getElementById('in_pph_custom');
 
+    if (elPreset) elPreset.value = cfg.recipientMode;
+    if (manualBox) manualBox.style.display = cfg.recipientMode === 'lainnya' ? 'block' : 'none';
     if (elPenerima) elPenerima.value = cfg.penerima;
     if (elKtp) elKtp.value = cfg.ktp;
     if (elStatus) elStatus.value = cfg.statusPegawai;
     if (elTarif) elTarif.value = cfg.tarifPph;
     if (elCustom) elCustom.value = cfg.pphCustom;
     toggleCustomPph();
-    renderRecipientHistoryDropdown(normalizeRecipientKey(cfg.penerima));
+  }
+
+  function updateTxRecipientPreset(k, mode) {
+    const tx = bkuDataStore[k];
+    if (!tx) return;
+    tx.recipientMode = mode;
+    if (mode === 'amir_nurokhim') {
+      tx.penerima = PRESET_RECIPIENTS.amir_nurokhim.nama;
+      tx.ktp = PRESET_RECIPIENTS.amir_nurokhim.nip;
+      tx.statusPegawai = PRESET_RECIPIENTS.amir_nurokhim.status;
+    } else {
+      if (tx.penerima === PRESET_RECIPIENTS.amir_nurokhim.nama) {
+        tx.penerima = "";
+        tx.ktp = "";
+      }
+    }
+    syncGlobalInputsFromTx(tx);
+    populateTxList();
+    saveAndRender();
   }
 
   function updateTxField(k, field, value, autoSetTarifByStatus = false) {
@@ -1013,6 +1360,7 @@
     if (!tx) return;
 
     const currentCfg = getTxRecipientAndTax(tx);
+    tx.recipientMode = currentCfg.recipientMode;
     tx.penerima = currentCfg.penerima;
     tx.ktp = currentCfg.ktp;
     tx.statusPegawai = currentCfg.statusPegawai;
@@ -1030,9 +1378,7 @@
       tx[field] = value;
     }
 
-    tx.honorCategory = classifyHonorCategory(tx);
     syncGlobalInputsFromTx(tx);
-    updateFilterChipsUi();
     populateTxList();
     saveAndRender();
   }
@@ -1045,6 +1391,7 @@
     }
     const g = getGlobalRecipientAndTaxConfig();
     keys.forEach(k => {
+      bkuDataStore[k].recipientMode = g.recipientMode;
       bkuDataStore[k].penerima = g.penerima;
       bkuDataStore[k].ktp = g.ktp;
       bkuDataStore[k].statusPegawai = g.statusPegawai;
@@ -1053,16 +1400,14 @@
     });
     populateTxList();
     saveAndRender();
-    alert(`✅ Identitas penerima, status & pengaturan PPh 21 diterapkan ke seluruh ${keys.length} transaksi BPU.`);
+    alert(`✅ Penerima (${g.penerima || 'Manual'}) & pengaturan PPh 21 diterapkan ke seluruh ${keys.length} transaksi BPU.`);
   }
 
-  // --- Konfigurasi & Helper IndexedDB ---
-  const DB_NAME = 'KwitansiHonorDB';
-  const DB_VERSION = 2;
+  // --- Konfigurasi & Helper IndexedDB (Database Khusus PPPK Paruh Waktu) ---
+  const DB_NAME = 'KwitansiHonorPppkPwDB';
+  const DB_VERSION = 1;
   const STORE_NAME = 'bulan_data';
-  const HISTORY_STORE_NAME = 'riwayat_penerima';
   let dbInstance = null;
-  let recipientHistoryCache = [];
 
   function openHonorDB() {
     return new Promise((resolve, reject) => {
@@ -1073,10 +1418,6 @@
         const db = event.target.result;
         if (!db.objectStoreNames.contains(STORE_NAME)) {
           db.createObjectStore(STORE_NAME, { keyPath: 'bulan' });
-        }
-        if (!db.objectStoreNames.contains(HISTORY_STORE_NAME)) {
-          const hStore = db.createObjectStore(HISTORY_STORE_NAME, { keyPath: 'namaKey' });
-          hStore.createIndex('lastUsed', 'lastUsed', { unique: false });
         }
       };
 
@@ -1116,15 +1457,17 @@
     const fields = [
       'in_sekolah', 'in_alamat', 'in_thn', 'in_dari', 'in_kepsek',
       'in_nip_kepsek', 'in_bendahara', 'in_nip_bendahara',
-      'in_penerima', 'in_ktp', 'in_jenis_honor', 'in_status_pegawai', 'in_tarif_pph', 'in_pph_custom',
-      'sel_golongan_pns', 'in_filter_kata_kunci'
+      'sel_penerima_preset', 'in_penerima', 'in_ktp', 'in_jenis_honor', 'in_jabatan_pppk', 'in_jam_kerja',
+      'in_status_pegawai', 'in_tarif_pph', 'in_pph_custom',
+      'in_filter_kata_kunci'
     ];
     let dataToSave = {};
     fields.forEach(id => {
       let el = document.getElementById(id);
       if (el) dataToSave[id] = el.value;
     });
-    dataToSave['activeHonorFilterCategory'] = activeHonorFilterCategory;
+    dataToSave['activePppkViewFilter'] = activePppkViewFilter;
+    dataToSave['activeSheetMode'] = activeSheetMode;
     dataToSave['logoUrl'] = currentLogoUrl;
     dataToSave['bkuDataStore'] = bkuDataStore;
     return dataToSave;
@@ -1133,12 +1476,11 @@
   function applyBulanPayload(parsed) {
     bkuDataStore = {};
     currentLogoUrl = DEFAULT_LOGO;
-    activeHonorFilterCategory = "semua";
+    activePppkViewFilter = "pppk_only";
     document.getElementById('logoFile').value = "";
     document.getElementById('excelFile').value = "";
     document.getElementById('logoInfo').innerText = "Standard: Logo Kab. Brebes";
-    document.getElementById('fileInfo').innerText = "Unggah BKU untuk membaca transaksi honor";
-    if (document.getElementById('sel_golongan_pns')) document.getElementById('sel_golongan_pns').value = "Golongan III";
+    document.getElementById('fileInfo').innerText = "Unggah BKU untuk membaca transaksi honor PPPK Paruh Waktu";
     if (document.getElementById('in_filter_kata_kunci')) document.getElementById('in_filter_kata_kunci').value = "";
 
     if (parsed) {
@@ -1149,14 +1491,10 @@
             if (currentLogoUrl !== DEFAULT_LOGO) {
               document.getElementById('logoInfo').innerText = "Logo Tersimpan di IndexedDB";
             }
-          } else if (id === 'activeHonorFilterCategory') {
-            activeHonorFilterCategory = parsed[id] || "semua";
+          } else if (id === 'activePppkViewFilter') {
+            activePppkViewFilter = parsed[id] || "pppk_only";
           } else if (id === 'bkuDataStore') {
             bkuDataStore = parsed[id] || {};
-            Object.keys(bkuDataStore).forEach(k => {
-              bkuDataStore[k].honorCategory = classifyHonorCategory(bkuDataStore[k]);
-              bkuDataStore[k].golonganPns = detectGolonganPns(bkuDataStore[k]);
-            });
             let keysCount = Object.keys(bkuDataStore).length;
             if (keysCount > 0) {
               document.getElementById('fileInfo').innerText = `Terbaca ${keysCount} Kode Bukti Tersimpan`;
@@ -1170,10 +1508,19 @@
         console.error("Gagal membaca data bulan " + currentBulan, e);
       }
     } else {
-      document.getElementById('in_penerima').value = "";
-      document.getElementById('in_ktp').value = "";
-      document.getElementById('in_jenis_honor').value = "";
-      document.getElementById('in_status_pegawai').value = "NON-PNS";
+      document.getElementById('sel_penerima_preset').value = "amir_nurokhim";
+      document.getElementById('in_penerima').value = PRESET_RECIPIENTS.amir_nurokhim.nama;
+      document.getElementById('in_ktp').value = PRESET_RECIPIENTS.amir_nurokhim.nip;
+      document.getElementById('in_jenis_honor').value = "Honorarium PPPK Paruh Waktu (Non ASN)";
+      document.getElementById('in_status_pegawai').value = PRESET_RECIPIENTS.amir_nurokhim.status;
+      document.getElementById('in_tarif_pph').value = "0";
+    }
+
+    const modeNow = document.getElementById('sel_penerima_preset').value;
+    document.getElementById('box_manual_recipient').style.display = modeNow === 'lainnya' ? 'block' : 'none';
+    if (modeNow === 'amir_nurokhim') {
+      document.getElementById('in_penerima').value = PRESET_RECIPIENTS.amir_nurokhim.nama;
+      document.getElementById('in_ktp').value = PRESET_RECIPIENTS.amir_nurokhim.nip;
     }
 
     toggleCustomPph();
@@ -1182,184 +1529,9 @@
     renderKwitansi();
   }
 
-  function normalizeRecipientKey(nama) {
-    return String(nama || '').trim().toLowerCase().replace(/\s+/g, ' ');
-  }
-
-  function idbGetAllRecipientHistory() {
-    return openHonorDB().then(db => new Promise((resolve, reject) => {
-      if (!db.objectStoreNames.contains(HISTORY_STORE_NAME)) return resolve([]);
-      const tx = db.transaction(HISTORY_STORE_NAME, 'readonly');
-      const store = tx.objectStore(HISTORY_STORE_NAME);
-      const req = store.getAll();
-      req.onsuccess = () => {
-        const list = Array.isArray(req.result) ? req.result : [];
-        list.sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
-        resolve(list);
-      };
-      req.onerror = () => reject(req.error);
-    }));
-  }
-
-  function idbPutRecipientHistory(record) {
-    return openHonorDB().then(db => new Promise((resolve, reject) => {
-      const tx = db.transaction(HISTORY_STORE_NAME, 'readwrite');
-      const store = tx.objectStore(HISTORY_STORE_NAME);
-      const req = store.put(record);
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    }));
-  }
-
-  function idbDeleteRecipientHistory(namaKey) {
-    return openHonorDB().then(db => new Promise((resolve, reject) => {
-      const tx = db.transaction(HISTORY_STORE_NAME, 'readwrite');
-      const store = tx.objectStore(HISTORY_STORE_NAME);
-      const req = store.delete(namaKey);
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    }));
-  }
-
-  function renderRecipientHistoryDropdown(selectedKey = "") {
-    const sel = document.getElementById('sel_riwayat_penerima');
-    const info = document.getElementById('riwayatInfo');
-    if (!sel) return;
-
-    const currentNama = (document.getElementById('in_penerima')?.value || '').trim();
-    const activeKey = selectedKey || normalizeRecipientKey(currentNama);
-
-    sel.innerHTML = '<option value="">-- Riwayat Penerima Honor Tersimpan --</option>';
-    recipientHistoryCache.forEach(item => {
-      const opt = document.createElement('option');
-      opt.value = item.namaKey;
-      const stLabel = item.statusPegawai ? ` • ${item.statusPegawai}` : '';
-      const ktpLabel = item.ktp ? ` (${item.ktp})` : '';
-      const countLabel = item.txCount ? ` [${item.txCount}x]` : '';
-      opt.textContent = `${item.nama}${stLabel}${ktpLabel}${countLabel}`;
-      if (item.namaKey === activeKey) {
-        opt.selected = true;
-      }
-      sel.appendChild(opt);
-    });
-
-    if (info) {
-      info.textContent = recipientHistoryCache.length > 0
-        ? `Tersimpan permanen: ${recipientHistoryCache.length} penerima honor.`
-        : "Otomatis tersimpan permanen setelah ada transaksi.";
-    }
-  }
-
-  async function refreshRecipientHistory() {
-    try {
-      recipientHistoryCache = await idbGetAllRecipientHistory();
-      renderRecipientHistoryDropdown();
-    } catch (err) {
-      console.error('Gagal memuat riwayat penerima:', err);
-    }
-  }
-
-  function hasActiveTransaction() {
-    return Object.keys(bkuDataStore).some(k => bkuDataStore[k] && bkuDataStore[k].selected);
-  }
-
-  async function recordRecipientTransactionHistory(options = {}) {
-    const forceSave = Boolean(options.force);
-    if (!forceSave && !hasActiveTransaction()) return;
-
-    const nama = (document.getElementById('in_penerima')?.value || '').trim();
-    if (!nama || /^[.\s]+$/.test(nama)) return;
-
-    const namaKey = normalizeRecipientKey(nama);
-    const ktp = (document.getElementById('in_ktp')?.value || '').trim();
-    const jenisHonor = (document.getElementById('in_jenis_honor')?.value || '').trim();
-    const statusPegawai = document.getElementById('in_status_pegawai')?.value || 'NON-PNS';
-    const tarifPph = document.getElementById('in_tarif_pph')?.value || '5';
-    const pphCustom = document.getElementById('in_pph_custom')?.value || '0';
-
-    const existing = recipientHistoryCache.find(item => item.namaKey === namaKey);
-    const nextCount = (existing?.txCount || 0) + (options.increment ? 1 : 0);
-
-    const record = {
-      namaKey: namaKey,
-      nama: nama,
-      ktp: ktp || existing?.ktp || '',
-      jenisHonor: jenisHonor || existing?.jenisHonor || '',
-      statusPegawai: statusPegawai,
-      tarifPph: tarifPph,
-      pphCustom: pphCustom,
-      txCount: Math.max(nextCount, existing?.txCount || 1),
-      lastUsed: Date.now(),
-      lastBulan: currentBulan
-    };
-
-    try {
-      await idbPutRecipientHistory(record);
-      recipientHistoryCache = await idbGetAllRecipientHistory();
-      renderRecipientHistoryDropdown(namaKey);
-    } catch (err) {
-      console.error('Gagal menyimpan riwayat penerima:', err);
-    }
-  }
-
-  async function applySelectedRecipientHistory() {
-    const sel = document.getElementById('sel_riwayat_penerima');
-    if (!sel || !sel.value) return;
-    const item = recipientHistoryCache.find(r => r.namaKey === sel.value);
-    if (!item) return;
-
-    document.getElementById('in_penerima').value = item.nama || '';
-    if (item.ktp) document.getElementById('in_ktp').value = item.ktp;
-    if (item.jenisHonor) document.getElementById('in_jenis_honor').value = item.jenisHonor;
-    if (item.statusPegawai) {
-      document.getElementById('in_status_pegawai').value = item.statusPegawai;
-    }
-    if (item.tarifPph) {
-      document.getElementById('in_tarif_pph').value = item.tarifPph;
-      toggleCustomPph();
-    }
-    if (item.pphCustom !== undefined) {
-      document.getElementById('in_pph_custom').value = item.pphCustom;
-    }
-
-    const selectedKeys = Object.keys(bkuDataStore).filter(k => bkuDataStore[k].selected).sort();
-    const activeKey = selectedKeys[currentActiveIndex] || selectedKeys[0] || null;
-    if (activeKey && bkuDataStore[activeKey]) {
-      const g = getGlobalRecipientAndTaxConfig();
-      bkuDataStore[activeKey].penerima = g.penerima;
-      bkuDataStore[activeKey].ktp = g.ktp;
-      bkuDataStore[activeKey].statusPegawai = g.statusPegawai;
-      bkuDataStore[activeKey].tarifPph = g.tarifPph;
-      bkuDataStore[activeKey].pphCustom = g.pphCustom;
-      populateTxList();
-    }
-
-    await saveToIndexedDB(currentBulan);
-    renderKwitansi();
-  }
-
-  async function deleteSelectedRecipientHistory() {
-    const sel = document.getElementById('sel_riwayat_penerima');
-    if (!sel || !sel.value) {
-      alert('Pilih nama penerima pada daftar riwayat terlebih dahulu.');
-      return;
-    }
-    const item = recipientHistoryCache.find(r => r.namaKey === sel.value);
-    const labelNama = item ? item.nama : sel.value;
-    if (!confirm(`Hapus "${labelNama}" dari riwayat permanen penerima honor?`)) return;
-
-    await idbDeleteRecipientHistory(sel.value);
-    await refreshRecipientHistory();
-  }
-
   function saveToIndexedDB(targetBulan = currentBulan) {
     const payload = buildCurrentPayload();
-    return idbPutBulan(targetBulan, payload).then(() => {
-      if (hasActiveTransaction()) {
-        return recordRecipientTransactionHistory({ increment: false });
-      }
-      renderRecipientHistoryDropdown();
-    }).catch(err => {
+    return idbPutBulan(targetBulan, payload).catch(err => {
       console.error('Gagal menyimpan ke IndexedDB:', err);
     });
   }
@@ -1383,8 +1555,7 @@
 
   async function manualSave() {
     await saveToIndexedDB(currentBulan);
-    await recordRecipientTransactionHistory({ increment: true, force: hasActiveTransaction() });
-    alert(`✅ Data dan Pengaturan bulan ${currentBulan.toUpperCase()} berhasil disimpan ke IndexedDB!`);
+    alert(`✅ Data dan Pengaturan Honor PPPK Paruh Waktu bulan ${currentBulan.toUpperCase()} berhasil disimpan!`);
   }
 
   function applyGlobalToActiveTx() {
@@ -1395,6 +1566,7 @@
       return;
     }
     const g = getGlobalRecipientAndTaxConfig();
+    bkuDataStore[targetKey].recipientMode = g.recipientMode;
     bkuDataStore[targetKey].penerima = g.penerima;
     bkuDataStore[targetKey].ktp = g.ktp;
     bkuDataStore[targetKey].statusPegawai = g.statusPegawai;
@@ -1430,7 +1602,7 @@
     saveAndRender();
   }
 
-  // Import Excel BKU (Kompatibel .xlsx, .xls, .csv, dan fallback pembacaan SheetJS)
+  // Import Excel BKU
   function processBkuWorkbook(workbook, fileName) {
     bkuDataStore = {};
 
@@ -1522,13 +1694,12 @@
               items: [],
               total: 0,
               selected: true,
-              penerima: "",
-              ktp: "",
+              recipientMode: g.recipientMode,
+              penerima: g.penerima,
+              ktp: g.ktp,
               statusPegawai: g.statusPegawai,
               tarifPph: g.tarifPph,
-              pphCustom: g.pphCustom,
-              honorCategory: "honor_lainnya",
-              golonganPns: getSelectedGolonganFilter() === "SEMUA" ? "Golongan III" : getSelectedGolonganFilter()
+              pphCustom: g.pphCustom
             };
           }
 
@@ -1546,26 +1717,25 @@
       });
     });
 
-    let honorDetectedCount = 0;
-    let nonHonorDetectedCount = 0;
+    let pppkDetectedCount = 0;
+    let nonPppkDetectedCount = 0;
     Object.keys(bkuDataStore).forEach(k => {
-      const detection = detectIsHonorTransaction(bkuDataStore[k]);
-      bkuDataStore[k].isHonor = detection.isHonor;
+      const detection = detectIsPppkParuhWaktuTransaction(bkuDataStore[k]);
+      bkuDataStore[k].isHonor = detection.isPppkHonor;
       bkuDataStore[k].honorReason = detection.reason;
-      bkuDataStore[k].selected = detection.isHonor;
-      bkuDataStore[k].honorCategory = classifyHonorCategory(bkuDataStore[k]);
-      bkuDataStore[k].golonganPns = detectGolonganPns(bkuDataStore[k]);
-      if (detection.isHonor) honorDetectedCount++;
-      else nonHonorDetectedCount++;
+      bkuDataStore[k].selected = detection.isPppkHonor;
+      if (detection.isPppkHonor) pppkDetectedCount++;
+      else nonPppkDetectedCount++;
     });
 
+    activePppkViewFilter = pppkDetectedCount > 0 ? "pppk_only" : "semua";
     currentActiveIndex = 0;
     updateFilterChipsUi();
     populateTxList();
     saveAndRender();
     const totalKeys = Object.keys(bkuDataStore).length;
     document.getElementById('fileInfo').innerText =
-      `${fileName ? fileName + ' • ' : ''}Total ${totalKeys} BPU • ${honorDetectedCount} Honor (tercentang), ${nonHonorDetectedCount} Non-Honor (evaluasi)`;
+      `${fileName ? fileName + ' • ' : ''}Total ${totalKeys} BPU • ${pppkDetectedCount} Honor PPPK PW (tercentang), ${nonPppkDetectedCount} Lainnya`;
   }
 
   document.getElementById('excelFile').addEventListener('change', function(e) {
@@ -1619,88 +1789,22 @@
     }
   });
 
-  // --- Deteksi Cerdas Transaksi Honorarium ---
-  function detectIsHonorTransaction(tx) {
-    const combinedUraian = (Array.isArray(tx.items) ? tx.items.join(' ') : String(tx.items || '')).toLowerCase();
-    const rek = String(tx.rekening || '').toLowerCase();
-    const keg = String(tx.kegiatan || '').toLowerCase();
-    const allText = `${combinedUraian} ${rek} ${keg}`;
-
-    const honorKeywords = [
-      'honor', 'honorarium', 'insentif', 'narasumber', 'nara sumber',
-      'pelatih', 'pembina', 'ekstrakurikuler', 'ekskul', 'pramuka',
-      'marching band', 'marchingband', 'drumben', 'drum band',
-      'pppk', 'paruh waktu', 'lembur',
-      'guru tidak tetap', 'gtt', 'pegawai tidak tetap', 'ptt',
-      'tenaga kependidikan', 'tenaga administrasi', 'operator sekolah',
-      'penjaga sekolah', 'pustakawan', 'jasa mengajar', 'jasa tenaga',
-      'upah kerja', 'upah tukang', 'panitia', 'pengawas ujian',
-      'korektor', 'proktor', 'teknisi', 'penceramah', 'rohaniawan'
-    ];
-
-    const honorRekeningPatterns = [
-      '5.1.02.02.01',
-      '5.1.02.02.02',
-      'belanja jasa',
-      'honorarium'
-    ];
-
-    const nonHonorStrongKeywords = [
-      'atk', 'alat tulis', 'kertas', 'tinta', 'toner', 'fotokopi', 'foto copy', 'penggandaan',
-      'cetak banner', 'spanduk', 'makan minum', 'konsumsi', 'snack', 'nasi kotak',
-      'listrik', 'internet', 'wifi', 'indihome', 'air pdam', 'pulsa', 'paket data',
-      'buku teks', 'buku pelajaran', 'buku bacaan', 'rak buku', 'lemari', 'meja', 'kursi',
-      'laptop', 'printer', 'proyektor', 'kipas angin', 'cat tembok', 'semen', 'pasir',
-      'sapu', 'pel', 'sabun', 'tisu', 'obat', 'p3k', 'bensin', 'pertalite', 'transportasi', 'sppd'
-    ];
-
-    const matchedKeywords = [];
-    honorKeywords.forEach(kw => {
-      if (allText.includes(kw)) matchedKeywords.push(kw);
-    });
-
-    const matchedRek = honorRekeningPatterns.some(pat => rek.includes(pat) || combinedUraian.includes(pat));
-    const hasExplicitHonorWord = matchedKeywords.length > 0;
-    const hasNonHonorWord = nonHonorStrongKeywords.some(kw => combinedUraian.includes(kw));
-
-    if (hasExplicitHonorWord) {
-      return {
-        isHonor: true,
-        reason: `Cocok kata kunci: "${matchedKeywords.slice(0, 2).join(', ')}"`
-      };
-    }
-
-    if (matchedRek && !hasNonHonorWord) {
-      return {
-        isHonor: true,
-        reason: `Cocok kode rekening jasa/honor (${tx.rekening || '5.1.02.02'})`
-      };
-    }
-
-    return {
-      isHonor: false,
-      reason: hasNonHonorWord
-        ? 'Terdeteksi belanja barang/jasa non-honor (evaluasi manual bila perlu)'
-        : 'Tidak ditemukan kata kunci/rekening honor'
-    };
-  }
-
-  function selectOnlyHonor() {
-    let honorCount = 0;
+  function selectOnlyPppkHonor() {
+    let count = 0;
     Object.keys(bkuDataStore).forEach(k => {
       const tx = bkuDataStore[k];
-      const res = detectIsHonorTransaction(tx);
-      tx.isHonor = res.isHonor;
+      const res = detectIsPppkParuhWaktuTransaction(tx);
+      tx.isHonor = res.isPppkHonor;
       tx.honorReason = res.reason;
-      tx.manualOverride = false;
       tx.selected = Boolean(tx.isHonor);
-      if (tx.selected) honorCount++;
+      if (tx.selected) count++;
     });
+    activePppkViewFilter = count > 0 ? "pppk_only" : "semua";
     currentActiveIndex = 0;
     populateTxList();
     saveAndRender();
-    if (honorCount === 0) {
-      alert('Tidak ada transaksi yang terdeteksi otomatis sebagai honor. Silakan centang manual item yang diinginkan pada daftar BPU.');
+    if (count === 0) {
+      alert('Tidak ada transaksi yang terdeteksi otomatis sebagai Honor PPPK Paruh Waktu. Silakan pilih "Semua BPU (Evaluasi)" lalu centang manual.');
     }
   }
 
@@ -1717,12 +1821,8 @@
     }
 
     const selectedCount = allKeys.filter(k => bkuDataStore[k].selected).length;
-    const honorCount = allKeys.filter(k => bkuDataStore[k].isHonor).length;
-    const nonHonorCount = allKeys.length - honorCount;
-    const katLabel = HONOR_CATEGORY_LABELS[activeHonorFilterCategory] || "Semua";
-    const golInfo = activeHonorFilterCategory === "lembur_asn_pns"
-      ? ` (${getSelectedGolonganFilter()})`
-      : "";
+    const pppkCount = allKeys.filter(k => bkuDataStore[k].isHonor).length;
+    const modeLabel = activePppkViewFilter === "pppk_only" ? "Khusus PPPK Paruh Waktu" : "Semua BPU";
 
     if (checkAllEl) {
       const visibleSelected = visibleKeys.filter(k => bkuDataStore[k].selected).length;
@@ -1732,7 +1832,7 @@
 
     if (summaryEl) {
       summaryEl.style.display = 'block';
-      summaryEl.innerHTML = `🗂️ Filter: <b>${katLabel}${golInfo}</b> (Tampil <b>${visibleKeys.length}/${allKeys.length}</b>) • ✅ <b>${honorCount}</b> Honor | ⚠️ <b>${nonHonorCount}</b> Non-Honor • Tercentang: <b>${selectedCount}/${allKeys.length}</b>`;
+      summaryEl.innerHTML = `🗂️ Tampilan: <b>${modeLabel}</b> (<b>${visibleKeys.length}/${allKeys.length}</b>) • ✅ PPPK PW: <b>${pppkCount}</b> • Tercentang: <b>${selectedCount}/${allKeys.length}</b>`;
     }
   }
 
@@ -1750,7 +1850,7 @@
     }
 
     if(keys.length === 0) {
-      container.innerHTML = '<div style="font-size: 11px; color: #64748b; text-align: center; padding: 12px;">Tidak ada transaksi BPU yang cocok dengan filter aktif. Klik <b>Tampilkan Semua</b> atau ubah golongan/kata kunci.</div>';
+      container.innerHTML = '<div style="font-size: 11px; color: #64748b; text-align: center; padding: 12px;">Tidak ada transaksi BPU yang cocok dengan filter PPPK Paruh Waktu. Klik <b>Semua BPU (Evaluasi)</b> untuk mengecek semua BPU.</div>';
       updateSyncCheckAllState();
       return;
     }
@@ -1758,18 +1858,14 @@
     keys.forEach(k => {
       let item = bkuDataStore[k];
       if (item.isHonor === undefined) {
-        const detection = detectIsHonorTransaction(item);
-        item.isHonor = detection.isHonor;
+        const detection = detectIsPppkParuhWaktuTransaction(item);
+        item.isHonor = detection.isPppkHonor;
         item.honorReason = detection.reason;
       }
-      const catKey = item.honorCategory || classifyHonorCategory(item);
-      const catLabel = HONOR_CATEGORY_LABELS[catKey] || "Honor Lainnya";
-      const golTx = detectGolonganPns(item);
 
       const badgeHtml = item.isHonor
-        ? `<span class="tx-badge honor">HONOR</span>`
-        : `<span class="tx-badge non-honor">NON-HONOR</span>`;
-      const katBadgeHtml = `<span class="tx-badge kategori">${catLabel}${catKey === 'lembur_asn_pns' ? ' • ' + golTx : ''}</span>`;
+        ? `<span class="tx-badge honor">PPPK PARUH WAKTU</span>`
+        : `<span class="tx-badge non-honor">NON-PPPK</span>`;
 
       const uraianRingkas = (item.items && item.items.length > 0)
         ? item.items.join(', ')
@@ -1778,7 +1874,7 @@
       const cfgTx = getTxRecipientAndTax(item);
       const pphTx = hitungPph(item.total, cfgTx);
       const nettoTx = item.total - pphTx;
-      const safeK = String(k).replace(/'/g, "\\'");
+      const safeK = String(k).replace(/'/g, "\'");
       const safePenerima = String(cfgTx.penerima || '').replace(/"/g, '&quot;');
       const safeKtp = String(cfgTx.ktp || '').replace(/"/g, '&quot;');
 
@@ -1790,46 +1886,31 @@
         <div style="display:flex; align-items:flex-start; gap:8px; width:100%;">
           <input type="checkbox" id="chk_${k}" style="margin-top: 2px;" ${item.selected ? 'checked' : ''} onchange="updateSelection('${safeK}', this.checked)">
           <label for="chk_${k}" style="cursor:pointer; width:100%;">
-            <div><b>${k}</b> - Rp ${formatRupiah(item.total)} ${badgeHtml} ${katBadgeHtml}</div>
+            <div><b>${k}</b> - Rp ${formatRupiah(item.total)} ${badgeHtml}</div>
             <span class="tx-uraian-preview">${uraianRingkas}</span>
           </label>
         </div>
         <div class="tx-detail-editor">
           <div class="tx-detail-row">
-            <label>Kategori</label>
-            <select onchange="if(bkuDataStore['${safeK}']){ bkuDataStore['${safeK}'].honorCategory=this.value; updateFilterChipsUi(); populateTxList(); saveToIndexedDB(); renderKwitansi(); }">
-              <option value="pppk_paruh_waktu" ${catKey === 'pppk_paruh_waktu' ? 'selected' : ''}>1. Honor PPPK Paruh Waktu</option>
-              <option value="lembur_asn_pns" ${catKey === 'lembur_asn_pns' ? 'selected' : ''}>2. Honor Lembur ASN-PNS</option>
-              <option value="pelatih_pramuka" ${catKey === 'pelatih_pramuka' ? 'selected' : ''}>3. Honor Pelatih Pramuka</option>
-              <option value="pelatih_marching_band" ${catKey === 'pelatih_marching_band' ? 'selected' : ''}>4. Honor Pelatih Marching Band</option>
-              <option value="honor_lainnya" ${catKey === 'honor_lainnya' ? 'selected' : ''}>5. Honor Lainnya</option>
-            </select>
-            ${catKey === 'lembur_asn_pns' ? `
-            <select style="max-width:112px;" onchange="if(bkuDataStore['${safeK}']){ bkuDataStore['${safeK}'].golonganPns=this.value; populateTxList(); saveToIndexedDB(); renderKwitansi(); }">
-              <option value="Golongan I" ${golTx === 'Golongan I' ? 'selected' : ''}>Golongan I</option>
-              <option value="Golongan II" ${golTx === 'Golongan II' ? 'selected' : ''}>Golongan II</option>
-              <option value="Golongan III" ${golTx === 'Golongan III' ? 'selected' : ''}>Golongan III</option>
-              <option value="Golongan IV" ${golTx === 'Golongan IV' ? 'selected' : ''}>Golongan IV</option>
-            </select>` : ''}
-          </div>
-          <div class="tx-detail-row">
             <label>Penerima</label>
-            <input type="text" value="${safePenerima}" placeholder="Isi nama penerima khusus BPU ${k}" oninput="if(bkuDataStore['${safeK}']){ bkuDataStore['${safeK}'].penerima=this.value; saveToIndexedDB(); renderKwitansi(); }">
-            <label style="min-width:34px;">NIK</label>
-            <input type="text" value="${safeKtp}" placeholder="NIK BPU ${k}" style="max-width:125px;" oninput="if(bkuDataStore['${safeK}']){ bkuDataStore['${safeK}'].ktp=this.value; saveToIndexedDB(); renderKwitansi(); }">
-          </div>
-          <div class="tx-detail-row">
-            <label>Status</label>
-            <select onchange="updateTxField('${safeK}', 'statusPegawai', this.value, true)">
-              <option value="NON-PNS" ${cfgTx.statusPegawai === 'NON-PNS' ? 'selected' : ''}>NON-PNS</option>
-              <option value="PNS" ${cfgTx.statusPegawai === 'PNS' ? 'selected' : ''}>PNS</option>
+            <select onchange="updateTxRecipientPreset('${safeK}', this.value)">
+              <option value="amir_nurokhim" ${cfgTx.recipientMode === 'amir_nurokhim' ? 'selected' : ''}>1. Amir Nurokhim NIP.198605312025211056 (Non ASN)</option>
+              <option value="lainnya" ${cfgTx.recipientMode === 'lainnya' ? 'selected' : ''}>2. Lainnya (edit nama manual)</option>
             </select>
-            <label style="min-width:34px;">PPh</label>
+          </div>
+          ${cfgTx.recipientMode === 'lainnya' ? `
+          <div class="tx-detail-row">
+            <label>Nama</label>
+            <input type="text" value="${safePenerima}" placeholder="Ketik nama manual BPU ${k}" oninput="if(bkuDataStore['${safeK}']){ bkuDataStore['${safeK}'].penerima=this.value; saveToIndexedDB(); renderKwitansi(); }">
+            <label style="min-width:46px;">NIP/NIK</label>
+            <input type="text" value="${safeKtp}" placeholder="NIP/NIK" style="max-width:135px;" oninput="if(bkuDataStore['${safeK}']){ bkuDataStore['${safeK}'].ktp=this.value; saveToIndexedDB(); renderKwitansi(); }">
+          </div>` : ''}
+          <div class="tx-detail-row">
+            <label>PPh 21</label>
             <select onchange="updateTxField('${safeK}', 'tarifPph', this.value)">
-              <option value="0" ${String(cfgTx.tarifPph) === '0' ? 'selected' : ''}>0%</option>
+              <option value="0" ${String(cfgTx.tarifPph) === '0' ? 'selected' : ''}>0% (Tanpa Potongan)</option>
               <option value="5" ${String(cfgTx.tarifPph) === '5' ? 'selected' : ''}>5%</option>
               <option value="6" ${String(cfgTx.tarifPph) === '6' ? 'selected' : ''}>6%</option>
-              <option value="15" ${String(cfgTx.tarifPph) === '15' ? 'selected' : ''}>15%</option>
               <option value="custom" ${String(cfgTx.tarifPph) === 'custom' ? 'selected' : ''}>Kustom (Rp)</option>
             </select>
             ${String(cfgTx.tarifPph) === 'custom'
@@ -1837,7 +1918,7 @@
               : ''}
           </div>
           <div class="tx-tax-meta">
-            <span>Status: <b>${cfgTx.statusPegawai}</b> (${formatTarifLabel(cfgTx)})</span>
+            <span>Penerima: <b>${cfgTx.penerima || '-'}</b></span>
             <span>PPh: <b style="color:#dc2626;">Rp ${formatRupiah(pphTx)}</b> | Netto: <b style="color:#15803d;">Rp ${formatRupiah(nettoTx)}</b></span>
           </div>
         </div>
@@ -1853,11 +1934,10 @@
       if (!matchesActiveFilter(k, bkuDataStore[k])) return;
       const tx = bkuDataStore[k];
       tx.selected = chk.checked;
-      tx.manualOverride = true;
       tx.isHonor = Boolean(chk.checked);
       tx.honorReason = chk.checked
-        ? 'Ditandai manual sebagai HONOR (Pilih Semua)'
-        : 'Centang dihapus manual menjadi NON-HONOR';
+        ? 'Ditandai sebagai Honor PPPK Paruh Waktu'
+        : 'Centang dihapus manual';
     });
     currentActiveIndex = 0;
     populateTxList();
@@ -1868,15 +1948,10 @@
     if(bkuDataStore[k]) {
       const tx = bkuDataStore[k];
       tx.selected = isChecked;
-      tx.manualOverride = true;
-
-      if (isChecked) {
-        tx.isHonor = true;
-        tx.honorReason = 'Ditandai manual sebagai HONOR';
-      } else {
-        tx.isHonor = false;
-        tx.honorReason = 'Centang dihapus manual (NON-HONOR)';
-      }
+      tx.isHonor = Boolean(isChecked);
+      tx.honorReason = isChecked
+        ? 'Ditandai sebagai Honor PPPK Paruh Waktu'
+        : 'Centang dihapus manual';
 
       currentActiveIndex = 0;
       populateTxList();
@@ -1931,13 +2006,53 @@
     let bendahara = document.getElementById('in_bendahara').value;
     let nipBendahara = document.getElementById('in_nip_bendahara').value;
 
-    let penerima = document.getElementById('in_penerima').value || "....................";
-    let ktp = document.getElementById('in_ktp').value || "....................";
-    let jenisHonor = document.getElementById('in_jenis_honor').value || "....................";
+    const gCfg = getGlobalRecipientAndTaxConfig();
+    let penerima = (gCfg.penerima && gCfg.penerima.trim()) ? gCfg.penerima.trim() : "....................";
+    let ktp = (gCfg.ktp && gCfg.ktp.trim()) ? gCfg.ktp.trim() : "....................";
+    let jenisHonor = document.getElementById('in_jenis_honor').value || "Honorarium PPPK Paruh Waktu (Non ASN)";
+
+    let renderedCount = 0;
+
+    if (activeSheetMode === 'daftar_hadir') {
+      if (selectedKeys.length === 0) {
+        previewPanel.innerHTML = buildDaftarHadirHtml(0, penerima, ktp, gCfg.statusPegawai, "");
+        renderedCount = 1;
+      } else {
+        // Buat daftar hadir unik per penerima terpilih (jika ada beberapa penerima berbeda)
+        const seenRecipients = new Map();
+        selectedKeys.forEach(k => {
+          const data = bkuDataStore[k];
+          const cfgTx = getTxRecipientAndTax(data);
+          const rName = (cfgTx.penerima && cfgTx.penerima.trim()) ? cfgTx.penerima.trim() : penerima;
+          const rNip = (cfgTx.ktp && cfgTx.ktp.trim()) ? cfgTx.ktp.trim() : ktp;
+          const uniqueId = `${rName}|${rNip}`;
+          if (!seenRecipients.has(uniqueId)) {
+            seenRecipients.set(uniqueId, {
+              nama: rName,
+              nip: rNip,
+              status: cfgTx.statusPegawai,
+              tgl: data.tgl || ""
+            });
+          } else if (data.tgl) {
+            seenRecipients.get(uniqueId).tgl = data.tgl;
+          }
+        });
+
+        let idxSheet = 0;
+        seenRecipients.forEach(rec => {
+          previewPanel.innerHTML += buildDaftarHadirHtml(idxSheet++, rec.nama, rec.nip, rec.status, rec.tgl);
+        });
+        renderedCount = idxSheet;
+      }
+
+      if (currentActiveIndex >= renderedCount) currentActiveIndex = 0;
+      updateNavButtons(renderedCount);
+      return;
+    }
 
     if(selectedKeys.length === 0) {
       let nominalBrutoDefault = 0;
-      let pphDefault = hitungPph(nominalBrutoDefault);
+      let pphDefault = hitungPph(nominalBrutoDefault, gCfg);
       let nettoDefault = nominalBrutoDefault - pphDefault;
 
       previewPanel.innerHTML = `
@@ -1953,7 +2068,7 @@
               <td class="header-right">
                 <table>
                   <tr><td>Tahun Anggaran</td><td>:</td><td>${thn}</td></tr>
-                  <tr><td>No Bukti</td><td>:</td><td><b>BPU/HONOR/..</b></td></tr>
+                  <tr><td>No Bukti</td><td>:</td><td><b>BPU/PPPK-PW/..</b></td></tr>
                   <tr><td>Tanggal Transaksi</td><td>:</td><td>....................</td></tr>
                   <tr><td>Kode Rekening</td><td>:</td><td>....................</td></tr>
                   <tr><td>Kode Kegiatan</td><td>:</td><td>....................</td></tr>
@@ -1973,10 +2088,10 @@
             <tr>
               <td>Nama Penerima Honor</td>
               <td>:</td>
-              <td><b>${penerima}</b></td>
+              <td><b>${penerima}</b> <span style="font-size: 11px; font-weight: bold; color: #0f766e;">(${gCfg.statusPegawai})</span></td>
             </tr>
             <tr>
-              <td>No. KTP / NIK</td>
+              <td>NIP / No. KTP / NIK</td>
               <td>:</td>
               <td>${ktp}</td>
             </tr>
@@ -2031,36 +2146,49 @@
                 Penerima Honorarium
                 <div class="ttd-space"></div>
                 <b>${penerima}</b><br>
-                <span class="nip">NIK/KTP. ${ktp}</span>
+                <span class="nip">NIP/NIK. ${ktp}</span>
               </td>
             </tr>
           </table>
         </div>
       `;
-      updateNavButtons(1);
+      renderedCount = 1;
+      if (activeSheetMode === 'semua') {
+        previewPanel.innerHTML += buildDaftarHadirHtml(1, penerima, ktp, gCfg.statusPegawai, "");
+        renderedCount = 2;
+      }
+      updateNavButtons(renderedCount);
       return;
     }
+
+    const seenRecipientsForAll = new Map();
 
     selectedKeys.forEach((k, idx) => {
       let data = bkuDataStore[k];
       const cfgTx = getTxRecipientAndTax(data);
-      const catKey = data.honorCategory || classifyHonorCategory(data);
-      const catLabel = HONOR_CATEGORY_LABELS[catKey] || "Honor Lainnya";
-      const golTx = detectGolonganPns(data);
-      const statusDisplay = catKey === 'lembur_asn_pns'
-        ? `${cfgTx.statusPegawai} • ${golTx}`
-        : cfgTx.statusPegawai;
       const txPenerima = (cfgTx.penerima && cfgTx.penerima.trim()) ? cfgTx.penerima.trim() : "....................";
       const txKtp = (cfgTx.ktp && cfgTx.ktp.trim()) ? cfgTx.ktp.trim() : "....................";
       let bruto = data.total;
       let pph = hitungPph(bruto, cfgTx);
       let netto = bruto - pph;
 
+      const uniqueId = `${txPenerima}|${txKtp}`;
+      if (!seenRecipientsForAll.has(uniqueId)) {
+        seenRecipientsForAll.set(uniqueId, {
+          nama: txPenerima,
+          nip: txKtp,
+          status: cfgTx.statusPegawai,
+          tgl: data.tgl || ""
+        });
+      } else if (data.tgl) {
+        seenRecipientsForAll.get(uniqueId).tgl = data.tgl;
+      }
+
       let uraianText = data.items.join(', ');
-      if(!uraianText) uraianText = `${catLabel} - ${jenisHonor}`;
+      if(!uraianText) uraianText = jenisHonor;
 
       let html = `
-        <div class="receipt" id="receipt_${idx}">
+        <div class="receipt" id="receipt_${renderedCount++}">
           <table class="header-table">
             <tr>
               <td class="header-left">
@@ -2092,17 +2220,17 @@
             <tr>
               <td>Nama Penerima Honor</td>
               <td>:</td>
-              <td><b>${txPenerima}</b> <span style="font-size: 11px; font-weight: bold; color: #334155;">(${statusDisplay})</span></td>
+              <td><b>${txPenerima}</b> <span style="font-size: 11px; font-weight: bold; color: #0f766e;">(${cfgTx.statusPegawai})</span></td>
             </tr>
             <tr>
-              <td>No. KTP / NIK</td>
+              <td>NIP / No. KTP / NIK</td>
               <td>:</td>
               <td>${txKtp}</td>
             </tr>
             <tr>
               <td>Jenis Honorarium</td>
               <td>:</td>
-              <td>${uraianText} <span style="font-size: 10px; color: #1e40af; font-weight: bold;">[${catLabel}]</span></td>
+              <td>${uraianText} <span style="font-size: 10px; color: #0f766e; font-weight: bold;">[Honor PPPK Paruh Waktu]</span></td>
             </tr>
             <tr>
               <td>Terbilang (Diterima)</td>
@@ -2150,7 +2278,7 @@
                 Penerima Honorarium
                 <div class="ttd-space"></div>
                 <b>${txPenerima}</b><br>
-                <span class="nip">NIK/KTP. ${txKtp}</span>
+                <span class="nip">NIP/NIK. ${txKtp}</span>
               </td>
             </tr>
           </table>
@@ -2160,22 +2288,25 @@
       previewPanel.innerHTML += html;
     });
 
-    if (currentActiveIndex >= selectedKeys.length) {
+    if (activeSheetMode === 'semua') {
+      seenRecipientsForAll.forEach(rec => {
+        previewPanel.innerHTML += buildDaftarHadirHtml(renderedCount++, rec.nama, rec.nip, rec.status, rec.tgl);
+      });
+    }
+
+    if (currentActiveIndex >= renderedCount) {
       currentActiveIndex = 0;
     }
-    updateNavButtons(selectedKeys.length);
+    updateNavButtons(renderedCount);
   }
 
   async function handlePrintHonor() {
     await saveToIndexedDB(currentBulan);
-    if (hasActiveTransaction()) {
-      await recordRecipientTransactionHistory({ increment: true });
-    }
     window.print();
   }
 
   // Inisialisasi awal
-  refreshRecipientHistory().then(() => loadFromIndexedDB());
+  loadFromIndexedDB();
 </script>
 
 </body>
