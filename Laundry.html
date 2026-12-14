@@ -17,7 +17,6 @@
       margin: 0 auto;
     }
 
-
     .btn-save {
       width: 100%;
       padding: 10px;
@@ -263,7 +262,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      width: 65%;
+      width: 62%;
     }
 
     .header-left-box img {
@@ -296,9 +295,9 @@
     }
 
     .header-right-box {
-      width: 33%;
+      width: 36%;
       font-size: 10.5px;
-      line-height: 1.4;
+      line-height: 1.45;
       text-align: left;
     }
 
@@ -516,6 +515,7 @@
       <strong style="font-size: 12px;">Daftar Transaksi / Kwitansi:</strong>
       <div class="nav-btn-group">
         <button type="button" class="btn-filter-mini" onclick="selectOnlyLaundry()" title="Centang otomatis hanya transaksi belanja Laundry">Hanya Laundry</button>
+        <button type="button" class="btn-filter-mini" onclick="regenerateAllKwitansiNumbers()" title="Acak ulang seluruh Nomor Kwitansi toko">Acak No.</button>
         <label style="font-size: 11px; cursor: pointer; margin-right: 4px;">
           <input type="checkbox" id="checkAll" onchange="toggleSelectAll(this)"> Semua
         </label>
@@ -527,16 +527,16 @@
 
     <div id="filterSummaryBar" style="font-size: 10px; color: #334155; margin-bottom: 6px; display: none; background: #f8fafc; padding: 5px 8px; border-radius: 6px; border: 1px solid #cbd5e1;"></div>
     <div class="tx-list" id="txContainer">
-      <div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Belum ada data BPU diimport</div>
+      <div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Belum ada data transaksi diimport</div>
     </div>
 
     <hr style="margin: 15px 0; border: none; border-top: 1px solid #e2e8f0;">
     <strong style="font-size: 12px; display: block; margin-bottom: 8px; color: #0f172a;">Informasi Laundry & Transaksi:</strong>
-    <div class="form-group"><label>Nama Laundry</label><input type="text" id="in_toko" oninput="saveAndRender()" value="GILANG LAUNDRY" oninput="renderKwitansi()"></div>
-    <div class="form-group"><label>Jasa / Layanan</label><input type="text" id="in_layanan" oninput="saveAndRender()" value="Cuci Komplit, Cuci Kering, Setrika, Bedcover, Karpet, dll." oninput="renderKwitansi()"></div>
-    <div class="form-group"><label>Alamat</label><input type="text" id="in_alamat" oninput="saveAndRender()" value="Jl. Raden Patah RT.06/04 Gg. Cemara Limbangan Wetan - Brebes" oninput="renderKwitansi()"></div>
-    <div class="form-group"><label>Telepon / WA</label><input type="text" id="in_telp" oninput="saveAndRender()" value="0814 7664 2602" oninput="renderKwitansi()"></div>
-    <div class="form-group"><label>Pelanggan (Kepada Yth.)</label><input type="text" id="in_dari" oninput="saveAndRender()" value="Ibu / Bapak Pelanggan" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Nama Laundry</label><input type="text" id="in_toko" oninput="saveAndRender()" value="GILANG LAUNDRY"></div>
+    <div class="form-group"><label>Jasa / Layanan</label><input type="text" id="in_layanan" oninput="saveAndRender()" value="Cuci Komplit, Cuci Kering, Setrika, Bedcover, Karpet, dll."></div>
+    <div class="form-group"><label>Alamat</label><input type="text" id="in_alamat" oninput="saveAndRender()" value="Jl. Raden Patah RT.06/04 Gg. Cemara Limbangan Wetan - Brebes"></div>
+    <div class="form-group"><label>Telepon / WA</label><input type="text" id="in_telp" oninput="saveAndRender()" value="0814 7664 2602"></div>
+    <div class="form-group"><label>Pelanggan (Kepada Yth.)</label><input type="text" id="in_dari" oninput="saveAndRender()" value="Ibu / Bapak Pelanggan"></div>
     <div class="form-group"><label>Status Pembayaran</label>
       <select id="in_status" onchange="saveAndRender()">
         <option value="LUNAS">LUNAS</option>
@@ -544,7 +544,7 @@
         <option value="DP (UANG MUKA)">DP (UANG MUKA)</option>
       </select>
     </div>
-    <div class="form-group"><label>Nama Kasir / Pengelola</label><input type="text" id="in_pemilik" oninput="saveAndRender()" value="Gilang Laundry" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Nama Kasir / Pengelola</label><input type="text" id="in_pemilik" oninput="saveAndRender()" value="Gilang Laundry"></div>
     
     <button class="btn-print" onclick="handlePrintLaundry()">🖨️ Cetak Kwitansi (Portrait PDF)</button>
   </div>
@@ -561,6 +561,37 @@
   let bkuDataStore = {};
   let currentActiveIndex = 0;
   let currentBulan = "januari";
+
+  // Generator Nomor Kwitansi Toko Acak (Unik & Realistis)
+  function generateRandomKwitansiNo(existingSet = new Set()) {
+    let candidate = "";
+    let attempts = 0;
+    do {
+      const randNum = Math.floor(100000 + Math.random() * 900000); // 6 digit acak
+      const randSuffix = Math.floor(10 + Math.random() * 90); // 2 digit tambahan
+      candidate = `KW-${randNum}/${randSuffix}`;
+      attempts++;
+    } while (existingSet.has(candidate) && attempts < 100);
+    existingSet.add(candidate);
+    return candidate;
+  }
+
+  let defaultDummyKwitansiNo = generateRandomKwitansiNo();
+
+  function regenerateAllKwitansiNumbers() {
+    const keys = Object.keys(bkuDataStore);
+    if (keys.length === 0) {
+      defaultDummyKwitansiNo = generateRandomKwitansiNo();
+      renderKwitansi();
+      return;
+    }
+    const usedNumbers = new Set();
+    keys.forEach(k => {
+      bkuDataStore[k].noKwitansi = generateRandomKwitansiNo(usedNumbers);
+    });
+    populateTxList();
+    saveAndRender();
+  }
 
   // --- Konfigurasi & Helper IndexedDB ---
   const DB_NAME = 'KwitansiLaundryDB';
@@ -633,6 +664,7 @@
     document.getElementById('fileInfo').innerText = "Jumlah melacak PENGELUARAN / Kolom Ke-7";
 
     if (parsed) {
+      const usedNumbers = new Set();
       Object.keys(parsed).forEach(id => {
         if (id === 'logoUrl') {
           currentLogoUrl = parsed[id] || DEFAULT_LOGO;
@@ -641,9 +673,18 @@
           }
         } else if (id === 'bkuDataStore') {
           bkuDataStore = parsed[id] || {};
+          // Migrasi otomatis data lama yang masih memakai kode BPU agar memiliki Nomor Kwitansi acak
+          Object.keys(bkuDataStore).forEach(k => {
+            const item = bkuDataStore[k];
+            if (!item.noKwitansi || String(item.noKwitansi).toUpperCase().startsWith('BPU')) {
+              item.noKwitansi = generateRandomKwitansiNo(usedNumbers);
+            } else {
+              usedNumbers.add(item.noKwitansi);
+            }
+          });
           const keysCount = Object.keys(bkuDataStore).length;
           if (keysCount > 0) {
-            document.getElementById('fileInfo').innerText = `Terbaca ${keysCount} Transaksi BPU Tersimpan`;
+            document.getElementById('fileInfo').innerText = `Terbaca ${keysCount} Transaksi Kwitansi Tersimpan`;
           }
         } else {
           const el = document.getElementById(id);
@@ -652,6 +693,7 @@
       });
     }
 
+    defaultDummyKwitansiNo = generateRandomKwitansiNo();
     currentActiveIndex = 0;
     populateTxList();
     renderKwitansi();
@@ -839,6 +881,7 @@
       let data = new Uint8Array(e.target.result);
       let workbook = XLSX.read(data, {type: 'array'});
       bkuDataStore = {};
+      const usedKwitansiNumbers = new Set();
 
       workbook.SheetNames.forEach(sheetName => {
         let sheet = workbook.Sheets[sheetName];
@@ -904,7 +947,7 @@
           if(!bkuDataStore[curBukti]) {
             bkuDataStore[curBukti] = {
               bukti: curBukti,
-              noNotaRandom: curBukti,
+              noKwitansi: generateRandomKwitansiNo(usedKwitansiNumbers),
               tgl: tgl,
               itemList: [],
               total: 0,
@@ -943,7 +986,7 @@
       populateTxList();
       saveAndRender();
       document.getElementById('fileInfo').innerText =
-        `Terbaca ${Object.keys(bkuDataStore).length} BPU • ${laundryDetectedCount} LAUNDRY, ${nonLaundryDetectedCount} NON-LAUNDRY`;
+        `Terbaca ${Object.keys(bkuDataStore).length} Transaksi • ${laundryDetectedCount} LAUNDRY, ${nonLaundryDetectedCount} NON-LAUNDRY`;
     };
 
     reader.readAsArrayBuffer(file);
@@ -955,7 +998,7 @@
     let keys = Object.keys(bkuDataStore).sort();
 
     if(keys.length === 0) {
-      container.innerHTML = '<div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Tidak ada transaksi dengan kode BPU terdeteksi</div>';
+      container.innerHTML = '<div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Tidak ada transaksi terdeteksi</div>';
       updateSyncCheckAllState();
       return;
     }
@@ -964,6 +1007,9 @@
 
     keys.forEach(k => {
       let item = bkuDataStore[k];
+      if (!item.noKwitansi) {
+        item.noKwitansi = generateRandomKwitansiNo();
+      }
       if (item.isLaundry === undefined) {
         const det = detectIsLaundryTransaction(item);
         item.isLaundry = det.isLaundry;
@@ -997,7 +1043,7 @@
         <div class="tx-header">
           <input type="checkbox" id="chk_${k}" ${item.selected ? 'checked' : ''} onchange="updateSelection('${k}', this.checked)">
           <label for="chk_${k}" style="cursor:pointer; width:100%;">
-            <div><b>${item.noNotaRandom}</b> - Rp ${formatRupiah(item.total)} ${badgeHtml}</div>
+            <div><b>No. ${item.noKwitansi}</b> - Rp ${formatRupiah(item.total)} ${badgeHtml}</div>
             <span class="tx-uraian-preview">${uraianRingkas}</span>
           </label>
         </div>
@@ -1155,7 +1201,7 @@
                 </div>
               </div>
               <div class="header-right-box">
-                <b>Kode BPU:</b> BPU-001<br>
+                <b>Nomor Kwitansi:</b> ${defaultDummyKwitansiNo}<br>
                 <b>Tanggal:</b> ${todayStr}<br>
                 <b>Pelanggan:</b>
                 <div class="line-input"><b>${dari}</b></div>
@@ -1229,6 +1275,9 @@
 
     selectedKeys.forEach((k, idx) => {
       let data = bkuDataStore[k];
+      if (!data.noKwitansi) {
+        data.noKwitansi = generateRandomKwitansiNo();
+      }
       let rowsHtml = "";
 
       if (data.itemList.length > 0) {
@@ -1279,7 +1328,7 @@
               </div>
             </div>
             <div class="header-right-box">
-              <b>Kode BPU:</b> ${data.noNotaRandom}<br>
+              <b>Nomor Kwitansi:</b> ${data.noKwitansi}<br>
               <b>Tanggal:</b> ${data.tgl ? data.tgl : '....................'}<br>
               <b>Pelanggan:</b>
               <div class="line-input"><b>${dari}</b></div>
