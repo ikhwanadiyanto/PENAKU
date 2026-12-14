@@ -84,6 +84,74 @@
     }
     .btn-save:hover { background: #1d4ed8; }
 
+    /* Panel Penyesuai Daftar Hadir (Honor Dobel / Bulan Terlewat) */
+    .double-honor-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 9px 10px;
+      margin-bottom: 12px;
+      font-size: 11px;
+    }
+    .double-honor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: bold;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    .double-honor-badge {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #f59e0b;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 9.5px;
+    }
+    .double-honor-item {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 5px;
+      padding: 7px 8px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .double-honor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .double-honor-row select {
+      padding: 4px 6px;
+      font-size: 11px;
+      border: 1px solid #d97706;
+      border-radius: 4px;
+      background: #fffdf5;
+      font-weight: bold;
+      color: #78350f;
+      flex: 1;
+      min-width: 140px;
+    }
+    .btn-auto-adjust {
+      background: #d97706;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-auto-adjust:hover {
+      background: #b45309;
+    }
+
     /* Navigasi Control & Filter Checkbox BPU */
     .bpu-header-nav {
       display: flex;
@@ -244,7 +312,7 @@
     .tx-detail-row input,
     .tx-detail-row select {
       flex: 1;
-      min-width: 110px;
+      min-width: 105px;
       padding: 4px 6px;
       font-size: 11px;
       border: 1px solid #cbd5e1;
@@ -325,12 +393,24 @@
       color: #b45309;
       border: 1px solid #fcd34d;
     }
+    .tx-badge.double-warn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
     .tx-uraian-preview {
       display: block;
       font-size: 10px;
       color: #4b5563;
       margin-top: 2px;
       line-height: 1.3;
+    }
+    .tx-kode-preview {
+      display: block;
+      font-size: 9.5px;
+      color: #0f766e;
+      margin-top: 2px;
+      font-weight: bold;
     }
     .btn-filter-mini {
       background: #ccfbf1;
@@ -418,7 +498,7 @@
 
     .header-right { width: 42%; font-size: 11px; }
     .header-right table { width: 100%; border-collapse: collapse; }
-    .header-right td { border: none; padding: 2px; }
+    .header-right td { border: none; padding: 2px; vertical-align: top; }
 
     .title { text-align: center; font-size: 16px; font-weight: bold; letter-spacing: 2px; margin: 10px 0; text-decoration: underline; }
 
@@ -442,7 +522,6 @@
     .ttd-table td { vertical-align: top; width: 33%; }
     .ttd-space { height: 50px; }
     .nip { font-size: 10px; }
-
 
     /* Tab Navigasi Lembar: Kwitansi vs Daftar Hadir */
     .sheet-mode-tabs {
@@ -514,6 +593,17 @@
       font-size: 12px;
       font-weight: bold;
       margin-bottom: 10px;
+    }
+    .att-note-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      font-weight: bold;
     }
     .att-meta-table {
       width: 100%;
@@ -664,15 +754,30 @@
       </select>
     </div>
 
+    <!-- Penyesuai Daftar Hadir (Honor Dobel / Bulan Terlewat) -->
+    <div id="doubleHonorAdjusterBox" class="double-honor-card" style="display: none;">
+      <div class="double-honor-header">
+        <span>⚠️ Penyesuai Daftar Hadir (Honor Dobel)</span>
+        <span class="double-honor-badge" id="doubleHonorCountBadge">0 BPU</span>
+      </div>
+      <div style="color:#78350f; line-height:1.35;">
+        Terdeteksi honor PPPK Paruh Waktu lebih dari 1x pada bulan ini. Sesuaikan bulan daftar hadir jika ada <b>bulan yang terlewat / rapelan</b>:
+      </div>
+      <div id="doubleHonorList"></div>
+      <div style="margin-top:7px; display:flex; justify-content:flex-end; gap:6px;">
+        <button type="button" class="btn-auto-adjust" onclick="autoSuggestMissedMonths()">✨ Saran Otomatis Bulan Terlewat</button>
+      </div>
+    </div>
+
     <!-- Tombol Simpan Manual -->
     <button class="btn-save" onclick="manualSave()">💾 Simpan Data & Pengaturan Bulan Ini</button>
 
-    <!-- Upload Logo Sekolah -->
+    <!-- Upload Logo Sekolah (Global untuk Semua Bulan) -->
     <div class="box-upload" style="background: #f0fdf4; border-color: #22c55e;">
-      <strong style="font-size: 12px; color: #15803d;">🖼️ Upload Logo Sekolah</strong><br>
+      <strong style="font-size: 12px; color: #15803d;">🖼️ Upload Logo Sekolah (Otomatis Semua Bulan)</strong><br>
       <label for="logoFile" class="btn-upload" style="background: #16a34a;">Pilih Gambar Logo</label>
       <input type="file" id="logoFile" accept="image/*">
-      <div id="logoInfo" style="font-size: 10px; color: #4b5563; margin-top: 4px;">Standard: Logo Kab. Brebes</div>
+      <div id="logoInfo" style="font-size: 10px; color: #4b5563; margin-top: 4px;">Standard: Logo Kab. Brebes (Berlaku Semua Bulan)</div>
       <button class="btn-reset-logo" onclick="resetLogo()">Reset Logo Default</button>
     </div>
 
@@ -810,6 +915,11 @@
 
 <script>
   const DEFAULT_LOGO = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Lambang_Kabupaten_Brebes.png/431px-Lambang_Kabupaten_Brebes.png";
+  const GLOBAL_SETTINGS_KEY = "__GLOBAL_SETTINGS__";
+  const BULAN_KEYS = [
+    "januari", "februari", "maret", "april", "mei", "juni",
+    "juli", "agustus", "september", "oktober", "november", "desember"
+  ];
   const PRESET_RECIPIENTS = {
     amir_nurokhim: {
       nama: "Amir Nurokhim",
@@ -857,6 +967,7 @@
     const thnNum = parseInt(tahunStr, 10) || 2026;
     const jumlahHari = new Date(thnNum, info.idx + 1, 0).getDate();
     return {
+      key: BULAN_KEYS[info.idx] || "januari",
       monthIndex: info.idx,
       namaBulan: info.nama,
       tahun: thnNum,
@@ -864,7 +975,173 @@
     };
   }
 
-  function buildDaftarHadirHtml(sheetIndex, recipientName, recipientNip, statusPegawai, tanggalTtd) {
+  // Mendeteksi bulan yang disebut dalam uraian transaksi (misal: "bulan maret", "rapelan februari", dll.)
+  function detectMentionedBulanKey(tx) {
+    const uraian = (Array.isArray(tx.items) ? tx.items.join(' ') : String(tx.items || '')).toLowerCase();
+    for (let i = 0; i < BULAN_KEYS.length; i++) {
+      const bKey = BULAN_KEYS[i];
+      if (new RegExp(`\\b${bKey}\\b`, 'i').test(uraian)) {
+        return bKey;
+      }
+    }
+    return null;
+  }
+
+  // Mengelompokkan transaksi PPPK Paruh Waktu tercentang per penerima untuk mendeteksi honor dobel di bulan yang sama
+  function getDoubleHonorGroups() {
+    const selectedPppkKeys = Object.keys(bkuDataStore)
+      .filter(k => bkuDataStore[k] && bkuDataStore[k].selected && bkuDataStore[k].isHonor)
+      .sort();
+
+    const groupsMap = new Map();
+    selectedPppkKeys.forEach(k => {
+      const tx = bkuDataStore[k];
+      const cfgTx = getTxRecipientAndTax(tx);
+      const rName = (cfgTx.penerima && cfgTx.penerima.trim()) ? cfgTx.penerima.trim() : "Penerima Honor";
+      const rNip = (cfgTx.ktp && cfgTx.ktp.trim()) ? cfgTx.ktp.trim() : "-";
+      const groupKey = `${rName.toLowerCase()}|${rNip.toLowerCase()}`;
+
+      if (!groupsMap.has(groupKey)) {
+        groupsMap.set(groupKey, {
+          groupKey,
+          nama: rName,
+          nip: rNip,
+          txKeys: []
+        });
+      }
+      groupsMap.get(groupKey).txKeys.push(k);
+    });
+
+    const doubleGroups = [];
+    groupsMap.forEach(grp => {
+      if (grp.txKeys.length > 1) {
+        doubleGroups.push(grp);
+      }
+    });
+
+    return {
+      selectedPppkKeys,
+      doubleGroups
+    };
+  }
+
+  // Menentukan bulan daftar hadir efektif untuk sebuah transaksi
+  function getEffectiveAttendanceBulanKey(txKey, tx, indexInGroup = 0, groupSize = 1) {
+    if (tx && tx.attendanceBulanOverride && BULAN_KEYS.includes(tx.attendanceBulanOverride)) {
+      return tx.attendanceBulanOverride;
+    }
+    const mentioned = tx ? detectMentionedBulanKey(tx) : null;
+    if (mentioned) {
+      return mentioned;
+    }
+    // Jika ada honor dobel (>1) di bulan yang sama dan belum di-override, transaksi awal cenderung bulan terlewat (bulan sebelumnya)
+    if (groupSize > 1 && indexInGroup < groupSize - 1) {
+      const curIdx = BULAN_KEYS.indexOf(currentBulan);
+      const offsetBack = (groupSize - 1) - indexInGroup;
+      const prevIdx = (curIdx - offsetBack + 12) % 12;
+      return BULAN_KEYS[prevIdx];
+    }
+    return currentBulan;
+  }
+
+  function autoSuggestMissedMonths() {
+    const { doubleGroups } = getDoubleHonorGroups();
+    if (doubleGroups.length === 0) return;
+
+    const curIdx = BULAN_KEYS.indexOf(currentBulan);
+    doubleGroups.forEach(grp => {
+      const total = grp.txKeys.length;
+      grp.txKeys.forEach((k, idx) => {
+        const tx = bkuDataStore[k];
+        if (!tx) return;
+        const mentioned = detectMentionedBulanKey(tx);
+        if (mentioned) {
+          tx.attendanceBulanOverride = mentioned;
+        } else if (idx < total - 1) {
+          const offsetBack = (total - 1) - idx;
+          const prevIdx = (curIdx - offsetBack + 12) % 12;
+          tx.attendanceBulanOverride = BULAN_KEYS[prevIdx];
+        } else {
+          tx.attendanceBulanOverride = currentBulan;
+        }
+      });
+    });
+
+    renderDoubleHonorAdjuster();
+    saveAndRender();
+  }
+
+  function setTxAttendanceMonthOverride(txKey, bulanVal) {
+    const tx = bkuDataStore[txKey];
+    if (!tx) return;
+    tx.attendanceBulanOverride = bulanVal || "";
+    renderDoubleHonorAdjuster();
+    saveAndRender();
+  }
+
+  function renderDoubleHonorAdjuster() {
+    const box = document.getElementById('doubleHonorAdjusterBox');
+    const listEl = document.getElementById('doubleHonorList');
+    const badgeEl = document.getElementById('doubleHonorCountBadge');
+    if (!box || !listEl || !badgeEl) return;
+
+    const { doubleGroups } = getDoubleHonorGroups();
+    if (doubleGroups.length === 0) {
+      box.style.display = 'none';
+      listEl.innerHTML = '';
+      return;
+    }
+
+    let totalDoubleTx = 0;
+    doubleGroups.forEach(g => { totalDoubleTx += g.txKeys.length; });
+    badgeEl.textContent = `${totalDoubleTx} BPU Dobel`;
+    box.style.display = 'block';
+
+    const curMonthLabel = getBulanInfo(currentBulan, document.getElementById('in_thn')?.value).namaBulan;
+    let html = '';
+
+    doubleGroups.forEach(grp => {
+      html += `<div style="font-weight:bold; color:#78350f; margin-top:6px;">👤 ${grp.nama} (${grp.txKeys.length}x honor di bulan ${curMonthLabel})</div>`;
+      grp.txKeys.forEach((k, idx) => {
+        const tx = bkuDataStore[k];
+        const effKey = getEffectiveAttendanceBulanKey(k, tx, idx, grp.txKeys.length);
+        const effLabel = getBulanInfo(effKey, document.getElementById('in_thn')?.value).namaBulan;
+        const isAdjusted = effKey !== currentBulan;
+        const uraianSingkat = (Array.isArray(tx.items) && tx.items.length > 0) ? tx.items[0] : 'Honor PPPK Paruh Waktu';
+        const safeK = String(k).replace(/'/g, "\\'");
+
+        const optionsHtml = BULAN_KEYS.map(bKey => {
+          const bName = getBulanInfo(bKey, document.getElementById('in_thn')?.value).namaBulan;
+          const tag = (bKey === currentBulan) ? ' (Bulan BKU Aktif)' : ' (Bulan Terlewat / Penyesuaian)';
+          return `<option value="${bKey}" ${effKey === bKey ? 'selected' : ''}>${bName}${tag}</option>`;
+        }).join('');
+
+        html += `
+          <div class="double-honor-item">
+            <div style="display:flex; justify-content:space-between; gap:6px;">
+              <span><b>${k}</b> • Rp ${formatRupiah(tx.total)}</span>
+              <span style="color:${isAdjusted ? '#b45309' : '#0f766e'}; font-weight:bold;">
+                ${isAdjusted ? `↪ Daftar Hadir: ${effLabel}` : `Daftar Hadir: ${effLabel}`}
+              </span>
+            </div>
+            <div style="font-size:10px; color:#6b7280; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${uraianSingkat}">
+              ${uraianSingkat}
+            </div>
+            <div class="double-honor-row">
+              <label style="font-size:10px; font-weight:bold; color:#78350f;">Bulan Daftar Hadir:</label>
+              <select onchange="setTxAttendanceMonthOverride('${safeK}', this.value)">
+                ${optionsHtml}
+              </select>
+            </div>
+          </div>
+        `;
+      });
+    });
+
+    listEl.innerHTML = html;
+  }
+
+  function buildDaftarHadirHtml(sheetIndex, recipientName, recipientNip, statusPegawai, tanggalTtd, targetBulanKey = null, noteBadgeText = "") {
     const namaSekolah = document.getElementById('in_sekolah').value;
     const alamatInstansi = document.getElementById('in_alamat').value;
     const thn = document.getElementById('in_thn').value;
@@ -873,14 +1150,14 @@
     const jabatan = document.getElementById('in_jabatan_pppk')?.value || "Guru / Tenaga Kependidikan PPPK Paruh Waktu";
     const jamKerja = document.getElementById('in_jam_kerja')?.value || "Sen-Kam 07.00-14.30 | Jum 07.00-11.00 | Sab 07.00-13.00";
 
-    const bInfo = getBulanInfo(currentBulan, thn);
+    const bInfo = getBulanInfo(targetBulanKey || currentBulan, thn);
     const namaHariArr = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jum'at", "Sabtu"];
 
     let rowsHtml = "";
 
     for (let d = 1; d <= bInfo.jumlahHari; d++) {
       const dateObj = new Date(bInfo.tahun, bInfo.monthIndex, d);
-      const dayOfWeek = dateObj.getDay(); // 0 = Minggu, 1-4 = Sen-Kam, 5 = Jum'at, 6 = Sabtu
+      const dayOfWeek = dateObj.getDay();
       const namaHari = namaHariArr[dayOfWeek];
       const isSunday = (dayOfWeek === 0);
 
@@ -895,15 +1172,12 @@
       } else if (dayOfWeek >= 1 && dayOfWeek <= 4) {
         jamMasuk = "07.00";
         jamPulang = "14.30";
-        statusKet = "";
       } else if (dayOfWeek === 5) {
         jamMasuk = "07.00";
         jamPulang = "11.00";
-        statusKet = "";
       } else if (dayOfWeek === 6) {
         jamMasuk = "07.00";
         jamPulang = "13.00";
-        statusKet = "";
       }
 
       const parafHtml = isSunday
@@ -925,6 +1199,9 @@
     }
 
     const tglCetak = tanggalTtd || `${bInfo.jumlahHari} ${bInfo.namaBulan} ${bInfo.tahun}`;
+    const badgeHtml = noteBadgeText
+      ? `<div style="text-align:center;"><span class="att-note-badge">${noteBadgeText}</span></div>`
+      : '';
 
     return `
       <div class="receipt attendance-sheet" id="receipt_${sheetIndex}">
@@ -939,6 +1216,7 @@
 
         <div class="att-title">DAFTAR HADIR PPPK PARUH WAKTU</div>
         <div class="att-subtitle">BULAN : ${bInfo.namaBulan.toUpperCase()} ${bInfo.tahun}</div>
+        ${badgeHtml}
 
         <table class="att-meta-table">
           <tr>
@@ -1035,7 +1313,6 @@
     const kegNorm = normalizeSearchText(tx.kegiatan || '');
     const bkuTextNorm = normalizeSearchText(`${uraianNorm} ${rekNorm} ${kegNorm}`);
 
-    // Indikator sangat kuat bahwa transaksi ini memang Honor PPPK Paruh Waktu
     const hasPppkParuhWaktuPhrase =
       /\bpppk\s+paruh\s+waktu\b/.test(bkuTextNorm) ||
       /\bpppk\s*[-/]?\s*pw\b/.test(bkuTextNorm) ||
@@ -1049,7 +1326,6 @@
       /\bamir\s+nurokhim\b/.test(uraianNorm) ||
       /\b198605312025211056\b/.test(uraianNorm);
 
-    // Kata kunci non-PPPK / honor kategori lain agar tidak salah centang
     const otherHonorOrExpensePattern =
       /\b(pramuka|marching\s*band|marchingband|drumben|drum\s*band|lembur\s*(asn|pns|pegawai)|pns|golongan\s*(i|ii|iii|iv)|gol\s*\.\s*(i|ii|iii|iv)|atk|alat\s*tulis|kertas|tinta|toner|fotokopi|foto\s*copy|penggandaan|banner|spanduk|konsumsi|makan\s*minum|snack|nasi\s*kotak|listrik|internet|wifi|indihome|pdam|pulsa|paket\s*data|buku\s*teks|buku\s*pelajaran|laptop|printer|proyektor|cat\s*tembok|semen|pasir|sapu|pel|sabun|tisu|obat|p3k|bensin|pertalite|sppd|perjalanan\s*dinas)\b/;
 
@@ -1198,11 +1474,15 @@
   }
 
   function formatDate(dVal) {
-    if(!dVal) return "";
+    if (!dVal && dVal !== 0) return "";
     const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
+    if (dVal instanceof Date && !isNaN(dVal.getTime())) {
+      return `${dVal.getDate()} ${namaBulan[dVal.getMonth()]} ${dVal.getFullYear()}`;
+    }
+
     let num = parseFloat(dVal);
-    if (!isNaN(num) && num > 30000 && num < 60000) {
+    if (!isNaN(num) && num > 30000 && num < 60000 && /^\d+(\.\d+)?$/.test(String(dVal).trim())) {
       let excelEpoch = new Date(1899, 11, 30);
       let dateObj = new Date(excelEpoch.getTime() + num * 86400000);
       let day = dateObj.getDate();
@@ -1217,15 +1497,15 @@
 
     if (parts.length === 3) {
       if (parts[0].length === 4) {
-        let y = parseInt(parts[0]);
-        let m = parseInt(parts[1]) - 1;
-        let d = parseInt(parts[2]);
-        if (m >= 0 && m < 12) return `${d} ${namaBulan[m]} ${y}`;
+        let y = parseInt(parts[0], 10);
+        let m = parseInt(parts[1], 10) - 1;
+        let d = parseInt(parts[2], 10);
+        if (m >= 0 && m < 12 && d >= 1 && d <= 31) return `${d} ${namaBulan[m]} ${y}`;
       } else if (parts[2].length === 4) {
-        let d = parseInt(parts[0]);
-        let m = parseInt(parts[1]) - 1;
-        let y = parseInt(parts[2]);
-        if (m >= 0 && m < 12) return `${d} ${namaBulan[m]} ${y}`;
+        let d = parseInt(parts[0], 10);
+        let m = parseInt(parts[1], 10) - 1;
+        let y = parseInt(parts[2], 10);
+        if (m >= 0 && m < 12 && d >= 1 && d <= 31) return `${d} ${namaBulan[m]} ${y}`;
       }
     }
 
@@ -1235,7 +1515,7 @@
   function toggleCustomPph() {
     let selectVal = document.getElementById('in_tarif_pph').value;
     let customGroup = document.getElementById('group_pph_custom');
-    if(selectVal === 'custom') {
+    if (selectVal === 'custom') {
       customGroup.style.display = 'block';
     } else {
       customGroup.style.display = 'none';
@@ -1307,12 +1587,6 @@
     }
     const rate = parseFloat(opt) || 0;
     return Math.round(bruto * (rate / 100));
-  }
-
-  function formatTarifLabel(cfg) {
-    const opt = String(cfg.tarifPph ?? '0');
-    if (opt === 'custom') return `Kustom (Rp ${formatRupiah(Math.round(parseFloat(cfg.pphCustom) || 0))})`;
-    return `${opt}%`;
   }
 
   function syncGlobalInputsFromTx(tx) {
@@ -1453,6 +1727,24 @@
     }));
   }
 
+  function saveGlobalLogoSetting(logoUrl) {
+    return idbPutBulan(GLOBAL_SETTINGS_KEY, {
+      logoUrl: logoUrl || DEFAULT_LOGO,
+      updatedAt: Date.now()
+    }).catch(err => {
+      console.error('Gagal menyimpan logo global:', err);
+    });
+  }
+
+  function loadGlobalLogoSetting() {
+    return idbGetBulan(GLOBAL_SETTINGS_KEY).then(globalData => {
+      if (globalData && globalData.logoUrl) {
+        return globalData.logoUrl;
+      }
+      return null;
+    }).catch(() => null);
+  }
+
   function buildCurrentPayload() {
     const fields = [
       'in_sekolah', 'in_alamat', 'in_thn', 'in_dari', 'in_kepsek',
@@ -1473,13 +1765,16 @@
     return dataToSave;
   }
 
-  function applyBulanPayload(parsed) {
+  function applyBulanPayload(parsed, globalLogoUrl = null) {
     bkuDataStore = {};
-    currentLogoUrl = DEFAULT_LOGO;
+    currentLogoUrl = globalLogoUrl || DEFAULT_LOGO;
     activePppkViewFilter = "pppk_only";
     document.getElementById('logoFile').value = "";
     document.getElementById('excelFile').value = "";
-    document.getElementById('logoInfo').innerText = "Standard: Logo Kab. Brebes";
+    document.getElementById('logoInfo').innerText =
+      (currentLogoUrl !== DEFAULT_LOGO)
+        ? "Logo Sekolah Aktif (Tersimpan Global untuk Semua Bulan)"
+        : "Standard: Logo Kab. Brebes (Berlaku Semua Bulan)";
     document.getElementById('fileInfo').innerText = "Unggah BKU untuk membaca transaksi honor PPPK Paruh Waktu";
     if (document.getElementById('in_filter_kata_kunci')) document.getElementById('in_filter_kata_kunci').value = "";
 
@@ -1487,14 +1782,23 @@
       try {
         Object.keys(parsed).forEach(id => {
           if (id === 'logoUrl') {
-            currentLogoUrl = parsed[id] || DEFAULT_LOGO;
-            if (currentLogoUrl !== DEFAULT_LOGO) {
-              document.getElementById('logoInfo').innerText = "Logo Tersimpan di IndexedDB";
+            if (!globalLogoUrl && parsed[id] && parsed[id] !== DEFAULT_LOGO) {
+              currentLogoUrl = parsed[id];
+              saveGlobalLogoSetting(currentLogoUrl);
+              document.getElementById('logoInfo').innerText = "Logo Sekolah Aktif (Tersimpan Global untuk Semua Bulan)";
             }
           } else if (id === 'activePppkViewFilter') {
             activePppkViewFilter = parsed[id] || "pppk_only";
           } else if (id === 'bkuDataStore') {
             bkuDataStore = parsed[id] || {};
+            Object.keys(bkuDataStore).forEach(k => {
+              if (bkuDataStore[k] && bkuDataStore[k].rekening) {
+                bkuDataStore[k].rekening = cleanKodeCell(bkuDataStore[k].rekening);
+              }
+              if (bkuDataStore[k] && bkuDataStore[k].kegiatan) {
+                bkuDataStore[k].kegiatan = cleanKodeCell(bkuDataStore[k].kegiatan);
+              }
+            });
             let keysCount = Object.keys(bkuDataStore).length;
             if (keysCount > 0) {
               document.getElementById('fileInfo').innerText = `Terbaca ${keysCount} Kode Bukti Tersimpan`;
@@ -1531,19 +1835,25 @@
 
   function saveToIndexedDB(targetBulan = currentBulan) {
     const payload = buildCurrentPayload();
-    return idbPutBulan(targetBulan, payload).catch(err => {
+    return Promise.all([
+      idbPutBulan(targetBulan, payload),
+      saveGlobalLogoSetting(currentLogoUrl)
+    ]).catch(err => {
       console.error('Gagal menyimpan ke IndexedDB:', err);
     });
   }
 
   function loadFromIndexedDB() {
     const bulanToLoad = currentBulan;
-    return idbGetBulan(bulanToLoad).then(parsed => {
+    return Promise.all([
+      idbGetBulan(bulanToLoad),
+      loadGlobalLogoSetting()
+    ]).then(([parsed, globalLogo]) => {
       if (currentBulan !== bulanToLoad) return;
-      applyBulanPayload(parsed);
+      applyBulanPayload(parsed, globalLogo);
     }).catch(err => {
       console.error('Gagal memuat dari IndexedDB:', err);
-      applyBulanPayload(null);
+      applyBulanPayload(null, null);
     });
   }
 
@@ -1582,14 +1892,16 @@
     renderKwitansi();
   }
 
+  // Upload Logo Sekolah -> Otomatis tersimpan secara global untuk seluruh bulan
   document.getElementById('logoFile').addEventListener('change', function(e) {
     let file = e.target.files[0];
-    if(!file) return;
+    if (!file) return;
 
     let reader = new FileReader();
     reader.onload = function(evt) {
       currentLogoUrl = evt.target.result;
-      document.getElementById('logoInfo').innerText = "Logo Kustom: " + file.name;
+      document.getElementById('logoInfo').innerText = `Logo Aktif (Semua Bulan): ${file.name}`;
+      saveGlobalLogoSetting(currentLogoUrl);
       saveAndRender();
     };
     reader.readAsDataURL(file);
@@ -1598,8 +1910,189 @@
   function resetLogo() {
     currentLogoUrl = DEFAULT_LOGO;
     document.getElementById('logoFile').value = "";
-    document.getElementById('logoInfo').innerText = "Standard: Logo Kab. Brebes";
+    document.getElementById('logoInfo').innerText = "Standard: Logo Kab. Brebes (Berlaku Semua Bulan)";
+    saveGlobalLogoSetting(DEFAULT_LOGO);
     saveAndRender();
+  }
+
+  // Helper Pembacaan & Deteksi Kolom BKU
+  function cleanCellText(val) {
+    return String(val ?? '')
+      .replace(/\r?\n+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function cleanKodeCell(val) {
+    return String(val ?? '')
+      .replace(/([0-9.])\s*\r?\n+\s*([0-9])/g, '$1$2')
+      .replace(/\r?\n+/g, '.')
+      .replace(/\.{2,}/g, '.')
+      .replace(/\s+/g, '')
+      .trim();
+  }
+
+  function isLikelyBuktiCode(val) {
+    const s = cleanCellText(val);
+    if (!s) return false;
+    return /^(BPU|BPO|BKU|BKM|BKK|STS|SP2D|SPM|SPP|KW|B)[-\/.]?\d+/i.test(s);
+  }
+
+  function isLikelyKodeKegiatan(val) {
+    const s = cleanKodeCell(val);
+    if (!s) return false;
+    return /^\d{1,2}(\.\d{1,3}){2,6}\.?$/.test(s);
+  }
+
+  function isLikelyKodeRekening(val) {
+    const s = cleanKodeCell(val);
+    if (!s) return false;
+    return /^5(\.\d{1,4}){3,8}\.?$/.test(s);
+  }
+
+  function isLikelyDateCell(val) {
+    if (val instanceof Date && !isNaN(val.getTime())) return true;
+    const s = cleanCellText(val);
+    if (!s) return false;
+    if (/^\d{5}(\.\d+)?$/.test(s)) {
+      const n = parseFloat(s);
+      return n > 30000 && n < 60000;
+    }
+    return /^(\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4}|\d{4}[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}\s+[A-Za-z]+\s+\d{4})$/.test(s);
+  }
+
+  function parseNominalBku(val) {
+    if (val === undefined || val === null || val === '') return 0;
+    if (typeof val === 'number') {
+      return (!isNaN(val) && val > 0) ? val : 0;
+    }
+    let cleanedNum = String(val).replace(/[^0-9,.-]/g, '');
+    if (!cleanedNum) return 0;
+    if (cleanedNum.includes(',') && !cleanedNum.includes('.')) {
+      cleanedNum = cleanedNum.replace(',', '.');
+    } else if (cleanedNum.includes('.') && cleanedNum.includes(',')) {
+      cleanedNum = cleanedNum.replace(/\./g, '').replace(',', '.');
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(cleanedNum)) {
+      cleanedNum = cleanedNum.replace(/\./g, '');
+    }
+    let parsed = parseFloat(cleanedNum);
+    return (!isNaN(parsed) && parsed > 0) ? parsed : 0;
+  }
+
+  function detectBkuColumns(rows) {
+    let bestScore = -1;
+    let bestHeaderRow = -1;
+    let cols = {
+      tgl: -1,
+      kegiatan: -1,
+      rekening: -1,
+      bukti: -1,
+      uraian: -1,
+      penerimaan: -1,
+      pengeluaran: -1,
+      saldo: -1
+    };
+
+    const maxScan = Math.min(35, rows.length);
+    for (let r = 0; r < maxScan; r++) {
+      const row = rows[r] || [];
+      const nextRow = rows[r + 1] || [];
+      let candidate = {
+        tgl: -1,
+        kegiatan: -1,
+        rekening: -1,
+        bukti: -1,
+        uraian: -1,
+        penerimaan: -1,
+        pengeluaran: -1,
+        saldo: -1
+      };
+      let score = 0;
+
+      const maxCol = Math.max(row.length, nextRow.length);
+      for (let c = 0; c < maxCol; c++) {
+        const h1 = cleanCellText(row[c]).toUpperCase();
+        const h2 = cleanCellText(nextRow[c]).toUpperCase();
+        const combined = `${h1} ${h2}`.trim();
+        if (!combined) continue;
+
+        if (candidate.tgl === -1 && (h1 === 'TANGGAL' || h1 === 'TGL' || combined.startsWith('TANGGAL'))) {
+          candidate.tgl = c;
+          score += 2;
+        }
+        if (candidate.kegiatan === -1 && (
+          combined.includes('KODE KEGIATAN') ||
+          combined.includes('KD KEGIATAN') ||
+          combined.includes('KD. KEGIATAN') ||
+          combined.includes('SUB KEGIATAN') ||
+          h1 === 'KEGIATAN' ||
+          h2 === 'KEGIATAN'
+        )) {
+          candidate.kegiatan = c;
+          score += 3;
+        }
+        if (candidate.rekening === -1 && (
+          combined.includes('KODE REKENING') ||
+          combined.includes('KD REKENING') ||
+          combined.includes('KD. REKENING') ||
+          combined.includes('NO REKENING') ||
+          combined.includes('NO. REKENING') ||
+          h1 === 'REKENING' ||
+          h2 === 'REKENING'
+        )) {
+          candidate.rekening = c;
+          score += 3;
+        }
+        if (candidate.bukti === -1 && (
+          combined.includes('NO. BUKTI') ||
+          combined.includes('NO BUKTI') ||
+          combined.includes('NOMOR BUKTI') ||
+          combined.includes('KODE BUKTI') ||
+          h1 === 'BUKTI' ||
+          h2 === 'BUKTI'
+        )) {
+          candidate.bukti = c;
+          score += 3;
+        }
+        if (candidate.uraian === -1 && (
+          h1 === 'URAIAN' ||
+          h2 === 'URAIAN' ||
+          combined.includes('URAIAN TRANSAKSI') ||
+          combined.includes('KETERANGAN')
+        )) {
+          candidate.uraian = c;
+          score += 2;
+        }
+        if (candidate.penerimaan === -1 && (
+          combined.includes('PENERIMAAN') ||
+          combined.includes('DEBET') ||
+          combined.includes('DEBIT')
+        )) {
+          candidate.penerimaan = c;
+          score += 1;
+        }
+        if (candidate.pengeluaran === -1 && (
+          combined.includes('PENGELUARAN') ||
+          combined.includes('KREDIT') ||
+          combined.includes('BELANJA')
+        )) {
+          candidate.pengeluaran = c;
+          score += 3;
+        }
+        if (candidate.saldo === -1 && combined.includes('SALDO')) {
+          candidate.saldo = c;
+          score += 1;
+        }
+      }
+
+      if (score > bestScore && (candidate.bukti !== -1 || candidate.uraian !== -1 || candidate.rekening !== -1)) {
+        bestScore = score;
+        bestHeaderRow = r;
+        cols = candidate;
+      }
+    }
+
+    return { headerRow: bestHeaderRow, cols };
   }
 
   // Import Excel BKU
@@ -1614,107 +2107,171 @@
       let sheet = workbook.Sheets[sheetName];
       if (!sheet) return;
       let rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+      if (!rows || rows.length === 0) return;
 
-      let idxPengeluaranHeader = -1;
-      let idxBuktiHeader = -1;
-      let idxUraianHeader = -1;
-      let idxRekeningHeader = -1;
-      let idxKegiatanHeader = -1;
+      const { headerRow, cols } = detectBkuColumns(rows);
+      const startRow = headerRow >= 0 ? headerRow + 1 : 0;
 
-      for (let r = 0; r < Math.min(15, rows.length); r++) {
-        let row = rows[r] || [];
-        row.forEach((cell, idx) => {
-          let str = String(cell || '').toUpperCase().replace(/\s+/g, ' ').trim();
-          if (str === 'PENGELUARAN' || str.includes('PENGELUARAN')) idxPengeluaranHeader = idx;
-          if (str === 'NO. BUKTI' || str === 'NO BUKTI' || str === 'NOMOR BUKTI' || str.includes('BUKTI')) idxBuktiHeader = idx;
-          if (str === 'URAIAN' || str.includes('URAIAN')) idxUraianHeader = idx;
-          if (str === 'KODE REKENING' || str.includes('REKENING')) idxRekeningHeader = idx;
-          if (str === 'KODE KEGIATAN' || str.includes('KEGIATAN')) idxKegiatanHeader = idx;
-        });
-      }
+      let runningTgl = "";
+      let runningKegiatan = "";
+      let runningRekening = "";
+      let activeBukti = "";
 
-      rows.forEach(row => {
-        if (!row || row.length < 3) return;
+      for (let r = startRow; r < rows.length; r++) {
+        const row = rows[r] || [];
+        if (row.length === 0) continue;
+
+        const rowJoinedUpper = row.map(c => cleanCellText(c).toUpperCase()).join(' ');
+        if (!rowJoinedUpper) continue;
+
+        if (
+          (rowJoinedUpper.includes('KODE REKENING') && rowJoinedUpper.includes('NO. BUKTI')) ||
+          /^(JUMLAH|TOTAL|SALDO AKHIR|SALDO BULAN|DITUTUP PADA)\b/.test(rowJoinedUpper.trim())
+        ) {
+          continue;
+        }
+
+        let rowTgl = "";
+        if (cols.tgl !== -1 && isLikelyDateCell(row[cols.tgl])) {
+          rowTgl = formatDate(row[cols.tgl]);
+        } else {
+          for (let c = 0; c < Math.min(3, row.length); c++) {
+            if (isLikelyDateCell(row[c])) {
+              rowTgl = formatDate(row[c]);
+              break;
+            }
+          }
+        }
+        if (rowTgl) runningTgl = rowTgl;
+
+        let rowKeg = "";
+        if (cols.kegiatan !== -1) {
+          const valKeg = cleanKodeCell(row[cols.kegiatan]);
+          if (valKeg && !/^KODEKEGIATAN$/i.test(valKeg)) {
+            rowKeg = valKeg;
+          }
+        }
+        if (!rowKeg) {
+          for (let c = 0; c < Math.min(6, row.length); c++) {
+            if (c === cols.rekening || c === cols.bukti || c === cols.uraian) continue;
+            if (isLikelyKodeKegiatan(row[c])) {
+              rowKeg = cleanKodeCell(row[c]);
+              break;
+            }
+          }
+        }
+        if (rowKeg) runningKegiatan = rowKeg;
+
+        let rowRek = "";
+        if (cols.rekening !== -1) {
+          const valRek = cleanKodeCell(row[cols.rekening]);
+          if (valRek && !/^KODEREKENING$/i.test(valRek)) {
+            rowRek = valRek;
+          }
+        }
+        if (!rowRek) {
+          for (let c = 0; c < Math.min(7, row.length); c++) {
+            if (c === cols.kegiatan || c === cols.bukti || c === cols.uraian) continue;
+            if (isLikelyKodeRekening(row[c])) {
+              rowRek = cleanKodeCell(row[c]);
+              break;
+            }
+          }
+        }
+        if (rowRek) runningRekening = rowRek;
 
         let curBukti = "";
         let curBuktiIdx = -1;
 
-        if (idxBuktiHeader !== -1 && row[idxBuktiHeader] !== undefined && row[idxBuktiHeader] !== null) {
-          let val = String(row[idxBuktiHeader]).trim();
-          if (/^(BPU|BPO|BKU|B\d{2,})/i.test(val)) {
+        if (cols.bukti !== -1 && row[cols.bukti] !== undefined && row[cols.bukti] !== null) {
+          const val = cleanCellText(row[cols.bukti]);
+          if (isLikelyBuktiCode(val)) {
             curBukti = val;
-            curBuktiIdx = idxBuktiHeader;
+            curBuktiIdx = cols.bukti;
           }
         }
 
         if (!curBukti) {
-          row.forEach((cell, idx) => {
-            if (curBukti) return;
-            let val = String(cell || '').trim();
-            if (/^(BPU|BPO|BKU|B\d{2,})/i.test(val)) {
+          for (let c = 0; c < row.length; c++) {
+            const val = cleanCellText(row[c]);
+            if (isLikelyBuktiCode(val)) {
               curBukti = val;
-              curBuktiIdx = idx;
+              curBuktiIdx = c;
+              break;
             }
-          });
+          }
         }
 
-        if (curBukti && curBuktiIdx !== -1) {
-          let idxUraian = (idxUraianHeader !== -1) ? idxUraianHeader : (curBuktiIdx + 1);
-          let idxPengeluaran = (idxPengeluaranHeader !== -1) ? idxPengeluaranHeader : (curBuktiIdx + 3);
-
-          let tgl = formatDate(row[0]);
-          let keg = String(row[idxKegiatanHeader !== -1 ? idxKegiatanHeader : 1] || '').trim();
-          let rek = String(row[idxRekeningHeader !== -1 ? idxRekeningHeader : Math.max(0, curBuktiIdx - 1)] || '').replace(/\n/g, ' ').trim();
-
-          let rawUraian = String(row[idxUraian] || '').trim().replace(/--/g, '');
-
-          let valPengeluaran = 0;
-          if (row[idxPengeluaran] !== undefined && row[idxPengeluaran] !== null && row[idxPengeluaran] !== '') {
-            let cleanedNum = String(row[idxPengeluaran]).replace(/[^0-9,.-]/g, '');
-            if (cleanedNum.includes(',') && !cleanedNum.includes('.')) {
-              cleanedNum = cleanedNum.replace(',', '.');
-            } else if (cleanedNum.includes('.') && cleanedNum.includes(',')) {
-              cleanedNum = cleanedNum.replace(/\./g, '').replace(',', '.');
-            } else if (/\.\d{3}$/.test(cleanedNum)) {
-              cleanedNum = cleanedNum.replace(/\./g, '');
-            }
-            let parsed = parseFloat(cleanedNum);
-            if (!isNaN(parsed) && parsed > 0) {
-              valPengeluaran = parsed;
-            }
-          }
-
-          if (!bkuDataStore[curBukti]) {
-            const g = getGlobalRecipientAndTaxConfig();
-            bkuDataStore[curBukti] = {
-              bukti: curBukti,
-              tgl: tgl,
-              kegiatan: keg,
-              rekening: rek,
-              items: [],
-              total: 0,
-              selected: true,
-              recipientMode: g.recipientMode,
-              penerima: g.penerima,
-              ktp: g.ktp,
-              statusPegawai: g.statusPegawai,
-              tarifPph: g.tarifPph,
-              pphCustom: g.pphCustom
-            };
-          }
-
-          if (rawUraian && rawUraian !== "0" && isNaN(Number(rawUraian))) {
-            if (!bkuDataStore[curBukti].items.includes(rawUraian)) {
-              bkuDataStore[curBukti].items.push(rawUraian);
-            }
-          }
-
-          bkuDataStore[curBukti].total += valPengeluaran;
-          if (keg && !bkuDataStore[curBukti].kegiatan) bkuDataStore[curBukti].kegiatan = keg;
-          if (rek && !bkuDataStore[curBukti].rekening) bkuDataStore[curBukti].rekening = rek;
-          if (tgl && !bkuDataStore[curBukti].tgl) bkuDataStore[curBukti].tgl = tgl;
+        if (curBukti) {
+          activeBukti = curBukti;
         }
-      });
+
+        const targetBukti = curBukti || activeBukti;
+        if (!targetBukti) continue;
+
+        const idxUraian = (cols.uraian !== -1) ? cols.uraian : (curBuktiIdx !== -1 ? curBuktiIdx + 1 : 4);
+        const rawUraian = cleanCellText(row[idxUraian]).replace(/--/g, '').trim();
+
+        let valPengeluaran = 0;
+        if (cols.pengeluaran !== -1) {
+          valPengeluaran = parseNominalBku(row[cols.pengeluaran]);
+        } else {
+          const startNumCol = Math.max(idxUraian + 1, curBuktiIdx + 2);
+          const candidateNums = [];
+          for (let c = startNumCol; c < row.length; c++) {
+            if (c === cols.penerimaan || c === cols.saldo) continue;
+            const n = parseNominalBku(row[c]);
+            if (n > 0) candidateNums.push(n);
+          }
+          if (candidateNums.length > 0) {
+            valPengeluaran = candidateNums.length >= 2 ? candidateNums[candidateNums.length - 2] : candidateNums[0];
+          }
+        }
+
+        if (!curBukti && !rawUraian && valPengeluaran === 0) {
+          activeBukti = "";
+          continue;
+        }
+
+        if (!curBukti && valPengeluaran === 0 && !rawUraian) {
+          continue;
+        }
+
+        const effectiveTgl = rowTgl || runningTgl;
+        const effectiveKeg = rowKeg || runningKegiatan;
+        const effectiveRek = rowRek || runningRekening;
+
+        if (!bkuDataStore[targetBukti]) {
+          const g = getGlobalRecipientAndTaxConfig();
+          bkuDataStore[targetBukti] = {
+            bukti: targetBukti,
+            tgl: effectiveTgl,
+            kegiatan: effectiveKeg,
+            rekening: effectiveRek,
+            items: [],
+            total: 0,
+            selected: true,
+            recipientMode: g.recipientMode,
+            penerima: g.penerima,
+            ktp: g.ktp,
+            statusPegawai: g.statusPegawai,
+            tarifPph: g.tarifPph,
+            pphCustom: g.pphCustom,
+            attendanceBulanOverride: ""
+          };
+        }
+
+        if (rawUraian && rawUraian !== "0" && isNaN(Number(rawUraian))) {
+          if (!bkuDataStore[targetBukti].items.includes(rawUraian)) {
+            bkuDataStore[targetBukti].items.push(rawUraian);
+          }
+        }
+
+        bkuDataStore[targetBukti].total += valPengeluaran;
+        if (effectiveKeg) bkuDataStore[targetBukti].kegiatan = effectiveKeg;
+        if (effectiveRek) bkuDataStore[targetBukti].rekening = effectiveRek;
+        if (effectiveTgl) bkuDataStore[targetBukti].tgl = effectiveTgl;
+      }
     });
 
     let pppkDetectedCount = 0;
@@ -1838,18 +2395,24 @@
 
   function populateTxList() {
     updateFilterChipsUi();
+    renderDoubleHonorAdjuster();
+
+    const { doubleGroups } = getDoubleHonorGroups();
+    const doubleKeySet = new Set();
+    doubleGroups.forEach(g => g.txKeys.forEach(k => doubleKeySet.add(k)));
+
     let container = document.getElementById('txContainer');
     container.innerHTML = "";
     let allKeys = Object.keys(bkuDataStore).sort();
     let keys = allKeys.filter(k => matchesActiveFilter(k, bkuDataStore[k]));
 
-    if(allKeys.length === 0) {
+    if (allKeys.length === 0) {
       container.innerHTML = '<div style="font-size: 11px; color: #888; text-align: center; padding: 10px;">Belum ada data BKU</div>';
       updateSyncCheckAllState();
       return;
     }
 
-    if(keys.length === 0) {
+    if (keys.length === 0) {
       container.innerHTML = '<div style="font-size: 11px; color: #64748b; text-align: center; padding: 12px;">Tidak ada transaksi BPU yang cocok dengan filter PPPK Paruh Waktu. Klik <b>Semua BPU (Evaluasi)</b> untuk mengecek semua BPU.</div>';
       updateSyncCheckAllState();
       return;
@@ -1864,7 +2427,7 @@
       }
 
       const badgeHtml = item.isHonor
-        ? `<span class="tx-badge honor">PPPK PARUH WAKTU</span>`
+        ? `<span class="tx-badge honor">PPPK PARUH WAKTU</span>${doubleKeySet.has(k) ? `<span class="tx-badge double-warn">DOBEL BULAN INI</span>` : ''}`
         : `<span class="tx-badge non-honor">NON-PPPK</span>`;
 
       const uraianRingkas = (item.items && item.items.length > 0)
@@ -1874,9 +2437,12 @@
       const cfgTx = getTxRecipientAndTax(item);
       const pphTx = hitungPph(item.total, cfgTx);
       const nettoTx = item.total - pphTx;
-      const safeK = String(k).replace(/'/g, "\'");
+      const safeK = String(k).replace(/'/g, "\\'");
       const safePenerima = String(cfgTx.penerima || '').replace(/"/g, '&quot;');
       const safeKtp = String(cfgTx.ktp || '').replace(/"/g, '&quot;');
+      const safeRek = String(item.rekening || '').replace(/"/g, '&quot;');
+      const safeKeg = String(item.kegiatan || '').replace(/"/g, '&quot;');
+      const safeTgl = String(item.tgl || '').replace(/"/g, '&quot;');
 
       let div = document.createElement('div');
       div.className = `tx-item ${item.isHonor ? 'is-honor' : 'is-non-honor'}`;
@@ -1887,10 +2453,20 @@
           <input type="checkbox" id="chk_${k}" style="margin-top: 2px;" ${item.selected ? 'checked' : ''} onchange="updateSelection('${safeK}', this.checked)">
           <label for="chk_${k}" style="cursor:pointer; width:100%;">
             <div><b>${k}</b> - Rp ${formatRupiah(item.total)} ${badgeHtml}</div>
+            <span class="tx-kode-preview">Tgl: ${item.tgl || '-'} | Rek: ${item.rekening || '-'} | Keg: ${item.kegiatan || '-'}</span>
             <span class="tx-uraian-preview">${uraianRingkas}</span>
           </label>
         </div>
         <div class="tx-detail-editor">
+          <div class="tx-detail-row">
+            <label>Tgl / Keg</label>
+            <input type="text" value="${safeTgl}" placeholder="Tanggal" style="max-width:115px;" oninput="if(bkuDataStore['${safeK}']){ bkuDataStore['${safeK}'].tgl=this.value; saveToIndexedDB(); renderKwitansi(); }">
+            <input type="text" value="${safeKeg}" placeholder="Kode Kegiatan" oninput="if(bkuDataStore['${safeK}']){ bkuDataStore['${safeK}'].kegiatan=this.value; saveToIndexedDB(); renderKwitansi(); }">
+          </div>
+          <div class="tx-detail-row">
+            <label>Rekening</label>
+            <input type="text" value="${safeRek}" placeholder="Kode Rekening (misal 5.1.02.02.01.0013)" oninput="if(bkuDataStore['${safeK}']){ bkuDataStore['${safeK}'].rekening=this.value; saveToIndexedDB(); renderKwitansi(); }">
+          </div>
           <div class="tx-detail-row">
             <label>Penerima</label>
             <select onchange="updateTxRecipientPreset('${safeK}', this.value)">
@@ -1945,7 +2521,7 @@
   }
 
   function updateSelection(k, isChecked) {
-    if(bkuDataStore[k]) {
+    if (bkuDataStore[k]) {
       const tx = bkuDataStore[k];
       tx.selected = isChecked;
       tx.isHonor = Boolean(isChecked);
@@ -1989,7 +2565,60 @@
     btnNext.disabled = (currentActiveIndex === total - 1);
   }
 
+  function buildDaftarHadirEntriesForSelected(selectedKeys, fallbackName, fallbackNip, fallbackStatus) {
+    const entries = [];
+    const { doubleGroups } = getDoubleHonorGroups();
+    const doubleTxMap = new Map();
+    doubleGroups.forEach(grp => {
+      grp.txKeys.forEach((k, idx) => {
+        doubleTxMap.set(k, { idx, total: grp.txKeys.length });
+      });
+    });
+
+    const seenSheets = new Set();
+
+    selectedKeys.forEach(k => {
+      const data = bkuDataStore[k];
+      if (!data) return;
+      const cfgTx = getTxRecipientAndTax(data);
+      const rName = (cfgTx.penerima && cfgTx.penerima.trim()) ? cfgTx.penerima.trim() : fallbackName;
+      const rNip = (cfgTx.ktp && cfgTx.ktp.trim()) ? cfgTx.ktp.trim() : fallbackNip;
+
+      const dblInfo = doubleTxMap.get(k);
+      const idxInGrp = dblInfo ? dblInfo.idx : 0;
+      const grpSize = dblInfo ? dblInfo.total : 1;
+
+      const effBulanKey = getEffectiveAttendanceBulanKey(k, data, idxInGrp, grpSize);
+      const effBulanNama = getBulanInfo(effBulanKey, document.getElementById('in_thn')?.value).namaBulan;
+      const curBulanNama = getBulanInfo(currentBulan, document.getElementById('in_thn')?.value).namaBulan;
+
+      let noteBadge = "";
+      if (grpSize > 1) {
+        noteBadge = (effBulanKey !== currentBulan)
+          ? `Penyesuaian Honor Dobel (${k}) • Bulan Terlewat / Susulan dari BKU ${curBulanNama}`
+          : `Honor Dobel (${k}) • Daftar Hadir Bulan ${effBulanNama}`;
+      }
+
+      const uniqueSheetKey = `${rName}|${rNip}|${effBulanKey}|${grpSize > 1 ? k : 'single'}`;
+      if (!seenSheets.has(uniqueSheetKey)) {
+        seenSheets.add(uniqueSheetKey);
+        entries.push({
+          nama: rName,
+          nip: rNip,
+          status: cfgTx.statusPegawai || fallbackStatus,
+          tgl: data.tgl || "",
+          bulanKey: effBulanKey,
+          noteBadge
+        });
+      }
+    });
+
+    return entries;
+  }
+
   function renderKwitansi() {
+    renderDoubleHonorAdjuster();
+
     let previewPanel = document.getElementById('previewPanel');
     previewPanel.innerHTML = "";
 
@@ -2001,313 +2630,4 @@
     let alamatInstansi = document.getElementById('in_alamat').value;
     let thn = document.getElementById('in_thn').value;
     let dari = document.getElementById('in_dari').value;
-    let kepsek = document.getElementById('in_kepsek').value;
-    let nipKepsek = document.getElementById('in_nip_kepsek').value;
-    let bendahara = document.getElementById('in_bendahara').value;
-    let nipBendahara = document.getElementById('in_nip_bendahara').value;
-
-    const gCfg = getGlobalRecipientAndTaxConfig();
-    let penerima = (gCfg.penerima && gCfg.penerima.trim()) ? gCfg.penerima.trim() : "....................";
-    let ktp = (gCfg.ktp && gCfg.ktp.trim()) ? gCfg.ktp.trim() : "....................";
-    let jenisHonor = document.getElementById('in_jenis_honor').value || "Honorarium PPPK Paruh Waktu (Non ASN)";
-
-    let renderedCount = 0;
-
-    if (activeSheetMode === 'daftar_hadir') {
-      if (selectedKeys.length === 0) {
-        previewPanel.innerHTML = buildDaftarHadirHtml(0, penerima, ktp, gCfg.statusPegawai, "");
-        renderedCount = 1;
-      } else {
-        // Buat daftar hadir unik per penerima terpilih (jika ada beberapa penerima berbeda)
-        const seenRecipients = new Map();
-        selectedKeys.forEach(k => {
-          const data = bkuDataStore[k];
-          const cfgTx = getTxRecipientAndTax(data);
-          const rName = (cfgTx.penerima && cfgTx.penerima.trim()) ? cfgTx.penerima.trim() : penerima;
-          const rNip = (cfgTx.ktp && cfgTx.ktp.trim()) ? cfgTx.ktp.trim() : ktp;
-          const uniqueId = `${rName}|${rNip}`;
-          if (!seenRecipients.has(uniqueId)) {
-            seenRecipients.set(uniqueId, {
-              nama: rName,
-              nip: rNip,
-              status: cfgTx.statusPegawai,
-              tgl: data.tgl || ""
-            });
-          } else if (data.tgl) {
-            seenRecipients.get(uniqueId).tgl = data.tgl;
-          }
-        });
-
-        let idxSheet = 0;
-        seenRecipients.forEach(rec => {
-          previewPanel.innerHTML += buildDaftarHadirHtml(idxSheet++, rec.nama, rec.nip, rec.status, rec.tgl);
-        });
-        renderedCount = idxSheet;
-      }
-
-      if (currentActiveIndex >= renderedCount) currentActiveIndex = 0;
-      updateNavButtons(renderedCount);
-      return;
-    }
-
-    if(selectedKeys.length === 0) {
-      let nominalBrutoDefault = 0;
-      let pphDefault = hitungPph(nominalBrutoDefault, gCfg);
-      let nettoDefault = nominalBrutoDefault - pphDefault;
-
-      previewPanel.innerHTML = `
-        <div class="receipt" id="receipt_0">
-          <table class="header-table">
-            <tr>
-              <td class="header-left">
-                <img src="${currentLogoUrl}" alt="Logo Sekolah">
-                <div class="instansi">PEMERINTAH KABUPATEN BREBES<br>DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
-                <div class="sekolah">${namaSekolah}</div>
-                <div class="alamat">Alamat Instansi : ${alamatInstansi}</div>
-              </td>
-              <td class="header-right">
-                <table>
-                  <tr><td>Tahun Anggaran</td><td>:</td><td>${thn}</td></tr>
-                  <tr><td>No Bukti</td><td>:</td><td><b>BPU/PPPK-PW/..</b></td></tr>
-                  <tr><td>Tanggal Transaksi</td><td>:</td><td>....................</td></tr>
-                  <tr><td>Kode Rekening</td><td>:</td><td>....................</td></tr>
-                  <tr><td>Kode Kegiatan</td><td>:</td><td>....................</td></tr>
-                </table>
-              </td>
-            </tr>
-          </table>
-
-          <div class="title">BUKTI PENERIMAAN</div>
-
-          <table class="content-table">
-            <tr>
-              <td style="width: 25%;">Telah Diterima Dari</td>
-              <td style="width: 2%;">:</td>
-              <td style="width: 73%; font-weight: bold;">${dari}</td>
-            </tr>
-            <tr>
-              <td>Nama Penerima Honor</td>
-              <td>:</td>
-              <td><b>${penerima}</b> <span style="font-size: 11px; font-weight: bold; color: #0f766e;">(${gCfg.statusPegawai})</span></td>
-            </tr>
-            <tr>
-              <td>NIP / No. KTP / NIK</td>
-              <td>:</td>
-              <td>${ktp}</td>
-            </tr>
-            <tr>
-              <td>Jenis Honorarium</td>
-              <td>:</td>
-              <td>${jenisHonor}</td>
-            </tr>
-            <tr>
-              <td>Terbilang (Diterima)</td>
-              <td>:</td>
-              <td><span class="dots"><b>${terbilang(nettoDefault).trim() || 'Nol'} Rupiah</b></span></td>
-            </tr>
-          </table>
-
-          <table class="tax-table">
-            <thead>
-              <tr>
-                <th>Honorarium Kotor (Bruto)</th>
-                <th>Potongan Pajak PPh 21</th>
-                <th>Jumlah Honor Bersih (Diterima Netto)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="text-align: center; font-weight: bold;">
-                <td>Rp ${formatRupiah(nominalBrutoDefault)}</td>
-                <td style="color: #dc2626;">Rp ${formatRupiah(pphDefault)}</td>
-                <td style="color: #16a34a; font-size: 14px;">Rp ${formatRupiah(nettoDefault)}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div style="text-align: right; padding-right: 40px; margin-top: 10px;">
-            Kab. Brebes, ....................
-          </div>
-
-          <table class="ttd-table">
-            <tr>
-              <td>
-                Setuju dibayarkan<br>Kepala Sekolah
-                <div class="ttd-space"></div>
-                <b>${kepsek}</b><br>
-                <span class="nip">NIP. ${nipKepsek}</span>
-              </td>
-              <td>
-                Bendahara BOS
-                <div class="ttd-space"></div>
-                <b>${bendahara}</b><br>
-                <span class="nip">NIP. ${nipBendahara}</span>
-              </td>
-              <td>
-                Penerima Honorarium
-                <div class="ttd-space"></div>
-                <b>${penerima}</b><br>
-                <span class="nip">NIP/NIK. ${ktp}</span>
-              </td>
-            </tr>
-          </table>
-        </div>
-      `;
-      renderedCount = 1;
-      if (activeSheetMode === 'semua') {
-        previewPanel.innerHTML += buildDaftarHadirHtml(1, penerima, ktp, gCfg.statusPegawai, "");
-        renderedCount = 2;
-      }
-      updateNavButtons(renderedCount);
-      return;
-    }
-
-    const seenRecipientsForAll = new Map();
-
-    selectedKeys.forEach((k, idx) => {
-      let data = bkuDataStore[k];
-      const cfgTx = getTxRecipientAndTax(data);
-      const txPenerima = (cfgTx.penerima && cfgTx.penerima.trim()) ? cfgTx.penerima.trim() : "....................";
-      const txKtp = (cfgTx.ktp && cfgTx.ktp.trim()) ? cfgTx.ktp.trim() : "....................";
-      let bruto = data.total;
-      let pph = hitungPph(bruto, cfgTx);
-      let netto = bruto - pph;
-
-      const uniqueId = `${txPenerima}|${txKtp}`;
-      if (!seenRecipientsForAll.has(uniqueId)) {
-        seenRecipientsForAll.set(uniqueId, {
-          nama: txPenerima,
-          nip: txKtp,
-          status: cfgTx.statusPegawai,
-          tgl: data.tgl || ""
-        });
-      } else if (data.tgl) {
-        seenRecipientsForAll.get(uniqueId).tgl = data.tgl;
-      }
-
-      let uraianText = data.items.join(', ');
-      if(!uraianText) uraianText = jenisHonor;
-
-      let html = `
-        <div class="receipt" id="receipt_${renderedCount++}">
-          <table class="header-table">
-            <tr>
-              <td class="header-left">
-                <img src="${currentLogoUrl}" alt="Logo Sekolah">
-                <div class="instansi">PEMERINTAH KABUPATEN BREBES<br>DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
-                <div class="sekolah">${namaSekolah}</div>
-                <div class="alamat">Alamat Instansi : ${alamatInstansi}</div>
-              </td>
-              <td class="header-right">
-                <table>
-                  <tr><td>Tahun Anggaran</td><td>:</td><td>${thn}</td></tr>
-                  <tr><td>No Bukti</td><td>:</td><td><b>${data.bukti}</b></td></tr>
-                  <tr><td>Tanggal Transaksi</td><td>:</td><td>${data.tgl}</td></tr>
-                  <tr><td>Kode Rekening</td><td>:</td><td>${data.rekening}</td></tr>
-                  <tr><td>Kode Kegiatan</td><td>:</td><td>${data.kegiatan}</td></tr>
-                </table>
-              </td>
-            </tr>
-          </table>
-
-          <div class="title">BUKTI PENERIMAAN</div>
-
-          <table class="content-table">
-            <tr>
-              <td style="width: 25%;">Telah Diterima Dari</td>
-              <td style="width: 2%;">:</td>
-              <td style="width: 73%; font-weight: bold;">${dari}</td>
-            </tr>
-            <tr>
-              <td>Nama Penerima Honor</td>
-              <td>:</td>
-              <td><b>${txPenerima}</b> <span style="font-size: 11px; font-weight: bold; color: #0f766e;">(${cfgTx.statusPegawai})</span></td>
-            </tr>
-            <tr>
-              <td>NIP / No. KTP / NIK</td>
-              <td>:</td>
-              <td>${txKtp}</td>
-            </tr>
-            <tr>
-              <td>Jenis Honorarium</td>
-              <td>:</td>
-              <td>${uraianText} <span style="font-size: 10px; color: #0f766e; font-weight: bold;">[Honor PPPK Paruh Waktu]</span></td>
-            </tr>
-            <tr>
-              <td>Terbilang (Diterima)</td>
-              <td>:</td>
-              <td><span class="dots"><b>${terbilang(netto).trim()} Rupiah</b></span></td>
-            </tr>
-          </table>
-
-          <table class="tax-table">
-            <thead>
-              <tr>
-                <th>Honorarium Kotor (Bruto)</th>
-                <th>Potongan Pajak PPh 21</th>
-                <th>Jumlah Honor Bersih (Diterima Netto)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="text-align: center; font-weight: bold;">
-                <td>Rp ${formatRupiah(bruto)}</td>
-                <td style="color: #dc2626;">Rp ${formatRupiah(pph)}</td>
-                <td style="color: #16a34a; font-size: 14px;">Rp ${formatRupiah(netto)}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div style="text-align: right; padding-right: 40px; margin-top: 10px;">
-            Kab. Brebes, ${data.tgl ? data.tgl : '....................'}
-          </div>
-
-          <table class="ttd-table">
-            <tr>
-              <td>
-                Setuju dibayarkan<br>Kepala Sekolah
-                <div class="ttd-space"></div>
-                <b>${kepsek}</b><br>
-                <span class="nip">NIP. ${nipKepsek}</span>
-              </td>
-              <td>
-                Bendahara BOS
-                <div class="ttd-space"></div>
-                <b>${bendahara}</b><br>
-                <span class="nip">NIP. ${nipBendahara}</span>
-              </td>
-              <td>
-                Penerima Honorarium
-                <div class="ttd-space"></div>
-                <b>${txPenerima}</b><br>
-                <span class="nip">NIP/NIK. ${txKtp}</span>
-              </td>
-            </tr>
-          </table>
-        </div>
-      `;
-
-      previewPanel.innerHTML += html;
-    });
-
-    if (activeSheetMode === 'semua') {
-      seenRecipientsForAll.forEach(rec => {
-        previewPanel.innerHTML += buildDaftarHadirHtml(renderedCount++, rec.nama, rec.nip, rec.status, rec.tgl);
-      });
-    }
-
-    if (currentActiveIndex >= renderedCount) {
-      currentActiveIndex = 0;
-    }
-    updateNavButtons(renderedCount);
-  }
-
-  async function handlePrintHonor() {
-    await saveToIndexedDB(currentBulan);
-    window.print();
-  }
-
-  // Inisialisasi awal
-  loadFromIndexedDB();
-</script>
-
-</body>
-</html>
+    let kepsek = document.getElementById('in_kep
