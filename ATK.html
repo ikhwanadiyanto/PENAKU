@@ -7,16 +7,40 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background-color: #f1f5f9; margin: 0; padding: 20px; position: relative; color: #0f172a; }
+    body { background-color: #f1f5f9; margin: 0; padding: 20px 20px 38px 20px; position: relative; color: #0f172a; }
 
     .app-container {
       display: flex; gap: 20px; max-width: 1440px; margin: 0 auto; align-items: flex-start;
     }
 
+    /* Tombol Home (Navigasi ke KwitansiToko.html) */
+    .btn-home-nav {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; text-decoration: none; border: 1.5px solid #334155;
+      border-radius: 8px; padding: 7px 13px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.15s ease;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+    }
+    .btn-home-nav:hover {
+      background: linear-gradient(180deg, #059669 0%, #047857 100%);
+      border-color: #10b981; transform: translateY(-1px);
+    }
+    .btn-home-nav:active { transform: translateY(0); }
+
+    .panel-top-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;
+    }
+    .panel-brand-tag {
+      font-size: 11px; font-weight: 800; color: #065f46;
+      background: #ecfdf5; border: 1px solid #a7f3d0; padding: 5px 10px; border-radius: 6px;
+    }
+
     /* Panel Pengaturan (Kiri) */
     .control-panel {
       background: #ffffff; padding: 18px; border-radius: 12px; width: 475px;
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12); max-height: 93vh; overflow-y: auto;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12); max-height: 92vh; overflow-y: auto;
       border-top: 5px solid #059669; flex-shrink: 0;
     }
 
@@ -137,10 +161,17 @@
     .btn-print { flex: 1; padding: 9px; background: #047857; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11.5px; }
 
     /* Panel Preview (Kanan) */
-    .preview-container { flex: 1; display: flex; flex-direction: column; max-height: 93vh; min-width: 0; }
+    .preview-container { flex: 1; display: flex; flex-direction: column; max-height: 92vh; min-width: 0; }
     .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; background: #1e293b; padding: 10px; border-radius: 10px 10px 0 0; align-items: center; }
     .tab-btn { background: #334155; color: #cbd5e1; border: none; padding: 6px 11px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11px; }
     .tab-btn.active { background: #059669; color: white; }
+    .tab-home-btn {
+      background: #0f172a; color: #f8fafc; border: 1px solid #475569;
+      padding: 6px 12px; border-radius: 6px; font-weight: 800; cursor: pointer;
+      font-size: 11px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-home-btn:hover { background: #059669; border-color: #10b981; color: #ffffff; }
     .active-month-banner {
       margin-left: auto; background: #0f172a; color: #6ee7b7; border: 1px solid #10b981;
       padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
@@ -278,21 +309,133 @@
     .photo-placeholder-sub { font-size: 9px; color: #64748b; margin-top: 3px; }
     .photo-slot-footer {
       display: flex; justify-content: space-between; align-items: center;
-      gap: 6px; margin-top: 8px; font-size: 9.5px; color: #334155;
+      gap: 5px; margin-top: 8px; font-size: 9.5px; color: #334155;
     }
     .photo-caption-input {
-      flex: 1; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 6px;
-      font-size: 9.5px; color: #0f172a; background: #f8fafc;
+      flex: 1; min-width: 0; border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 7px;
+      font-size: 9.5px; color: #0f172a; background: #ffffff;
     }
+    .photo-caption-input:focus {
+      outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+    /* Tombol Kaca Pembesar (Cari Gambar Google Images & Google Shopping) */
+    .btn-search-photo-ai {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff; border: 1px solid #1e40af; border-radius: 4px;
+      padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+      flex-shrink: 0; transition: filter 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25);
+    }
+    .btn-search-photo-ai:hover { filter: brightness(1.08); }
+    .btn-search-photo-ai:active { transform: scale(0.96); }
+
     .btn-remove-photo {
       background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;
-      border-radius: 4px; padding: 4px 7px; font-size: 9px; font-weight: 700; cursor: pointer;
+      border-radius: 4px; padding: 5px 7px; font-size: 9px; font-weight: 700; cursor: pointer;
+      flex-shrink: 0;
     }
     .btn-remove-photo:hover { background: #fecaca; }
     .photo-compress-note {
       font-size: 9px; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0;
       border-radius: 5px; padding: 6px 10px; margin-bottom: 10px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+
+    /* MODAL PENCARI FOTO BARANG (GOOGLE IMAGES & GOOGLE SHOPPING) */
+    .photo-finder-modal {
+      width: 740px; max-width: 95%; max-height: 90vh; overflow-y: auto;
+      background: #ffffff; border-radius: 12px; padding: 18px 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      border-top: 5px solid #2563eb;
+    }
+    .pf-search-bar {
+      display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .pf-search-input {
+      flex: 1; min-width: 210px; padding: 8px 11px; border: 1.5px solid #93c5fd;
+      border-radius: 7px; font-size: 12px; font-weight: 600; color: #0f172a;
+    }
+    .pf-btn-google-img {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff; border: none; border-radius: 7px; padding: 8px 13px;
+      font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .pf-btn-google-shop {
+      background: linear-gradient(180deg, #059669 0%, #047857 100%);
+      color: #ffffff; border: none; border-radius: 7px; padding: 8px 13px;
+      font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .pf-btn-secondary {
+      background: #0f172a;
+      color: #ffffff; border: none; border-radius: 7px; padding: 8px 13px;
+      font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .pf-marketplace-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 12px; font-size: 10px;
+    }
+    .pf-mp-link {
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+      padding: 5px 9px; border-radius: 6px; font-weight: 700; font-size: 10px;
+      border: 1px solid transparent; transition: filter 0.15s ease;
+    }
+    .pf-mp-link:hover { filter: brightness(0.95); }
+    .pf-mp-google { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .pf-mp-gshop { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .pf-mp-shopee { background: #fff1f2; color: #e11d48; border-color: #fecdd3; }
+    .pf-mp-tokped { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+
+    .pf-paste-box {
+      display: flex; gap: 6px; align-items: center; margin-bottom: 12px;
+      background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 7px; padding: 7px 10px;
+    }
+    .pf-paste-input {
+      flex: 1; border: 1px solid #fcd34d; border-radius: 5px; padding: 5px 8px;
+      font-size: 10.5px; background: #ffffff;
+    }
+    .pf-results-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      min-height: 180px;
+    }
+    .pf-result-card {
+      border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc;
+      padding: 8px; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .pf-result-card:hover {
+      border-color: #2563eb; background: #eff6ff; transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.16);
+    }
+    .pf-result-thumb {
+      width: 100%; height: 130px; background: #ffffff; border-radius: 5px;
+      border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; margin-bottom: 6px; position: relative;
+    }
+    .pf-result-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .pf-source-pill {
+      position: absolute; top: 5px; left: 5px; font-size: 8.5px; font-weight: 800;
+      padding: 2px 6px; border-radius: 4px; color: #ffffff;
+    }
+    .pf-result-label {
+      font-size: 9.5px; font-weight: 700; color: #1e293b;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; line-height: 1.3;
+    }
+    .pf-use-btn {
+      margin-top: 6px; width: 100%; background: #0f172a; color: #ffffff;
+      border: none; border-radius: 4px; padding: 4px 6px; font-size: 9.5px; font-weight: 700;
+      cursor: pointer;
+    }
+    .pf-result-card:hover .pf-use-btn { background: #059669; }
+
+    @media (max-width: 640px) {
+      .pf-results-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     /* DESAIN KWITANSI A2 PAJAK */
@@ -316,16 +459,16 @@
     /* MODAL POP-UP TAX MANAGEMENT */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.6); display: none; justify-content: center;
-      align-items: center; z-index: 1000;
+      background: rgba(0,0,0,0.62); display: none; justify-content: center;
+      align-items: center; z-index: 1000; padding: 12px;
     }
     .modal-content {
       background: #fff; width: 550px; max-width: 90%; border-radius: 10px;
       padding: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; }
-    .modal-header h3 { margin: 0; font-size: 16px; color: #1e293b; }
-    .close-btn { cursor: pointer; font-size: 18px; font-weight: bold; color: #64748b; }
+    .modal-header h3 { margin: 0; font-size: 15px; color: #1e293b; }
+    .close-btn { cursor: pointer; font-size: 20px; font-weight: bold; color: #64748b; line-height: 1; }
 
     .tax-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 15px; }
     .tax-table th, .tax-table td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
@@ -417,18 +560,28 @@
       padding: 4px 8px; font-size: 10px; font-weight: 700; cursor: pointer;
     }
 
+    /* Atribusi Pembuat Aplikasi */
+    .app-attribution {
+      position: fixed; right: 14px; bottom: 8px; z-index: 900;
+      background: rgba(255, 255, 255, 0.92); border: 1px solid #cbd5e1;
+      padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 600;
+      color: #334155; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(4px);
+    }
+
     @media (max-width: 980px) {
       .app-container { flex-direction: column; }
       .control-panel { width: 100%; max-height: none; }
       .preview-container { width: 100%; max-height: none; }
+      .app-attribution { position: static; margin-top: 14px; text-align: right; }
     }
 
     @media print {
       body { background: none; padding: 0; }
-      .control-panel, .tab-bar, .toast-notification, .a2-badge, .modal-overlay { display: none !important; }
+      .control-panel, .tab-bar, .toast-notification, .a2-badge, .modal-overlay, .app-attribution, .btn-home-nav, .tab-home-btn { display: none !important; }
       .preview-panel { background: none; padding: 0; max-height: none; overflow: visible; }
       .receipt, .a2-card, .bast-card, .photo-sheet-card, .rekap-card { box-shadow: none; margin: 0; width: 100%; border: 1.5px solid #000; page-break-after: always; }
-      .btn-remove-photo, .photo-compress-note, .btn-rekap-select { display: none !important; }
+      .btn-remove-photo, .btn-search-photo-ai, .photo-compress-note, .btn-rekap-select { display: none !important; }
       .photo-slot-box, .photo-upload-trigger { border-style: solid !important; border-color: #cbd5e1 !important; }
       .photo-caption-input { border: none !important; background: transparent !important; padding: 0 !important; }
       .receipt:last-child, .a2-card:last-child, .bast-card:last-child, .photo-sheet-card:last-child, .rekap-card:last-child { page-break-after: avoid; }
@@ -439,6 +592,43 @@
 <body>
 
 <div id="saveToast" class="toast-notification">✓ Data Berhasil Disimpan ke IndexedDB!</div>
+
+<!-- POP-UP MODAL PENCARI FOTO BARANG (GOOGLE IMAGES & GOOGLE SHOPPING) -->
+<div class="modal-overlay" id="photoFinderModal" onclick="if(event.target===this) closePhotoFinderModal()">
+  <div class="photo-finder-modal">
+    <div class="modal-header">
+      <h3>🔍 Cari Foto Barang (Google Images &amp; Google Shopping)</h3>
+      <span class="close-btn" onclick="closePhotoFinderModal()">&times;</span>
+    </div>
+
+    <div class="pf-search-bar">
+      <input type="text" id="pf_query_input" class="pf-search-input" placeholder="Ketik nama barang (misal: Tinta Spidol Snowman, Kertas HVS F4...)" oninput="updateMarketplaceLinks(this.value)" onkeydown="if(event.key==='Enter') runWebPhotoSearch()">
+      <a id="pf_btn_gimg_top" href="#" target="_blank" rel="noopener noreferrer" class="pf-btn-google-img">🖼️ Google Images</a>
+      <a id="pf_btn_gshop_top" href="#" target="_blank" rel="noopener noreferrer" class="pf-btn-google-shop">🛍️ Google Shopping</a>
+      <button type="button" class="pf-btn-secondary" onclick="runWebPhotoSearch()">🔎 Cari Galeri</button>
+    </div>
+
+    <div class="pf-marketplace-strip">
+      <span style="font-weight:700; color:#334155;">Buka Pencarian Langsung:</span>
+      <a id="pf_link_google_img" href="#" target="_blank" rel="noopener noreferrer" class="pf-mp-link pf-mp-google">🖼️ Google Images</a>
+      <a id="pf_link_google_shop" href="#" target="_blank" rel="noopener noreferrer" class="pf-mp-link pf-mp-gshop">🛍️ Google Shopping</a>
+      <a id="pf_link_shopee" href="#" target="_blank" rel="noopener noreferrer" class="pf-mp-link pf-mp-shopee">🧡 Shopee</a>
+      <a id="pf_link_tokped" href="#" target="_blank" rel="noopener noreferrer" class="pf-mp-link pf-mp-tokped">💚 Tokopedia</a>
+    </div>
+
+    <div class="pf-paste-box">
+      <span style="font-size:10px; font-weight:700; color:#92400e;">📋 Tempel Gambar / URL (Ctrl+V):</span>
+      <input type="text" id="pf_paste_url_input" class="pf-paste-input" placeholder="Klik kanan pada foto di Google Images / Google Shopping -> Salin Gambar (Ctrl+V di sini) atau tempel URL gambar...">
+      <button type="button" class="pf-btn-secondary" style="padding:5px 10px; font-size:10px;" onclick="applyPastedImageUrl()">Pasang</button>
+    </div>
+
+    <div id="pf_status_bar" style="font-size:10.5px; color:#475569; margin-bottom:8px;">
+      Klik salah satu foto produk di bawah untuk langsung memasangnya ke kotak foto, atau buka tab <b>Google Images / Google Shopping</b> lalu <b>Salin Gambar &amp; Ctrl+V</b> di sini.
+    </div>
+
+    <div class="pf-results-grid" id="pf_results_grid"></div>
+  </div>
+</div>
 
 <!-- POP-UP MODAL MANAJEMEN PAJAK -->
 <div class="modal-overlay" id="taxModal">
@@ -498,6 +688,14 @@
 <div class="app-container">
   <!-- PANEL KIRI (PENGATURAN) -->
   <div class="control-panel">
+    <!-- BARIS NAVIGASI HOME -->
+    <div class="panel-top-bar">
+      <a href="KwitansiToko.html" class="btn-home-nav" onclick="return goToHomeKwitansi(event)" title="Kembali ke Menu Utama KwitansiToko.html">
+        🏠 Home
+      </a>
+      <span class="panel-brand-tag">Modul Belanja ATK &amp; BAST</span>
+    </div>
+
     <!-- BLOK PILIHAN BULAN JANUARI - DESEMBER & SIMPAN DATA INPUT KE INDEXEDDB -->
     <div class="month-storage-box">
       <div class="month-storage-top">
@@ -524,9 +722,9 @@
       </div>
 
       <div class="month-summary-bar">
-        <div>Bulan Tersimpan<b id="sumSavedMonths">0 / 12 bln</b></div>
-        <div>BPU Terpilih<b id="sumSelectedBpu">0 BPU</b></div>
-        <div>Total Bulan Ini<b id="sumMonthTotal">Rp 0</b></div>
+        <div class="month-summary-cell">Bulan Tersimpan<b id="sumSavedMonths">0 / 12 bln</b></div>
+        <div class="month-summary-cell">BPU Terpilih<b id="sumSelectedBpu">0 BPU</b></div>
+        <div class="month-summary-cell">Total Bulan Ini<b id="sumMonthTotal">Rp 0</b></div>
       </div>
 
       <button type="button" class="btn-save-input" id="btnSimpanDataInput" onclick="saveCurrentMonthInputToDB()">
@@ -597,7 +795,7 @@
     <hr style="margin: 8px 0; border: none; border-top: 1px solid #e2e8f0;">
     <strong style="font-size: 11px; display: block; margin-bottom: 6px; color: #1e3a8a;">🏫 Pihak Penerima / Instansi Pembeli:</strong>
     <div class="form-group"><label>Instansi / Penerima Barang (Kepada Yth.)</label><input type="text" id="in_dari" value="Bendahara BOS SD NEGERI KRAMAT 01" oninput="onFormInputEdited()"></div>
-    <div class="form-group"><label>Nama Kepala Sekolah / Pejabat Penerima</label><input type="text" id="in_kepala" value="H. SUTRISNO, S.Pd." oninput="onFormInputEdited()"></div>
+    <div class="form-group"><label>Nama Kepala Sekolah / Pejabat Penerima</label><input type="text" id="in_kepala" value="ABU SALIM, S.Pd.SD." oninput="onFormInputEdited()"></div>
 
     <div class="action-buttons">
       <button type="button" class="btn-save" onclick="saveCurrentMonthInputToDB()">💾 Simpan Data Input</button>
@@ -608,6 +806,7 @@
   <!-- PANEL PREVIEW (KANAN) -->
   <div class="preview-container">
     <div class="tab-bar">
+      <a href="KwitansiToko.html" class="tab-home-btn" onclick="return goToHomeKwitansi(event)" title="Kembali ke KwitansiToko.html">🏠 Home</a>
       <button class="tab-btn active" id="tab_all" onclick="setPreviewMode('all')">📄 Semua Lembar</button>
       <button class="tab-btn" id="tab_nota" onclick="setPreviewMode('nota_only')">🛒 Kwitansi / Nota Saja</button>
       <button class="tab-btn" id="tab_bast" onclick="setPreviewMode('bast_only')">📦 Bukti Serah Terima Barang</button>
@@ -620,6 +819,8 @@
     <div class="preview-panel" id="previewPanel"></div>
   </div>
 </div>
+
+<div class="app-attribution">Aplikasi ini dibuat oleh : Ikhwan Adi Yanto,S.Pd. tahun 2026</div>
 
 <script>
   const MONTHS = [
@@ -635,7 +836,7 @@
     layanan: 'MENJUAL ATK, FOTO COPY, JILID & ANEKA KEBUTUHAN LAINNYA',
     alamat: 'Desa Tembong Kramat Kec. Jatibarang Kab. Brebes',
     dari: 'Bendahara BOS SD NEGERI KRAMAT 01',
-    kepala: 'H. SUTRISNO, S.Pd.',
+    kepala: 'ABU SALIM, S.Pd.SD.',
     pemilik: 'TOKO ILHAM'
   };
 
@@ -652,6 +853,9 @@
   let atkFilterMode = 'atk_only';
   let isDirtyMonth = false;
 
+  // State aktif untuk modal pencari foto barang
+  let activePhotoFinderTarget = { bpuKey: null, slotIdx: 0 };
+
   // Penyimpanan data terpisah per bulan (Januari - Desember)
   let monthlyDataMap = {};
 
@@ -662,6 +866,26 @@
     'pegawai': { name: 'Honor Pegawai (PPh 21 Berjenjang)', type: 'PPh 21', rate: 0, badgeBg: '#2563eb' },
     'sewa_gedung': { name: 'Sewa Bangunan/Gedung (PPh 4(2) - 10%)', type: 'PPh 4(2)', rate: 10.0, badgeBg: '#dc2626' }
   };
+
+  // ==================== NAVIGASI KE KWITANSITOKO.HTML ====================
+  async function goToHomeKwitansi(event) {
+    if (event) event.preventDefault();
+    syncCurrentUIIntoMonthRecord();
+    if (isDirtyMonth && dbInstance) {
+      try {
+        const rec = getActiveMonthRecord();
+        rec.savedAt = new Date().toLocaleString('id-ID');
+        rec.hasSavedRecord = true;
+        await idbPutMonthRecord(rec);
+        await idbPutSetting('lastActiveMonth', currentMonth);
+        isDirtyMonth = false;
+      } catch (err) {
+        console.error('Auto-save sebelum pindah ke Home gagal:', err);
+      }
+    }
+    window.location.href = 'KwitansiToko.html';
+    return false;
+  }
 
   function createDefaultMonthRecord(monthName) {
     return {
@@ -786,7 +1010,7 @@
     clearTimeout(window.__toastTimer);
     window.__toastTimer = setTimeout(() => {
       toast.style.display = 'none';
-    }, 2400);
+    }, 2600);
   }
 
   function updateIdbBadge(text, isError = false) {
@@ -873,7 +1097,6 @@
 
   async function onMonthDropdownChange(nextMonth) {
     if (!MONTHS.includes(nextMonth)) return;
-    // Simpan snapshot perubahan bulan sebelumnya ke memori state
     syncCurrentUIIntoMonthRecord();
     if (isDirtyMonth) {
       try {
@@ -1167,20 +1390,15 @@
   }
 
   // ==================== KOMPRESI FOTO BARANG ====================
-  function compressImageFile(file, maxDimension = 1100, initialQuality = 0.78) {
+  function compressImageElementOrSource(source, origSizeBytes = 0, maxDimension = 1100, initialQuality = 0.78) {
     return new Promise((resolve, reject) => {
-      if (!file || !file.type.startsWith('image/')) {
-        reject(new Error('File bukan gambar valid.'));
-        return;
-      }
-      const reader = new FileReader();
-      reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
-      reader.onload = function(evt) {
-        const img = new Image();
-        img.onerror = () => reject(new Error('Gagal memuat gambar ke canvas.'));
-        img.onload = function() {
-          let width = img.width;
-          let height = img.height;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onerror = () => reject(new Error('Gambar gagal dimuat (CORS / URL diblokir server).'));
+      img.onload = function() {
+        try {
+          let width = img.width || 800;
+          let height = img.height || 600;
 
           if (width > maxDimension || height > maxDimension) {
             if (width >= height) {
@@ -1211,8 +1429,8 @@
             dataUrl = canvas.toDataURL('image/jpeg', quality);
           }
 
-          const origKB = Math.max(1, Math.round(file.size / 1024));
           const compKB = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
+          const origKB = origSizeBytes > 0 ? Math.max(1, Math.round(origSizeBytes / 1024)) : compKB;
 
           resolve({
             dataUrl,
@@ -1222,8 +1440,29 @@
             compKB,
             quality
           });
-        };
-        img.src = evt.target.result;
+        } catch (err) {
+          reject(err);
+        }
+      };
+      img.src = source;
+    });
+  }
+
+  function compressImageFile(file, maxDimension = 1100, initialQuality = 0.78) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith('image/')) {
+        reject(new Error('File bukan gambar valid.'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+      reader.onload = async function(evt) {
+        try {
+          const result = await compressImageElementOrSource(evt.target.result, file.size, maxDimension, initialQuality);
+          resolve(result);
+        } catch (e) {
+          reject(e);
+        }
       };
       reader.readAsDataURL(file);
     });
@@ -1241,6 +1480,34 @@
     return tx.photoSlots;
   }
 
+  async function applyImageSourceToSlot(bpuKey, slotIdx, imageUrlOrDataUrl, customCaption = '') {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    if (!bkuDataStore[bpuKey]) return false;
+
+    const slots = ensureTxPhotoSlots(bkuDataStore[bpuKey]);
+    const finalCaption = (customCaption || slots[slotIdx]?.caption || '').trim();
+
+    try {
+      const compressed = await compressImageElementOrSource(imageUrlOrDataUrl, 0, 1100, 0.80);
+      slots[slotIdx] = {
+        dataUrl: compressed.dataUrl,
+        caption: finalCaption || slots[slotIdx].caption,
+        meta: ''
+      };
+    } catch (corsErr) {
+      slots[slotIdx] = {
+        dataUrl: imageUrlOrDataUrl,
+        caption: finalCaption || slots[slotIdx].caption,
+        meta: ''
+      };
+    }
+
+    isDirtyMonth = true;
+    updateMonthSummaryUI();
+    renderKwitansi();
+    return true;
+  }
+
   async function handleSlotPhotoUpload(bpuKey, slotIdx, fileInputEl) {
     const file = fileInputEl && fileInputEl.files && fileInputEl.files[0];
     const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
@@ -1252,7 +1519,7 @@
       slots[slotIdx] = {
         dataUrl: compressed.dataUrl,
         caption: prevCaption,
-        meta: `${compressed.width}x${compressed.height}px • ${compressed.origKB}KB → ${compressed.compKB}KB`
+        meta: ''
       };
       isDirtyMonth = true;
       updateMonthSummaryUI();
@@ -1287,6 +1554,250 @@
       updateMonthSummaryUI();
     }
   }
+
+  // ==================== FITUR CARI GAMBAR GOOGLE IMAGES & GOOGLE SHOPPING ====================
+  function translateKeywordToEnglish(idKeyword) {
+    const dictionary = [
+      [/tinta\s*spidol(\s*permanen|\s*white\s*board|\s*whiteboard)?/gi, 'whiteboard marker ink bottle'],
+      [/spidol\s*white\s*board|spidol\s*whiteboard/gi, 'whiteboard marker pen'],
+      [/spidol\s*permanen/gi, 'permanent marker pen'],
+      [/spidol/gi, 'marker pen'],
+      [/kertas\s*hvs|hvs\s*f4|hvs\s*a4/gi, 'a4 copy paper ream'],
+      [/kertas/gi, 'office paper'],
+      [/tinta\s*printer/gi, 'printer ink bottle'],
+      [/pulpen|bolpoin/gi, 'ballpoint pen'],
+      [/pensil/gi, 'wooden pencil'],
+      [/penghapus/gi, 'eraser'],
+      [/penggaris/gi, 'ruler'],
+      [/map\s*plastik|stopmap|snelhecter/gi, 'plastic document folder'],
+      [/ordner/gi, 'lever arch file binder'],
+      [/amplop/gi, 'white envelope'],
+      [/lem\s*kertas|lem\s*stick/gi, 'glue stick'],
+      [/lakban|isolasi/gi, 'adhesive tape roll'],
+      [/stapler|hekter/gi, 'office stapler'],
+      [/isi\s*staples/gi, 'staples box'],
+      [/gunting/gi, 'scissors'],
+      [/cutter/gi, 'utility knife cutter'],
+      [/buku\s*tulis/gi, 'notebook'],
+      [/binder\s*clip|klip/gi, 'binder clips'],
+      [/tip\s*ex|correction\s*tape/gi, 'correction tape'],
+      [/fotokopi|foto\s*copy|jilid/gi, 'bound printed documents']
+    ];
+    let result = idKeyword.replace(/[\/\\]+/g, ' ');
+    dictionary.forEach(([rx, en]) => {
+      result = result.replace(rx, en);
+    });
+    return result.trim();
+  }
+
+  function updateMarketplaceLinks(query) {
+    const cleanQ = (query || 'ATK').trim();
+    const googleImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(cleanQ)}`;
+    const googleShopUrl = `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(cleanQ)}`;
+    const shopeeUrl = `https://shopee.co.id/search?keyword=${encodeURIComponent(cleanQ)}`;
+    const tokpedUrl = `https://www.tokopedia.com/search?st=product&q=${encodeURIComponent(cleanQ)}`;
+
+    const topImg = document.getElementById('pf_btn_gimg_top');
+    const topShop = document.getElementById('pf_btn_gshop_top');
+    if (topImg) topImg.href = googleImgUrl;
+    if (topShop) topShop.href = googleShopUrl;
+
+    document.getElementById('pf_link_google_img').href = googleImgUrl;
+    document.getElementById('pf_link_google_shop').href = googleShopUrl;
+    document.getElementById('pf_link_shopee').href = shopeeUrl;
+    document.getElementById('pf_link_tokped').href = tokpedUrl;
+  }
+
+  function openPhotoFinderModal(bpuKey, slotIdx) {
+    const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+    const tx = bkuDataStore[bpuKey];
+    if (!tx) return;
+
+    activePhotoFinderTarget = { bpuKey, slotIdx };
+    const slots = ensureTxPhotoSlots(tx);
+    const captionVal = (slots[slotIdx]?.caption || '').trim();
+    const initialQuery = captionVal && !captionVal.startsWith('Foto Barang #')
+      ? captionVal
+      : (tx.itemList?.[0]?.nama || 'Spidol ATK');
+
+    const qInput = document.getElementById('pf_query_input');
+    qInput.value = initialQuery;
+    document.getElementById('pf_paste_url_input').value = '';
+    updateMarketplaceLinks(initialQuery);
+
+    document.getElementById('photoFinderModal').style.display = 'flex';
+    runWebPhotoSearch();
+  }
+
+  function closePhotoFinderModal() {
+    document.getElementById('photoFinderModal').style.display = 'none';
+  }
+
+  async function selectFinderCandidate(imageUrl) {
+    const { bpuKey, slotIdx } = activePhotoFinderTarget;
+    if (!bpuKey) return;
+    const queryText = document.getElementById('pf_query_input').value.trim();
+    const statusEl = document.getElementById('pf_status_bar');
+    statusEl.innerHTML = `⏳ Sedang memasang &amp; mengompres foto untuk <b>${queryText}</b>...`;
+
+    const ok = await applyImageSourceToSlot(bpuKey, slotIdx, imageUrl, queryText);
+    if (ok) {
+      closePhotoFinderModal();
+      showToast(`✓ Foto "${queryText}" berhasil dipasang!`);
+    } else {
+      statusEl.innerHTML = `<span style="color:#dc2626;">Gagal memasang foto. Silakan pilih kandidat lain atau tempel dari Google Images.</span>`;
+    }
+  }
+
+  async function runWebPhotoSearch() {
+    const queryText = (document.getElementById('pf_query_input').value || '').trim();
+    if (!queryText) {
+      showToast('Masukkan kata kunci barang terlebih dahulu!', true);
+      return;
+    }
+    updateMarketplaceLinks(queryText);
+
+    const statusEl = document.getElementById('pf_status_bar');
+    const gridEl = document.getElementById('pf_results_grid');
+    statusEl.innerHTML = `🔎 Mencari foto produk <b>"${queryText}"</b> dari galeri web terbuka &amp; menyiapkan akses Google Images / Shopping...`;
+    gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:#475569; font-size:11px;">⏳ Memuat foto untuk <b>${queryText}</b>...</div>`;
+
+    const enQuery = translateKeywordToEnglish(queryText);
+    const candidates = [];
+
+    // 1. Cari dari Openverse API (Galeri gambar web publik, bebas rate-limit & mendukung CORS)
+    try {
+      const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(enQuery)}&page_size=6`;
+      const ovResp = await fetch(ovUrl);
+      if (ovResp.ok) {
+        const ovJson = await ovResp.json();
+        (ovJson.results || []).forEach(item => {
+          const thumb = item.thumbnail || item.url;
+          if (thumb) {
+            candidates.push({
+              url: thumb,
+              title: `${queryText} — ${item.title || 'Produk'}`,
+              badge: 'Google / Web Image',
+              badgeColor: '#2563eb'
+            });
+          }
+        });
+      }
+    } catch (e) {
+      console.warn('Pencarian Openverse dilewati:', e);
+    }
+
+    // 2. Cari dari Wikimedia Commons API (Foto produk asli, mendukung CORS & cepat)
+    if (candidates.length < 6) {
+      try {
+        const wikiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(enQuery)}&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`;
+        const resp = await fetch(wikiUrl);
+        if (resp.ok) {
+          const json = await resp.json();
+          const pages = json?.query?.pages ? Object.values(json.query.pages) : [];
+          pages.forEach(p => {
+            const thumb = p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url;
+            if (thumb && /\.(jpg|jpeg|png|webp)/i.test(thumb)) {
+              candidates.push({
+                url: thumb,
+                title: `${queryText} — ${p.title.replace(/^File:/i, '').replace(/\.[^/.]+$/, '')}`,
+                badge: 'Foto Produk Web',
+                badgeColor: '#059669'
+              });
+            }
+          });
+        }
+      } catch (e) {
+        console.warn('Pencarian Wikimedia dilewati:', e);
+      }
+    }
+
+    const finalResults = candidates.slice(0, 6);
+    const googleImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(queryText)}`;
+    const googleShopUrl = `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(queryText)}`;
+
+    if (finalResults.length === 0) {
+      gridEl.innerHTML = `
+        <div style="grid-column:1/-1; background:#f8fafc; border:1.5px dashed #93c5fd; border-radius:8px; padding:18px; text-align:center;">
+          <div style="font-size:12px; font-weight:800; color:#1e3a8a; margin-bottom:6px;">
+            Buka Langsung di Google Images atau Google Shopping untuk "${queryText}"
+          </div>
+          <div style="font-size:10.5px; color:#475569; margin-bottom:12px;">
+            Klik salah satu tombol di bawah, lalu <b>Klik Kanan pada Gambar &rarr; Salin Gambar (Copy Image)</b> dan tekan <b>Ctrl+V</b> di jendela ini.
+          </div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <a href="${googleImgUrl}" target="_blank" rel="noopener noreferrer" class="pf-btn-google-img">🖼️ Buka Google Images</a>
+            <a href="${googleShopUrl}" target="_blank" rel="noopener noreferrer" class="pf-btn-google-shop">🛍️ Buka Google Shopping</a>
+          </div>
+        </div>
+      `;
+      statusEl.innerHTML = `ℹ️ Silakan pilih foto dari <b>Google Images</b> atau <b>Google Shopping</b> lalu tempel (<b>Ctrl+V</b>) di kotak atas.`;
+      return;
+    }
+
+    gridEl.innerHTML = finalResults.map(item => {
+      const safeUrl = item.url.replace(/'/g, "\\'");
+      const safeTitle = String(item.title || queryText).replace(/"/g, '&quot;');
+      return `
+        <div class="pf-result-card" onclick="selectFinderCandidate('${safeUrl}')">
+          <div class="pf-result-thumb">
+            <span class="pf-source-pill" style="background:${item.badgeColor};">${item.badge}</span>
+            <img src="${item.url}" alt="${safeTitle}" loading="lazy" onerror="this.closest('.pf-result-card').style.display='none'">
+          </div>
+          <div class="pf-result-label">${item.title}</div>
+          <button type="button" class="pf-use-btn">✓ Gunakan Foto Ini</button>
+        </div>
+      `;
+    }).join('');
+
+    statusEl.innerHTML = `✅ Ditemukan <b>${finalResults.length}</b> foto untuk <b>"${queryText}"</b>. Klik foto untuk langsung memasangnya, atau cari lebih lengkap di <b>Google Images / Google Shopping</b>.`;
+  }
+
+  async function applyPastedImageUrl() {
+    const rawVal = (document.getElementById('pf_paste_url_input').value || '').trim();
+    if (!rawVal) {
+      showToast('Tempelkan URL gambar terlebih dahulu!', true);
+      return;
+    }
+    await selectFinderCandidate(rawVal);
+  }
+
+  // Tangkap paste gambar langsung (Ctrl+V dari hasil salin gambar di Google Images / Google Shopping / Shopee / Tokopedia)
+  document.addEventListener('paste', async function(e) {
+    const modal = document.getElementById('photoFinderModal');
+    if (!modal || modal.style.display !== 'flex') return;
+
+    const items = e.clipboardData?.items || [];
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.startsWith('image/')) {
+        e.preventDefault();
+        const file = items[i].getAsFile();
+        if (!file) return;
+        const { bpuKey, slotIdx } = activePhotoFinderTarget;
+        const queryText = document.getElementById('pf_query_input').value.trim();
+        try {
+          const compressed = await compressImageFile(file, 1100, 0.80);
+          const bkuDataStore = getActiveMonthRecord().bkuDataStore || {};
+          if (bkuDataStore[bpuKey]) {
+            const slots = ensureTxPhotoSlots(bkuDataStore[bpuKey]);
+            slots[slotIdx] = {
+              dataUrl: compressed.dataUrl,
+              caption: queryText || slots[slotIdx].caption,
+              meta: ''
+            };
+            isDirtyMonth = true;
+            updateMonthSummaryUI();
+            renderKwitansi();
+            closePhotoFinderModal();
+            showToast('✓ Foto hasil tempel (Ctrl+V) berhasil dipasang & dikompres!');
+          }
+        } catch (err) {
+          showToast('Gagal memproses gambar dari clipboard: ' + (err.message || err), true);
+        }
+        return;
+      }
+    }
+  });
 
   // ==================== FORMAT & MODAL PAJAK ====================
   function generateRandomNotaNumber() { return `ILM-${Math.floor(1000 + Math.random() * 9000)}`; }
@@ -1780,7 +2291,7 @@
           <div class="receipt-top-band">
             <div class="receipt-brand-left">
               <div class="receipt-logo-frame">
-                <img src="${currentLogoUrl}" alt="Logo">
+                <img src="${currentLogoUrl}" alt="Logo" onerror="this.src='${DEFAULT_LOGO}'">
               </div>
               <div>
                 <div class="shop-title">${namaToko}</div>
@@ -1872,7 +2383,7 @@
         bastDiv.innerHTML = `
           <div class="bast-header">
             <div class="receipt-logo-frame">
-              <img src="${currentLogoUrl}" alt="Logo ${namaToko}">
+              <img src="${currentLogoUrl}" alt="Logo ${namaToko}" onerror="this.src='${DEFAULT_LOGO}'">
             </div>
             <div class="bast-title-wrap">
               <div class="shop-title" style="font-size:16px;">${namaToko}</div>
@@ -1952,14 +2463,14 @@
                   ? `<img src="${slot.dataUrl}" alt="${safeCaption}">`
                   : `<div class="photo-placeholder-icon">📷</div>
                      <div class="photo-placeholder-title">Klik untuk Unggah Foto Barang</div>
-                     <div class="photo-placeholder-sub">Otomatis dikompres • Tajam &amp; hemat penyimpanan</div>`
+                     <div class="photo-placeholder-sub">Otomatis dikompres • Atau klik tombol 🔍 di bawah</div>`
                 }
               </label>
               <div class="photo-slot-footer">
                 <input type="text" class="photo-caption-input" value="${safeCaption}" placeholder="Nama / keterangan barang..." oninput="updateSlotCaption('${safeKey}', ${sIdx}, this.value)">
+                <button type="button" class="btn-search-photo-ai" onclick="openPhotoFinderModal('${safeKey}', ${sIdx})" title="Cari gambar di Google Images & Google Shopping berdasarkan keterangan barang">🔍</button>
                 ${hasImg ? `<button type="button" class="btn-remove-photo" onclick="removeSlotPhoto('${safeKey}', ${sIdx})" title="Hapus foto">Hapus</button>` : ''}
               </div>
-              ${slot.meta ? `<div style="font-size:8.5px; color:#047857; margin-top:4px; text-align:right;">✓ ${slot.meta}</div>` : ''}
             </div>
           `;
         }).join('');
@@ -1969,7 +2480,7 @@
         fotoDiv.innerHTML = `
           <div class="photo-sheet-header">
             <div style="display:flex; align-items:center; gap:12px;">
-              <div class="receipt-logo-frame"><img src="${currentLogoUrl}" alt="Logo ${namaToko}"></div>
+              <div class="receipt-logo-frame"><img src="${currentLogoUrl}" alt="Logo ${namaToko}" onerror="this.src='${DEFAULT_LOGO}'"></div>
               <div class="photo-sheet-title">
                 <div class="shop-title" style="font-size:14px;">${namaToko}</div>
                 <div class="shop-address">${alamatToko}${npwpToko ? ` • NPWP: ${npwpToko}` : ''}</div>
@@ -1985,7 +2496,7 @@
           </div>
 
           <div class="photo-compress-note">
-            <span>⚡ <b>Kompresi Otomatis Aktif:</b> Foto yang diunggah otomatis disesuaikan resolusi &amp; kualitasnya agar tetap jernih namun hemat ruang penyimpanan.</span>
+            <span>⚡ <b>Unggah Manual atau Cari di Google (🔍):</b> Klik tombol <b>🔍</b> di samping nama barang untuk mencari foto di <b>Google Images</b> &amp; <b>Google Shopping</b>.</span>
             <span><b>Total Nilai:</b> Rp ${formatRupiah(data.total)}</span>
           </div>
 
