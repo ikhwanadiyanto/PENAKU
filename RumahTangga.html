@@ -118,6 +118,16 @@
       display: inline-block; margin-top: 4px;
     }
 
+    /* Slider Kontrol Ukuran Logo */
+    .logo-size-control {
+      margin-top: 8px; padding-top: 7px; border-top: 1px dashed #99f6e4;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 10px; color: #115e59; font-weight: 700;
+    }
+    .logo-size-control input[type="range"] {
+      flex: 1; accent-color: #0d9488; cursor: pointer;
+    }
+
     .btn-tax-manage {
       width: 100%; background: #4f46e5; color: white; border: none; padding: 8px;
       border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11px; margin-bottom: 10px;
@@ -225,35 +235,38 @@
 
     .thermal-header {
       text-align: center;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       border-bottom: 1.5px dashed #1f2937;
       margin-bottom: 10px;
     }
+    /* LOGO KWITANSI THERMAL DIPERBESAR, GAGAH & PROFESIONAL */
     .thermal-logo-wrap {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 6px auto;
+      width: 100%;
+      max-width: 240px;
+      min-height: 92px;
+      margin: 0 auto 10px auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      padding: 3px;
-      background: #ffffff;
+      padding: 4px;
+      background: transparent;
     }
     .thermal-logo-wrap img {
-      width: 100%;
-      height: 100%;
+      width: auto;
+      max-width: 100%;
+      height: var(--thermal-logo-h, 118px);
+      max-height: 170px;
       object-fit: contain;
-      filter: contrast(1.12);
+      filter: contrast(1.15) saturate(1.08) drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+      display: block;
     }
     .thermal-store-name {
-      font-size: 15.5px;
+      font-size: 16.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       color: #090d16;
-      line-height: 1.2;
+      line-height: 1.25;
     }
     .thermal-store-tagline {
       font-size: 9px;
@@ -271,8 +284,8 @@
     }
     .thermal-doc-pill {
       display: inline-block;
-      margin-top: 7px;
-      padding: 2px 10px;
+      margin-top: 8px;
+      padding: 3px 12px;
       border: 1.5px solid #111827;
       font-size: 9.5px;
       font-weight: 800;
@@ -421,20 +434,35 @@
     }
 
     .shop-title {
-      font-size: 19px; font-weight: 900; letter-spacing: 0.4px; line-height: 1.15;
+      font-size: 20px; font-weight: 900; letter-spacing: 0.5px; line-height: 1.15;
       color: #0f172a; text-transform: uppercase;
     }
     .shop-subtitle {
-      font-size: 9.2px; font-weight: 700; color: #0f766e; letter-spacing: 0.3px;
-      margin: 3px 0 2px 0; text-transform: uppercase;
+      font-size: 9.5px; font-weight: 700; color: #0f766e; letter-spacing: 0.3px;
+      margin: 4px 0 3px 0; text-transform: uppercase;
     }
-    .shop-address { font-size: 8.8px; color: #475569; line-height: 1.35; }
+    .shop-address { font-size: 9px; color: #475569; line-height: 1.35; }
+
+    /* LOGO KOP BAST & LAMPIRAN FOTO DIPERBESAR & GAGAH */
     .receipt-logo-frame {
-      width: 68px; height: 68px; border: 1px solid #cbd5e1; border-radius: 8px;
-      padding: 4px; background: #ffffff; display: flex; align-items: center; justify-content: center;
+      width: 112px; height: 112px; border: none; border-radius: 10px;
+      padding: 2px; background: transparent; display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
-    .receipt-logo-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .receipt-logo-frame img {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: contrast(1.1) drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+    }
+
+    .photo-logo-frame {
+      width: 96px; height: 96px; border: none; border-radius: 8px;
+      padding: 2px; background: transparent; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .photo-logo-frame img {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: contrast(1.1) drop-shadow(0 2px 5px rgba(15, 23, 42, 0.14));
+    }
 
     /* LEMBAR FOTO BARANG YANG DIBELI */
     .photo-sheet-card {
@@ -445,7 +473,7 @@
     }
     .photo-sheet-header {
       display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 2.5px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px;
+      border-bottom: 2.5px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px;
       gap: 12px;
     }
     .photo-sheet-title h2 {
@@ -685,15 +713,14 @@
 
     /* DESAIN BUKTI SERAH TERIMA BARANG */
     .bast-card {
-      width: 100%; max-width: 800px; border: 2px solid #1e293b; padding: 18px 20px;
+      width: 100%; max-width: 800px; border: 2px solid #1e293b; padding: 20px 24px;
       background: #fff; font-size: 11px; margin: 0 auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
       page-break-after: always; color: #000; position: relative;
     }
     .bast-header {
-      display: flex; align-items: center; gap: 14px;
-      border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 18px;
+      border-bottom: 2.5px solid #000; padding-bottom: 12px; margin-bottom: 14px;
     }
-    .bast-header img { width: 62px; height: 62px; object-fit: contain; }
     .bast-title-wrap { flex: 1; text-align: center; }
     .bast-title-wrap h2 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 0.5px; }
     .bast-title-wrap p { margin: 2px 0 0 0; font-size: 10px; color: #334155; }
@@ -919,6 +946,11 @@
       <label for="logoFile" class="btn-upload">Pilih Logo</label>
       <input type="file" id="logoFile" accept="image/*">
       <div id="logoInfo" style="font-size: 9.5px; color: #64748b; margin-top: 3px;">Default Logo Toko Perlengkapan RT</div>
+      <div class="logo-size-control">
+        <span>Ukuran Logo:</span>
+        <input type="range" id="logoSizeRange" min="75" max="165" value="122" oninput="onLogoSizeChange(this.value)">
+        <span id="logoSizeVal">122px</span>
+      </div>
     </div>
 
     <div class="box-upload" style="background: #f1f5f9; border-color: #64748b;">
@@ -1010,7 +1042,8 @@
     "Juli", "Agustus", "September", "Oktober", "November", "Desember"
   ];
 
-  const DEFAULT_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='6' y='6' width='88' height='88' rx='18' fill='%230f766e'/><path d='M24 50 L50 26 L76 50' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M33 47 V74 H67 V47' stroke='white' stroke-width='6' fill='none' stroke-linejoin='round'/><rect x='44' y='56' width='12' height='18' rx='2' fill='%235eead4'/></svg>";
+  // Logo Emblem Default yang Gagah & Profesional
+  const DEFAULT_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23134e4a'/><stop offset='100%25' stop-color='%23064e3b'/></linearGradient><linearGradient id='gold' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%23fde68a'/><stop offset='50%25' stop-color='%23d97706'/><stop offset='100%25' stop-color='%2392400e'/></linearGradient></defs><circle cx='100' cy='100' r='92' fill='url(%23g1)' stroke='url(%23gold)' stroke-width='7'/><circle cx='100' cy='100' r='81' fill='none' stroke='%23fde68a' stroke-width='1.5' stroke-dasharray='4 3'/><path d='M52 102 L100 58 L148 102' stroke='url(%23gold)' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M68 97 V142 H132 V97' stroke='%23ffffff' stroke-width='8' fill='none' stroke-linejoin='round'/><path d='M88 142 V112 H112 V142' fill='url(%23gold)'/><polygon points='100,26 103,35 112,35 105,40 108,49 100,44 92,49 95,40 88,35 97,35' fill='%23fde68a'/><rect x='34' y='152' width='132' height='22' rx='11' fill='url(%23gold)' stroke='%23064e3b' stroke-width='2'/><text x='100' y='167' font-family='Arial, sans-serif' font-size='11' font-weight='900' fill='%230f172a' text-anchor='middle' letter-spacing='1'>PERLENGKAPAN RT</text></svg>";
 
   const DEFAULT_STORE_INFO = {
     toko: 'TOKO BERKAH JAYA RT',
@@ -1031,6 +1064,7 @@
   let dbInstance = null;
   let currentMonth = MONTHS[0];
   let currentLogoUrl = DEFAULT_LOGO;
+  let currentLogoHeight = 122;
   let currentMode = 'all';
   let rtFilterMode = 'rt_only';
   let isDirtyMonth = false;
@@ -1045,6 +1079,19 @@
     'pegawai': { name: 'Honor Pegawai (PPh 21 Berjenjang)', type: 'PPh 21', rate: 0, badgeBg: '#2563eb' },
     'sewa_gedung': { name: 'Sewa Bangunan/Gedung (PPh 4(2) - 10%)', type: 'PPh 4(2)', rate: 10.0, badgeBg: '#dc2626' }
   };
+
+  async function onLogoSizeChange(val) {
+    const px = Math.max(75, Math.min(165, parseInt(val, 10) || 122));
+    currentLogoHeight = px;
+    document.documentElement.style.setProperty('--thermal-logo-h', px + 'px');
+    const lbl = document.getElementById('logoSizeVal');
+    if (lbl) lbl.textContent = px + 'px';
+    try {
+      await idbPutSetting('logoHeight', px);
+    } catch (e) {
+      console.error(e);
+    }
+  }
 
   async function goToHomeKwitansi(event) {
     if (event) event.preventDefault();
@@ -1320,6 +1367,7 @@
       await idbPutMonthRecord(rec);
       await idbPutSetting('lastActiveMonth', currentMonth);
       await idbPutSetting('logoUrl', currentLogoUrl);
+      await idbPutSetting('logoHeight', currentLogoHeight);
       await idbPutSetting('masterTaxList', masterTaxList);
       isDirtyMonth = false;
       updateIdbBadge('IndexedDB: Tersimpan', false);
@@ -1985,17 +2033,12 @@
 
     let paid = amount;
     if (amount <= 10000) {
-      // Pecahan Rp 5.000 atau Rp 10.000
       paid = amount <= 5000 ? 5000 : 10000;
     } else if (amount <= 50000) {
-      // Bulatkan ke kelipatan Rp 10.000 (jika sudah kelipatan 10.000, bayar pas)
       paid = Math.ceil(amount / 10000) * 10000;
     } else if (amount <= 100000) {
-      // Jika sudah pas Rp 50.000 atau Rp 100.000 maka uang pas; selain itu bayar Rp 100.000
       paid = (amount % 50000 === 0) ? amount : 100000;
     } else {
-      // Untuk > Rp 100.000: jika sudah kelipatan Rp 50.000 (misal 150rb, 200rb, 250rb) maka uang pas,
-      // jika tanggung (misal 132rb, 265rb) dibulatkan ke pecahan Rp 50.000 di atasnya
       paid = Math.ceil(amount / 50000) * 50000;
     }
 
@@ -2099,7 +2142,7 @@
     let reader = new FileReader();
     reader.onload = async function(evt) {
       currentLogoUrl = evt.target.result;
-      document.getElementById('logoInfo').innerText = "Logo Loaded";
+      document.getElementById('logoInfo').innerText = "✓ Logo Berhasil Diunggah (" + file.name + ")";
       try {
         await idbPutSetting('logoUrl', currentLogoUrl);
       } catch (err) { console.error(err); }
@@ -2499,7 +2542,7 @@
         receiptDiv.innerHTML = `
           <div class="thermal-header">
             <div class="thermal-logo-wrap">
-              <img src="${currentLogoUrl}" alt="Logo" onerror="this.src='${DEFAULT_LOGO}'">
+              <img src="${currentLogoUrl}" alt="Logo ${namaToko}" onerror="this.src='${DEFAULT_LOGO}'">
             </div>
             <div class="thermal-store-name">${namaToko}</div>
             <div class="thermal-store-tagline">${layananToko}</div>
@@ -2600,10 +2643,10 @@
               <img src="${currentLogoUrl}" alt="Logo ${namaToko}" onerror="this.src='${DEFAULT_LOGO}'">
             </div>
             <div class="bast-title-wrap">
-              <div class="shop-title" style="font-size:16px;">${namaToko}</div>
+              <div class="shop-title">${namaToko}</div>
               <div class="shop-subtitle">${layananToko}</div>
               <div class="shop-address">${alamatToko}${npwpToko ? ` • NPWP: ${npwpToko}` : ''}</div>
-              <div style="margin-top:5px; font-size:11.5px; font-weight:900; text-decoration:underline; letter-spacing:0.6px; color:#0f172a;">
+              <div style="margin-top:6px; font-size:12px; font-weight:900; text-decoration:underline; letter-spacing:0.6px; color:#0f172a;">
                 BUKTI SERAH TERIMA PERLENGKAPAN RT (PERIODE ${currentMonth.toUpperCase()})
               </div>
             </div>
@@ -2661,7 +2704,7 @@
         fragment.appendChild(bastDiv);
       }
 
-      // 1C. LEMBAR FOTO BARANG YANG DIBELI (BERSIH TANPA KETERANGAN UKURAN/SUMBER)
+      // 1C. LEMBAR FOTO BARANG YANG DIBELI
       if (currentMode === 'all' || currentMode === 'foto_only') {
         const slots = ensureTxPhotoSlots(data);
         const safeKey = String(k).replace(/'/g, "\\'");
@@ -2693,10 +2736,10 @@
         fotoDiv.className = "photo-sheet-card";
         fotoDiv.innerHTML = `
           <div class="photo-sheet-header">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <div class="receipt-logo-frame"><img src="${currentLogoUrl}" alt="Logo ${namaToko}" onerror="this.src='${DEFAULT_LOGO}'"></div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div class="photo-logo-frame"><img src="${currentLogoUrl}" alt="Logo ${namaToko}" onerror="this.src='${DEFAULT_LOGO}'"></div>
               <div class="photo-sheet-title">
-                <div class="shop-title" style="font-size:14px;">${namaToko}</div>
+                <div class="shop-title" style="font-size:16px;">${namaToko}</div>
                 <div class="shop-address">${alamatToko}${npwpToko ? ` • NPWP: ${npwpToko}` : ''}</div>
                 <h2 style="margin-top:4px;">Lampiran Foto Perlengkapan RT yang Dibeli</h2>
                 <p>No. Bukti: <b>${data.noNotaRandom}</b> • Bulan: <b>${currentMonth}</b> • Penerima: <b>${dari}</b></p>
@@ -2934,11 +2977,20 @@
       savedSettings.forEach(item => {
         if (!item || !item.key) return;
         if (item.key === 'logoUrl' && item.value) currentLogoUrl = item.value;
+        if (item.key === 'logoHeight' && item.value) {
+          currentLogoHeight = Math.max(75, Math.min(165, parseInt(item.value, 10) || 122));
+        }
         if (item.key === 'masterTaxList' && item.value) masterTaxList = item.value;
         if (item.key === 'lastActiveMonth' && MONTHS.includes(item.value)) {
           currentMonth = item.value;
         }
       });
+
+      document.documentElement.style.setProperty('--thermal-logo-h', currentLogoHeight + 'px');
+      const rangeEl = document.getElementById('logoSizeRange');
+      const valEl = document.getElementById('logoSizeVal');
+      if (rangeEl) rangeEl.value = currentLogoHeight;
+      if (valEl) valEl.textContent = currentLogoHeight + 'px';
 
       savedMonths.forEach(rec => {
         if (rec && MONTHS.includes(rec.month)) {
