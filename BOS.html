@@ -314,6 +314,7 @@
     <strong style="font-size: 12px; display: block; margin-bottom: 8px;">Identitas Penandatangan (Biodata):</strong>
     <div class="form-group"><label>Nama Sekolah</label><input type="text" id="in_sekolah" value="SD NEGERI KRAMAT 01" oninput="renderKwitansi()"></div>
     <div class="form-group"><label>Alamat Instansi</label><input type="text" id="in_alamat" value="Desa Kramat Kecamatan Jatibarang Kabupaten Brebes" oninput="renderKwitansi()"></div>
+    <div class="form-group"><label>Titi Mangsa (Kabupaten)</label><input type="text" id="in_titimangsa" value="Kab.Brebes" oninput="renderKwitansi()" placeholder="Contoh: Kab.Brebes"></div>
     <div class="form-group"><label>Tahun Anggaran</label><input type="text" id="in_thn" value="2026" oninput="renderKwitansi()"></div>
     <div class="form-group"><label>Telah Diterima Dari</label><input type="text" id="in_dari" value="Bendahara BOS" oninput="renderKwitansi()"></div>
     <div class="form-group"><label>Kepala Sekolah</label><input type="text" id="in_kepsek" value="Abu Salim,S.Pd.SD." oninput="renderKwitansi()"></div>
@@ -349,6 +350,7 @@
   const DEFAULT_BIODATA = {
     sekolah: "SD NEGERI KRAMAT 01",
     alamat: "Desa Kramat Kecamatan Jatibarang Kabupaten Brebes",
+    titimangsa: "Kab.Brebes",
     thn: "2026",
     dari: "Bendahara BOS",
     kepsek: "Abu Salim,S.Pd.SD.",
@@ -414,6 +416,7 @@
     return {
       sekolah: document.getElementById("in_sekolah").value,
       alamat: document.getElementById("in_alamat").value,
+      titimangsa: document.getElementById("in_titimangsa").value,
       thn: document.getElementById("in_thn").value,
       dari: document.getElementById("in_dari").value,
       kepsek: document.getElementById("in_kepsek").value,
@@ -427,6 +430,7 @@
     const data = Object.assign({}, DEFAULT_BIODATA, bio || {});
     document.getElementById("in_sekolah").value = data.sekolah;
     document.getElementById("in_alamat").value = data.alamat;
+    document.getElementById("in_titimangsa").value = data.titimangsa || "Kab.Brebes";
     document.getElementById("in_thn").value = data.thn;
     document.getElementById("in_dari").value = data.dari;
     document.getElementById("in_kepsek").value = data.kepsek;
@@ -745,6 +749,7 @@
 
     let namaSekolah = document.getElementById('in_sekolah').value;
     let alamatInstansi = document.getElementById('in_alamat').value;
+    let titimangsa = document.getElementById('in_titimangsa').value.trim() || "Kab.Brebes";
     let thn = document.getElementById('in_thn').value;
     let dari = document.getElementById('in_dari').value;
     let kepsek = document.getElementById('in_kepsek').value;
@@ -803,7 +808,7 @@
             </tr>
           </table>
           <div style="text-align: right; padding-right: 40px; margin-top: 10px;">
-            Kab.Brebes, 4 Februari 2026
+            ${titimangsa}, 4 Februari 2026
           </div>
           <table class="ttd-table">
             <tr>
@@ -889,7 +894,7 @@
           </table>
 
           <div style="text-align: right; padding-right: 40px; margin-top: 10px;">
-            Kab.Brebes, ${data.tgl ? data.tgl : '....................'}
+            ${titimangsa}, ${data.tgl ? data.tgl : '....................'}
           </div>
 
           <table class="ttd-table">
