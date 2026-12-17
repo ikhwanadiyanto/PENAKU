@@ -445,6 +445,53 @@
       background-color: #f1f5f9;
     }
 
+
+    /* LEMBAR A2 - SURAT BUKTI PENERIMAAN JASA LAUNDRY */
+    .a2-sheet {
+      page: a2page;
+      width: 100%;
+      max-width: 760px;
+      min-height: 1000px;
+      margin: 0 auto;
+      padding: 18px;
+      background: #fff;
+      color: #111;
+      border: 2px solid #555;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,.45);
+      font-family: "Times New Roman", serif;
+      font-size: 12px;
+      page-break-after: always;
+    }
+    .a2-sheet table { width:100%; border-collapse:collapse; }
+    .a2-sheet td, .a2-sheet th { border:1px solid #555; padding:6px 8px; vertical-align:top; }
+    .a2-sheet .a2-title { text-align:center; font-weight:bold; font-size:17px; letter-spacing:.5px; line-height:1.25; }
+    .a2-sheet .a2-code { font-size:48px; text-align:center; vertical-align:middle; width:12%; }
+    .a2-sheet .a2-section { text-align:center; font-weight:bold; font-size:14px; }
+    .a2-sheet .a2-meta { width:55%; }
+    .a2-sheet .a2-tax { width:100%; }
+    .a2-sheet .a2-total { font-weight:bold; font-size:14px; }
+    .a2-sheet .a2-sign { height:105px; text-align:center; vertical-align:bottom; }
+    .a2-sheet .a2-muted { color:#555; font-size:10px; }
+    .a2-sheet .a2-amount { text-align:right; white-space:nowrap; }
+    .a2-sheet .a2-no-border { border:0 !important; }
+    @page a2page { size: A4 portrait; margin: 10mm; }
+    .tax-settings {
+      border:1px solid #bae6fd; background:#f0f9ff; border-radius:8px;
+      padding:10px; margin:10px 0 14px;
+    }
+    .tax-settings h4 { margin:0 0 8px; color:#075985; font-size:12px; }
+    .tax-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .tax-grid label { display:block; font-size:10px; font-weight:700; margin-bottom:3px; }
+    .tax-grid input,.tax-grid select { width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px; font-size:11px; }
+    .tax-note { font-size:10px; color:#475569; line-height:1.4; margin-top:7px; }
+    @media print {
+      @page { size: portrait; margin: 10mm; }
+      @page a2page { size: A4 portrait; margin: 10mm; }
+      .a2-sheet { box-shadow:none; max-width:none; width:100%; min-height:0; border:1px solid #000; page-break-after:always; page-break-inside:avoid; }
+      .a2-sheet:last-child { page-break-after:avoid; }
+      .receipt { page: auto; }
+    }
+
     @media print {
       @page {
         size: portrait;
@@ -580,7 +627,43 @@
     </div>
     <div class="form-group"><label>Nama Kasir / Pengelola</label><input type="text" id="in_pemilik" oninput="saveAndRender()" value="Gilang Laundry"></div>
     
-    <button type="button" class="btn-print" onclick="handlePrintLaundry()">🖨️ Cetak Kwitansi (Portrait PDF)</button>
+
+    <hr style="margin:15px 0;border:none;border-top:1px solid #e2e8f0;">
+    <strong style="font-size:12px;display:block;color:#075985;">🧾 PENGATURAN LEMBAR A2 & PAJAK</strong>
+    <div class="tax-settings">
+      <h4>Identitas instansi / bukti penerimaan</h4>
+      <div class="tax-grid">
+        <div><label>Instansi / Satuan Kerja</label><input id="a2_instansi" value="Nama Instansi / Satuan Kerja" oninput="saveAndRender()"></div>
+        <div><label>Kecamatan</label><input id="a2_kecamatan" value="" placeholder="Kecamatan" oninput="saveAndRender()"></div>
+        <div><label>Kabupaten</label><input id="a2_kabupaten" value="Brebes" oninput="saveAndRender()"></div>
+        <div><label>Tahun Anggaran</label><input id="a2_tahun" value="2026" oninput="saveAndRender()"></div>
+        <div><label>Nomor</label><input id="a2_nomor" value="" placeholder="Nomor bukti" oninput="saveAndRender()"></div>
+        <div><label>Lembar ke</label><select id="a2_lembar" onchange="saveAndRender()"><option>I</option><option>II</option><option>III</option><option>IV</option></select></div>
+        <div><label>Nama penerima / pemilik laundry</label><input id="a2_penerima" value="Gilang Laundry" oninput="saveAndRender()"></div>
+        <div><label>NPWP / NIK penerima (opsional)</label><input id="a2_npwp" value="" placeholder="NPWP / NIK" oninput="saveAndRender()"></div>
+      </div>
+      <h4 style="margin-top:14px">Pengaturan pejabat dan penandatangan A2</h4>
+      <div class="tax-grid">
+        <div><label>Bendahara Pembayar</label><input id="a2_bendahara" value="Kholati,S.Pd." oninput="saveAndRender()" placeholder="Nama bendahara"></div>
+        <div><label>Pejabat / Penanggung Jawab</label><input id="a2_pejabat" value="Abu Salim,S.Pd.SD." oninput="saveAndRender()" placeholder="Nama pejabat / kepala sekolah"></div>
+      </div>
+      <div class="tax-note">Nama bendahara dan pejabat disimpan permanen di browser/perangkat ini, terpisah dari data bulanan, sehingga tetap digunakan saat berpindah bulan atau membuka kembali file HTML di browser yang sama.</div>
+    </div>
+    <div class="tax-settings">
+      <h4>Pengaturan perlakuan pajak</h4>
+      <div class="tax-grid">
+        <div><label>Status PKP penyedia jasa</label><select id="tax_pkp" onchange="saveAndRender()"><option value="no">Non-PKP</option><option value="yes">PKP</option></select></div>
+        <div><label>Nominal transaksi BKU</label><select id="tax_basis" onchange="saveAndRender()"><option value="dpp">Nilai jasa sebelum pajak (DPP)</option><option value="inclusive">Nilai sudah termasuk PPN</option></select></div>
+        <div><label>PPN efektif (%) jika PKP</label><input type="number" id="tax_vat_rate" min="0" max="100" step="0.01" value="11" oninput="saveAndRender()"></div>
+        <div><label>Jenis pemotongan PPh</label><select id="tax_pph_type" onchange="saveAndRender()"><option value="23" selected>PPh Pasal 23 - Jasa laundry (sesuai contoh ARKAS)</option><option value="none">Tidak dipotong PPh</option><option value="21">PPh Pasal 21 - Penerima orang pribadi</option></select></div>
+        <div><label>Tarif PPh (%)</label><input type="number" id="tax_pph_rate" min="0" max="100" step="0.01" value="4" oninput="saveAndRender()"></div>
+        <div><label>Dasar pengenaan PPh (%) dari DPP</label><input type="number" id="tax_pph_base" min="0" max="100" step="0.01" value="100" oninput="saveAndRender()"></div>
+      </div>
+      <div class="tax-note">
+        Tarif PPN 11% merupakan tarif efektif umum untuk BKP/JKP non-mewah dengan skema DPP nilai lain (12% × 11/12); hanya dihitung bila penyedia berstatus PKP. Tarif PPh 23 pada pengaturan awal dibuat 4% mengikuti contoh transaksi ARKAS yang Anda kirim (Rp300.000 × 4% = Rp12.000). Tarif ini dapat diubah sesuai status/identitas penyedia dan ketentuan pemotongan yang berlaku; jangan menganggap 4% berlaku untuk semua penyedia jasa. Untuk penerima orang pribadi, ketentuan PPh 21 tidak berupa satu tarif tetap; kolom tarif di atas merupakan input manual/effective rate, bukan kalkulasi tarif progresif otomatis. Pastikan klasifikasi dan kewajiban pemotong sesuai transaksi sebenarnya.
+      </div>
+    </div>
+    <button type="button" class="btn-print" onclick="handlePrintLaundry()">🖨️ Cetak Kwitansi + Lembar A2</button>
   </div>
 
   <!-- Panel Preview Nota -->
@@ -678,7 +761,9 @@
   }
 
   function buildCurrentPayload() {
-    const fields = ['in_toko', 'in_layanan', 'in_alamat', 'in_telp', 'in_dari', 'in_status', 'in_pemilik'];
+    const fields = ['in_toko', 'in_layanan', 'in_alamat', 'in_telp', 'in_dari', 'in_status', 'in_pemilik',
+      'a2_instansi','a2_kecamatan','a2_kabupaten','a2_tahun','a2_nomor','a2_lembar','a2_penerima','a2_npwp','a2_bendahara','a2_pejabat',
+      'tax_pkp','tax_basis','tax_vat_rate','tax_pph_type','tax_pph_rate','tax_pph_base'];
     const dataToSave = {};
     fields.forEach(id => {
       const el = document.getElementById(id);
@@ -687,6 +772,33 @@
     dataToSave['logoUrl'] = currentLogoUrl;
     dataToSave['bkuDataStore'] = bkuDataStore;
     return dataToSave;
+  }
+
+  const A2_PERMANENT_SIGNATORY_KEY = 'LaundryA2_PermanentSignatories_v1';
+
+  function savePermanentA2Signatories() {
+    try {
+      const data = {
+        a2_bendahara: document.getElementById('a2_bendahara')?.value ?? 'Kholati,S.Pd.',
+        a2_pejabat: document.getElementById('a2_pejabat')?.value ?? 'Abu Salim,S.Pd.SD.'
+      };
+      localStorage.setItem(A2_PERMANENT_SIGNATORY_KEY, JSON.stringify(data));
+    } catch (err) {
+      console.warn('Pengaturan nama penandatangan tidak dapat disimpan permanen:', err);
+    }
+  }
+
+  function loadPermanentA2Signatories() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(A2_PERMANENT_SIGNATORY_KEY) || 'null');
+      if (!saved) return;
+      ['a2_bendahara', 'a2_pejabat'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && typeof saved[id] === 'string') el.value = saved[id];
+      });
+    } catch (err) {
+      console.warn('Pengaturan nama penandatangan permanen tidak dapat dibaca:', err);
+    }
   }
 
   function applyBulanPayload(parsed) {
@@ -699,6 +811,13 @@
 
     if (parsed) {
       const usedNumbers = new Set();
+      // Migrasi pengaturan bawaan versi lama ke contoh ARKAS yang diberikan pengguna.
+      // Hanya nilai bawaan lama (Tidak dipotong atau PPh23 2%) yang diubah; pilihan tarif lain tetap dipertahankan.
+      if ((parsed.tax_pph_type === 'none' && Number(parsed.tax_pph_rate) === 2) ||
+          (parsed.tax_pph_type === '23' && Number(parsed.tax_pph_rate) === 2)) {
+        parsed.tax_pph_type = '23';
+        parsed.tax_pph_rate = '4';
+      }
       Object.keys(parsed).forEach(id => {
         if (id === 'logoUrl') {
           currentLogoUrl = parsed[id] || DEFAULT_LOGO;
@@ -726,6 +845,8 @@
       });
     }
 
+    // Nama pejabat dan bendahara selalu diambil dari penyimpanan permanen lintas bulan.
+    loadPermanentA2Signatories();
     defaultDummyKwitansiNo = generateRandomKwitansiNo();
     currentActiveIndex = 0;
     populateTxList();
@@ -763,6 +884,7 @@
 
   function saveAndRender() {
     saveToIndexedDB(currentBulan);
+    savePermanentA2Signatories();
     renderKwitansi();
   }
 
@@ -1299,7 +1421,7 @@
   }
 
   function navigateReceipt(direction) {
-    let receipts = document.querySelectorAll('.preview-panel .receipt');
+    let receipts = document.querySelectorAll('.preview-panel .receipt, .preview-panel .a2-sheet');
     if (receipts.length === 0) return;
 
     currentActiveIndex += direction;
@@ -1325,6 +1447,125 @@
     indicator.innerText = `${currentActiveIndex + 1}/${total}`;
     btnPrev.disabled = (currentActiveIndex === 0);
     btnNext.disabled = (currentActiveIndex === total - 1);
+  }
+
+
+  function getA2TaxSettings() {
+    const val = id => document.getElementById(id)?.value ?? '';
+    const pkp = val('tax_pkp') === 'yes';
+    const basisMode = val('tax_basis') || 'dpp';
+    const vatRate = Math.max(0, Number(val('tax_vat_rate')) || 0);
+    const pphType = val('tax_pph_type') || 'none';
+    const pphRate = Math.max(0, Number(val('tax_pph_rate')) || 0);
+    const pphBaseRate = Math.max(0, Number(val('tax_pph_base')) || 0);
+    return {pkp,basisMode,vatRate,pphType,pphRate,pphBaseRate};
+  }
+
+  function calculateA2Tax(transactionAmount) {
+    const cfg = getA2TaxSettings();
+    const amount = Math.max(0, Number(transactionAmount) || 0);
+    let dpp = amount;
+    let ppn = 0;
+    if (cfg.pkp) {
+      if (cfg.basisMode === 'inclusive') {
+        dpp = amount / (1 + cfg.vatRate / 100);
+        ppn = amount - dpp;
+      } else {
+        ppn = dpp * cfg.vatRate / 100;
+      }
+    }
+    const pphBase = dpp * cfg.pphBaseRate / 100;
+    const pph = cfg.pphType === 'none' ? 0 : pphBase * cfg.pphRate / 100;
+    const gross = cfg.basisMode === 'inclusive' && cfg.pkp ? amount : dpp + ppn;
+    return {dpp,ppn,pph,gross,net:gross-pph,cfg};
+  }
+
+  function renderA2Sheet(data, idx, total) {
+    const amount = Number(data.total) || 0;
+    const calc = calculateA2Tax(amount);
+    const money = n => 'Rp ' + formatRupiah(n);
+    const val = id => document.getElementById(id)?.value || '';
+    const instansi = val('a2_instansi');
+    const penerima = val('a2_penerima') || val('in_toko');
+    const tanggal = formatDate(data.tgl || new Date().toISOString().slice(0,10));
+    const bendahara = val('a2_bendahara') || 'Kholati,S.Pd.';
+    const pejabat = val('a2_pejabat') || 'Abu Salim,S.Pd.SD.';
+    const pphLabel = calc.cfg.pphType === '23' ? 'PPh Pasal 23' : calc.cfg.pphType === '21' ? 'PPh Pasal 21*' : 'PPh';
+    const pphText = calc.cfg.pphType === 'none' ? 'Tidak dipotong' : `${pphLabel} (${formatRupiah(calc.cfg.pphRate)}%)`;
+    const pphRow = calc.cfg.pphType === 'none' ? '' : `<tr><td>${pphLabel}</td><td class="a2-amount">${money(calc.pph)}</td></tr>`;
+    const vatRow = calc.cfg.pkp ? `<tr><td>PPN (${calc.cfg.vatRate}%)</td><td class="a2-amount">${money(calc.ppn)}</td></tr>` : `<tr><td>PPN</td><td class="a2-amount">- (Non-PKP)</td></tr>`;
+    const items = (data.itemList || []).map((it,i)=>`<tr><td style="text-align:center">${i+1}</td><td>${it.nama || 'Jasa laundry'}</td><td style="text-align:center">${it.qty || 1} ${it.satuan || ''}</td><td class="a2-amount">${money(it.harga || 0)}</td></tr>`).join('');
+    const itemRows = items || `<tr><td style="text-align:center">1</td><td>Jasa cuci laundry</td><td style="text-align:center">1 paket</td><td class="a2-amount">${money(amount)}</td></tr>`;
+    return `
+      <section class="a2-sheet" id="a2_${idx}">
+        <table>
+          <tr><td colspan="4" class="a2-title">PEMERINTAH ${val('a2_kabupaten').toUpperCase()}<br> ${instansi.toUpperCase()}</td><td class="a2-code" rowspan="2">A2</td></tr>
+          <tr><td colspan="4" class="a2-meta">
+            Instansi : ${instansi}<br>Kecamatan : ${val('a2_kecamatan')}<br>Kabupaten : ${val('a2_kabupaten')}<br>
+            Tahun Anggaran : ${val('a2_tahun')}
+          </td></tr>
+          <tr><td colspan="3" class="a2-section">SURAT BUKTI PENERIMAAN</td><td colspan="2" class="a2-section">KETERANGAN</td></tr>
+          <tr>
+            <td colspan="2" style="width:48%">
+              Sudah terima dari : ${instansi}<br>
+              Uang sejumlah : <b>${money(calc.net)}</b><br>
+              <span class="a2-muted">(${angkaTerbilang(calc.net)})</span><br><br>
+              Untuk pembayaran : Jasa cuci laundry / pencucian pakaian dan perlengkapan<br><br>
+              Berguna buat pekerjaan : Jasa laundry sesuai rincian transaksi BKU ${data.bukti || ''}
+            </td>
+            <td style="width:20%">
+              <b>Jumlah bruto</b><br>${money(calc.dpp)}<br><br>
+              <b>Rincian jasa</b><br>${(data.itemList||[]).map(x=>x.nama).join('<br>') || 'Jasa cuci laundry'}
+            </td>
+            <td colspan="2" style="width:32%">
+              <b>Perhitungan pajak</b>
+              <table class="a2-tax">
+                <tr><td>Dasar pengenaan (DPP)</td><td class="a2-amount">${money(calc.dpp)}</td></tr>
+                ${vatRow}${pphRow}
+                <tr class="a2-total"><td>Jumlah bersih diterima</td><td class="a2-amount">${money(calc.net)}</td></tr>
+              </table>
+              <br><b>Status:</b> ${calc.cfg.pkp ? 'PKP' : 'Non-PKP'}<br>
+              <b>Pemotongan:</b> ${pphText}<br>
+              <span class="a2-muted">Nominal bersih = DPP + PPN - PPh.</span>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" class="a2-sign">
+              ${val('a2_kabupaten')}, ${tanggal}<br>Yang berhak menerima pembayaran,
+              <br><br><br><b>${penerima}</b><br>${val('a2_npwp') ? 'NPWP/NIK: '+val('a2_npwp') : ''}
+            </td>
+            <td colspan="3" style="padding:0">
+              <table style="height:100%">
+                <tr><td class="a2-sign" style="width:50%">Setuju dibayar<br>Pejabat / Penanggung Jawab<br><br><br><b>${pejabat}</b></td>
+                <td class="a2-sign" style="width:50%">Lunas dibayar tanggal: ${tanggal}<br>Bendahara Pembayar<br><br><br><b>${bendahara}</b></td></tr>
+              </table>
+            </td>
+          </tr>
+          <tr><td colspan="5" class="a2-muted a2-no-border">
+            No. Bukti: ${data.bukti || '-'} | No. Kwitansi: ${data.noKwitansi || '-'} | Lembar ke: ${val('a2_lembar')} |
+            Lembar ${idx+1} dari ${total}. *PPh 21 harus ditetapkan berdasarkan status dan ketentuan penerima; tarif manual hanya alat simulasi.
+          </td></tr>
+        </table>
+      </section>`;
+  }
+
+  function angkaTerbilang(nilai) {
+    const n = Math.round(Math.abs(Number(nilai)||0));
+    if (n === 0) return 'Nol rupiah';
+    const kata = ['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+    function e(x) {
+      if (x < 12) return kata[x];
+      if (x < 20) return e(x-10)+' belas';
+      if (x < 100) return e(Math.floor(x/10))+' puluh '+e(x%10);
+      if (x < 200) return 'seratus '+e(x-100);
+      if (x < 1000) return e(Math.floor(x/100))+' ratus '+e(x%100);
+      if (x < 2000) return 'seribu '+e(x-1000);
+      if (x < 1000000) return e(Math.floor(x/1000))+' ribu '+e(x%1000);
+      if (x < 1000000000) return e(Math.floor(x/1000000))+' juta '+e(x%1000000);
+      if (x < 1000000000000) return e(Math.floor(x/1000000000))+' miliar '+e(x%1000000000);
+      return e(Math.floor(x/1000000000000))+' triliun '+e(x%1000000000000);
+    }
+    return (nilai < 0 ? 'Minus ' : '') + e(n).replace(/\s+/g,' ').trim() + ' rupiah';
   }
 
   function renderKwitansi() {
@@ -1461,8 +1702,9 @@
             </div>
           </div>
         </div>
+        ${renderA2Sheet({total: total, itemList: dummyItems, bukti: 'CONTOH', noKwitansi: defaultDummyKwitansiNo, tgl: todayStr}, 0, 1)}
       `;
-      updateNavButtons(1);
+      updateNavButtons(2);
       return;
     }
 
@@ -1590,14 +1832,16 @@
       `;
 
       fragmentReceipts.appendChild(receiptDiv);
+      const a2Holder = document.createElement('div');
+      a2Holder.innerHTML = renderA2Sheet(data, idx, selectedKeys.length);
+      fragmentReceipts.appendChild(a2Holder.firstElementChild);
     });
 
     previewPanel.appendChild(fragmentReceipts);
 
-    if (currentActiveIndex >= selectedKeys.length) {
-      currentActiveIndex = 0;
-    }
-    updateNavButtons(selectedKeys.length);
+    const sheetCount = selectedKeys.length * 2;
+    if (currentActiveIndex >= sheetCount) currentActiveIndex = 0;
+    updateNavButtons(sheetCount);
   }
 
   loadFromIndexedDB();
