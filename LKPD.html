@@ -746,6 +746,468 @@
     body.is-night .bg-white { background-color:#202744!important; }
     body.is-night .border-slate-200,body.is-night .border-pink-100 { border-color:#555078!important; }
     @media(prefers-reduced-motion:reduce){body.is-night::before{animation:none}}
+    /* Kontras mode malam: navigasi dan seluruh label menu dibuat terang */
+    body.is-night .no-print.mb-5.flex.items-center.justify-between.gap-3.rounded-2xl {
+        background:rgba(25,30,61,.96)!important; border-color:rgba(190,170,255,.42)!important;
+        color:#f5efff!important; box-shadow:0 10px 30px rgba(0,0,0,.3)!important;
+    }
+    body.is-night #drawerNavSIXBOOK {
+        background:linear-gradient(180deg,#171b38 0%,#202044 55%,#292044 100%)!important;
+        border-color:#66568f!important; color:#f4edff!important;
+    }
+    body.is-night #drawerNavSIXBOOK nav > p,
+    body.is-night #drawerNavSIXBOOK .admin-only > p { color:#c4b5fd!important; }
+    body.is-night #drawerNavSIXBOOK .drawer-nav-btn,
+    body.is-night #drawerNavSIXBOOK .drawer-nav-btn span:not(.bg-rose-600):not(.bg-amber-100) {
+        color:#f5efff!important;
+    }
+    body.is-night #drawerNavSIXBOOK .drawer-nav-btn i { filter:brightness(1.35) saturate(1.15); }
+    body.is-night #drawerNavSIXBOOK .drawer-nav-btn:hover,
+    body.is-night #drawerNavSIXBOOK .drawer-nav-btn.active {
+        background:linear-gradient(100deg,#403363,#54366b)!important;
+        border-color:#a78bfa!important; color:#fff!important;
+    }
+    body.is-night #drawerNavSIXBOOK .border-t { border-color:#51436f!important; }
+    body.is-night #drawerNavSIXBOOK .text-slate-500,
+    body.is-night #drawerNavSIXBOOK .text-slate-400 { color:#c4b5fd!important; }
+    body.is-night .no-print.mb-5 button[aria-label="Buka menu navigasi"] { background:#49366f!important;color:#fff!important; }
+    body.is-night .no-print.mb-5 button[onclick="gantiTabFrame('shop')"] { background:#49304f!important;color:#ffe7a8!important;border-color:#a87942!important; }
+
+
+    /* Kontras khusus halaman Tukar Hadiah: teks selalu terbaca di siang maupun malam */
+    #frameSectionShop > .overflow-hidden { background:#fffafc!important; }
+    #frameSectionShop h3 { color:#54246f!important; }
+    #frameSectionShop p { color:#554b63!important; }
+    #frameSectionShop #panelAdminCandyShop h3,
+    #frameSectionShop #panelAdminVoucherCandy h3 { color:#54246f!important; }
+    #frameSectionShop label { color:#49365d!important; }
+    #frameSectionShop .candy-frame-card { background:#252b50!important; border-color:#d9c7ff!important; }
+    #frameSectionShop .candy-frame-card h4 { color:#fff7ff!important; }
+    #frameSectionShop .candy-frame-card p { color:#e1d8f4!important; }
+    #frameSectionShop .candy-frame-card .gift-delete-btn { background:#e11d48!important;color:#fff!important;border:2px solid #fff!important;box-shadow:0 3px 10px #0005!important; }
+    body.is-night #frameSectionShop > .overflow-hidden { background:#171d39!important;border-color:#8270b8!important; }
+    body.is-night #frameSectionShop h3,
+    body.is-night #frameSectionShop #panelAdminCandyShop h3,
+    body.is-night #frameSectionShop #panelAdminVoucherCandy h3 { color:#f5eaff!important; }
+    body.is-night #frameSectionShop p,
+    body.is-night #frameSectionShop label { color:#d8cef1!important; }
+    body.is-night #frameSectionShop #panelAdminCandyShop,
+    body.is-night #frameSectionShop #panelAdminVoucherCandy,
+    body.is-night #frameSectionShop .rounded-3xl.border-2.border-amber-200 { background:#222344!important;border-color:#65558e!important; }
+    body.is-night #frameSectionShop input { background:#171a32!important;color:#fff!important;border-color:#7766a4!important; }
+    body.is-night #frameSectionShop .candy-frame-card { background:#252b50!important; }
+    
+
+    /* ===== FIX KONTRAS ETALASE TUKAR HADIAH ===== */
+    /* Pastikan judul dan keterangan etalase tidak mewarisi warna putih yang
+       menyatu dengan panel terang, terutama pada mode malam. */
+    #frameSectionShop > .overflow-hidden > .p-4 h3,
+    #frameSectionShop > .overflow-hidden > .p-4 h3.text-slate-900 {
+        color: #51245f !important;
+        text-shadow: none !important;
+    }
+    #frameSectionShop > .overflow-hidden > .p-4 h3 + p {
+        color: #594b65 !important;
+        opacity: 1 !important;
+        font-weight: 600 !important;
+    }
+    #frameSectionShop #gridCandyShop > .col-span-full {
+        background: #fff7fc !important;
+        border-color: #d9b8e8 !important;
+        color: #49365f !important;
+        opacity: 1 !important;
+    }
+    #frameSectionShop #gridCandyShop > .col-span-full h4 {
+        color: #54246f !important;
+        opacity: 1 !important;
+        text-shadow: none !important;
+    }
+    #frameSectionShop #gridCandyShop > .col-span-full p {
+        color: #5f526b !important;
+        opacity: 1 !important;
+    }
+    #frameSectionShop > .overflow-hidden > .p-4 > .mb-4 > span {
+        color: #713b13 !important;
+        background: #fff0b8 !important;
+        border: 1px solid #f3d47a !important;
+    }
+
+    body.is-night #frameSectionShop > .overflow-hidden > .p-4 h3,
+    body.is-night #frameSectionShop > .overflow-hidden > .p-4 h3.text-slate-900 {
+        color: #f6eaff !important;
+        text-shadow: 0 1px 3px rgba(0,0,0,.35) !important;
+    }
+    body.is-night #frameSectionShop > .overflow-hidden > .p-4 h3 + p {
+        color: #d8c9f2 !important;
+        opacity: 1 !important;
+    }
+    body.is-night #frameSectionShop #gridCandyShop > .col-span-full {
+        background: linear-gradient(145deg,#242044,#30234c) !important;
+        border-color: #9b82c7 !important;
+        color: #f5edff !important;
+    }
+    body.is-night #frameSectionShop #gridCandyShop > .col-span-full h4 {
+        color: #fff2ff !important;
+        opacity: 1 !important;
+        text-shadow: 0 2px 5px rgba(0,0,0,.35) !important;
+    }
+    body.is-night #frameSectionShop #gridCandyShop > .col-span-full p {
+        color: #dfd2f7 !important;
+        opacity: 1 !important;
+    }
+    body.is-night #frameSectionShop > .overflow-hidden > .p-4 > .mb-4 > span {
+        color: #fff1c2 !important;
+        background: #594326 !important;
+        border-color: #b98b43 !important;
+    }
+
+    
+
+    /* ===== ADMIN: KARTU SISWA SWEET CANDY — STAT XP, CANDY, HEART & VIP ===== */
+    .student-candy-card {
+        background: linear-gradient(145deg, #fffaff 0%, #fff2fa 55%, #f7f0ff 100%) !important;
+        box-shadow: 0 7px 18px rgba(100, 55, 130, .10);
+        isolation: isolate;
+    }
+    .student-candy-card:not(.student-vip-rank1):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(190, 90, 160, .18);
+    }
+    .student-stat-pill {
+        display:inline-flex; align-items:center; gap:4px;
+        border-radius:999px; padding:3px 8px;
+        font-size:10px; line-height:1.25; font-weight:900;
+        border:1px solid rgba(255,255,255,.85);
+        box-shadow:0 2px 5px rgba(50,30,70,.10);
+        white-space:nowrap;
+    }
+    .student-level-pill { color:#4c1d95; background:linear-gradient(135deg,#ede9fe,#ddd6fe); border-color:#c4b5fd; }
+    .student-star-pill { color:#854d0e; background:linear-gradient(135deg,#fff7cc,#fde68a); border-color:#f5cf64; }
+    .student-xp-pill {
+        color:#fff; background:linear-gradient(110deg,#6d28d9,#9333ea,#c026d3);
+        border:1px solid #d8b4fe; box-shadow:0 2px 9px rgba(147,51,234,.28);
+    }
+    .student-candy-pill {
+        color:#9d174d; background:linear-gradient(110deg,#ffe4f1,#fbcfe8);
+        border:1px solid #f9a8d4; box-shadow:0 2px 8px rgba(236,72,153,.18);
+    }
+    .student-heart-wrap {
+        background:rgba(255,255,255,.82); border:1px solid #fbcfe8;
+        border-radius:11px; padding:6px 8px; max-width:245px;
+    }
+    .student-heart-track {
+        height:7px; width:100%; overflow:hidden; border-radius:99px;
+        background:#f1dce7; border:1px solid #f3c4d8; padding:1px;
+    }
+    .student-heart-fill { height:100%; border-radius:99px; transition:width .5s ease; }
+    .student-heart-fill.heart-good { background:linear-gradient(90deg,#10b981,#34d399,#a3e635); }
+    .student-heart-fill.heart-mid { background:linear-gradient(90deg,#f59e0b,#fb7185); }
+    .student-heart-fill.heart-low { background:linear-gradient(90deg,#e11d48,#be123c); }
+    .heart-good-text { color:#047857; }
+    .heart-mid-text { color:#c2410c; }
+    .heart-low-text { color:#be123c; }
+
+    .student-vip-rank1 {
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255,255,255,.95) 0 1.4px, transparent 2.6px),
+          radial-gradient(circle at 76% 28%, rgba(255,236,160,.95) 0 1.5px, transparent 3px),
+          radial-gradient(circle at 48% 82%, rgba(255,255,255,.9) 0 1px, transparent 2.5px),
+          radial-gradient(circle at 90% 76%, rgba(255,218,250,.95) 0 1.5px, transparent 3px),
+          linear-gradient(125deg,#342052 0%,#58316f 35%,#7c3d83 68%,#38204f 100%) !important;
+        background-size:73px 61px,97px 83px,113px 89px,131px 107px,100% 100% !important;
+        border:2px solid #f9d878 !important;
+        box-shadow:0 0 0 2px rgba(255,235,160,.28),0 0 20px rgba(250,204,100,.38),0 10px 26px rgba(73,35,95,.22),inset 0 0 24px rgba(255,235,180,.10) !important;
+        animation:studentVipGlow 3.2s ease-in-out infinite alternate;
+    }
+    .student-vip-rank1::before {
+        content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+        background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.13) 35%,transparent 48%);
+        transform:translateX(-110%); animation:studentVipSweep 4.5s ease-in-out infinite;
+    }
+    .student-vip-rank1 h4 { color:#fff7df !important; text-shadow:0 1px 4px rgba(0,0,0,.5); }
+    .student-vip-rank1 .student-heart-wrap { background:rgba(255,248,255,.94); }
+    .student-vip-rank1 .student-vip-corner {
+        position:absolute; right:12px; top:8px; z-index:2;
+        font-size:8px; letter-spacing:.12em; font-weight:1000;
+        color:#5b3510; background:linear-gradient(110deg,#fff2ad,#fbbf24,#fff4c2);
+        border:1px solid #fff1a8; border-radius:999px; padding:3px 8px;
+        box-shadow:0 0 12px rgba(255,218,100,.55);
+    }
+    @keyframes studentVipGlow {
+        from { box-shadow:0 0 0 2px rgba(255,235,160,.22),0 0 14px rgba(250,204,100,.28),0 10px 24px rgba(73,35,95,.2); }
+        to { box-shadow:0 0 0 3px rgba(255,235,160,.38),0 0 28px rgba(250,204,100,.58),0 12px 30px rgba(73,35,95,.3); }
+    }
+    @keyframes studentVipSweep { 0%,35% { transform:translateX(-110%); } 75%,100% { transform:translateX(110%); } }
+    body.is-night .student-candy-card:not(.student-vip-rank1) {
+        background:linear-gradient(145deg,#252344,#302747 55%,#29213f) !important;
+        border-color:#8b78b4 !important;
+    }
+    body.is-night .student-candy-card h4 { color:#f8efff !important; }
+    body.is-night .student-heart-wrap { background:rgba(255,245,252,.96) !important; }
+    body.is-night .student-heart-wrap .text-slate-500 { color:#66516f !important; }
+    @media(prefers-reduced-motion:reduce) {
+        .student-vip-rank1,.student-vip-rank1::before { animation:none !important; }
+    }
+
+    
+
+    /* ===== MAGIC HEART POTION: HEART METER BERBENTUK BOTOL HATI ===== */
+    .student-heart-potion {
+        display:flex; align-items:center; gap:7px;
+        max-width:250px; min-height:66px;
+        padding:4px 8px 4px 4px;
+        border:1px solid #f5c4dc; border-radius:15px;
+        background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,235,247,.88));
+        box-shadow:inset 0 1px 5px rgba(255,255,255,.9),0 2px 7px rgba(190,80,140,.10);
+    }
+    .potion-bottle-wrap { width:48px; height:58px; flex:0 0 48px; position:relative; filter:drop-shadow(0 2px 3px rgba(190,24,93,.2)); }
+    .potion-bottle-svg { width:100%; height:100%; overflow:visible; animation:potionFloat 3s ease-in-out infinite; }
+    .potion-meter-copy { flex:1; min-width:0; }
+    .potion-hp-track { height:6px; border-radius:99px; overflow:hidden; background:#f7d9e8; border:1px solid #efb8d1; margin-top:5px; padding:1px; }
+    .potion-hp-fill { height:100%; border-radius:99px; transition:width .55s ease; }
+    .potion-hp-fill.heart-good { background:linear-gradient(90deg,#fb7185,#ec4899,#f9a8d4); box-shadow:0 0 7px rgba(236,72,153,.6); }
+    .potion-hp-fill.heart-mid { background:linear-gradient(90deg,#fb923c,#f43f5e); }
+    .potion-hp-fill.heart-low { background:linear-gradient(90deg,#be123c,#e11d48); }
+    @keyframes potionFloat { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-2px) rotate(2deg); } }
+    body.is-night .student-heart-potion { background:linear-gradient(135deg,rgba(255,244,251,.97),rgba(250,220,241,.94)) !important; border-color:#e7a5ce !important; }
+    @media(prefers-reduced-motion:reduce) { .potion-bottle-svg { animation:none !important; } }
+
+    
+
+    /* ===== FRAME SALDO TABUNGAN DI SAMPING LENCANA SISWA ===== */
+    .student-card-rewards {
+        display:flex; align-items:center; flex-wrap:wrap; gap:7px;
+    }
+    .student-card-badge { display:flex; align-items:center; min-width:0; }
+    .student-savings-pill {
+        display:inline-flex; align-items:center; gap:5px;
+        min-height:29px; max-width:100%;
+        padding:3px 9px 3px 6px; border-radius:999px;
+        color:#14532d !important;
+        background:linear-gradient(135deg,#dcfce7 0%,#bbf7d0 48%,#ecfccb 100%) !important;
+        border:1.5px solid #4ade80 !important;
+        box-shadow:0 2px 8px rgba(22,163,74,.19),inset 0 1px 0 rgba(255,255,255,.9);
+        font-size:10px; line-height:1.1; font-weight:900;
+        white-space:nowrap;
+    }
+    .student-savings-coin {
+        display:inline-flex; align-items:center; justify-content:center;
+        width:21px; height:21px; flex:0 0 21px;
+        border-radius:50%;
+        background:linear-gradient(145deg,#fff7bf,#facc15 55%,#d97706);
+        border:1px solid #ca8a04;
+        box-shadow:0 1px 4px rgba(120,75,0,.25);
+        font-size:13px;
+    }
+    .student-savings-label { color:#166534 !important; }
+    .student-savings-pill strong {
+        color:#14532d !important; font-weight:1000;
+        font-variant-numeric:tabular-nums;
+    }
+    .student-vip-rank1 .student-savings-pill {
+        border-color:#86efac !important;
+        box-shadow:0 0 10px rgba(134,239,172,.25),inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    body.is-night .student-savings-pill {
+        background:linear-gradient(135deg,#bbf7d0,#86efac 55%,#d9f99d) !important;
+        color:#14532d !important;
+        border-color:#4ade80 !important;
+    }
+
+    
+    /* ===== FEED SIXBOOK: KONTRAS TEKS KONSISTEN DI MODE SIANG & MALAM ===== */
+    /* Kartu feed sengaja tetap terang pada kedua tema, sehingga seluruh teks
+       di dalamnya wajib memakai warna tinta gelap yang mudah dibaca. */
+    #containerFeedsList .feed-chat-bubble {
+        background: #fff !important;
+        color: #382b48 !important;
+        border-color: #e9c8e4 !important;
+    }
+    #containerFeedsList .feed-chat-bubble h4,
+    #containerFeedsList .feed-chat-bubble h4.text-slate-900 {
+        color: #342044 !important;
+        opacity: 1 !important;
+        text-shadow: none !important;
+    }
+    #containerFeedsList .feed-chat-bubble > div > p,
+    #containerFeedsList .feed-chat-bubble > p,
+    #containerFeedsList .feed-chat-bubble .text-slate-800,
+    #containerFeedsList .feed-chat-bubble .text-slate-700,
+    #containerFeedsList .feed-chat-bubble .text-slate-600 {
+        color: #51465e !important;
+        opacity: 1 !important;
+    }
+    #containerFeedsList .feed-chat-bubble .text-slate-500 {
+        color: #766b82 !important;
+        opacity: 1 !important;
+    }
+    #containerFeedsList .feed-chat-bubble .feed-chat-bubble-reply {
+        background: #faf5ff !important;
+        border-color: #e5d5fa !important;
+        color: #493b58 !important;
+    }
+    #containerFeedsList .feed-chat-bubble .feed-chat-bubble-reply span.font-bold,
+    #containerFeedsList .feed-chat-bubble .feed-chat-bubble-reply p {
+        color: #493b58 !important;
+        opacity: 1 !important;
+    }
+    #containerFeedsList .feed-chat-bubble .feed-chat-bubble-reply span.text-slate-500 {
+        color: #766b82 !important;
+    }
+    #containerFeedsList .feed-chat-bubble > .pt-2\.5.border-t {
+        color: #51465e !important;
+        border-color: #eaddec !important;
+    }
+    #containerFeedsList .feed-chat-bubble > .pt-2\.5.border-t button:not(.text-rose-600):not(.text-emerald-700) {
+        color: #51465e !important;
+    }
+    #containerFeedsList .feed-chat-bubble input[id^="inputComment_"] {
+        color: #342044 !important;
+        background: #f8f5ff !important;
+        border-color: #ded0f0 !important;
+    }
+    #containerFeedsList .feed-chat-bubble input[id^="inputComment_"]::placeholder {
+        color: #8a8097 !important;
+        opacity: 1 !important;
+    }
+    #containerFeedsList .feed-chat-bubble .mention-tag-twitter {
+        color: #7e22ce !important;
+        background: #f3e8ff !important;
+    }
+
+    /* Mode malam: jangan biarkan aturan global .text-slate-* memutihkan teks
+       pada kartu feed yang latarnya putih. */
+    body.is-night #containerFeedsList .feed-chat-bubble {
+        background: #fff !important;
+        color: #382b48 !important;
+        border-color: #e9c8e4 !important;
+    }
+    body.is-night #containerFeedsList .feed-chat-bubble h4,
+    body.is-night #containerFeedsList .feed-chat-bubble h4.text-slate-900 {
+        color: #342044 !important;
+    }
+    body.is-night #containerFeedsList .feed-chat-bubble .text-slate-800,
+    body.is-night #containerFeedsList .feed-chat-bubble .text-slate-700,
+    body.is-night #containerFeedsList .feed-chat-bubble .text-slate-600 {
+        color: #51465e !important;
+    }
+    body.is-night #containerFeedsList .feed-chat-bubble .text-slate-500 {
+        color: #766b82 !important;
+    }
+    body.is-night #containerFeedsList .feed-chat-bubble .feed-chat-bubble-reply {
+        background: #faf5ff !important;
+        color: #493b58 !important;
+        border-color: #e5d5fa !important;
+    }
+    body.is-night #containerFeedsList .feed-chat-bubble .feed-chat-bubble-reply span.font-bold,
+    body.is-night #containerFeedsList .feed-chat-bubble .feed-chat-bubble-reply p {
+        color: #493b58 !important;
+    }
+    body.is-night #containerFeedsList .feed-chat-bubble .feed-chat-bubble-reply span.text-slate-500 {
+        color: #766b82 !important;
+    }
+    body.is-night #containerFeedsList .feed-chat-bubble > .pt-2\.5.border-t button:not(.text-rose-600):not(.text-emerald-700) {
+        color: #51465e !important;
+    }
+    body.is-night #containerFeedsList .feed-chat-bubble input[id^="inputComment_"] {
+        color: #342044 !important;
+        background: #f8f5ff !important;
+        border-color: #ded0f0 !important;
+    }
+    body.is-night #containerFeedsList .feed-chat-bubble input[id^="inputComment_"]::placeholder {
+        color: #8a8097 !important;
+    }
+
+    
+    /* ===== STUDIO ADMIN: DAFTAR VOUCHER CANDY ===== */
+    #voucherCandyAdminList { color:#38264f !important; }
+    #voucherCandyAdminList .voucher-list-heading {
+        display:flex;align-items:center;justify-content:space-between;gap:10px;
+        margin:14px 0 10px;color:#f6eaff;font-weight:1000;font-size:13px;
+    }
+    #voucherCandyAdminList .voucher-total {
+        border-radius:999px;padding:4px 10px;background:#f3e8ff;color:#6b21a8;
+        font-size:10px;font-weight:900;
+    }
+    #voucherCandyAdminList .voucher-list-grid {
+        display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;
+    }
+    #voucherCandyAdminList .voucher-admin-card {
+        min-width:0;border:1px solid #d9c2f2;border-radius:17px;padding:13px;
+        background:linear-gradient(145deg,#fffaff,#f8f1ff 60%,#fff4fb);
+        box-shadow:0 5px 15px rgba(35,18,65,.12);color:#38264f;
+    }
+    #voucherCandyAdminList .voucher-card-top {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+    #voucherCandyAdminList .voucher-icon {
+        width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
+        background:linear-gradient(145deg,#fce7f3,#ede9fe);font-size:18px;
+    }
+    #voucherCandyAdminList .voucher-state {
+        display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 8px;
+        font-size:9px;font-weight:1000;white-space:nowrap;
+    }
+    #voucherCandyAdminList .voucher-state-used {background:#dcfce7;color:#166534;border:1px solid #86efac;}
+    #voucherCandyAdminList .voucher-state-ready {background:#fef3c7;color:#92400e;border:1px solid #fcd34d;}
+    #voucherCandyAdminList .voucher-state-off {background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}
+    #voucherCandyAdminList .voucher-code {
+        margin-top:10px;font-size:15px;font-weight:1000;letter-spacing:.08em;
+        color:#54217b;overflow-wrap:anywhere;
+    }
+    #voucherCandyAdminList .voucher-amount {margin-top:3px;color:#a21caf;font-size:12px;font-weight:800;}
+    #voucherCandyAdminList .voucher-meta {
+        display:flex;justify-content:space-between;gap:8px;margin-top:9px;padding-top:7px;
+        border-top:1px solid #eadcf4;font-size:10px;color:#786b86;
+    }
+    #voucherCandyAdminList .voucher-meta b {text-align:right;color:#493657;font-weight:900;}
+    #voucherCandyAdminList .voucher-used-by {
+        margin-top:9px;padding:8px 9px;border-radius:10px;background:#ecfdf5;
+        color:#166534;font-size:10px;line-height:1.5;overflow-wrap:anywhere;
+    }
+    #voucherCandyAdminList .voucher-used-by b {font-weight:1000;}
+    #voucherCandyAdminList .voucher-not-used {background:#fff7ed;color:#9a3412;}
+    #voucherCandyAdminList .voucher-copy-btn {
+        width:100%;margin-top:10px;border:0;border-radius:10px;padding:8px 10px;
+        background:linear-gradient(100deg,#7c3aed,#a21caf);color:white;
+        font-size:11px;font-weight:1000;box-shadow:0 3px 9px rgba(126,34,206,.2);
+    }
+    #voucherCandyAdminList .voucher-copy-disabled {
+        background:#e9e3ee;color:#766b82;box-shadow:none;cursor:not-allowed;
+    }
+    #voucherCandyAdminList .voucher-empty {
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+        padding:18px;border:1px dashed #c4a9df;border-radius:14px;
+        background:rgba(255,255,255,.92);color:#604b75;text-align:center;font-size:12px;
+    }
+    #voucherCandyAdminList .voucher-empty>span {font-size:24px;}
+    #voucherCandyAdminList .voucher-empty small {font-size:10px;color:#84758f;}
+    #voucherCandyAdminList .voucher-error {color:#991b1b;border-color:#fca5a5;}
+    body.is-night #voucherCandyAdminList .voucher-list-heading {color:#f6eaff !important;}
+    body.is-night #voucherCandyAdminList .voucher-admin-card {background:linear-gradient(145deg,#fffaff,#f8f1ff 60%,#fff4fb) !important;color:#38264f !important;}
+    body.is-night #voucherCandyAdminList .voucher-code {color:#54217b !important;}
+    body.is-night #voucherCandyAdminList .voucher-meta b {color:#493657 !important;}
+    @media(max-width:520px) {
+        #voucherCandyAdminList .voucher-list-grid {grid-template-columns:1fr;}
+    }
+
+    
+    /* ===== POP-UP KLAIM VOUCHER: SWEET CANDY CELEBRATION ===== */
+    .sixbook-voucher-celebration{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .sixbook-voucher-celebration.is-visible{opacity:1;pointer-events:auto}
+    .voucher-celebration-backdrop{position:absolute;inset:0;background:rgba(25,12,48,.72);backdrop-filter:blur(7px)}
+    .voucher-celebration-card{position:relative;isolation:isolate;overflow:hidden;width:min(480px,100%);padding:30px 22px 24px;border:2px solid #f8c5ed;border-radius:28px;text-align:center;color:#54205f;background:radial-gradient(circle at 15% 10%,#fff 0 5%,transparent 30%),linear-gradient(145deg,#fff4fc,#f1e8ff 55%,#ffe8f2);box-shadow:0 22px 70px rgba(10,5,30,.42);transform:translateY(22px) scale(.92);transition:transform .38s cubic-bezier(.2,.85,.2,1)}
+    .is-visible .voucher-celebration-card{transform:translateY(0) scale(1)}
+    .voucher-celebration-close{position:absolute;z-index:5;right:12px;top:8px;width:32px;height:32px;border:0;border-radius:50%;background:#f5dff5;color:#743b82;font-size:24px;line-height:1;cursor:pointer}
+    .voucher-celebration-gift{position:relative;z-index:2;font-size:54px;filter:drop-shadow(0 5px 5px #d9a4d8);animation:voucherGiftBounce .8s ease-in-out infinite alternate}
+    .voucher-celebration-title{position:relative;z-index:2;margin:8px 0 13px;color:#a21caf;font-size:clamp(17px,4vw,22px);font-weight:1000;letter-spacing:.02em}
+    .voucher-celebration-message{position:relative;z-index:2;font-size:14px;font-weight:750;line-height:1.55;color:#5b456c}
+    .voucher-celebration-amount{position:relative;z-index:2;display:inline-block;margin:13px auto;padding:10px 19px;border:2px solid #f7d56d;border-radius:17px;background:linear-gradient(110deg,#fff2a8,#ffe3f1,#e9ddff);color:#873e9b;font-size:clamp(22px,6vw,30px);font-weight:1000;text-shadow:0 1px white;box-shadow:0 5px 17px #e8c5eb}
+    .voucher-celebration-stars{position:relative;z-index:2;margin:13px 0 16px;font-size:20px;letter-spacing:5px}
+    .voucher-celebration-ok{position:relative;z-index:2;border:0;border-radius:999px;padding:11px 20px;background:linear-gradient(100deg,#9333ea,#ec4899);color:white;font-weight:1000;box-shadow:0 5px 15px #d7a5e5;cursor:pointer}
+    .voucher-celebration-candy-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+    .voucher-celebration-candy-rain span{position:absolute;left:var(--x);top:-45px;font-size:23px;animation:voucherCandyFall calc(2.8s + (var(--i) * .11s)) linear infinite;animation-delay:calc(var(--i) * -.23s);filter:drop-shadow(0 2px 3px #d6a1d9)}
+    @keyframes voucherCandyFall{0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translate3d(25px,560px,0) rotate(420deg);opacity:0}}
+    @keyframes voucherGiftBounce{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-8px) rotate(5deg)}}
+    @media(prefers-reduced-motion:reduce){.voucher-celebration-card,.voucher-celebration-gift,.voucher-celebration-candy-rain span{animation:none!important;transition:none!important}}
 
     </style>
 </head>
@@ -1939,6 +2401,7 @@
 
                     <div class="flex items-center justify-center gap-2 flex-wrap mb-1.5 w-full">
                         <h2 id="lblNamaSiswa" class="text-xl sm:text-2xl font-cute font-black text-slate-900 break-words">Nama Siswa</h2>
+                        <span id="badgeLevelDekatProfil" title="Level berdasarkan nilai rata-rata" class="inline-flex items-center gap-1.5 rounded-full border-2 border-pink-300 bg-gradient-to-r from-pink-100 via-fuchsia-100 to-violet-100 px-2.5 py-1 text-[11px] font-black text-violet-900 shadow-md">🍭 Level 1</span>
                         <span id="badgeAdminGlowProfile" class="hidden admin-glow-badge text-white font-black text-[10px] px-2.5 py-0.5 rounded-full border border-fuchsia-200 tracking-wider uppercase flex items-center gap-1">
                             <i class="fa-solid fa-user-shield text-[9px]"></i> ADMIN
                         </span>
@@ -2037,7 +2500,7 @@
                 <div id="panelLevelSiswa" class="glass-panel p-5 sm:p-6 rounded-3xl relative overflow-hidden border-2 border-pink-300">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-bold text-violet-700 uppercase tracking-wider">Tingkat Akademik</span>
-                        <span id="lblBadgeLevelName" class="text-xs font-black px-3 py-1 rounded-lg bg-violet-100 text-violet-900 border border-violet-200">Level 1</span>
+                        <span id="lblBadgeLevelName" class="text-xs font-black px-3 py-1 rounded-lg bg-violet-100 text-violet-900 border border-violet-200">🍭 Level 1</span>
                     </div>
                     <div id="lblLevelTitle" class="text-base sm:text-lg font-cute font-black text-slate-900 mb-1">🌱 Tunas Bintang Cilik</div>
                     <p id="lblLevelDesc" class="text-xs text-slate-700 mb-4">Ayo mulai petualangan belajarmu dengan senyuman ceria!</p>
@@ -2491,11 +2954,22 @@
                     <div id="gridCandyShop" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"></div>
                     <div id="panelAdminCandyShop" class="mt-6 hidden rounded-3xl border-2 border-fuchsia-200 bg-gradient-to-br from-white via-pink-50 to-violet-50 p-4 shadow-lg">
                         <div class="mb-3 flex items-center gap-2"><span class="text-2xl">🛠️</span><div><h3 class="font-cute text-lg font-black text-violet-900">Studio Admin Tukar Hadiah</h3><p class="text-[10px] font-semibold text-slate-500">Buat hadiah baru, unggah foto, tulis deskripsi, dan tentukan harga Candy.</p></div></div>
-                        <div class="grid gap-3 sm:grid-cols-2"><label class="text-xs font-bold text-slate-700">Nama hadiah<input id="candyAdminName" maxlength="45" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5 text-sm" placeholder="Contoh: Pensil 2B"></label><label class="text-xs font-bold text-slate-700">Harga Candy<input id="candyAdminPrice" type="number" min="1" max="99999" value="25" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5 text-sm"></label></div>
+                        <div class="grid gap-3 sm:grid-cols-2"><label class="text-xs font-bold text-slate-700">Nama hadiah<input id="candyAdminName" maxlength="45" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5 text-sm" placeholder="Contoh: Pensil 2B"></label><label class="text-xs font-bold text-slate-700">Harga Candy<input id="candyAdminPrice" type="number" min="1" max="99999" value="25" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5 text-sm"></label><label class="text-xs font-bold text-slate-700">Stok tersedia<input id="candyAdminStock" type="number" min="1" max="99999" value="10" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5 text-sm"><span class="mt-1 block text-[10px] font-medium text-slate-500">Jumlah maksimal hadiah yang bisa ditukar seluruh siswa.</span></label></div>
                         <label class="mt-3 block text-xs font-bold text-slate-700">Deskripsi hadiah<input id="candyAdminDesc" maxlength="120" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5 text-sm" placeholder="Contoh: Pensil 2B warna pilihan"></label>
                         <div class="mt-3 flex flex-wrap items-center gap-3"><label class="cursor-pointer rounded-xl border border-violet-200 bg-white px-3 py-2 text-xs font-black text-violet-800 shadow-sm hover:bg-violet-50">🖼️ Upload foto hadiah<input id="candyAdminImage" type="file" accept="image/*" class="hidden" onchange="previewCandyShopImage(event)"></label><img id="candyAdminPreview" class="hidden h-14 w-14 rounded-xl border border-pink-200 object-cover" alt="Preview foto hadiah"><span class="text-[10px] text-slate-500">Gambar disimpan di IndexedDB perangkat ini; metadata tema dikirim ke grup cloud Hadiah.</span></div>
                         <div class="mt-4 flex flex-wrap gap-2"><button type="button" onclick="simpanCandyShopItemAdmin()" class="rounded-xl bg-gradient-to-r from-violet-700 to-pink-600 px-4 py-2.5 text-xs font-black text-white shadow-md transition hover:scale-[1.02]">🎁 Simpan hadiah</button><button type="button" onclick="resetFormCandyShopAdmin()" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-black text-slate-600">Batal / Tema baru</button></div>
                         <p class="mt-2 text-[10px] text-slate-500">Etalase dikelola sepenuhnya oleh admin. Tambahkan hadiah secara manual; hadiah yang dibuat akan tampil untuk siswa.</p>
+                    </div>
+                    <div class="mt-6 rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 via-white to-pink-50 p-4 shadow-sm">
+                        <div class="flex items-center gap-2"><span class="text-2xl">🎟️</span><div><h3 class="text-base font-black text-amber-900">Klaim Voucher Candy</h3><p class="text-[10px] text-slate-500">Masukkan kode voucher dari guru/admin untuk mendapatkan Candy.</p></div></div>
+                        <div class="mt-3 flex flex-col gap-2 sm:flex-row"><input id="candyVoucherInput" maxlength="32" autocomplete="off" class="min-w-0 flex-1 rounded-xl border border-amber-200 bg-white px-3 py-3 text-sm font-black uppercase tracking-widest" placeholder="MASUKKAN KODE VOUCHER"><button type="button" onclick="klaimVoucherCandy()" class="rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-3 text-xs font-black text-white shadow">🎁 Klaim Candy</button></div>
+                        <p id="candyVoucherStatus" class="mt-2 text-xs font-semibold text-slate-500" aria-live="polite"></p>
+                    </div>
+                    <div id="panelAdminVoucherCandy" class="admin-only mt-4 hidden rounded-3xl border-2 border-violet-200 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-4 shadow-lg">
+                        <h3 class="text-base font-black text-violet-950">🛠️ Studio Admin — Buat Voucher Candy</h3><p class="mt-1 text-[10px] text-slate-500">Buat kode dan tentukan jumlah Candy. Bagikan kode kepada siswa.</p>
+                        <div class="mt-3 grid gap-3 sm:grid-cols-2"><label class="text-xs font-bold text-slate-700">Jumlah Candy<input id="voucherCandyAmount" type="number" min="1" max="100000" value="20" class="mt-1 w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-sm"></label><label class="text-xs font-bold text-slate-700">Kode voucher (opsional)<input id="voucherCandyCode" maxlength="32" class="mt-1 w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-sm uppercase" placeholder="Kosongkan untuk kode otomatis"></label></div>
+                        <div class="mt-3 flex flex-wrap gap-2"><button type="button" onclick="buatVoucherCandyAdmin()" class="rounded-xl bg-violet-700 px-4 py-2.5 text-xs font-black text-white">✨ Buat Voucher</button><button type="button" onclick="muatDaftarVoucherCandy()" class="rounded-xl border border-violet-200 bg-white px-4 py-2.5 text-xs font-black text-violet-800">↻ Perbarui daftar</button></div>
+                        <div id="voucherCandyHasil" class="mt-3 text-xs font-bold text-violet-900"></div><div id="voucherCandyAdminList" class="mt-3 space-y-2 text-xs"></div>
                     </div>
                     <div class="mt-6 rounded-2xl border border-violet-200 bg-violet-50 p-4"><h3 class="text-sm font-black text-violet-950"><i class="fa-solid fa-bag-shopping mr-1"></i> Hadiah Saya</h3><div id="listCandyOwned" class="mt-2 text-xs font-medium text-violet-900">Belum ada hadiah yang ditukar.</div></div>
                 </div>
@@ -2522,7 +2996,7 @@
         }
         document.addEventListener('keydown', function(e) { if (e.key === 'Escape') toggleHeaderMenu(false); });
 
-        const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9XoY13LuqhoR2CYTzoUpwX0xT7o1RfYSjM9-FQHb2wW9kj8MYHLWj1bk5QmugVFX1/exec";
+        const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhodqlk3i-GWCedYGqN8ebdrcjdNykkJ79L5PF7rus5M4Jd3mv0gOnAtJ73UKHBrww/exec";
         const DEFAULT_ADMIN_NAME = "💎 Ikhwan AY, S.Pd.";
         const ADMIN_FULL_NAME_ALT = "Pak Ikhwan Adi Yanto, S.Pd., Gr.";
         const ADMIN_NIS = "082225575222";
@@ -5683,21 +6157,34 @@
             grid.innerHTML=CANDY_SHOP_ITEMS.map(item=>{const bought=owned.includes(item.id);const art=item.image?`<img src="${item.image}" alt="${candyShopSafe(item.name)}" class="h-full w-full object-cover">`:`<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-pink-100 via-violet-100 to-amber-100 text-5xl">${item.icon||'🎀'}</div>`;return `<article class="candy-frame-card group relative overflow-hidden rounded-2xl border border-pink-100 bg-white p-2.5 shadow-sm"><div class="relative aspect-square overflow-hidden rounded-xl border-4 border-white bg-gradient-to-br from-pink-100 to-violet-100 shadow-inner">${art}<span class="absolute right-1 top-1 rounded-full bg-white/90 px-2 py-1 text-[10px] font-black text-amber-700 shadow">${item.price} 🍬</span></div><h4 class="mt-2 line-clamp-2 min-h-8 text-[11px] font-black text-slate-800">${candyShopSafe(item.name)}</h4><p class="line-clamp-2 min-h-7 text-[9px] text-slate-500">${candyShopSafe(item.desc||'Hadiah pilihan SIXBOOK.')}</p>${candyShopAdmin()?`<button type="button" onclick="editCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg bg-violet-100 px-2 py-2 text-[10px] font-black text-violet-800">✏️ Edit hadiah</button>`:`<button type="button" ${bought?'disabled':''} onclick="beliCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg px-2 py-2 text-[10px] font-black shadow-sm transition ${bought?'bg-emerald-100 text-emerald-800':'bg-gradient-to-r from-violet-700 to-pink-600 text-white hover:brightness-110 active:scale-95'}">${bought?'✓ Sudah dimiliki':'Tukar Candy'}</button>`}</article>`}).join('');
             const list=document.getElementById('listCandyOwned'); if(list) list.innerHTML=owned.length?owned.map(id=>{const it=CANDY_SHOP_ITEMS.find(x=>x.id===id);return it?`<span class="mb-1 mr-1 inline-flex items-center gap-1 rounded-full border border-violet-200 bg-white px-3 py-1.5 font-bold">${it.icon||'🎀'} ${candyShopSafe(it.name)}</span>`:''}).join(''):'Belum ada hadiah yang ditukar.';
         }
-        function editCandyShopItem(id){if(!candyShopAdmin())return;const it=CANDY_SHOP_ITEMS.find(x=>x.id===id);if(!it)return;candyShopEditId=id;document.getElementById('candyAdminName').value=it.name;document.getElementById('candyAdminPrice').value=it.price;document.getElementById('candyAdminDesc').value=it.desc||'';candyShopImageData=it.image||'';const im=document.getElementById('candyAdminPreview');im.src=candyShopImageData;im.classList.toggle('hidden',!candyShopImageData);document.getElementById('panelAdminCandyShop').scrollIntoView({behavior:'smooth',block:'center'});}
-        function resetFormCandyShopAdmin(){candyShopEditId=null;candyShopImageData='';['candyAdminName','candyAdminDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('candyAdminPrice').value=25;document.getElementById('candyAdminImage').value='';document.getElementById('candyAdminPreview').classList.add('hidden');}
+        function editCandyShopItem(id){if(!candyShopAdmin())return;const it=CANDY_SHOP_ITEMS.find(x=>x.id===id);if(!it)return;candyShopEditId=id;document.getElementById('candyAdminName').value=it.name;document.getElementById('candyAdminPrice').value=it.price;document.getElementById('candyAdminStock').value=Math.max(0,Number(it.stock??0));document.getElementById('candyAdminDesc').value=it.desc||'';candyShopImageData=it.image||'';const im=document.getElementById('candyAdminPreview');im.src=candyShopImageData;im.classList.toggle('hidden',!candyShopImageData);document.getElementById('panelAdminCandyShop').scrollIntoView({behavior:'smooth',block:'center'});}
+        function resetFormCandyShopAdmin(){candyShopEditId=null;candyShopImageData='';['candyAdminName','candyAdminDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('candyAdminPrice').value=25;document.getElementById('candyAdminStock').value=10;document.getElementById('candyAdminImage').value='';document.getElementById('candyAdminPreview').classList.add('hidden');}
         function previewCandyShopImage(ev){const file=ev.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){tampilToastCeria('Pilih foto hadiah.','warning','🖼️');return;}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),max=480,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);candyShopImageData=c.toDataURL('image/jpeg',.78);const preview=document.getElementById('candyAdminPreview');preview.src=candyShopImageData;preview.classList.remove('hidden');};img.src=reader.result;};reader.readAsDataURL(file);}
         async function simpanCandyShopItemAdmin(){
             if(!candyShopAdmin())return;
-            const name=document.getElementById('candyAdminName').value.trim(),price=Math.floor(Number(document.getElementById('candyAdminPrice').value)),desc=document.getElementById('candyAdminDesc').value.trim();
-            if(!name||!Number.isFinite(price)||price<1){tampilToastCeria('Isi nama dan harga Candy minimal 1.','warning','🍬');return;}
-            if(candyShopEditId){const it=CANDY_SHOP_ITEMS.find(x=>x.id===candyShopEditId);if(it){it.name=name;it.price=price;it.desc=desc;if(candyShopImageData)it.image=candyShopImageData;}}
-            else{const id='gift_custom_'+Date.now();CANDY_SHOP_ITEMS.push({id,name,price,desc,image:candyShopImageData,icon:'🎁',type:'physical-gift'});}
+            const name=document.getElementById('candyAdminName').value.trim(),price=Math.floor(Number(document.getElementById('candyAdminPrice').value)),stock=Math.floor(Number(document.getElementById('candyAdminStock').value)),desc=document.getElementById('candyAdminDesc').value.trim();
+            if(!name||!Number.isFinite(price)||price<1||!Number.isFinite(stock)||stock<1){tampilToastCeria('Isi nama, harga Candy, dan stok minimal 1.','warning','🍬');return;}
+            if(candyShopEditId){const it=CANDY_SHOP_ITEMS.find(x=>x.id===candyShopEditId);if(it){it.name=name;it.price=price;it.stock=stock;it.desc=desc;if(candyShopImageData)it.image=candyShopImageData;}}
+            else{const id='gift_custom_'+Date.now();CANDY_SHOP_ITEMS.push({id,name,price,stock,redeemed:0,desc,image:candyShopImageData,icon:'🎁',type:'physical-gift'});}
             await simpanKatalogCandyShop();
             resetFormCandyShopAdmin();renderCandyShop();tampilToastCeria('Hadiah tersimpan di IndexedDB. Metadata dikirim ke grup cloud Hadiah.','success','💖');
         }
+        async function hapusCandyShopItem(itemId){
+            if(!candyShopAdmin()) return;
+            const item=CANDY_SHOP_ITEMS.find(x=>x.id===itemId); if(!item)return;
+            if(!window.confirm(`Hapus hadiah "${item.name}" dari etalase? Tindakan ini tidak dapat dibatalkan.`))return;
+            CANDY_SHOP_ITEMS=CANDY_SHOP_ITEMS.filter(x=>x.id!==itemId);
+            if(candyShopEditId===itemId) resetFormCandyShopAdmin();
+            await simpanKatalogCandyShop();
+            renderCandyShop();
+            tampilToastCeria(`Hadiah ${item.name} berhasil dihapus dari etalase.`,'success','🗑️');
+        }
+
         async function beliCandyShopItem(itemId){
             const p=getCandyShopProfile(); if(!p){tampilToastCeria('Masuk menggunakan akun siswa untuk berbelanja Candy.','warning','🔐');return;}
             const item=CANDY_SHOP_ITEMS.find(x=>x.id===itemId); if(!item)return;
+            const remaining=Math.max(0,Number(item.stock??0)-Number(item.redeemed||0));
+            if(!admin&&remaining<=0){tampilToastCeria('Maaf, hadiah ini sudah habis.','warning','🎁');return;}
             if(!Array.isArray(p.candyItems))p.candyItems=[]; if(p.candyItems.includes(item.id)){tampilToastCeria('Item ini sudah ada di koleksimu.','info','🎁');return;}
             const balance=Math.max(0,parseInt(p.candy)||0); if(balance<item.price){tampilToastCeria(`Candy belum cukup. Kamu perlu ${item.price-balance} Candy lagi.`,'warning','🍬');return;}
             if(!window.confirm(`Tukar ${item.price} Candy untuk ${item.name}?`))return;
@@ -5719,6 +6206,8 @@
             if(bal) bal.textContent=admin?'∞ Candy (Admin)':`${balance} 🍬`;
             const panel=document.getElementById('panelAdminCandyShop');
             if(panel) panel.classList.toggle('hidden',!admin);
+            const voucherPanel=document.getElementById('panelAdminVoucherCandy'); if(voucherPanel) voucherPanel.classList.toggle('hidden',!admin);
+            if(admin) setTimeout(()=>muatDaftarVoucherCandy(),0);
             const grid=document.getElementById('gridCandyShop'); if(!grid)return;
             const owned=Array.isArray(p?.candyItems)?p.candyItems:[];
             if(!CANDY_SHOP_ITEMS.length){
@@ -5726,8 +6215,10 @@
             } else {
                 grid.innerHTML=CANDY_SHOP_ITEMS.map(item=>{
                     const bought=owned.includes(item.id);
+                    const stock=Math.max(0,Number(item.stock??0)-Number(item.redeemed||0));
+                    const soldOut=stock<=0;
                     const art=item.image?`<img src="${item.image}" alt="${candyShopSafe(item.name)}" class="h-full w-full object-cover">`:`<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-pink-100 via-violet-100 to-amber-100 text-5xl">${item.icon||'🎁'}</div>`;
-                    return `<article class="candy-frame-card group relative overflow-hidden rounded-2xl border border-pink-100 bg-white p-3 shadow-sm"><div class="relative aspect-[4/3] overflow-hidden rounded-xl border-4 border-white bg-gradient-to-br from-pink-100 to-violet-100 shadow-inner">${art}<span class="absolute right-1 top-1 rounded-full bg-white/95 px-2 py-1 text-[10px] font-black text-amber-700 shadow">${item.price} 🍬</span></div><h4 class="mt-3 min-h-8 text-sm font-black text-slate-800">${candyShopSafe(item.name)}</h4><p class="min-h-12 text-[10px] text-slate-500">${candyShopSafe(item.desc||'Hadiah pilihan SIXBOOK.')}</p>${admin?`<button type="button" onclick="editCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg bg-violet-100 px-2 py-2 text-[10px] font-black text-violet-800">✏️ Edit hadiah</button>`:bought?`<button type="button" disabled class="mt-2 w-full rounded-lg bg-emerald-100 px-2 py-2 text-[10px] font-black text-emerald-800">✓ Sudah ditukar</button>`:`<button type="button" onclick="beliCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg bg-gradient-to-r from-violet-700 to-pink-600 px-2 py-2 text-[10px] font-black text-white">🎁 Tukar ${item.price} Candy</button>`}</article>`;
+                    return `<article class="candy-frame-card group relative overflow-hidden rounded-2xl border border-pink-100 bg-white p-3 shadow-sm">${admin?`<button type="button" class="gift-delete-btn absolute right-2 top-2 z-20 flex h-8 w-8 items-center justify-center rounded-full text-lg font-black" title="Hapus hadiah" aria-label="Hapus ${candyShopSafe(item.name)}" onclick="hapusCandyShopItem('${item.id}')">×</button>`:''}<div class="relative aspect-[4/3] overflow-hidden rounded-xl border-4 border-white bg-gradient-to-br from-pink-100 to-violet-100 shadow-inner">${art}<span class="absolute right-1 top-1 rounded-full bg-white/95 px-2 py-1 text-[10px] font-black text-amber-700 shadow">${item.price} 🍬</span><span class="absolute bottom-1 left-1 rounded-full ${soldOut?'bg-rose-600 text-white':'bg-white/95 text-emerald-800'} px-2 py-1 text-[9px] font-black shadow">${soldOut?'HABIS':`Sisa ${stock}`}</span></div><h4 class="mt-3 min-h-8 text-sm font-black text-slate-800">${candyShopSafe(item.name)}</h4><p class="min-h-12 text-[10px] text-slate-500">${candyShopSafe(item.desc||'Hadiah pilihan SIXBOOK.')}</p>${admin?`<button type="button" onclick="editCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg bg-violet-100 px-2 py-2 text-[10px] font-black text-violet-800">✏️ Edit hadiah</button>`:bought?`<button type="button" disabled class="mt-2 w-full rounded-lg bg-emerald-100 px-2 py-2 text-[10px] font-black text-emerald-800">✓ Sudah ditukar</button>`:soldOut?`<button type="button" disabled class="mt-2 w-full rounded-lg bg-slate-200 px-2 py-2 text-[10px] font-black text-slate-500">Stok habis</button>`:`<button type="button" onclick="beliCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg bg-gradient-to-r from-violet-700 to-pink-600 px-2 py-2 text-[10px] font-black text-white">🎁 Tukar ${item.price} Candy</button>`}</article>`;
                 }).join('');
             }
             const list=document.getElementById('listCandyOwned');
@@ -5737,23 +6228,252 @@
             const admin=candyShopAdmin(), p=getCandyShopProfile();
             if(!p){tampilToastCeria('Silakan masuk menggunakan akun siswa.','warning','🔐');return;}
             const item=CANDY_SHOP_ITEMS.find(x=>x.id===itemId); if(!item)return;
+            const remaining=Math.max(0,Number(item.stock??0)-Number(item.redeemed||0));
+            if(!admin&&remaining<=0){tampilToastCeria('Maaf, hadiah ini sudah habis.','warning','🎁');return;}
             if(!Array.isArray(p.candyItems))p.candyItems=[];
             if(p.candyItems.includes(item.id)){tampilToastCeria('Hadiah ini sudah pernah ditukar.','info','🎁');return;}
             const balance=Math.max(0,parseInt(p.candy)||0);
             if(!admin&&balance<item.price){tampilToastCeria(`Candy belum cukup. Kamu perlu ${item.price-balance} Candy lagi.`,'warning','🍬');return;}
             if(!window.confirm(admin?`Uji penukaran admin: ambil hadiah ${item.name} tanpa mengurangi Candy?`:`Tukarkan ${item.price} Candy dengan hadiah ${item.name}?`))return;
             if(!admin)p.candy=balance-item.price;
+            if(!admin)item.redeemed=Math.max(0,Number(item.redeemed)||0)+1;
             p.candyItems.push(item.id); p.updatedAt=Date.now();
             if(!Array.isArray(p.candyGiftHistory))p.candyGiftHistory=[];
             p.candyGiftHistory.push({id:item.id,name:item.name,price:item.price,at:Date.now(),type:admin?'admin-test':'student-redemption'});
             simpanSemuaData();
+            await simpanKatalogCandyShop();
             if(!admin) await kirimMetrikSpesifikKeSixbook(String(loggedInNis),'CANDY',{candy:p.candy,candyItems:p.candyItems,candyGiftHistory:p.candyGiftHistory,delta:-item.price,alasan:`Tukar hadiah ${item.name}`});
             renderCandyShop();
             tampilToastCeria(admin?`Uji penukaran berhasil: ${item.name}. Saldo admin tetap ∞.`:`Berhasil menukar ${item.name}! Sisa ${p.candy} Candy. Silakan hubungi guru/admin untuk mengambil hadiah.`,'success','🎁');
         }
 
 
-        /* ==================== TAB NAVIGATION ==================== */
+        /* ==================== VOUCHER CANDY ==================== */
+        const CANDY_VOUCHER_GROUP = 'Hadiah';
+        async function ambilVoucherCandyCloud(){
+            const res=await fetch(`${DEFAULT_SCRIPT_URL}?action=getChatMessages&t=${Date.now()}`);
+            const data=await res.json(); const rows=Array.isArray(data)?data:(data.data||data.messages||[]);
+            return rows.filter(x=>String(x.grup||'').trim().toLowerCase()===CANDY_VOUCHER_GROUP.toLowerCase()).map(x=>{try{return typeof x.pesan==='string'?JSON.parse(x.pesan):x.pesan}catch(e){return null}}).filter(x=>x&&x.type==='CANDY_VOUCHER');
+        }
+        async function kirimVoucherCandyCloud(voucher){
+            const body={action:'sendChatMessage',nis:String(ADMIN_NIS),nama:DEFAULT_ADMIN_NAME,grup:CANDY_VOUCHER_GROUP,pesan:JSON.stringify(voucher),role:'Admin'};
+            const r=await fetch(DEFAULT_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+            return r;
+        }
+        const CANDY_VOUCHER_CLAIM_GROUP = 'HadiahKlaim';
+        async function ambilKlaimVoucherCandyCloud(){
+            const res=await fetch(`${DEFAULT_SCRIPT_URL}?action=getChatMessages&t=${Date.now()}`);
+            const data=await res.json();const rows=Array.isArray(data)?data:(data.data||data.messages||[]);
+            return rows.filter(x=>String(x.grup||'').trim().toLowerCase()===CANDY_VOUCHER_CLAIM_GROUP.toLowerCase())
+                .map(x=>{try{return typeof x.pesan==='string'?JSON.parse(x.pesan):x.pesan}catch(e){return null}})
+                .filter(x=>x&&x.type==='CANDY_VOUCHER_CLAIM');
+        }
+        async function kirimKlaimVoucherCandyCloud(claim){
+            const body={action:'sendChatMessage',nis:String(claim.nis),nama:String(claim.nama||'Siswa'),grup:CANDY_VOUCHER_CLAIM_GROUP,pesan:JSON.stringify(claim),role:'Siswa'};
+            await fetch(DEFAULT_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        }
+        async function tungguKlaimVoucherCandy(code,nis){
+            /* Verifikasi ulang ke data cloud; satu kode hanya boleh memiliki satu catatan klaim. */
+            for(let i=0;i<7;i++){
+                const claims=await ambilKlaimVoucherCandyCloud();
+                const found=claims.find(c=>normalisasiKodeVoucherCandy(c.code)===code);
+                if(found)return found;
+                await new Promise(resolve=>setTimeout(resolve,450));
+            }
+            return null;
+        }
+        function normalisasiKodeVoucherCandy(value){
+            return String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+        }
+        async function buatVoucherCandyAdmin(){
+            if(!candyShopAdmin()){tampilToastCeria('Hanya admin yang dapat membuat voucher.','warning','🔒');return;}
+            const amount=Math.floor(Number(document.getElementById('voucherCandyAmount')?.value));
+            let code=normalisasiKodeVoucherCandy(document.getElementById('voucherCandyCode')?.value);
+            if(!Number.isFinite(amount)||amount<1||amount>100000){tampilToastCeria('Jumlah Candy harus 1–100.000.','warning','🍬');return;}
+            if(!code)code='SIX'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
+            if(code.length<4){tampilToastCeria('Kode minimal 4 karakter.','warning','🎟️');return;}
+            try{
+                const all=await ambilVoucherCandyCloud();
+                if(all.some(v=>normalisasiKodeVoucherCandy(v.code)===code)){tampilToastCeria('Kode voucher sudah digunakan. Buat kode lain.','warning','⚠️');return;}
+                const voucher={type:'CANDY_VOUCHER',code,amount,createdAt:Date.now(),createdBy:String(loggedInNis||ADMIN_NIS),active:true};
+
+                /* Kirim ke cloud terlebih dahulu. Mode no-cors tidak memberi konfirmasi,
+                   sehingga lakukan pembacaan ulang sampai voucher benar-benar terlihat di cloud. */
+                await kirimVoucherCandyCloud(voucher);
+                let confirmed=null;
+                for(let attempt=0;attempt<12;attempt++){
+                    await new Promise(resolve=>setTimeout(resolve,700));
+                    const latest=await ambilVoucherCandyCloud();
+                    confirmed=latest.find(v=>normalisasiKodeVoucherCandy(v.code)===code);
+                    if(confirmed)break;
+                }
+                if(!confirmed){
+                    tampilToastCeria('Voucher belum terkonfirmasi di cloud. Jangan bagikan kode dulu. Periksa Apps Script dan coba Perbarui daftar.','error','⚠️');
+                    const out=document.getElementById('voucherCandyHasil');
+                    if(out)out.innerHTML=`<b>Belum tersinkron ke cloud:</b> ${candyShopSafe(code)}. Jangan bagikan kepada siswa sebelum kode muncul di daftar cloud.`;
+                    await muatDaftarVoucherCandy();
+                    return;
+                }
+
+                /* Cache lokal hanya salinan bantu; sumber kebenaran voucher adalah cloud. */
+                let idx=[];try{idx=JSON.parse(localStorage.getItem('sixbook_candy_voucher_index')||'[]')}catch(e){}
+                idx=Array.from(new Set([...idx,code]));
+                localStorage.setItem('sixbook_candy_voucher_index',JSON.stringify(idx));
+                await simpanKeIndexedDB('candyVoucher_'+code,confirmed);
+
+                const out=document.getElementById('voucherCandyHasil');
+                if(out)out.innerHTML=`<b>Voucher aktif di cloud:</b> ${candyShopSafe(code)} berisi <b>${amount} Candy</b>. Kode sudah dapat dibagikan kepada siswa.`;
+                const inp=document.getElementById('voucherCandyCode');if(inp)inp.value='';
+                await muatDaftarVoucherCandy();
+                tampilToastCeria('Voucher berhasil tersinkron dan siap digunakan siswa.','success','🎟️');
+            }catch(e){
+                tampilToastCeria('Cloud voucher tidak dapat diakses. Periksa koneksi internet dan URL/deployment Apps Script.','error','⚠️');
+            }
+        }
+        async function muatDaftarVoucherCandy(){
+            if(!candyShopAdmin())return;
+            const box=document.getElementById('voucherCandyAdminList');if(!box)return;
+            box.innerHTML='<p class="voucher-empty">⏳ Memuat daftar voucher…</p>';
+            try{
+                let all=[];
+                try{all=await ambilVoucherCandyCloud();}catch(e){all=[];}
+                let localIndex=[];try{localIndex=JSON.parse(localStorage.getItem('sixbook_candy_voucher_index')||'[]')}catch(e){}
+                for(const localCode of localIndex){
+                    const localVoucher=await muatDariIndexedDB('candyVoucher_'+localCode,null);
+                    if(localVoucher&&!all.some(v=>normalisasiKodeVoucherCandy(v.code)===normalisasiKodeVoucherCandy(localVoucher.code)))all.push(localVoucher);
+                }
+                if(!all.length){
+                    box.innerHTML='<div class="voucher-empty"><span>🎟️</span><b>Belum ada voucher</b><small>Voucher yang dibuat akan tampil di sini.</small></div>';
+                    return;
+                }
+                let claimLedger=[];try{claimLedger=await ambilKlaimVoucherCandyCloud();}catch(e){claimLedger=[];}
+                const namaSiswa=(nis)=>{
+                    const row=(listMasterSiswa||[]).find(s=>String(s[0])===String(nis));
+                    return row?String(row[1]):`Siswa ${nis}`;
+                };
+                const daftar=all.slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+                box.innerHTML=`
+                    <div class="voucher-list-heading">
+                        <span>🎟️ Riwayat Voucher</span>
+                        <span class="voucher-total">${daftar.length} voucher</span>
+                    </div>
+                    <div class="voucher-list-grid">
+                    ${daftar.map(v=>{
+                        const code=String(v.code||'');
+                        const claim=claimLedger.find(c=>normalisasiKodeVoucherCandy(c.code)===normalisasiKodeVoucherCandy(code));
+                        const redeemedBy=claim?[{nis:String(claim.nis||''),nama:String(claim.nama||namaSiswa(claim.nis||'')),claimedAt:claim.claimedAt}]:[];
+                        const inactive=v.active===false;
+                        const used=redeemedBy.length>0;
+                        const state=inactive?'Dinonaktifkan':(used?'Sudah digunakan':'Belum digunakan');
+                        const stateClass=inactive?'voucher-state-off':(used?'voucher-state-used':'voucher-state-ready');
+                        const when=Number(v.createdAt)?new Date(Number(v.createdAt)).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Waktu tidak tersedia';
+                        const usedNames=redeemedBy.map(x=>candyShopSafe(x.nama)).join(', ');
+                        return `
+                            <article class="voucher-admin-card">
+                                <div class="voucher-card-top">
+                                    <div class="voucher-icon">🎁</div>
+                                    <span class="voucher-state ${stateClass}"><i class="fa-solid ${inactive?'fa-ban':(used?'fa-circle-check':'fa-clock')}"></i> ${state}</span>
+                                </div>
+                                <div class="voucher-code">${candyShopSafe(code)}</div>
+                                <div class="voucher-amount">🍬 <b>${(Number(v.amount)||0).toLocaleString('id-ID')}</b> Candy</div>
+                                <div class="voucher-meta"><span>Dibuat</span><b>${when}</b></div>
+                                <div class="voucher-meta"><span>Penggunaan</span><b>${redeemedBy.length} siswa</b></div>
+                                ${used?`<div class="voucher-used-by"><b>Digunakan oleh:</b> ${usedNames}</div>`:'<div class="voucher-used-by voucher-not-used">Belum ada siswa yang menggunakan kode ini.</div>'}
+                                <button type="button" ${inactive||used?'disabled':''} onclick="GenUICopyVoucherCandy('${candyShopSafe(code)}')" class="voucher-copy-btn ${inactive||used?'voucher-copy-disabled':''}">
+                                    <i class="fa-solid fa-copy"></i> ${used?'Sudah diklaim':(inactive?'Tidak aktif':'Salin kode')}
+                                </button>
+                            </article>`;
+                    }).join('')}
+                    </div>`;
+            }catch(e){
+                box.innerHTML='<div class="voucher-empty voucher-error"><b>Daftar voucher belum dapat dimuat.</b><small>Periksa koneksi internet atau Apps Script, lalu tekan Perbarui daftar.</small></div>';
+            }
+        }
+        function GenUICopyVoucherCandy(code){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>tampilToastCeria('Kode voucher disalin.','success','📋')).catch(()=>tampilToastCeria('Salin kode: '+code,'info','🎟️'));else tampilToastCeria('Kode voucher: '+code,'info','🎟️');}
+        function tampilkanPopupVoucherCeria(nama,amount){
+            const existing=document.getElementById('sixbookVoucherCelebration');
+            if(existing)existing.remove();
+            const modal=document.createElement('div');
+            modal.id='sixbookVoucherCelebration';
+            modal.className='sixbook-voucher-celebration';
+            const rain=['🍬','🍭','🍡','🍫','🍬','🍬','🍭','🍬','🍭','🍬','🍬','🍭','🍬','🍬','🍡','🍬'];
+            modal.innerHTML=`
+                <div class="voucher-celebration-backdrop"></div>
+                <div class="voucher-celebration-card" role="dialog" aria-modal="true" aria-label="Hadiah Candy berhasil diterima">
+                    <button type="button" class="voucher-celebration-close" aria-label="Tutup" onclick="document.getElementById('sixbookVoucherCelebration')?.remove()">×</button>
+                    <div class="voucher-celebration-candy-rain">${rain.map((c,i)=>`<span style="--i:${i};--x:${(i*37)%100}%">${c}</span>`).join('')}</div>
+                    <div class="voucher-celebration-gift">🎁</div>
+                    <div class="voucher-celebration-title">YEAY! VOUCHER BERHASIL! 🎉</div>
+                    <div class="voucher-celebration-message">Selamat <b>${candyShopSafe(nama)}</b> kamu telah mendapatkan</div>
+                    <div class="voucher-celebration-amount">+${Number(amount).toLocaleString('id-ID')} 🍬 CANDY</div>
+                    <div class="voucher-celebration-message">Semoga harimu menyenangkan ya?! 😍🌈🍭</div>
+                    <div class="voucher-celebration-stars">✨ ⭐ 💖 🍬 ⭐ ✨</div>
+                    <button type="button" class="voucher-celebration-ok" onclick="document.getElementById('sixbookVoucherCelebration')?.remove()">Asyik, terima kasih! 💕</button>
+                </div>`;
+            document.body.appendChild(modal);
+            requestAnimationFrame(()=>modal.classList.add('is-visible'));
+        }
+        async function klaimVoucherCandy(){
+            const p=getCandyShopProfile();const status=document.getElementById('candyVoucherStatus');
+            if(!p){if(status)status.textContent='Silakan masuk menggunakan akun siswa untuk klaim voucher.';return;}
+            const rawCode=String(document.getElementById('candyVoucherInput')?.value||'').trim().toUpperCase();
+            const code=normalisasiKodeVoucherCandy(rawCode);
+            if(!code){if(status)status.textContent='Masukkan kode voucher terlebih dahulu.';return;}
+            const nis=String(loggedInNis||'');
+            const lockKey='sixbook_voucher_claim_lock_'+code;
+            if(localStorage.getItem(lockKey)==='1'){if(status)status.textContent='Voucher sedang diproses. Tunggu sebentar dan periksa saldo Candy.';return;}
+            localStorage.setItem(lockKey,'1');
+            try{
+                const all=await ambilVoucherCandyCloud();
+                const v=all.find(x=>normalisasiKodeVoucherCandy(x.code)===code);
+                if(!v||v.active===false){if(status)status.textContent='Kode voucher tidak ditemukan atau tidak aktif.';return;}
+                const amount=Math.floor(Number(v.amount)||0);if(amount<1){if(status)status.textContent='Nilai voucher tidak valid.';return;}
+
+                /* Pemeriksaan global: bukan hanya riwayat klaim milik akun ini. */
+                let claims=await ambilKlaimVoucherCandyCloud();
+                let prior=claims.find(c=>normalisasiKodeVoucherCandy(c.code)===code);
+                if(prior){
+                    if(status)status.textContent=String(prior.nis||'')===nis?'Voucher ini sudah kamu gunakan.':'Maaf, voucher ini sudah digunakan oleh siswa lain.';
+                    return;
+                }
+
+                const studentRow=(listMasterSiswa||[]).find(s=>String(s[0])===nis);
+                const nama=String(p.nama||p.name||studentRow?.[1]||'Teman SIXBOOK');
+                const claim={type:'CANDY_VOUCHER_CLAIM',code:String(v.code||code),nis,nama,amount,claimedAt:Date.now()};
+                if(status)status.textContent='Memeriksa dan mengunci voucher…';
+                await kirimKlaimVoucherCandyCloud(claim);
+
+                /* Tunggu catatan klaim muncul di server. Jangan menambah saldo bila belum terverifikasi. */
+                const confirmed=await tungguKlaimVoucherCandy(code,nis);
+                if(!confirmed){if(status)status.textContent='Klaim belum dapat diverifikasi oleh server. Candy belum ditambahkan. Silakan coba lagi.';return;}
+                if(String(confirmed.nis||'')!==nis){
+                    if(status)status.textContent='Maaf, voucher ini baru saja digunakan oleh siswa lain.';
+                    return;
+                }
+
+                /* Lindungi dari pengulangan pada perangkat yang sama. */
+                const localDone='sixbook_voucher_credited_'+code+'_'+nis;
+                if(localStorage.getItem(localDone)==='1'){if(status)status.textContent='Voucher ini sudah kamu klaim sebelumnya.';return;}
+                if(!Array.isArray(p.redeemedCandyVouchers))p.redeemedCandyVouchers=[];
+                if(p.redeemedCandyVouchers.some(c=>normalisasiKodeVoucherCandy(c)===code)){if(status)status.textContent='Voucher ini sudah pernah kamu klaim.';return;}
+                p.candy=Math.max(0,parseInt(p.candy)||0)+amount;
+                p.redeemedCandyVouchers.push(String(v.code||code));
+                p.updatedAt=Date.now();
+                localStorage.setItem(localDone,'1');
+                simpanSemuaData();
+                await kirimMetrikSpesifikKeSixbook(nis,'CANDY',{candy:p.candy,redeemedCandyVouchers:p.redeemedCandyVouchers,delta:amount,alasan:`Klaim voucher ${v.code||code}`});
+                const input=document.getElementById('candyVoucherInput');if(input)input.value='';
+                if(status)status.textContent=`Berhasil! ${amount} Candy telah ditambahkan ke akunmu.`;
+                renderCandyShop();
+                tampilkanPopupVoucherCeria(nama,amount);
+            }catch(e){
+                if(status)status.textContent='Data voucher dari cloud tidak dapat dibaca. Periksa koneksi internet atau Apps Script, lalu coba lagi. Candy belum ditambahkan.';
+            }finally{
+                localStorage.removeItem(lockKey);
+            }
+        }
+
+                /* ==================== TAB NAVIGATION ==================== */
         function gantiTabFrame(tabName) {
             tutupDrawerNavigasi();
             const sections = {
@@ -7006,6 +7726,30 @@
     #btnToggleHeaderMenu:focus-visible,#panelHeaderMenu button:focus-visible,#panelHeaderMenu a:focus-visible{outline:3px solid #f9a8d4;outline-offset:2px}
     @keyframes headerMenuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:640px){.cheerful-header{border-radius:22px!important}.cheerful-header #panelHeaderMenu>div:last-child{justify-content:stretch}.cheerful-header #panelHeaderMenu a,.cheerful-header #panelHeaderMenu button{flex:1 1 calc(50% - .5rem)}}
+
+    /* Perbaikan khusus panel Hadiah Saya pada mode malam */
+    body.is-night #frameSectionShop #listCandyOwned,
+    body.is-night #frameSectionShop #listCandyOwned * {
+        color: #f5efff !important;
+    }
+    body.is-night #frameSectionShop #listCandyOwned > span {
+        background: #292747 !important;
+        border-color: #8b78bd !important;
+        color: #fff7ff !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,.22) !important;
+    }
+    body.is-night #frameSectionShop #listCandyOwned:empty {
+        color: #d8c9f5 !important;
+    }
+    body.is-night #frameSectionShop #listCandyOwned + * { color: #f5efff !important; }
+    body.is-night #frameSectionShop .text-violet-950,
+    body.is-night #frameSectionShop h3:has(+ #listCandyOwned) {
+        color: #eadcff !important;
+    }
+    body.is-night #frameSectionShop .bg-violet-50:has(#listCandyOwned) {
+        background: #22213d !important;
+        border-color: #75629d !important;
+    }
 </style></head><body>
             <h1>REKAP HASIL TUGAS SISWA</h1><p>${safe(task.title)}<br>Dicetak: ${new Date().toLocaleString('id-ID')}</p>
             <div class="summary">Jumlah pengumpul: <b>${submissions.length}</b> &nbsp; | &nbsp; Rata-rata nilai: <b>${avg}</b> &nbsp; | &nbsp; Jumlah soal: <b>${task.questions.length}</b></div>
@@ -9410,22 +10154,41 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
         }
 
         function getLevelInfo(rata) {
-            if (rata >= 93) return { lvl: 5, title: "👑 Legenda Cendekia Sweet Candy", desc: "Prestasi akademik luar biasa! Pertahankan gelar juara kelas!", pct: 100 };
-            if (rata >= 86) return { lvl: 4, title: "🚀 Master Penjelajah Ilmu", desc: "Pemahaman materi sangat kuat dan konsisten!", pct: 82 };
-            if (rata >= 78) return { lvl: 3, title: "⚡ Ksatria Bintang Kelas", desc: "Terus tingkatkan ketelitian untuk mencapai level puncak!", pct: 64 };
-            if (rata >= 65) return { lvl: 2, title: "🌟 Petualang Rajin Belajar", desc: "Langkah yang bagus! Ayo semangat berlatih setiap hari!", pct: 42 };
-            return { lvl: 1, title: "🌱 Tunas Bintang Cilik", desc: "Ayo mulai petualangan belajarmu dengan senyuman ceria!", pct: 20 };
+            const levels = [
+                {lvl:1,min:0,max:9,icon:'🍭',title:'Permen Pemula',desc:'Petualangan belajar baru dimulai. Terus berlatih, ya!'},
+                {lvl:2,min:10,max:19,icon:'🍫',title:'Choco Learner',desc:'Sedikit demi sedikit, kemampuanmu terus berkembang.'},
+                {lvl:3,min:20,max:29,icon:'🌈',title:'Rainbow Candy',desc:'Warna semangat belajarmu mulai bersinar!'},
+                {lvl:4,min:30,max:39,icon:'🧸',title:'Gummy Bear',desc:'Tetap ceria dan konsisten dalam belajar.'},
+                {lvl:5,min:40,max:49,icon:'🧁',title:'Sweet Cupcake',desc:'Usahamu mulai terasa manis. Terus maju!'},
+                {lvl:6,min:50,max:59,icon:'🍩',title:'Donut Star',desc:'Kamu semakin berkembang. Jangan berhenti mencoba.'},
+                {lvl:7,min:60,max:69,icon:'🍬',title:'Candy Twist',desc:'Semangatmu semakin kuat. Pertahankan kebiasaan baik!'},
+                {lvl:8,min:70,max:79,icon:'🍡',title:'Cotton Candy',desc:'Prestasi semakin lembut dan cerah. Sedikit lagi!'},
+                {lvl:9,min:80,max:89,icon:'🍯',title:'Candy Collector',desc:'Hebat! Kamu sudah mendekati puncak prestasi.'},
+                {lvl:10,min:90,max:100,icon:'👑',title:'Candy Legend',desc:'Luar biasa! Rata-rata 90–100, kamu mencapai level tertinggi!'}
+            ];
+            const score = Math.max(0, Math.min(100, Number(rata) || 0));
+            const info = levels.find(x => score >= x.min && score <= x.max) || levels[0];
+            const pct = info.lvl === 10 ? 100 : Math.max(8, Math.round(((score - info.min + 1) / (info.max - info.min + 1)) * 100));
+            return {...info, pct};
         }
 
         function perbaruiTampilanLevel(nis) {
             const rata = hitungRataRataMapel(nis);
             const info = getLevelInfo(rata);
-            document.getElementById('lblBadgeLevelName').innerText = `Level ${info.lvl}`;
+            const label = `${info.icon} Level ${info.lvl}`;
+            const badge = document.getElementById('lblBadgeLevelName');
+            if (badge) badge.innerText = label;
+            const profileBadge = document.getElementById('badgeLevelDekatProfil');
+            if (profileBadge) {
+                profileBadge.innerText = label;
+                profileBadge.title = `${info.title} · Rata-rata ${rata.toFixed(2)}`;
+                profileBadge.className = 'inline-flex items-center gap-1.5 rounded-full border-2 border-pink-300 bg-gradient-to-r from-pink-100 via-fuchsia-100 to-violet-100 px-2.5 py-1 text-[11px] font-black text-violet-900 shadow-md';
+            }
             document.getElementById('lblLevelTitle').innerText = info.title;
             document.getElementById('lblLevelDesc').innerText = info.desc;
             document.getElementById('barExpFill').style.width = `${info.pct}%`;
             document.getElementById('lblRataRataVal').innerText = rata.toFixed(2);
-            document.getElementById('lblExpTargetText').innerText = info.lvl < 5 ? `Target: Level ${info.lvl + 1}` : "Level Maksimal!";
+            document.getElementById('lblExpTargetText').innerText = info.lvl < 10 ? `Target: Level ${info.lvl + 1} (${info.max + 1}+)` : 'Level Maksimal!';
         }
 
         function renderMapelInputs(nis) {
@@ -9555,22 +10318,82 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                     const isTop = topCrownNis === nis;
                     const chipHtml = renderBadgePamerChipHtml(nis, "sm");
 
+                    const bintang = Math.max(0, parseInt(pData.bintang) || 0);
+                    const xp = Math.max(0, parseInt(pData.xp) || 0);
+                    const candy = Math.max(0, parseInt(pData.candy) || 0);
+                    const saldoTabungan = Math.max(0, parseFloat(pData.tabungan ?? dbTabunganSiswa?.[nis] ?? 0) || 0);
+                    const daftarPelanggaran = Array.isArray(pData.pelanggaran) ? pData.pelanggaran : [];
+                    const totalPoinPelanggaran = daftarPelanggaran.reduce((total, item) => total + Math.max(0, parseInt(item?.poin) || 0), 0);
+                    const heart = Math.max(0, Math.min(100, 100 - totalPoinPelanggaran));
+                    const heartTone = heart >= 80 ? 'heart-good' : (heart >= 50 ? 'heart-mid' : 'heart-low');
+                    const heartCaption = heart >= 80 ? 'Disiplin terjaga' : (heart >= 50 ? 'Perlu perhatian' : 'Ayo perbaiki sikap');
+
                     return `
-                        <div onclick="bukaFeedTeman('${nis}')" class="p-4 rounded-3xl bg-white hover:bg-pink-50/80 border-2 ${isTop ? 'border-fuchsia-400 shadow-md' : 'border-pink-200'} transition-all cursor-pointer flex items-center gap-3.5 group">
-                            <div class="relative shrink-0">
-                                <img src="${info.foto}" class="w-14 h-14 rounded-full object-cover border-2 border-pink-400 group-hover:scale-105 transition-transform">
+                        <div onclick="bukaFeedTeman('${nis}')" class="student-candy-card ${isTop ? 'student-vip-rank1' : ''} p-4 rounded-3xl border-2 ${isTop ? 'border-amber-300 shadow-xl' : 'border-pink-200'} transition-all cursor-pointer flex items-center gap-3.5 group relative overflow-hidden">
+                            ${isTop ? '<span class="student-vip-corner">✦ VIP RANK 1 ✦</span>' : ''}
+                            <div class="relative shrink-0 z-[1]">
+                                <img src="${info.foto}" class="w-14 h-14 rounded-full object-cover border-2 ${isTop ? 'border-amber-300' : 'border-pink-400'} group-hover:scale-105 transition-transform">
                                 ${isTop ? `<span class="absolute -top-2.5 -right-1 text-base logo-emoji-anim">👑</span>` : ''}
                             </div>
-                            <div class="flex-1 min-w-0">
+                            <div class="flex-1 min-w-0 relative z-[1]">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <h4 class="text-xs sm:text-sm font-black text-slate-900 truncate group-hover:text-pink-600">${idx + 1}. ${escapeHtmlSafe(nama)}</h4>
                                 </div>
-                                <div class="flex items-center gap-1.5 flex-wrap mt-1">
-                                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-violet-100 text-violet-900">Level ${info.level}</span>
-                                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-900">${parseInt(pData.bintang) || 0} ⭐</span>
-                                    <span class="text-[10px] font-bold text-slate-500">${parseInt(pData.xp) || 0} XP</span>
+                                <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
+                                    <span class="student-stat-pill student-level-pill">Level ${info.level}</span>
+                                    <span class="student-stat-pill student-star-pill">${bintang} ⭐</span>
+                                    <span class="student-stat-pill student-xp-pill"><i class="fa-solid fa-bolt"></i> ${xp.toLocaleString('id-ID')} XP</span>
+                                    <span class="student-stat-pill student-candy-pill">🍬 ${candy.toLocaleString('id-ID')}</span>
                                 </div>
-                                ${chipHtml ? `<div class="mt-1.5">${chipHtml}</div>` : ''}
+                                <div class="student-heart-potion mt-2">
+                                    <div class="potion-bottle-wrap" title="Heart Meter ${heart}/100 HP">
+                                        <svg class="potion-bottle-svg" viewBox="0 0 76 86" role="img" aria-label="Magic Heart Potion ${heart} dari 100 HP">
+                                            <defs>
+                                                <clipPath id="potionHeartClip-${nis}">
+                                                    <path d="M38 78 C31 72 7 55 7 34 C7 20 17 13 27 17 C33 19 36 24 38 27 C41 22 46 17 53 17 C65 17 70 27 68 39 C66 55 47 72 38 78Z"/>
+                                                </clipPath>
+                                                <linearGradient id="potionLiquid-${nis}" x1="0" y1="0" x2="1" y2="1">
+                                                    <stop offset="0" stop-color="#ff9bc9"/>
+                                                    <stop offset=".48" stop-color="#f43f83"/>
+                                                    <stop offset="1" stop-color="#be185d"/>
+                                                </linearGradient>
+                                                <linearGradient id="potionGlass-${nis}" x1="0" y1="0" x2="1" y2="1">
+                                                    <stop offset="0" stop-color="#ffffff" stop-opacity=".78"/>
+                                                    <stop offset=".45" stop-color="#fbcfe8" stop-opacity=".16"/>
+                                                    <stop offset="1" stop-color="#ffffff" stop-opacity=".58"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <rect x="29" y="3" width="18" height="17" rx="5" fill="#f9a8d4" stroke="#fff0fa" stroke-width="2"/>
+                                            <path d="M25 5 Q38 -1 51 5 L49 12 Q38 16 27 12Z" fill="#c084fc" stroke="#fce7f3" stroke-width="2"/>
+                                            <path d="M38 78 C31 72 7 55 7 34 C7 20 17 13 27 17 C33 19 36 24 38 27 C41 22 46 17 53 17 C65 17 70 27 68 39 C66 55 47 72 38 78Z" fill="#fce7f3" fill-opacity=".32" stroke="#f9a8d4" stroke-width="5"/>
+                                            <g clip-path="url(#potionHeartClip-${nis})">
+                                                <rect x="5" y="${78 - (heart * .61)}" width="66" height="${heart * .61 + 5}" fill="url(#potionLiquid-${nis})"/>
+                                                <path d="M7 48 Q20 43 35 48 T69 47" fill="none" stroke="#ffd1e6" stroke-width="2.2" opacity=".85"/>
+                                                <circle cx="22" cy="58" r="2" fill="#fff" opacity=".75"/>
+                                                <circle cx="51" cy="65" r="1.7" fill="#fff" opacity=".7"/>
+                                                <circle cx="43" cy="53" r="1.2" fill="#fff" opacity=".8"/>
+                                            </g>
+                                            <path d="M19 30 Q18 23 25 22 M15 40 Q14 50 22 58" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                                            <path d="M38 78 C31 72 7 55 7 34 C7 20 17 13 27 17 C33 19 36 24 38 27 C41 22 46 17 53 17 C65 17 70 27 68 39 C66 55 47 72 38 78Z" fill="url(#potionGlass-${nis})" stroke="#fff0fa" stroke-width="1.5"/>
+                                            <path d="M59 11 l2 4 4 1 -4 2 -2 4 -2 -4 -4 -2 4 -1Z" fill="#fff4b8"/>
+                                        </svg>
+                                    </div>
+                                    <div class="potion-meter-copy">
+                                        <div class="flex items-center justify-between gap-2 text-[9px] font-extrabold">
+                                            <span class="text-rose-700"><i class="fa-solid fa-heart heart-pulse"></i> HEART POTION</span>
+                                            <span class="${heartTone}-text">${heart}/100 HP</span>
+                                        </div>
+                                        <div class="potion-hp-track"><div class="potion-hp-fill ${heartTone}" style="width:${heart}%"></div></div>
+                                        <div class="text-[8px] font-bold text-slate-500 mt-1">${daftarPelanggaran.length} catatan · ${heartCaption}</div>
+                                    </div>
+                                </div>
+                                <div class="student-card-rewards mt-2">
+                                    ${chipHtml ? `<div class="student-card-badge">${chipHtml}</div>` : ''}
+                                    <div class="student-savings-pill" title="Saldo tabungan siswa">
+                                        <span class="student-savings-coin" aria-hidden="true">🪙</span>
+                                        <strong>${formatRupiah(saldoTabungan)}</strong>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     `;
