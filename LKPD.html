@@ -673,6 +673,80 @@
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54' viewBox='0 0 54 54'%3E%3Cg transform='rotate(-28 14 14)'%3E%3Crect x='7' y='10' width='15' height='8' rx='4' fill='%23f9a8d4' fill-opacity='.8' stroke='%23db72b0' stroke-opacity='.55'/%3E%3Cpath d='M7 11l-4-3v12l4-3 M22 11l4-3v12l-4-3' fill='%23c4b5fd' fill-opacity='.9'/%3E%3C/g%3E%3Cg transform='rotate(25 40 40)'%3E%3Crect x='33' y='36' width='15' height='8' rx='4' fill='%23c4b5fd' fill-opacity='.85' stroke='%239b87e8' stroke-opacity='.55'/%3E%3Cpath d='M33 37l-4-3v12l4-3 M48 37l4-3v12l-4-3' fill='%23f9a8d4' fill-opacity='.9'/%3E%3C/g%3E%3Ccircle cx='39' cy='12' r='2' fill='%23fbbf24' fill-opacity='.75'/%3E%3Ccircle cx='13' cy='42' r='2' fill='%23a5b4fc' fill-opacity='.8'/%3E%3C/svg%3E");
     }
 
+    
+        .drawer-nav-btn{width:100%;display:flex;align-items:center;gap:.8rem;padding:.78rem .85rem;border:1px solid transparent;border-radius:1rem;color:#334155;font-size:12px;font-weight:800;text-align:left;transition:all .18s ease}
+        .drawer-nav-btn:hover{background:#fdf2f8;border-color:#fbcfe8;transform:translateX(2px)}
+        .drawer-nav-btn.active{background:linear-gradient(100deg,#ede9fe,#fce7f3);border-color:#d8b4fe;color:#581c87;box-shadow:0 4px 12px #7c3aed12}
+        #drawerNavSIXBOOK.drawer-open{transform:translateX(0)}
+        .candy-frame-card{animation:candyPopIn .48s cubic-bezier(.2,.8,.2,1) both;transition:transform .22s ease,box-shadow .22s ease}
+        .candy-frame-card:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 14px 28px #d946ef20}
+        @keyframes candyPopIn{0%{opacity:0;transform:translateY(12px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+        @media(prefers-reduced-motion:reduce){.candy-frame-card{animation:none;transition:none}}
+
+    
+    /* SIXBOOK: tema aplikasi yang dibeli melalui Candy Shop */
+    body[data-sixbook-theme="bear"]{background:radial-gradient(circle at 12% 10%,rgba(255,226,190,.8),transparent 32%),radial-gradient(circle at 90% 20%,rgba(190,125,75,.25),transparent 34%),linear-gradient(135deg,#f8ead8,#d7a878 55%,#f5dfc5)!important;color:#4b2b1b}
+    body[data-sixbook-theme="bear"] .glass-panel{background:rgba(255,248,238,.96)!important;border-color:#c58b5a!important} body[data-sixbook-theme="bear"] .cheerful-header{background:linear-gradient(120deg,#8b5a36,#c58b5a,#f0c99d)!important}
+    body[data-sixbook-theme="eid"]{background:radial-gradient(circle at 15% 12%,rgba(253,224,71,.22),transparent 28%),linear-gradient(135deg,#e4f6e8,#b7e2c4 52%,#f5fff6)!important;color:#14532d}
+    body[data-sixbook-theme="eid"] .glass-panel{background:rgba(246,255,247,.96)!important;border-color:#86c99b!important} body[data-sixbook-theme="eid"] .cheerful-header{background:linear-gradient(120deg,#166534,#16a34a,#86b98a)!important}
+    body[data-sixbook-theme="ramadan"]{background:radial-gradient(circle at 18% 12%,rgba(250,204,21,.2),transparent 24%),radial-gradient(circle at 80% 28%,rgba(147,197,253,.16),transparent 30%),linear-gradient(135deg,#080d25,#172554 55%,#312e81)!important;color:#e0e7ff}
+    body[data-sixbook-theme="ramadan"] .glass-panel{background:rgba(20,29,65,.94)!important;border-color:#6475b8!important;color:#eef2ff!important} body[data-sixbook-theme="ramadan"] .glass-panel h1,body[data-sixbook-theme="ramadan"] .glass-panel h2,body[data-sixbook-theme="ramadan"] .glass-panel h3{color:#fef3c7!important} body[data-sixbook-theme="ramadan"] .cheerful-header{background:linear-gradient(120deg,#111827,#312e81,#1e3a8a)!important}
+    body[data-sixbook-theme="queen"]{background:radial-gradient(circle at 15% 10%,rgba(255,255,255,.85),transparent 25%),radial-gradient(circle at 80% 30%,rgba(244,114,182,.28),transparent 30%),linear-gradient(135deg,#fce7f3,#e9d5ff 48%,#fef3c7)!important;color:#581c87}
+    body[data-sixbook-theme="queen"] .glass-panel{background:rgba(255,250,255,.96)!important;border-color:#e9a8e8!important;box-shadow:0 12px 38px rgba(192,132,252,.25)!important} body[data-sixbook-theme="queen"] .cheerful-header{background:linear-gradient(120deg,#c084fc,#f0abfc,#f9a8d4,#fcd34d)!important}
+    body[data-sixbook-theme="hiphop"]{background:radial-gradient(circle at 10% 10%,rgba(34,211,238,.22),transparent 26%),radial-gradient(circle at 90% 20%,rgba(236,72,153,.22),transparent 30%),linear-gradient(135deg,#111827,#27213c 55%,#0f172a)!important;color:#f8fafc}
+    body[data-sixbook-theme="hiphop"] .glass-panel{background:rgba(31,41,55,.95)!important;border-color:#22d3ee!important;color:#f8fafc!important} body[data-sixbook-theme="hiphop"] .glass-panel h1,body[data-sixbook-theme="hiphop"] .glass-panel h2,body[data-sixbook-theme="hiphop"] .glass-panel h3{color:#67e8f9!important} body[data-sixbook-theme="hiphop"] .cheerful-header{background:linear-gradient(120deg,#111827,#7e22ce,#db2777,#0891b2)!important}
+
+
+    /* ===== SWEET SKY: AWAN PASTEL SIANG & LANGIT BINTANG OTOMATIS ===== */
+    body:not(.is-night)::before,
+    body:not(.is-night)::after {
+        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    body:not(.is-night)::before {
+        opacity: .52;
+        background-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='170' viewBox='0 0 260 170'%3E%3Cg fill='%23fff' fill-opacity='.82'%3E%3Cellipse cx='74' cy='70' rx='38' ry='22'/%3E%3Cellipse cx='105' cy='58' rx='32' ry='29'/%3E%3Cellipse cx='137' cy='72' rx='39' ry='21'/%3E%3Crect x='67' y='68' width='108' height='25' rx='13'/%3E%3C/g%3E%3C/svg%3E"),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='145' viewBox='0 0 220 145'%3E%3Cg fill='%23e9ddff' fill-opacity='.72'%3E%3Cellipse cx='62' cy='64' rx='34' ry='20'/%3E%3Cellipse cx='91' cy='52' rx='27' ry='25'/%3E%3Cellipse cx='119' cy='66' rx='34' ry='19'/%3E%3Crect x='56' y='64' width='96' height='23' rx='12'/%3E%3C/g%3E%3C/svg%3E");
+        background-repeat: repeat; background-size: 310px 205px, 390px 250px;
+        background-position: 12px 20px, 180px 115px;
+        filter: drop-shadow(0 8px 12px rgba(190,155,225,.10));
+    }
+    body:not(.is-night)::after {
+        opacity: .38;
+        background: radial-gradient(ellipse at 12% 22%,rgba(255,255,255,.72),transparent 23%), radial-gradient(ellipse at 86% 66%,rgba(255,255,255,.62),transparent 20%);
+    }
+    body.is-night { 
+        background: radial-gradient(ellipse at 18% 12%,rgba(100,116,190,.24),transparent 34%),
+                    radial-gradient(ellipse at 82% 24%,rgba(147,112,219,.18),transparent 30%),
+                    linear-gradient(145deg,#080d22 0%,#111936 48%,#21163d 100%) !important;
+        color:#e9e7ff !important;
+    }
+    body.is-night::before, body.is-night::after {
+        content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    }
+    body.is-night::before {
+        opacity:.78;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23fff4c2'%3E%3Ccircle cx='14' cy='22' r='1.5'/%3E%3Ccircle cx='72' cy='18' r='1'/%3E%3Ccircle cx='142' cy='35' r='1.8'/%3E%3Ccircle cx='42' cy='92' r='1.2'/%3E%3Ccircle cx='112' cy='112' r='1.4'/%3E%3Ccircle cx='164' cy='154' r='1'/%3E%3C/g%3E%3Cg stroke='%23fce7a8' stroke-width='1.3' stroke-linecap='round' opacity='.9'%3E%3Cpath d='M95 48v10m-5-5h10M28 142v8m-4-4h8M151 88v9m-4.5-4.5h9'/%3E%3C/g%3E%3C/svg%3E");
+        background-size:180px 180px; animation: sixbookStarsTwinkle 5s ease-in-out infinite alternate;
+    }
+    body.is-night::after {
+        opacity:.34;
+        background-image:radial-gradient(circle at 20% 35%,#c4b5fd 0 1px,transparent 2px),radial-gradient(circle at 78% 18%,#fde68a 0 1px,transparent 2px),radial-gradient(circle at 62% 78%,#e9d5ff 0 1px,transparent 2px);
+        background-size:113px 127px,157px 139px,191px 173px;
+    }
+    @keyframes sixbookStarsTwinkle { from{opacity:.42} to{opacity:.92} }
+    body.is-night .glass-panel { background:rgba(23,29,58,.94)!important; border-color:rgba(154,143,220,.55)!important; color:#e8e7ff!important; box-shadow:0 14px 38px rgba(0,0,0,.28)!important; }
+    body.is-night .glass-panel h1,body.is-night .glass-panel h2,body.is-night .glass-panel h3,body.is-night .glass-panel h4 { color:#f4eaff!important; }
+    body.is-night .cheerful-header { background:linear-gradient(120deg,#28204f,#51417f,#8b5ca7)!important; border-color:rgba(221,206,255,.35)!important; }
+    body.is-night .drawer-nav-btn { color:#e7e2ff!important; }
+    body.is-night .drawer-nav-btn:hover,body.is-night .drawer-nav-btn.active { background:linear-gradient(100deg,#302752,#493365)!important; border-color:#8b72b8!important; color:#fff!important; }
+    body.is-night footer { color:#c7b9ed!important; }
+    body.is-night .floating-emoji { opacity:.38!important; filter:drop-shadow(0 0 8px rgba(221,214,254,.3))!important; }
+    body.is-night .text-slate-900,body.is-night .text-slate-800,body.is-night .text-slate-700 { color:#e9e7ff!important; }
+    body.is-night .bg-white { background-color:#202744!important; }
+    body.is-night .border-slate-200,body.is-night .border-pink-100 { border-color:#555078!important; }
+    @media(prefers-reduced-motion:reduce){body.is-night::before{animation:none}}
+
     </style>
 </head>
 <body class="p-3 sm:p-5 md:p-8 relative pb-20">
@@ -1469,50 +1543,21 @@
                     </div>
                 </div>
 
-                <div class="w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-end gap-2">
-                    <div class="relative flex-1 sm:flex-initial sm:w-44 xl:w-48 min-w-[140px]">
-                        <input type="text" id="inputCariTeman" onkeyup="filterCariTeman(this.value)" placeholder="🍬 Cari Teman..." class="w-full bg-white text-slate-900 placeholder-slate-500 text-xs font-semibold rounded-xl px-3 py-2 border border-fuchsia-200 focus:outline-none focus:ring-2 focus:ring-lime-300 transition-all shadow-inner">
-                    </div>
-
-                    <div class="relative flex-1 sm:flex-initial sm:w-44 admin-only min-w-[150px]">
-                        <select id="selectSiswaProfil" onchange="gantiSiswaProfil(this.value)" class="w-full bg-white text-slate-900 border-2 border-fuchsia-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-violet-600 shadow-inner">
-                            <option value="">-- Pilih Akun (Admin) --</option>
-                        </select>
-                    </div>
-
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        <button id="btnToggleMute" type="button" onclick="toggleMuteSuara()" class="p-2 rounded-xl bg-white/90 hover:bg-white border border-fuchsia-200 text-slate-900 transition-all shadow-sm active:scale-95 flex items-center gap-1 text-xs font-bold shrink-0">
-                            <i id="iconToggleMute" class="fa-solid fa-volume-high text-sm text-pink-600"></i>
-                            <span id="lblToggleMute" class="hidden xl:inline text-[10px]">Suara</span>
+                <div class="w-full lg:w-auto flex flex-col items-stretch lg:items-end gap-2.5 relative z-20">
+                    <div class="flex flex-wrap items-center justify-end gap-2">
+                        <div class="relative flex-1 min-w-[150px] sm:flex-initial sm:w-44 xl:w-48">
+                            <input type="text" id="inputCariTeman" onkeyup="filterCariTeman(this.value)" placeholder="🍬 Cari Teman..." class="w-full bg-white text-slate-900 placeholder-slate-500 text-xs font-semibold rounded-xl px-3 py-2.5 border border-fuchsia-200 focus:outline-none focus:ring-2 focus:ring-lime-300 transition-all shadow-inner">
+                        </div>
+                        <button id="btnToggleMute" type="button" onclick="toggleMuteSuara()" title="Suara" aria-label="Suara" class="p-2.5 rounded-xl bg-white/90 hover:bg-white border border-fuchsia-200 text-slate-900 transition-all shadow-sm active:scale-95 shrink-0">
+                            <i id="iconToggleMute" class="fa-solid fa-volume-high text-sm text-pink-600"></i><span id="lblToggleMute" class="sr-only">Suara</span>
                         </button>
-
-                        <button id="btnNotifBell" onclick="toggleDropdownNotif(event)" class="relative p-2 rounded-xl bg-white/90 hover:bg-white border border-fuchsia-200 text-slate-900 transition-all shadow-sm active:scale-95 shrink-0">
+                        <button id="btnNotifBell" type="button" onclick="toggleDropdownNotif(event)" title="Notifikasi" aria-label="Notifikasi" class="relative p-2.5 rounded-xl bg-white/90 hover:bg-white border border-fuchsia-200 text-slate-900 transition-all shadow-sm active:scale-95 shrink-0">
                             <i id="iconNotifBell" class="fa-solid fa-bell text-sm text-violet-700"></i>
                             <span id="badgeNotifCount" class="hidden absolute -top-1.5 -right-1.5 bg-rose-600 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center animate-bounce shadow-md">0</span>
                         </button>
-
-                        <a href="Pena Mantap V6.html" class="bg-white/90 hover:bg-white text-slate-900 border border-fuchsia-200 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition-all active:scale-95 shadow-sm shrink-0">
-                            <i class="fa-solid fa-house text-pink-600"></i> <span class="hidden sm:inline">Kembali</span>
-                        </a>
-                        <a href="e-PR.html" class="bg-white/90 hover:bg-white text-slate-900 border border-fuchsia-200 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition-all active:scale-95 shadow-sm shrink-0">
-                            <i class="fa-solid fa-laptop-code text-violet-700"></i> e-PR
-                        </a>
-                        <button id="btnInstallApp" onclick="installAplikasiPWA()" class="hidden bg-lime-300 hover:bg-lime-400 text-slate-950 px-2.5 py-2 rounded-xl text-xs font-black shadow-md flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0">
-                            <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">Install</span>
-                        </button>
-                        <button id="btnKirimSheet" onclick="kirimDataKeSheet()" class="admin-only bg-emerald-500 hover:bg-emerald-600 text-white px-2.5 py-2 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> <span class="hidden sm:inline">Kirim Siswa</span>
-                        </button>
-                        <button id="btnTarikSheet" onclick="tarikSemuaDataTabSixbook(true)" class="admin-only bg-sky-500 hover:bg-sky-600 text-white px-2.5 py-2 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0">
-                            <i class="fa-solid fa-cloud-arrow-down"></i> <span class="hidden sm:inline">Tarik</span>
-                        </button>
-                        <button onclick="window.print()" class="admin-only bg-white/90 hover:bg-white text-slate-900 px-2.5 py-2 rounded-xl text-xs font-bold border border-fuchsia-200 transition-all shrink-0">
-                            <i class="fa-solid fa-print"></i>
-                        </button>
-                        <button onclick="keluarSesiLogin()" class="bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-2 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center transition-all shrink-0" title="Keluar">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                        </button>
+                        <button type="button" onclick="keluarSesiLogin()" title="Keluar dari SIXBOOK" aria-label="Keluar" class="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2.5 text-xs font-black shadow-md transition active:scale-95 shrink-0"><i class="fa-solid fa-right-from-bracket"></i><span class="hidden sm:inline">Keluar</span></button>
                     </div>
+
                 </div>
             </div>
 
@@ -1527,34 +1572,38 @@
             </div>
         </header>
 
-        <!-- FRAME NAVIGATION TABS -->
-        <nav class="glass-panel p-2 rounded-2xl mb-6 flex items-center justify-start md:justify-center gap-1.5 sm:gap-3 overflow-x-auto no-print border-2 border-pink-300 shadow-sm">
-            <button onclick="gantiTabFrame('status')" id="tabBtnStatus" class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold flex items-center gap-1.5">
-                <i class="fa-solid fa-newspaper text-pink-500"></i> SIXBOOK Feed 🍬
-            </button>
-            <button onclick="gantiTabFrame('chat-admin')" id="tabBtnChatAdmin" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold text-slate-700 hover:bg-pink-50 flex items-center gap-1.5 relative">
-                <i class="fa-solid fa-comments text-pink-600"></i> Chat Admin 💬
-                <span id="badgeUnreadChatAdmin" class="hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm animate-bounce">0</span>
-            </button>
-            <button onclick="gantiTabFrame('bintang-kuis')" id="tabBtnBintangKuis" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold text-slate-700 hover:bg-pink-50 flex items-center gap-1.5 relative">
-                <i class="fa-solid fa-star text-fuchsia-500"></i> Bintang Kuis ⭐
-                <span id="badgeCountBintangKuis" class="bg-fuchsia-100 text-fuchsia-950 border border-fuchsia-300 text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs">0</span>
-            </button>
-            <button onclick="gantiTabFrame('profil')" id="tabBtnProfil" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold text-slate-700 hover:bg-pink-50 flex items-center gap-1.5">
-                <i class="fa-solid fa-id-card text-violet-600"></i> Profil & Lencana 🏆
-            </button>
-            <button onclick="gantiTabFrame('nilai')" id="tabBtnNilai" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold text-slate-700 hover:bg-pink-50 flex items-center gap-1.5">
-                <i class="fa-solid fa-graduation-cap text-fuchsia-500"></i> Transkrip Nilai ⭐
-            </button>
-            <button onclick="gantiTabFrame('daftar-siswa')" id="tabBtnDaftarSiswa" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold text-slate-700 hover:bg-pink-50 flex items-center gap-1.5 relative">
-                <i class="fa-solid fa-users text-emerald-600"></i> Daftar Siswa & Alumni 🍭
-                <span id="badgePendingAlumniDaftarTab" class="admin-only hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm animate-pulse">0</span>
-            </button>
-            <button onclick="gantiTabFrame('menu-admin')" id="tabBtnMenuAdmin" class="admin-only tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold text-slate-700 hover:bg-pink-50 flex items-center gap-1.5 relative">
-                <i class="fa-solid fa-sliders text-violet-700"></i> Menu Admin 🦄
-                <span id="badgePendingAlumniMenuTab" class="hidden bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm animate-pulse">0</span>
-            </button>
-        </nav>
+        <!-- NAVIGASI DRAWER PROFESIONAL -->
+        <div class="no-print mb-5 flex items-center justify-between gap-3 rounded-2xl border border-white/50 bg-white/90 px-3 py-2.5 shadow-lg backdrop-blur-xl">
+            <div class="flex min-w-0 items-center gap-2">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-600 to-violet-700 text-white shadow">✦</span>
+                <div class="min-w-0"><p class="text-[10px] font-black uppercase tracking-[.18em] text-violet-500">SIXBOOK Navigation</p><p class="truncate text-xs font-extrabold text-slate-800">Pusat aktivitas kelas VI</p></div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="gantiTabFrame('shop')" class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-black text-amber-800 shadow-sm transition hover:bg-amber-100"><i class="fa-solid fa-store mr-1"></i> Shop</button>
+                <button type="button" onclick="bukaDrawerNavigasi()" aria-label="Buka menu navigasi" class="flex items-center gap-2 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs font-black text-white shadow-lg transition hover:bg-violet-900 active:scale-95"><i class="fa-solid fa-bars text-sm"></i><span>Menu</span></button>
+            </div>
+        </div>
+        <div id="drawerNavBackdrop" onclick="tutupDrawerNavigasi()" class="fixed inset-0 z-[99980] hidden bg-slate-950/55 backdrop-blur-[2px] no-print"></div>
+        <aside id="drawerNavSIXBOOK" aria-label="Menu navigasi SIXBOOK" class="fixed left-0 top-0 z-[99981] flex h-full w-[min(86vw,340px)] -translate-x-full flex-col border-r border-fuchsia-200 bg-gradient-to-b from-white via-fuchsia-50 to-violet-100 shadow-2xl transition-transform duration-300 no-print">
+            <div class="bg-gradient-to-r from-violet-900 via-fuchsia-700 to-pink-600 p-5 text-white">
+                <div class="flex items-center justify-between"><div class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/40 bg-white/20 text-2xl">🍬</span><div><p class="font-cute text-lg font-black">SIXBOOK</p><p class="text-[10px] font-semibold text-fuchsia-100">Sweet Candy Classmate</p></div></div><button type="button" onclick="tutupDrawerNavigasi()" class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-xl hover:bg-white/25" aria-label="Tutup menu">×</button></div>
+                <div class="mt-4 rounded-xl border border-white/20 bg-white/10 px-3 py-2"><p class="text-[9px] font-bold uppercase tracking-widest text-fuchsia-100">Menu utama</p><p class="text-xs font-bold">Jelajahi ruang belajar dan komunitas</p></div>
+            </div>
+            <nav class="flex-1 space-y-1 overflow-y-auto p-3">
+                <p class="px-3 pb-1 pt-2 text-[9px] font-black uppercase tracking-[.18em] text-slate-400">Komunitas</p>
+                <button onclick="pilihMenuDrawer('status')" id="tabBtnStatus" class="drawer-nav-btn active"><i class="fa-solid fa-house-chimney text-pink-600"></i><span>SIXBOOK Feed</span><span class="ml-auto text-xs">›</span></button>
+                <button onclick="pilihMenuDrawer('chat-admin')" id="tabBtnChatAdmin" class="drawer-nav-btn relative"><i class="fa-solid fa-comments text-violet-600"></i><span>Chat Admin</span><span id="badgeUnreadChatAdmin" class="ml-auto hidden rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black text-white">0</span></button>
+                <button onclick="pilihMenuDrawer('daftar-siswa')" id="tabBtnDaftarSiswa" class="drawer-nav-btn relative"><i class="fa-solid fa-users text-emerald-600"></i><span>Daftar Siswa & Alumni</span><span id="badgePendingAlumniDaftarTab" class="ml-auto hidden rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black text-white">0</span></button>
+                <p class="px-3 pb-1 pt-4 text-[9px] font-black uppercase tracking-[.18em] text-slate-400">Akademik & profil</p>
+                <button onclick="pilihMenuDrawer('bintang-kuis')" id="tabBtnBintangKuis" class="drawer-nav-btn"><i class="fa-solid fa-star text-amber-500"></i><span>Bintang Kuis</span><span id="badgeCountBintangKuis" class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-800">0</span></button>
+                <button onclick="pilihMenuDrawer('profil')" id="tabBtnProfil" class="drawer-nav-btn"><i class="fa-solid fa-id-card text-violet-600"></i><span>Profil & Lencana</span></button>
+                <button onclick="pilihMenuDrawer('nilai')" id="tabBtnNilai" class="drawer-nav-btn"><i class="fa-solid fa-graduation-cap text-fuchsia-600"></i><span>Transkrip Nilai</span></button>
+                <button onclick="pilihMenuDrawer('shop')" id="tabBtnShop" class="drawer-nav-btn"><i class="fa-solid fa-store text-amber-600"></i><span>Tukar Hadiah</span><span class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-black text-amber-800">SHOP</span></button>
+                <div class="admin-only pt-3"><p class="px-3 pb-1 text-[9px] font-black uppercase tracking-[.18em] text-slate-400">Pengelolaan</p><button onclick="pilihMenuDrawer('menu-admin')" id="tabBtnMenuAdmin" class="drawer-nav-btn"><i class="fa-solid fa-sliders text-violet-700"></i><span>Menu Admin</span><span id="badgePendingAlumniMenuTab" class="ml-auto hidden rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black text-white">0</span></button></div>
+            </nav>
+            <div class="border-t border-fuchsia-200 p-3"><p class="text-center text-[9px] font-semibold text-slate-500">SIXBOOK • Sweet Candy Edition</p></div>
+        </aside>
+
 
         <!-- TAB SECTION: CHAT ADMIN -->
         <div id="frameSectionChatAdmin" class="space-y-6 hidden no-print">
@@ -2081,7 +2130,7 @@
 
                             <p id="lblBannerTemanBio" class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed mb-4">Beranda pribadi & linimasa aktivitas di SIXBOOK Kelas 6 Sweet Candy.</p>
 
-                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-4">
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 mb-4">
                                 <div onclick="setFilterFeedMode('mine')" class="cursor-pointer bg-white hover:bg-violet-50 p-2.5 rounded-2xl border border-pink-200 transition-all text-center shadow-2xs">
                                     <p class="text-[10px] font-bold text-slate-500 uppercase">Kiriman</p>
                                     <p id="lblBannerTemanTotalPost" class="text-sm sm:text-base font-black text-slate-950">0</p>
@@ -2097,6 +2146,10 @@
                                 <div class="bg-violet-50/90 p-2.5 rounded-2xl border border-violet-200 text-center shadow-2xs">
                                     <p class="text-[10px] font-bold text-violet-800 uppercase">Pengalaman</p>
                                     <p id="lblBannerTemanXP" class="text-sm sm:text-base font-black text-violet-700">0 XP</p>
+                                </div>
+                                <div class="bg-amber-50/90 p-2.5 rounded-2xl border border-amber-200 text-center shadow-2xs">
+                                    <p class="text-[10px] font-bold text-amber-800 uppercase">Candy</p>
+                                    <p id="lblBannerTemanCandy" class="text-sm sm:text-base font-black text-amber-700">0 🍬</p>
                                 </div>
                                 <div id="boxBannerSaldoTabungan" class="bg-emerald-50/90 p-2.5 rounded-2xl border border-emerald-200 text-center shadow-2xs">
                                     <p class="text-[10px] font-bold text-emerald-800 uppercase">Tabungan</p>
@@ -2427,6 +2480,28 @@
             </div>
         </div>
 
+        <!-- TAB SECTION: CANDY SHOP -->
+        <section id="frameSectionShop" class="hidden space-y-5 no-print">
+            <div class="overflow-hidden rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 via-white to-pink-50 shadow-xl">
+                <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 p-5 text-white sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-4"><div><p class="text-[10px] font-black uppercase tracking-[.2em] text-white/85">SIXBOOK rewards market</p><h2 class="mt-1 font-cute text-3xl font-black drop-shadow">Tukar Hadiah 🎁</h2><p class="mt-1 max-w-xl text-xs font-semibold text-white/90">Tukarkan Candy-mu dengan hadiah pilihan dari admin SIXBOOK.</p></div><div class="rounded-2xl border border-white/40 bg-white/20 px-5 py-3 text-center backdrop-blur"><p class="text-[10px] font-black uppercase tracking-widest">Saldo kamu</p><p id="lblShopCandyBalance" class="font-cute text-3xl font-black">0 🍬</p></div></div>
+                </div>
+                <div class="p-4 sm:p-6">
+                    <div class="mb-4 flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-cute text-xl font-black text-slate-900">Etalase Tukar Hadiah</h3><p class="text-[11px] font-medium text-slate-500">Pilih hadiah yang tersedia, lalu tukarkan dengan Candy.</p></div><span class="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-black text-amber-800">🎁 SIXBOOK GIFT COLLECTION</span></div>
+                    <div id="gridCandyShop" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"></div>
+                    <div id="panelAdminCandyShop" class="mt-6 hidden rounded-3xl border-2 border-fuchsia-200 bg-gradient-to-br from-white via-pink-50 to-violet-50 p-4 shadow-lg">
+                        <div class="mb-3 flex items-center gap-2"><span class="text-2xl">🛠️</span><div><h3 class="font-cute text-lg font-black text-violet-900">Studio Admin Tukar Hadiah</h3><p class="text-[10px] font-semibold text-slate-500">Buat hadiah baru, unggah foto, tulis deskripsi, dan tentukan harga Candy.</p></div></div>
+                        <div class="grid gap-3 sm:grid-cols-2"><label class="text-xs font-bold text-slate-700">Nama hadiah<input id="candyAdminName" maxlength="45" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5 text-sm" placeholder="Contoh: Pensil 2B"></label><label class="text-xs font-bold text-slate-700">Harga Candy<input id="candyAdminPrice" type="number" min="1" max="99999" value="25" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5 text-sm"></label></div>
+                        <label class="mt-3 block text-xs font-bold text-slate-700">Deskripsi hadiah<input id="candyAdminDesc" maxlength="120" class="mt-1 w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5 text-sm" placeholder="Contoh: Pensil 2B warna pilihan"></label>
+                        <div class="mt-3 flex flex-wrap items-center gap-3"><label class="cursor-pointer rounded-xl border border-violet-200 bg-white px-3 py-2 text-xs font-black text-violet-800 shadow-sm hover:bg-violet-50">🖼️ Upload foto hadiah<input id="candyAdminImage" type="file" accept="image/*" class="hidden" onchange="previewCandyShopImage(event)"></label><img id="candyAdminPreview" class="hidden h-14 w-14 rounded-xl border border-pink-200 object-cover" alt="Preview foto hadiah"><span class="text-[10px] text-slate-500">Gambar disimpan di IndexedDB perangkat ini; metadata tema dikirim ke grup cloud Hadiah.</span></div>
+                        <div class="mt-4 flex flex-wrap gap-2"><button type="button" onclick="simpanCandyShopItemAdmin()" class="rounded-xl bg-gradient-to-r from-violet-700 to-pink-600 px-4 py-2.5 text-xs font-black text-white shadow-md transition hover:scale-[1.02]">🎁 Simpan hadiah</button><button type="button" onclick="resetFormCandyShopAdmin()" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-black text-slate-600">Batal / Tema baru</button></div>
+                        <p class="mt-2 text-[10px] text-slate-500">Etalase dikelola sepenuhnya oleh admin. Tambahkan hadiah secara manual; hadiah yang dibuat akan tampil untuk siswa.</p>
+                    </div>
+                    <div class="mt-6 rounded-2xl border border-violet-200 bg-violet-50 p-4"><h3 class="text-sm font-black text-violet-950"><i class="fa-solid fa-bag-shopping mr-1"></i> Hadiah Saya</h3><div id="listCandyOwned" class="mt-2 text-xs font-medium text-violet-900">Belum ada hadiah yang ditukar.</div></div>
+                </div>
+            </div>
+        </section>
+
         <footer class="mt-12 text-center text-xs text-fuchsia-100 border-t border-white/20 pt-6 pb-4">
             <p class="font-medium">SIXBOOK (Social Media For Six Classmate) v4 • Sweet Candy Theme &copy; 2026</p>
             <p class="font-bold text-fuchsia-300 mt-1">Designed by Ikhwan Adi Yanto, S.Pd. tahun 2026</p>
@@ -2435,6 +2510,18 @@
     </div>
 
     <script>
+        function toggleHeaderMenu(forceState) {
+            const panel = document.getElementById('panelHeaderMenu');
+            const button = document.getElementById('btnToggleHeaderMenu');
+            const icon = document.getElementById('iconHeaderMenuChevron');
+            if (!panel || !button) return;
+            const open = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !open);
+            button.setAttribute('aria-expanded', String(open));
+            if (icon) icon.style.transform = open ? 'rotate(180deg)' : '';
+        }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') toggleHeaderMenu(false); });
+
         const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9XoY13LuqhoR2CYTzoUpwX0xT7o1RfYSjM9-FQHb2wW9kj8MYHLWj1bk5QmugVFX1/exec";
         const DEFAULT_ADMIN_NAME = "💎 Ikhwan AY, S.Pd.";
         const ADMIN_FULL_NAME_ALT = "Pak Ikhwan Adi Yanto, S.Pd., Gr.";
@@ -2456,6 +2543,7 @@
             TABUNGAN:       "SIXBOOK_METRIC_TABUNGAN",
             PELANGGARAN:    "SIXBOOK_METRIC_PELANGGARAN",
             BINTANG:        "SIXBOOK_METRIC_BINTANG",
+            CANDY:          "SIXBOOK_METRIC_CANDY",
             ABSEN_SEM1:     "SIXBOOK_METRIC_ABSEN_SEM1",
             ABSEN_SEM2:     "SIXBOOK_METRIC_ABSEN_SEM2",
             PRAMUKA:        "SIXBOOK_METRIC_PRAMUKA",
@@ -3210,6 +3298,22 @@
             document.getElementById('overlayQuizWinnerAnim')?.classList.add('hidden');
         }
 
+        async function hadiahkanCandy(targetNis, jumlahCandy, alasan = 'Aktivitas SIXBOOK') {
+            const canonicalNis = (targetNis === 'admin' || targetNis === ADMIN_NIS) ? ADMIN_NIS : String(targetNis);
+            if (!canonicalNis || canonicalNis === ADMIN_NIS || !Number.isFinite(Number(jumlahCandy)) || Number(jumlahCandy) <= 0) return;
+            if (!dbProfilDetail[canonicalNis]) dbProfilDetail[canonicalNis] = {};
+            const pData = dbProfilDetail[canonicalNis];
+            pData.candy = Math.max(0, parseInt(pData.candy) || 0) + Math.floor(Number(jumlahCandy));
+            pData.updatedAt = Date.now();
+            simpanSemuaData();
+            if (String(currentNis) === canonicalNis) {
+                const lbl = document.getElementById('lblBannerTemanCandy');
+                if (lbl) lbl.innerText = `${pData.candy} 🍬`;
+            }
+            await kirimMetrikSpesifikKeSixbook(canonicalNis, 'CANDY', { candy: pData.candy, delta: Math.floor(Number(jumlahCandy)), alasan });
+            return pData.candy;
+        }
+
         async function hadiahkanBintangDanAutoFeedPemenang(winnerNis, jumlahBintang = 5) {
             const canonicalNis = (winnerNis === 'admin' || winnerNis === ADMIN_NIS) ? ADMIN_NIS : String(winnerNis);
             const info = getUserDisplayInfo(canonicalNis);
@@ -3467,6 +3571,7 @@
                 kirimMetrikSpesifikKeSixbook(canonicalNis, 'TABUNGAN', { tabungan: parseFloat(pData.tabungan) || 0 }, ts),
                 kirimMetrikSpesifikKeSixbook(canonicalNis, 'PELANGGARAN', { list: Array.isArray(pData.pelanggaran) ? pData.pelanggaran : [] }, ts),
                 kirimMetrikSpesifikKeSixbook(canonicalNis, 'BINTANG', { bintang: parseInt(pData.bintang) || 0 }, ts),
+                kirimMetrikSpesifikKeSixbook(canonicalNis, 'CANDY', { candy: parseInt(pData.candy) || 0, candyItems: Array.isArray(pData.candyItems) ? pData.candyItems : [] }, ts),
                 kirimMetrikSpesifikKeSixbook(canonicalNis, 'ABSEN_SEM1', {
                     sakit: parseInt(nObj.s1_sakit !== undefined ? nObj.s1_sakit : (nObj.sakit || 0)) || 0,
                     izin:  parseInt(nObj.s1_izin  !== undefined ? nObj.s1_izin  : (nObj.izin || 0)) || 0,
@@ -3560,6 +3665,10 @@
                         hasAnyMetricChange = true;
                     } else if (metricKey === 'BINTANG') {
                         pData.bintang = parseInt(payload.bintang) || 0;
+                        hasAnyMetricChange = true;
+                    } else if (metricKey === 'CANDY') {
+                        pData.candy = Math.max(0, parseInt(payload.candy) || 0);
+                        if (Array.isArray(payload.candyItems)) pData.candyItems = payload.candyItems;
                         hasAnyMetricChange = true;
                     } else if (metricKey === 'ABSEN_SEM1') {
                         nObj.s1_sakit = parseInt(payload.sakit) || 0;
@@ -5226,6 +5335,7 @@
             perbaruiTombolMuteUI();
 
             await muatSemuaDataDariIndexedDB();
+            await muatKatalogCandyShopPersisten();
             inisialisasiDropdownSiswa();
             renderGridDaftarSiswa();
 
@@ -5283,6 +5393,7 @@
             const pCovers = await muatDariIndexedDB('dbCoverPhotos', {});
 
             if (pDetail && typeof pDetail === 'object') dbProfilDetail = pDetail;
+            Object.values(dbProfilDetail).forEach(p => { if (p && typeof p === 'object' && p.candy === undefined) p.candy = 0; });
             if (pTab && typeof pTab === 'object') dbTabunganSiswa = pTab;
             if (pXp && typeof pXp === 'object') dbXpSiswa = pXp;
             if (pChat && typeof pChat === 'object') dbChatAdmin = pChat;
@@ -5529,8 +5640,122 @@
             return topNis;
         }
 
+        /* ==================== DRAWER NAVIGATION & CANDY SHOP ==================== */
+        // Katalog hadiah dimulai kosong. Semua tema dibuat manual oleh admin.
+        const CANDY_SHOP_DEFAULTS = [];
+        let CANDY_SHOP_ITEMS = muatKatalogCandyShop();
+        let candyShopEditId = null, candyShopImageData = '';
+        function muatKatalogCandyShop(){return CANDY_SHOP_DEFAULTS.map(x=>({...x}));}
+        async function simpanKatalogCandyShop(){
+            try {
+                await simpanKeIndexedDB('candyShopCatalog', CANDY_SHOP_ITEMS);
+                // Tab cloud menyimpan metadata katalog; gambar besar tetap berada di IndexedDB perangkat.
+                const payload=CANDY_SHOP_ITEMS.map(({image,...item})=>item);
+                await fetch(DEFAULT_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'sendChatMessage',nis:String(ADMIN_NIS),nama:DEFAULT_ADMIN_NAME,grup:'Hadiah',pesan:JSON.stringify({type:'CANDY_SHOP_CATALOG',items:payload,updatedAt:Date.now()}),role:'Admin'})});
+                return true;
+            } catch(e) { tampilToastCeria('Katalog tersimpan lokal, tetapi sinkronisasi cloud gagal.','warning','⚠️'); return false; }
+        }
+        async function muatKatalogCandyShopPersisten(){
+            const local=await muatDariIndexedDB('candyShopCatalog',null);
+            if(Array.isArray(local)) CANDY_SHOP_ITEMS=local;
+            if(!CANDY_SHOP_ITEMS.length){
+                try {
+                    const res=await fetch(`${DEFAULT_SCRIPT_URL}?action=getChatMessages&t=${Date.now()}`);
+                    const data=await res.json(); const rows=Array.isArray(data)?data:(data.data||data.messages||[]);
+                    const row=[...rows].reverse().find(x=>String(x.grup||'').trim().toLowerCase()==='hadiah');
+                    if(row){const parsed=typeof row.pesan==='string'?JSON.parse(row.pesan):row.pesan;if(parsed?.type==='CANDY_SHOP_CATALOG'&&Array.isArray(parsed.items)) CANDY_SHOP_ITEMS=parsed.items.map(x=>({...x,image:''}));}
+                } catch(e) {}
+            }
+            renderCandyShop();
+        }
+        function candyShopAdmin(){return String(loggedInNis||'')===String(ADMIN_NIS)||String(loggedInNis||'').toLowerCase()==='admin';}
+        function candyShopSafe(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+        function bukaDrawerNavigasi(){ document.getElementById('drawerNavSIXBOOK')?.classList.add('drawer-open'); document.getElementById('drawerNavBackdrop')?.classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+        function tutupDrawerNavigasi(){ document.getElementById('drawerNavSIXBOOK')?.classList.remove('drawer-open'); document.getElementById('drawerNavBackdrop')?.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); }
+        function pilihMenuDrawer(tab){ tutupDrawerNavigasi(); gantiTabFrame(tab); }
+        function getCandyShopProfile(){ const nis=String(loggedInNis||''); if(!nis||nis===ADMIN_NIS||nis==='admin') return null; if(!dbProfilDetail[nis]) dbProfilDetail[nis]={}; return dbProfilDetail[nis]; }
+        function renderCandyShop(){
+            const p=getCandyShopProfile(); const balance=p?Math.max(0,parseInt(p.candy)||0):0;
+            const bal=document.getElementById('lblShopCandyBalance'); if(bal) bal.textContent=candyShopAdmin()?'ADMIN MODE':`${balance} 🍬`;
+            const panel=document.getElementById('panelAdminCandyShop'); if(panel)panel.classList.toggle('hidden',!candyShopAdmin());
+            const grid=document.getElementById('gridCandyShop'); if(!grid)return;
+            const owned=Array.isArray(p?.candyItems)?p.candyItems:[];
+            grid.innerHTML=CANDY_SHOP_ITEMS.map(item=>{const bought=owned.includes(item.id);const art=item.image?`<img src="${item.image}" alt="${candyShopSafe(item.name)}" class="h-full w-full object-cover">`:`<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-pink-100 via-violet-100 to-amber-100 text-5xl">${item.icon||'🎀'}</div>`;return `<article class="candy-frame-card group relative overflow-hidden rounded-2xl border border-pink-100 bg-white p-2.5 shadow-sm"><div class="relative aspect-square overflow-hidden rounded-xl border-4 border-white bg-gradient-to-br from-pink-100 to-violet-100 shadow-inner">${art}<span class="absolute right-1 top-1 rounded-full bg-white/90 px-2 py-1 text-[10px] font-black text-amber-700 shadow">${item.price} 🍬</span></div><h4 class="mt-2 line-clamp-2 min-h-8 text-[11px] font-black text-slate-800">${candyShopSafe(item.name)}</h4><p class="line-clamp-2 min-h-7 text-[9px] text-slate-500">${candyShopSafe(item.desc||'Hadiah pilihan SIXBOOK.')}</p>${candyShopAdmin()?`<button type="button" onclick="editCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg bg-violet-100 px-2 py-2 text-[10px] font-black text-violet-800">✏️ Edit hadiah</button>`:`<button type="button" ${bought?'disabled':''} onclick="beliCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg px-2 py-2 text-[10px] font-black shadow-sm transition ${bought?'bg-emerald-100 text-emerald-800':'bg-gradient-to-r from-violet-700 to-pink-600 text-white hover:brightness-110 active:scale-95'}">${bought?'✓ Sudah dimiliki':'Tukar Candy'}</button>`}</article>`}).join('');
+            const list=document.getElementById('listCandyOwned'); if(list) list.innerHTML=owned.length?owned.map(id=>{const it=CANDY_SHOP_ITEMS.find(x=>x.id===id);return it?`<span class="mb-1 mr-1 inline-flex items-center gap-1 rounded-full border border-violet-200 bg-white px-3 py-1.5 font-bold">${it.icon||'🎀'} ${candyShopSafe(it.name)}</span>`:''}).join(''):'Belum ada hadiah yang ditukar.';
+        }
+        function editCandyShopItem(id){if(!candyShopAdmin())return;const it=CANDY_SHOP_ITEMS.find(x=>x.id===id);if(!it)return;candyShopEditId=id;document.getElementById('candyAdminName').value=it.name;document.getElementById('candyAdminPrice').value=it.price;document.getElementById('candyAdminDesc').value=it.desc||'';candyShopImageData=it.image||'';const im=document.getElementById('candyAdminPreview');im.src=candyShopImageData;im.classList.toggle('hidden',!candyShopImageData);document.getElementById('panelAdminCandyShop').scrollIntoView({behavior:'smooth',block:'center'});}
+        function resetFormCandyShopAdmin(){candyShopEditId=null;candyShopImageData='';['candyAdminName','candyAdminDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('candyAdminPrice').value=25;document.getElementById('candyAdminImage').value='';document.getElementById('candyAdminPreview').classList.add('hidden');}
+        function previewCandyShopImage(ev){const file=ev.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){tampilToastCeria('Pilih foto hadiah.','warning','🖼️');return;}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),max=480,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);candyShopImageData=c.toDataURL('image/jpeg',.78);const preview=document.getElementById('candyAdminPreview');preview.src=candyShopImageData;preview.classList.remove('hidden');};img.src=reader.result;};reader.readAsDataURL(file);}
+        async function simpanCandyShopItemAdmin(){
+            if(!candyShopAdmin())return;
+            const name=document.getElementById('candyAdminName').value.trim(),price=Math.floor(Number(document.getElementById('candyAdminPrice').value)),desc=document.getElementById('candyAdminDesc').value.trim();
+            if(!name||!Number.isFinite(price)||price<1){tampilToastCeria('Isi nama dan harga Candy minimal 1.','warning','🍬');return;}
+            if(candyShopEditId){const it=CANDY_SHOP_ITEMS.find(x=>x.id===candyShopEditId);if(it){it.name=name;it.price=price;it.desc=desc;if(candyShopImageData)it.image=candyShopImageData;}}
+            else{const id='gift_custom_'+Date.now();CANDY_SHOP_ITEMS.push({id,name,price,desc,image:candyShopImageData,icon:'🎁',type:'physical-gift'});}
+            await simpanKatalogCandyShop();
+            resetFormCandyShopAdmin();renderCandyShop();tampilToastCeria('Hadiah tersimpan di IndexedDB. Metadata dikirim ke grup cloud Hadiah.','success','💖');
+        }
+        async function beliCandyShopItem(itemId){
+            const p=getCandyShopProfile(); if(!p){tampilToastCeria('Masuk menggunakan akun siswa untuk berbelanja Candy.','warning','🔐');return;}
+            const item=CANDY_SHOP_ITEMS.find(x=>x.id===itemId); if(!item)return;
+            if(!Array.isArray(p.candyItems))p.candyItems=[]; if(p.candyItems.includes(item.id)){tampilToastCeria('Item ini sudah ada di koleksimu.','info','🎁');return;}
+            const balance=Math.max(0,parseInt(p.candy)||0); if(balance<item.price){tampilToastCeria(`Candy belum cukup. Kamu perlu ${item.price-balance} Candy lagi.`,'warning','🍬');return;}
+            if(!window.confirm(`Tukar ${item.price} Candy untuk ${item.name}?`))return;
+            p.candy=balance-item.price;p.candyItems.push(item.id);p.updatedAt=Date.now();simpanSemuaData();
+            const lbl=document.getElementById('lblBannerTemanCandy');if(lbl&&String(loggedInNis)===String(currentNis))lbl.textContent=`${p.candy} 🍬`;
+            await kirimMetrikSpesifikKeSixbook(String(loggedInNis),'CANDY',{candy:p.candy,candyItems:p.candyItems,delta:-item.price,alasan:`Pembelian ${item.name}`});renderCandyShop();tampilToastCeria(`Berhasil! ${item.name} masuk ke koleksimu. Sisa ${p.candy} Candy.`,'success','🛍️');
+        }
+
+        function bukaDrawerNavigasi(){ document.getElementById('drawerNavSIXBOOK')?.classList.add('drawer-open'); document.getElementById('drawerNavBackdrop')?.classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+        function tutupDrawerNavigasi(){ document.getElementById('drawerNavSIXBOOK')?.classList.remove('drawer-open'); document.getElementById('drawerNavBackdrop')?.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); }
+        function pilihMenuDrawer(tab){ tutupDrawerNavigasi(); gantiTabFrame(tab); }
+        function getCandyShopProfile(){ const nis=String(loggedInNis||''); if(!nis) return null; if(!dbProfilDetail[nis]) dbProfilDetail[nis]={}; return dbProfilDetail[nis]; }
+        // Shop Candy menjual hadiah fisik/alat tulis yang ditentukan manual oleh admin.
+        // Tidak ada penerapan tema aplikasi pada proses penukaran.
+        function renderCandyShop(){
+            const admin=candyShopAdmin(), p=getCandyShopProfile();
+            const balance=p?Math.max(0,parseInt(p.candy)||0):0;
+            const bal=document.getElementById('lblShopCandyBalance');
+            if(bal) bal.textContent=admin?'∞ Candy (Admin)':`${balance} 🍬`;
+            const panel=document.getElementById('panelAdminCandyShop');
+            if(panel) panel.classList.toggle('hidden',!admin);
+            const grid=document.getElementById('gridCandyShop'); if(!grid)return;
+            const owned=Array.isArray(p?.candyItems)?p.candyItems:[];
+            if(!CANDY_SHOP_ITEMS.length){
+                grid.innerHTML=`<div class="col-span-full rounded-3xl border-2 border-dashed border-pink-200 bg-white/80 px-5 py-12 text-center"><div class="text-5xl">🎁</div><h4 class="mt-3 text-lg font-black text-slate-700">Belum ada hadiah tersedia</h4><p class="mt-1 text-sm text-slate-500">Admin sedang menyiapkan hadiah untuk ditukarkan dengan Candy.</p></div>`;
+            } else {
+                grid.innerHTML=CANDY_SHOP_ITEMS.map(item=>{
+                    const bought=owned.includes(item.id);
+                    const art=item.image?`<img src="${item.image}" alt="${candyShopSafe(item.name)}" class="h-full w-full object-cover">`:`<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-pink-100 via-violet-100 to-amber-100 text-5xl">${item.icon||'🎁'}</div>`;
+                    return `<article class="candy-frame-card group relative overflow-hidden rounded-2xl border border-pink-100 bg-white p-3 shadow-sm"><div class="relative aspect-[4/3] overflow-hidden rounded-xl border-4 border-white bg-gradient-to-br from-pink-100 to-violet-100 shadow-inner">${art}<span class="absolute right-1 top-1 rounded-full bg-white/95 px-2 py-1 text-[10px] font-black text-amber-700 shadow">${item.price} 🍬</span></div><h4 class="mt-3 min-h-8 text-sm font-black text-slate-800">${candyShopSafe(item.name)}</h4><p class="min-h-12 text-[10px] text-slate-500">${candyShopSafe(item.desc||'Hadiah pilihan SIXBOOK.')}</p>${admin?`<button type="button" onclick="editCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg bg-violet-100 px-2 py-2 text-[10px] font-black text-violet-800">✏️ Edit hadiah</button>`:bought?`<button type="button" disabled class="mt-2 w-full rounded-lg bg-emerald-100 px-2 py-2 text-[10px] font-black text-emerald-800">✓ Sudah ditukar</button>`:`<button type="button" onclick="beliCandyShopItem('${item.id}')" class="mt-2 w-full rounded-lg bg-gradient-to-r from-violet-700 to-pink-600 px-2 py-2 text-[10px] font-black text-white">🎁 Tukar ${item.price} Candy</button>`}</article>`;
+                }).join('');
+            }
+            const list=document.getElementById('listCandyOwned');
+            if(list) list.innerHTML=owned.length?owned.map(id=>{const it=CANDY_SHOP_ITEMS.find(x=>x.id===id);return it?`<span class="mb-1 mr-1 inline-flex items-center gap-1 rounded-full border border-violet-200 bg-white px-3 py-1.5 font-bold">🎁 ${candyShopSafe(it.name)}</span>`:''}).join(''):'Belum ada hadiah yang ditukar.';
+        }
+        async function beliCandyShopItem(itemId){
+            const admin=candyShopAdmin(), p=getCandyShopProfile();
+            if(!p){tampilToastCeria('Silakan masuk menggunakan akun siswa.','warning','🔐');return;}
+            const item=CANDY_SHOP_ITEMS.find(x=>x.id===itemId); if(!item)return;
+            if(!Array.isArray(p.candyItems))p.candyItems=[];
+            if(p.candyItems.includes(item.id)){tampilToastCeria('Hadiah ini sudah pernah ditukar.','info','🎁');return;}
+            const balance=Math.max(0,parseInt(p.candy)||0);
+            if(!admin&&balance<item.price){tampilToastCeria(`Candy belum cukup. Kamu perlu ${item.price-balance} Candy lagi.`,'warning','🍬');return;}
+            if(!window.confirm(admin?`Uji penukaran admin: ambil hadiah ${item.name} tanpa mengurangi Candy?`:`Tukarkan ${item.price} Candy dengan hadiah ${item.name}?`))return;
+            if(!admin)p.candy=balance-item.price;
+            p.candyItems.push(item.id); p.updatedAt=Date.now();
+            if(!Array.isArray(p.candyGiftHistory))p.candyGiftHistory=[];
+            p.candyGiftHistory.push({id:item.id,name:item.name,price:item.price,at:Date.now(),type:admin?'admin-test':'student-redemption'});
+            simpanSemuaData();
+            if(!admin) await kirimMetrikSpesifikKeSixbook(String(loggedInNis),'CANDY',{candy:p.candy,candyItems:p.candyItems,candyGiftHistory:p.candyGiftHistory,delta:-item.price,alasan:`Tukar hadiah ${item.name}`});
+            renderCandyShop();
+            tampilToastCeria(admin?`Uji penukaran berhasil: ${item.name}. Saldo admin tetap ∞.`:`Berhasil menukar ${item.name}! Sisa ${p.candy} Candy. Silakan hubungi guru/admin untuk mengambil hadiah.`,'success','🎁');
+        }
+
+
         /* ==================== TAB NAVIGATION ==================== */
         function gantiTabFrame(tabName) {
+            tutupDrawerNavigasi();
             const sections = {
                 'status': 'frameSectionStatus',
                 'chat-admin': 'frameSectionChatAdmin',
@@ -5538,7 +5763,8 @@
                 'profil': 'frameSectionProfil',
                 'nilai': 'frameSectionNilai',
                 'daftar-siswa': 'frameSectionDaftarSiswa',
-                'menu-admin': 'frameSectionMenuAdmin'
+                'menu-admin': 'frameSectionMenuAdmin',
+                'shop': 'frameSectionShop'
             };
             const buttons = {
                 'status': 'tabBtnStatus',
@@ -5547,7 +5773,8 @@
                 'profil': 'tabBtnProfil',
                 'nilai': 'tabBtnNilai',
                 'daftar-siswa': 'tabBtnDaftarSiswa',
-                'menu-admin': 'tabBtnMenuAdmin'
+                'menu-admin': 'tabBtnMenuAdmin',
+                'shop': 'tabBtnShop'
             };
 
             Object.keys(sections).forEach(key => {
@@ -5582,7 +5809,9 @@
                 }
             }
 
-            if (tabName === 'status') {
+            if (tabName === 'shop') {
+                renderCandyShop();
+            } else if (tabName === 'status') {
                 renderBannerBerandaAktif();
             } else if (tabName === 'daftar-siswa') {
                 perbaruiBadgeAntrianAlumniAdmin();
@@ -5898,6 +6127,8 @@
             document.getElementById('lblBannerTemanTotalPost').innerText = ownPostsCount;
             document.getElementById('lblBannerTemanTotalMention').innerText = mentionPostsCount;
             document.getElementById('lblBannerTemanBintang').innerText = `${parseInt(pData.bintang) || 0} ⭐`;
+            const lblCandy = document.getElementById('lblBannerTemanCandy');
+            if (lblCandy) lblCandy.innerText = `${Math.max(0, parseInt(pData.candy) || 0)} 🍬`;
             document.getElementById('lblBannerTemanXP').innerText = `${parseInt(pData.xp) || 0} XP`;
 
             const boxTabungan = document.getElementById('boxBannerSaldoTabungan');
@@ -6073,7 +6304,7 @@
             const filtered = allTargets.filter(t => !kw || t.nama.toLowerCase().includes(kw) || t.role.toLowerCase().includes(kw));
 
             if (filtered.length === 0) {
-                popover.innerHTML = `<div class="p-3 text-center text-slate-500 italic">Nama teman tidak ditemukan...</div>`;
+                popover.innerHTML = `<div class="p-3 text-center text-slate-500 italic">Nama hadiahn tidak ditemukan...</div>`;
                 return;
             }
 
@@ -6432,7 +6663,8 @@
 
             if (isCorrect) {
                 await hadiahkanBintangDanAutoFeedPemenang(myNis, starsEarned);
-                tampilToastCeria(`HEBAT! ${info.nama} benar & mendapat +${starsEarned} Bintang ⭐🎉`, "success", "🏆");
+                await hadiahkanCandy(myNis, 2, 'Jawaban benar kuis berantai');
+                tampilToastCeria(`HEBAT! ${info.nama} benar & mendapat +${starsEarned} Bintang ⭐ serta +2 Candy 🍬🎉`, "success", "🏆");
             } else {
                 playBeepSound(310, 'sawtooth', 0.22);
                 const sisa = quiz.maxPlayers - quiz.attempts.length;
@@ -6528,7 +6760,8 @@
 
             if (isCorrect) {
                 await hadiahkanBintangDanAutoFeedPemenang(myNis, starsEarned);
-                tampilToastCeria(`TEPAT SEKALI! ${info.nama} menjawab "${singleWordAnswer}" & mendapat +${starsEarned} Bintang ⭐🎉`, "success", "🏆");
+                await hadiahkanCandy(myNis, 2, 'Jawaban benar kuis berantai');
+                tampilToastCeria(`TEPAT SEKALI! ${info.nama} menjawab "${singleWordAnswer}" & mendapat +${starsEarned} Bintang ⭐ serta +2 Candy 🍬🎉`, "success", "🏆");
             } else {
                 playBeepSound(310, 'sawtooth', 0.22);
                 const sisa = quiz.maxPlayers - quiz.attempts.length;
@@ -6765,7 +6998,15 @@
             const win = window.open('', '_blank');
             if (!win) { tampilToastCeria('Izinkan pop-up browser untuk mencetak rekap PDF.', 'warning', '📄'); return; }
             win.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Rekap ${safe(task.title)}</title>
-            <style>body{font-family:Arial,sans-serif;color:#222;padding:28px}h1{font-size:20px;margin-bottom:5px}p{margin:5px 0 18px;color:#555;font-size:12px}.summary{margin:12px 0;padding:10px;background:#f4efff;border-radius:8px;font-size:13px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #bbb;padding:8px;text-align:left}th{background:#eee}td.score{text-align:center;font-weight:bold}.foot{margin-top:30px;text-align:right;font-size:12px}@media print{body{padding:0}}</style></head><body>
+            <style>body{font-family:Arial,sans-serif;color:#222;padding:28px}h1{font-size:20px;margin-bottom:5px}p{margin:5px 0 18px;color:#555;font-size:12px}.summary{margin:12px 0;padding:10px;background:#f4efff;border-radius:8px;font-size:13px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #bbb;padding:8px;text-align:left}th{background:#eee}td.score{text-align:center;font-weight:bold}.foot{margin-top:30px;text-align:right;font-size:12px}@media print{body{padding:0}}
+    /* Header compact & collapsible quick actions */
+    .cheerful-header{isolation:isolate;overflow:visible;box-shadow:0 16px 42px rgba(105,55,145,.16)}
+    #panelHeaderMenu{animation:headerMenuIn .18s ease-out;}
+    #panelHeaderMenu:not(.hidden){display:block}
+    #btnToggleHeaderMenu:focus-visible,#panelHeaderMenu button:focus-visible,#panelHeaderMenu a:focus-visible{outline:3px solid #f9a8d4;outline-offset:2px}
+    @keyframes headerMenuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:640px){.cheerful-header{border-radius:22px!important}.cheerful-header #panelHeaderMenu>div:last-child{justify-content:stretch}.cheerful-header #panelHeaderMenu a,.cheerful-header #panelHeaderMenu button{flex:1 1 calc(50% - .5rem)}}
+</style></head><body>
             <h1>REKAP HASIL TUGAS SISWA</h1><p>${safe(task.title)}<br>Dicetak: ${new Date().toLocaleString('id-ID')}</p>
             <div class="summary">Jumlah pengumpul: <b>${submissions.length}</b> &nbsp; | &nbsp; Rata-rata nilai: <b>${avg}</b> &nbsp; | &nbsp; Jumlah soal: <b>${task.questions.length}</b></div>
             <table><thead><tr><th>No.</th><th>Nama Siswa</th><th>NIS</th><th>Nilai</th><th>Jawaban Benar</th><th>Waktu Mengumpulkan</th></tr></thead><tbody>${rows || '<tr><td colspan="6" style="text-align:center">Belum ada siswa yang mengumpulkan.</td></tr>'}</tbody></table>
@@ -6954,8 +7195,13 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
             const score=Math.round(correct/task.questions.length*100);
             mine.submitted=true; mine.score=score; mine.correct=correct; mine.submittedAt=Date.now(); mine.timeout=timeout;
             const info=getUserDisplayInfo(nis);
+            if (score > 90 && !mine.candyRewarded) {
+                mine.candyRewarded = true;
+                mine.candyRewardAmount = 10;
+                await hadiahkanCandy(nis, 10, `Nilai tugas ${task.title} di atas 90`);
+            }
             const resultPost={id:`post_result_${Date.now()}_${nis}`,nis,nama:info.nama,waktu:getWaktuSekarangFormat(),
-                teks:`Saya sudah menyelesaikan tugas "${task.title}". Nilai saya:`,scoreResult:score,
+                teks:`Saya sudah menyelesaikan tugas "${task.title}". Nilai saya: ${score}${score>90?' • Bonus +10 Candy 🍬':''}`,scoreResult:score,
                 foto:"",youtubeUrl:"",quiz:null,likes:[],reposts:[],isDeleted:false,comments:[]};
             listFeedsPost.unshift(resultPost); simpanSemuaData(); renderFeedsStatus(); renderBannerBerandaAktif();
             await kirimSinglePostKeTabSixbook(post); await kirimSinglePostKeTabSixbook(resultPost);
@@ -9713,6 +9959,22 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                 }
             }, 120);
         }
+
+        // Mode malam otomatis: aktif pukul 18.00–05.59 waktu perangkat.
+        // Tema Candy yang dipilih tetap tersimpan; mode malam hanya menjadi lapisan suasana.
+        function perbaruiModeMalamSIXBOOK(){
+            const jam = new Date().getHours();
+            const malam = jam >= 18 || jam < 6;
+            document.body.classList.toggle('is-night', malam);
+            document.body.dataset.skyMode = malam ? 'night' : 'day';
+        }
+        function mulaiModeMalamOtomatisSIXBOOK(){
+            perbaruiModeMalamSIXBOOK();
+            if(window._sixbookNightTimer) clearInterval(window._sixbookNightTimer);
+            window._sixbookNightTimer = setInterval(perbaruiModeMalamSIXBOOK, 60000);
+            document.addEventListener('visibilitychange',()=>{if(!document.hidden)perbaruiModeMalamSIXBOOK();});
+        }
+        mulaiModeMalamOtomatisSIXBOOK();
 
         function kompresGambarBase64(dataUrl, maxWidth = 800, quality = 0.75) {
             return new Promise((resolve) => {
