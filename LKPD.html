@@ -3085,7 +3085,7 @@
         }
         document.addEventListener('keydown', function(e) { if (e.key === 'Escape') toggleHeaderMenu(false); });
 
-        const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhodqlk3i-GWCedYGqN8ebdrcjdNykkJ79L5PF7rus5M4Jd3mv0gOnAtJ73UKHBrww/exec";
+        const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1g1SiWd6t9gQ_-snBMSvYdOiENqWM3hibNh5RObV5R-Wfu0gNHTtcxbXm6SPnOwWo/exec";
         const DEFAULT_ADMIN_NAME = "💎 Ikhwan AY, S.Pd.";
         const ADMIN_FULL_NAME_ALT = "Pak Ikhwan Adi Yanto, S.Pd., Gr.";
         const ADMIN_NIS = "082225575222";
@@ -3282,6 +3282,7 @@
 
         let dbCloudSyncMeta = {
             lastCloudSignature: "",
+            lastCloudVersion: "",
             lastPullAt: 0,
             processedRowKeys: {}
         };
@@ -9047,8 +9048,36 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
 
         async function tarikSemuaDataTabSixbook(showToastFeedback = false) {
             if (!DEFAULT_SCRIPT_URL || isPullingCloudNow) return;
+
+            // SMART SYNC: cek nomor versi terlebih dahulu. Data penuh hanya ditarik
+            // bila versi Google Sheet berubah atau Admin meminta sinkronisasi paksa.
+            let checkedCloudVersion = "";
+            if (!showToastFeedback) {
+                try {
+                    const versionRes = await fetch(
+                        `${DEFAULT_SCRIPT_URL}?action=syncVersion&t=${Date.now()}`,
+                        { cache: 'no-store' }
+                    );
+                    const versionJson = await versionRes.json();
+                    if (versionJson && versionJson.status === 'ok' && versionJson.version !== undefined) {
+                        checkedCloudVersion = String(versionJson.version);
+                        if (
+                            dbCloudSyncMeta.lastCloudVersion !== "" &&
+                            checkedCloudVersion === String(dbCloudSyncMeta.lastCloudVersion)
+                        ) {
+                            perbaruiTimestampSync();
+                            setStatusSyncCloud('synced', 'Smart Sync • Tidak ada perubahan');
+                            return;
+                        }
+                    }
+                } catch (versionErr) {
+                    // Kompatibilitas: jika endpoint versi belum tersedia, lanjutkan
+                    // mekanisme lama agar aplikasi tidak berhenti sinkron.
+                }
+            }
+
             isPullingCloudNow = true;
-            setStatusSyncCloud('syncing', 'Tarik SIXBOOK & KUIS...');
+            setStatusSyncCloud('syncing', checkedCloudVersion ? 'Perubahan terdeteksi • Memperbarui...' : 'Memeriksa SIXBOOK & KUIS...');
 
             try {
                 // Tarik dari endpoint umum sekaligus grup KUIS secara paralel agar tidak ada data kuis terlewat
@@ -9288,8 +9317,13 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                     }
                 }
 
+                if (checkedCloudVersion !== "") {
+                    dbCloudSyncMeta.lastCloudVersion = checkedCloudVersion;
+                    dbCloudSyncMeta.lastPullAt = Date.now();
+                    simpanKeIndexedDB('dbCloudSyncMeta', dbCloudSyncMeta);
+                }
                 perbaruiTimestampSync();
-                setStatusSyncCloud('synced', 'IndexedDB Sync');
+                setStatusSyncCloud('synced', checkedCloudVersion ? 'Smart Sync aktif' : 'IndexedDB Sync');
                 if (showToastFeedback) {
                     playBeepSound(1020, 'sine', 0.12);
                     tampilToastCeria("Data Tab SIXBOOK & Grup KUIS berhasil disegarkan! 🍬", "success", "☁️");
