@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8d9f0">
+<title>GAME SERU — SIXBOOK Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#38264e;--muted:#806d91;--pink:#f472b6;--purple:#8b5cf6;--lav:#eee5ff;--line:#eadcf5;--paper:#fffaff;--shadow:0 14px 35px #7c3aed13}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 4%,#ffe2f2 0,transparent 25rem),radial-gradient(circle at 95% 18%,#e8ddff 0,transparent 26rem),linear-gradient(135deg,#fffaff,#f8f5ff 55%,#fff5fb);min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1220px;margin:auto;padding:22px 22px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:1000;letter-spacing:.2px}.brandmark{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#ffb7df,#cbb7ff);font-size:25px;box-shadow:0 7px 18px #b66bc633}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#a16db3}.top-actions{display:flex;gap:9px;align-items:center}.pillbtn{border:0;border-radius:999px;padding:11px 17px;font-weight:900;background:#fff;box-shadow:var(--shadow);color:var(--ink)}.pillbtn.primary{background:linear-gradient(120deg,#ec4899,#a855f7);color:#fff}.hero{position:relative;overflow:hidden;border-radius:30px;padding:34px 38px;background:linear-gradient(115deg,#fbcfe8 0%,#e9d5ff 54%,#c7d2fe 100%);box-shadow:0 18px 40px #9d70c51c;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:220px}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff55}.hero:before{width:210px;height:210px;right:15%;top:-130px}.hero:after{width:130px;height:130px;right:4%;bottom:-80px}.hero-copy{position:relative;z-index:1;max-width:650px}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#ffffff9c;border:1px solid #fff9;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:1000;letter-spacing:1.2px;color:#7a438e}.hero h1{font-size:clamp(35px,5vw,58px);line-height:1;margin:14px 0 10px;font-weight:1000;letter-spacing:-1.8px;color:#512c76}.hero p{margin:0;color:#674a83;font-weight:800;font-size:15px}.hero-art{position:relative;z-index:1;font-size:clamp(70px,10vw,115px);filter:drop-shadow(0 12px 10px #8652a333);transform:rotate(-7deg);padding:8px 28px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 30px}.stat{background:#ffffffc9;border:1px solid #fff;border-radius:18px;padding:12px 16px;min-width:145px;box-shadow:var(--shadow)}.stat b{font-size:19px;display:block}.stat span{font-size:11px;color:var(--muted);font-weight:900}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 15px}.sectionhead h2{margin:0;font-size:23px;font-weight:1000}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px;font-weight:700}.tools{display:flex;gap:9px;flex-wrap:wrap}.search{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 13px;min-width:210px;outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:#c084fc;box-shadow:0 0 0 3px #c084fc25;outline:none}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.filter{border:1px solid var(--line);background:#fff;color:#806d91;border-radius:99px;padding:8px 13px;font-size:11px;font-weight:900}.filter.active{background:#6d3e91;color:#fff;border-color:#6d3e91}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:18px}.game-card{background:#fff;border:1px solid #f0e5f6;border-radius:23px;overflow:hidden;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column;min-width:0}.game-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px #7c3aed20}.poster{height:178px;position:relative;overflow:hidden;background:linear-gradient(135deg,#fbcfe8,#ddd6fe);display:grid;place-items:center}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster-fallback{font-size:64px;filter:drop-shadow(0 8px 7px #67408033)}.poster:after{content:"";position:absolute;inset:auto 0 0;height:55px;background:linear-gradient(transparent,#2e174a48);pointer-events:none}.tag{position:absolute;z-index:1;left:12px;top:12px;border-radius:99px;padding:5px 9px;background:#ffffffdf;color:#68447f;font-size:9px;font-weight:1000;letter-spacing:.5px}.card-body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}.card-body h3{font-size:17px;margin:0;font-weight:1000}.desc{font-size:11px;line-height:1.55;color:var(--muted);font-weight:700;min-height:34px}.card-foot{display:flex;gap:7px;margin-top:auto;padding-top:8px}.play{border:0;border-radius:12px;padding:10px 12px;background:linear-gradient(110deg,#ec4899,#a855f7);color:#fff;font-weight:1000;font-size:11px;flex:1;box-shadow:0 6px 12px #b56bc52b}.edit,.del{border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 10px;color:#76518d;font-weight:900}.empty{grid-column:1/-1;text-align:center;border:2px dashed #decbed;background:#ffffff9c;border-radius:24px;padding:45px 20px}.empty .emoji{font-size:48px}.empty h3{margin:8px 0 4px}.empty p{margin:0;color:var(--muted);font-size:12px;font-weight:700}.admin-note{display:none;margin:15px 0 0;padding:12px 15px;border-radius:15px;background:#fff7ed;border:1px solid #fed7aa;color:#9a5b1d;font-size:11px;font-weight:800}.footer{text-align:center;color:#9a88a8;font-size:11px;font-weight:800;margin-top:38px}
+.modal{position:fixed;inset:0;background:#24133388;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.show{display:flex}.dialog{width:min(600px,100%);max-height:92vh;overflow:auto;background:#fffaff;border-radius:25px;padding:22px;box-shadow:0 25px 80px #24133355}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.dialog-head h2{margin:0;font-size:21px}.xbtn{border:0;background:#f1e8f8;border-radius:50%;width:35px;height:35px;font-size:19px;color:#65417c}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;font-weight:1000;color:#6c4b82}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;color:var(--ink);font-size:13px}.field textarea{min-height:72px;resize:vertical}.upload{border:2px dashed #d9c2eb;border-radius:15px;padding:14px;background:#fff;text-align:center}.upload input{font-size:11px}.preview{width:100%;max-height:170px;object-fit:contain;border-radius:12px;margin-top:10px;display:none;background:#f5effa}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.secondary{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 15px;font-weight:900;color:#76518d}.save{border:0;border-radius:12px;background:linear-gradient(110deg,#ec4899,#a855f7);padding:10px 17px;color:#fff;font-weight:1000}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:40;background:#38264e;color:#fff;padding:12px 17px;border-radius:99px;font-size:12px;font-weight:900;box-shadow:0 12px 30px #38264e44;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+@media(max-width:650px){.wrap{padding:14px 13px 40px}.hero{padding:25px 22px;min-height:180px;border-radius:23px}.hero-art{padding:0;font-size:67px}.hero p{font-size:12px}.topbar{margin-bottom:15px}.brandmark{width:42px;height:42px}.top-actions .pillbtn{padding:9px 12px;font-size:11px}.sectionhead{align-items:start;flex-direction:column}.tools{width:100%}.search{flex:1;min-width:0;width:100%}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:130px}.card-body{padding:11px}.card-body h3{font-size:14px}.desc{font-size:10px}.play{font-size:10px;padding:9px 6px}.edit,.del{padding:7px}.stat{min-width:calc(50% - 6px);flex:1}.stat b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">🎮</div><div>SIXBOOK <small>PLAYGROUND</small></div></div>
+    <div class="top-actions"><button class="pillbtn" onclick="goBack()">← SIXBOOK</button><button id="adminAddTop" class="pillbtn primary hidden" onclick="openForm()">＋ Tambah Game</button></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">✨ PLAY • LEARN • HAVE FUN</div>
+      <h1>GAME SERU!</h1>
+      <p>Temukan permainan favoritmu. Ayo bermain, berpetualang, dan pecahkan rekor!</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">🕹️</div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="statGames">0</b><span>🎲 GAME TERSEDIA</span></div>
+    <div class="stat"><b id="statCategories">0</b><span>🌈 KATEGORI</span></div>
+    <div class="stat"><b id="statMode">SISWA</b><span>👤 MODE AKSES</span></div>
+  </div>
+
+  <div class="sectionhead">
+    <div><h2>🌟 Galeri Permainan</h2><p>Pilih poster game favoritmu dan mulai petualangan!</p></div>
+    <div class="tools"><input id="searchBox" class="search" type="search" placeholder="🔎 Cari nama permainan..." oninput="renderGames()"></div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <main id="gallery" class="gallery"><div class="empty"><div class="emoji">🍬</div><h3>Menyiapkan dunia permainan...</h3><p>Tunggu sebentar, ya!</p></div></main>
+  <div id="adminNotice" class="admin-note">Mode pengelola aktif. Tambahkan poster dan tautan game melalui tombol “Tambah Game”.</div>
+  <footer class="footer">SIXBOOK GAME GALLERY · Belajar jadi lebih menyenangkan 💜</footer>
+</div>
+
+<div class="modal" id="gameModal" role="dialog" aria-modal="true">
+ <div class="dialog">
+  <div class="dialog-head"><h2 id="formTitle">✨ Tambahkan Game</h2><button class="xbtn" onclick="closeForm()">×</button></div>
+  <form id="gameForm">
+   <input type="hidden" id="gameId">
+   <div class="field"><label for="gameName">NAMA PERMAINAN *</label><input id="gameName" maxlength="70" required placeholder="Contoh: Petualangan Matematika"></div>
+   <div class="field"><label for="gameUrl">LINK GAME ONLINE *</label><input id="gameUrl" type="url" required placeholder="https://alamat-game-kamu.com"></div>
+   <div class="field"><label for="gameDesc">DESKRIPSI SINGKAT</label><textarea id="gameDesc" maxlength="180" placeholder="Ceritakan keseruan permainan ini..."></textarea></div>
+   <div class="field"><label for="gameCategory">KATEGORI</label><select id="gameCategory"><option>Edu-game</option><option>Arcade</option><option>Puzzle</option><option>Petualangan</option><option>Kuis</option><option>Kreativitas</option><option>Lainnya</option></select></div>
+   <div class="field"><label>POSTER GAME</label><div class="upload"><div style="font-size:27px">🖼️</div><strong style="font-size:12px">Pilih gambar poster</strong><p style="font-size:10px;color:#806d91;margin:3px 0 8px">PNG, JPG, WEBP · gambar akan diperkecil otomatis</p><input id="gamePoster" type="file" accept="image/*"><img id="posterPreview" class="preview" alt="Pratinjau poster"></div><input type="hidden" id="posterData"></div>
+   <div class="field"><label for="gamePosterUrl">ATAU LINK GAMBAR POSTER (OPSIONAL)</label><input id="gamePosterUrl" type="url" placeholder="https://.../poster.jpg"></div>
+   <div class="dialog-actions"><button type="button" class="secondary" onclick="closeForm()">Batal</button><button type="submit" class="save" id="saveButton">Simpan ke Galeri ✨</button></div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyhodqlk3i-GWCedYGqN8ebdrcjdNykkJ79L5PF7rus5M4Jd3mv0gOnAtJ73UKHBrww/exec";
+const ADMIN_NIS = "082225575222";
+const GAME_GROUP = "GAME_GALLERY";
+const CACHE_KEY = "sixbook_game_gallery_cache_v1";
+let games = [], activeCategory = "Semua", isAdmin = false, currentUser = null, busy = false;
+
+function readSession(){
+  try {
+    const params = new URLSearchParams(location.search);
+    const passedRole = params.get("role");
+    const passedNis = params.get("nis");
+    const raw = localStorage.getItem("sixbook_idb_savedLoginSession");
+    const s = raw ? JSON.parse(raw) : null;
+    // Prefer the live SIXBOOK session passed by its drawer; fall back to remembered login.
+    if (passedRole === "admin" && String(passedNis || "") === ADMIN_NIS) { isAdmin = true; currentUser = {role:"admin",nis:passedNis}; }
+    else if (s && String(s.nis || "") === ADMIN_NIS && s.role === "admin") { isAdmin = true; currentUser = s; }
+    else { isAdmin = false; currentUser = s; }
+  } catch(e) { isAdmin = false; }
+  document.getElementById("adminAddTop").classList.toggle("hidden", !isAdmin);
+  document.getElementById("adminNotice").style.display = isAdmin ? "block" : "none";
+  document.getElementById("statMode").textContent = isAdmin ? "ADMIN" : "SISWA";
+}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
+function goBack(){if(history.length>1)history.back();else location.href="index.html"}
+function safeUrl(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch(e){return ""}}
+function parseRecord(row){
+  try {
+    const d=typeof row.pesan==="string"?JSON.parse(row.pesan):row.pesan;
+    if(!d || d.type!=="SIXBOOK_GAME_GALLERY")return null;
+    return d;
+  } catch(e){return null}
+}
+function applyRecords(rows){
+  const latest=new Map();
+  rows.filter(r=>r.grup===GAME_GROUP || r.grup==="GAME_GALLERY").forEach(row=>{
+    const d=parseRecord(row); if(!d || !d.game || !d.game.id)return;
+    const old=latest.get(d.game.id);
+    if(!old || Number(d.updatedAt||0)>=Number(old.updatedAt||0))latest.set(d.game.id,d);
+  });
+  games=[...latest.values()].filter(x=>x.op!=="delete").map(x=>x.game).sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(String(b.name)));
+}
+function readCache(){try{const v=JSON.parse(localStorage.getItem(CACHE_KEY)||"[]");if(Array.isArray(v))games=v}catch(e){}}
+function saveCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify(games))}catch(e){}}
+async function loadGames(){
+  readCache(); renderGames();
+  try{
+    const r=await fetch(API_URL+"?action=getChatMessages&t="+Date.now(),{cache:"no-store"});
+    const j=await r.json(); if(j.status==="ok" && Array.isArray(j.data)){applyRecords(j.data);saveCache();renderGames()}
+    else throw new Error("Data cloud tidak terbaca");
+  }catch(e){toast("Mode cache aktif. Periksa koneksi cloud jika data belum muncul.");}
+}
+async function sendRecord(op,game){
+  const body={action:"sendChatMessage",nis:ADMIN_NIS,nama:"Admin SIXBOOK",role:"Admin",grup:GAME_GROUP,pesan:JSON.stringify({type:"SIXBOOK_GAME_GALLERY",op,game,updatedAt:Date.now()})};
+  const r=await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  // no-cors menghasilkan opaque response; request selesai dikirim, verifikasi dilakukan saat pemuatan ulang data cloud.
+}
+function renderGames(){
+  const query=(document.getElementById("searchBox").value||"").trim().toLowerCase();
+  const cats=["Semua",...new Set(games.map(g=>g.category||"Lainnya"))];
+  const filter=document.getElementById("filters");
+  filter.innerHTML=cats.map(c=>`<button class="filter ${activeCategory===c?"active":""}" onclick="setCategory(${JSON.stringify(c).replace(/"/g,"&quot;")})">${c}</button>`).join("");
+  const list=games.filter(g=>(activeCategory==="Semua"||g.category===activeCategory)&&(!query||`${g.name} ${g.description} ${g.category}`.toLowerCase().includes(query)));
+  document.getElementById("statGames").textContent=games.length;
+  document.getElementById("statCategories").textContent=new Set(games.map(g=>g.category)).size;
+  const root=document.getElementById("gallery");
+  if(!list.length){root.innerHTML=`<div class="empty"><div class="emoji">${games.length?"🔎":"🍭"}</div><h3>${games.length?"Game tidak ditemukan":"Galeri masih menunggu game pertamamu!"}</h3><p>${games.length?"Coba kata kunci atau kategori lain.":(isAdmin?"Klik “Tambah Game” untuk memasukkan game online buatanmu.":"Nantikan permainan seru yang akan hadir di sini.")}</p></div>`;return}
+  root.innerHTML=list.map(g=>{
+    const poster=safeUrl(g.posterUrl||"")||g.posterData||"";
+    const visual=poster?`<img src="${poster}" alt="Poster ${escapeHtml(g.name)}" loading="lazy" onerror="this.remove()">`:`<div class="poster-fallback">${g.emoji||"🎮"}</div>`;
+    return `<article class="game-card"><div class="poster"><span class="tag">${escapeHtml(g.category||"GAME")}</span>${visual}</div><div class="card-body"><h3>${escapeHtml(g.name)}</h3><div class="desc">${escapeHtml(g.description||"Siap untuk bermain? Ayo mulai petualanganmu!")}</div><div class="card-foot"><button class="play" onclick="playGame('${encodeURIComponent(g.id)}')">▶ MAIN SEKARANG</button>${isAdmin?`<button class="edit" title="Edit game" onclick="editGame('${encodeURIComponent(g.id)}')">✎</button><button class="del" title="Hapus game" onclick="deleteGame('${encodeURIComponent(g.id)}')">×</button>`:""}</div></div></article>`;
+  }).join("");
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setCategory(c){activeCategory=c;renderGames()}
+function playGame(id){const g=games.find(x=>x.id===decodeURIComponent(id));if(!g)return;const url=safeUrl(g.url);if(!url){toast("Link game belum valid.");return}window.open(url,"_blank","noopener,noreferrer")}
+function openForm(game=null){
+ if(!isAdmin){toast("Menu ini khusus admin.");return}
+ document.getElementById("gameForm").reset();document.getElementById("gameId").value=game?.id||"";
+ document.getElementById("formTitle").textContent=game?"✏️ Edit Game":"✨ Tambahkan Game";
+ document.getElementById("gameName").value=game?.name||"";document.getElementById("gameUrl").value=game?.url||"";
+ document.getElementById("gameDesc").value=game?.description||"";document.getElementById("gameCategory").value=game?.category||"Edu-game";
+ document.getElementById("posterData").value=game?.posterData||"";document.getElementById("gamePosterUrl").value=game?.posterUrl||"";
+ const preview=document.getElementById("posterPreview");const src=game?.posterData||game?.posterUrl||"";
+ preview.src=src;preview.style.display=src?"block":"none";document.getElementById("gameModal").classList.add("show");
+}
+function closeForm(){document.getElementById("gameModal").classList.remove("show")}
+function editGame(id){const g=games.find(x=>x.id===decodeURIComponent(id));if(g)openForm(g)}
+async function deleteGame(id){
+ if(!isAdmin)return;const g=games.find(x=>x.id===decodeURIComponent(id));if(!g||!confirm(`Hapus game "${g.name}" dari galeri?`))return;
+ try{await sendRecord("delete",g);games=games.filter(x=>x.id!==g.id);saveCache();renderGames();toast("Game dihapus dari galeri.");}catch(e){toast("Gagal menghapus ke cloud. Coba lagi.");}
+}
+function compressImage(file){
+ return new Promise((resolve,reject)=>{
+  if(!file.type.startsWith("image/"))return reject(new Error("File harus berupa gambar."));
+  const reader=new FileReader();reader.onerror=()=>reject(new Error("Gambar gagal dibaca."));
+  reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error("Format gambar tidak didukung."));
+   img.onload=()=>{const c=document.createElement("canvas"),maxW=440,maxH=560,scale=Math.min(1,maxW/img.width,maxH/img.height);c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);const ctx=c.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);let q=.72,data=c.toDataURL("image/jpeg",q);while(data.length>42000&&q>.34){q-=.07;data=c.toDataURL("image/jpeg",q)}if(data.length>48000)return reject(new Error("Poster terlalu besar. Pilih gambar yang lebih sederhana."));resolve(data);};
+   img.src=reader.result;};reader.readAsDataURL(file);
+ });
+}
+document.getElementById("gamePoster").addEventListener("change",async e=>{
+ const f=e.target.files?.[0];if(!f)return;try{const data=await compressImage(f);document.getElementById("posterData").value=data;document.getElementById("gamePosterUrl").value="";const p=document.getElementById("posterPreview");p.src=data;p.style.display="block";toast("Poster siap digunakan ✨")}catch(err){toast(err.message)}
+});
+document.getElementById("gamePosterUrl").addEventListener("input",e=>{
+ const p=document.getElementById("posterPreview"),u=safeUrl(e.target.value);if(u){p.src=u;p.style.display="block";document.getElementById("posterData").value=""}
+});
+document.getElementById("gameForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!isAdmin||busy)return;const name=document.getElementById("gameName").value.trim(),url=safeUrl(document.getElementById("gameUrl").value.trim());if(!name||!url){toast("Nama dan link game wajib diisi.");return}
+ const id=document.getElementById("gameId").value||("game_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7));
+ const old=games.find(g=>g.id===id);
+ const game={id,name,url,description:document.getElementById("gameDesc").value.trim(),category:document.getElementById("gameCategory").value,posterData:document.getElementById("posterData").value||old?.posterData||"",posterUrl:safeUrl(document.getElementById("gamePosterUrl").value.trim())||old?.posterUrl||"",emoji:old?.emoji||"🎮",order:old?.order||Date.now(),updatedAt:Date.now()};
+ if(game.posterData)game.posterUrl="";
+ busy=true;const btn=document.getElementById("saveButton");btn.disabled=true;btn.textContent="Menyimpan...";
+ try{await sendRecord("upsert",game);games=games.filter(g=>g.id!==id);games.push(game);saveCache();renderGames();closeForm();toast(old?"Game berhasil diperbarui!":"Game berhasil ditambahkan!")}
+ catch(err){toast("Belum berhasil tersimpan ke cloud. Periksa koneksi lalu coba lagi.");}
+ finally{busy=false;btn.disabled=false;btn.textContent="Simpan ke Galeri ✨"}
+});
+readSession();loadGames();
+</script>
+</body>
+</html>
