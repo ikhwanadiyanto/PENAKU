@@ -1223,6 +1223,21 @@
     @keyframes voucherGiftBounce{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-8px) rotate(5deg)}}
     @media(prefers-reduced-motion:reduce){.voucher-celebration-card,.voucher-celebration-gift,.voucher-celebration-candy-rain span{animation:none!important;transition:none!important}}
 
+
+        /* Admin composer: compact icon-only actions with accessible hover/focus bubbles */
+        .sixbook-icon-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+        .sixbook-icon-action{position:relative;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #ead5ef;border-radius:14px;background:linear-gradient(145deg,#fff,#fff3fa);color:#8b4c9f;box-shadow:0 3px 9px rgba(174,125,190,.12);transition:transform .2s ease,box-shadow .2s ease}
+        .sixbook-icon-action i{font-size:17px}
+        .sixbook-icon-action:hover,.sixbook-icon-action:focus-visible{transform:translateY(-3px) scale(1.05);box-shadow:0 8px 16px rgba(174,125,190,.22);outline:none}
+        .sixbook-icon-action::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,5px);opacity:0;visibility:hidden;pointer-events:none;white-space:nowrap;padding:7px 11px;border-radius:10px;background:#49365f;color:white;font:800 10px Poppins,sans-serif;box-shadow:0 5px 14px #49365f30;transition:.18s ease;z-index:200}
+        .sixbook-icon-action::before{content:"";position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);border:6px solid transparent;border-top-color:#49365f;opacity:0;visibility:hidden;z-index:201}
+        .sixbook-icon-action:hover::after,.sixbook-icon-action:focus-visible::after,.sixbook-icon-action:hover::before,.sixbook-icon-action:focus-visible::before{opacity:1;visibility:visible;transform:translate(-50%,0)}
+        .sixbook-reward-list{max-height:48vh;overflow:auto}
+        .sixbook-reward-row{display:grid;grid-template-columns:auto minmax(0,1fr) 112px;align-items:center;gap:9px;padding:9px;border:1px solid #f1d7eb;border-radius:14px;background:#fff}
+        .sixbook-reward-row small{display:block;color:#8b7894;font-size:9px;font-weight:700}
+        .sixbook-reward-row input[type=number]{width:100%;border:1.5px solid #e9c8e4;border-radius:10px;padding:7px;font-size:11px;font-weight:800;color:#49365f}
+        @media(max-width:520px){.sixbook-icon-action{width:38px;height:38px}.sixbook-reward-row{grid-template-columns:auto minmax(0,1fr) 88px}}
+
     </style>
 </head>
 <body class="p-3 sm:p-5 md:p-8 relative pb-20">
@@ -1398,6 +1413,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap self-end lg:self-center">
+                    <select id="selectSemesterNilaiAdminModal" onchange="window.sixbookSemesterNilaiAktif=Number(this.value);renderTabelNilaiAdminModal(document.getElementById('inputCariNilaiAdminModal').value)" class="bg-white text-violet-900 text-xs font-black border-2 border-violet-300 rounded-xl px-2 py-1.5"><option value="1">📘 Nilai Semester 1</option><option value="2">📕 Nilai Semester 2</option></select>
                     <input type="text" id="inputCariNilaiAdminModal" onkeyup="renderTabelNilaiAdminModal(this.value)" placeholder="🔍 Cari nama / NIS..." class="bg-white text-slate-900 text-xs font-bold border-2 border-violet-300 rounded-xl px-3 py-1.5 focus:outline-none focus:border-pink-500 w-36 sm:w-44">
                     <button type="button" id="btnTarikProfilSiswaCloudModal" onclick="tarikProfilSiswaDariEndpointAktif()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:opacity-95 text-white font-cute font-black text-xs shadow-md transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-cloud-arrow-down"></i> Tarik ProfilSiswa ☁️
@@ -2282,7 +2298,72 @@
                     <div class="w-16 h-16 bg-gradient-to-tr from-violet-700 via-pink-500 to-fuchsia-300 rounded-3xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg shadow-violet-500/25 logo-emoji-anim">🦄</div>
                     <h3 class="text-2xl sm:text-3xl font-cute font-black text-slate-900">Pusat Kendali Menu Admin 🍬</h3>
                     <p class="text-xs sm:text-sm text-slate-700 font-medium mt-1">Akses cepat & terintegrasi ke seluruh fitur manajemen sekolah Sweet Candy.</p>
+                    <button type="button" onclick="bukaModalPengurusKelas()" class="mt-4 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-500 to-violet-600 text-white text-xs font-black shadow-lg"><i class="fa-solid fa-users-gear mr-2"></i>Kelola Pengurus Kelas</button>
                 </div>
+
+
+                <!-- SIXBOOK COMMAND CENTER -->
+                <section id="panelSixbookCommandCenter" class="mb-6 rounded-3xl border-2 border-indigo-200 bg-gradient-to-br from-white via-indigo-50 to-sky-50 p-4 sm:p-5 shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <div class="text-[9px] font-black tracking-[.2em] text-indigo-600">SIXBOOK • COMMAND CENTER</div>
+                            <h4 class="text-lg sm:text-xl font-black text-indigo-950">🎛️ Ringkasan Aktivitas Kelas</h4>
+                            <p class="text-[10px] text-indigo-700">Pantau aktivitas kelas, apresiasi siswa, tabungan, dan laporan pengurus dari satu tempat.</p>
+                        </div>
+                        <button type="button" onclick="renderSixbookCommandCenter()" class="self-start sm:self-auto rounded-xl border border-indigo-200 bg-white px-3 py-2 text-[10px] font-black text-indigo-800 shadow-sm hover:bg-indigo-50">
+                            <i class="fa-solid fa-rotate mr-1"></i> Perbarui ringkasan
+                        </button>
+                    </div>
+                    <div id="sixbookCommandStats" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2">
+                        <div class="rounded-2xl bg-white/90 border border-indigo-100 p-3"><div class="text-[9px] font-bold text-slate-500">SISWA TERDAFTAR</div><div class="text-2xl font-black text-indigo-900">—</div></div>
+                        <div class="rounded-2xl bg-white/90 border border-indigo-100 p-3"><div class="text-[9px] font-bold text-slate-500">POSTINGAN AKTIF</div><div class="text-2xl font-black text-pink-700">—</div></div>
+                        <div class="rounded-2xl bg-white/90 border border-indigo-100 p-3"><div class="text-[9px] font-bold text-slate-500">LAPORAN HARI INI</div><div class="text-2xl font-black text-emerald-700">—</div></div>
+                        <div class="rounded-2xl bg-white/90 border border-indigo-100 p-3"><div class="text-[9px] font-bold text-slate-500">PENGURUS AKTIF</div><div class="text-2xl font-black text-violet-700">—</div></div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+                        <button type="button" onclick="bukaModalPengurusKelas()" class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-left hover:bg-amber-100"><span class="text-xl">👑</span><b class="block text-[10px] text-amber-950">Pengurus Kelas</b><small class="text-[9px] text-amber-800">Atur jabatan</small></button>
+                        <button type="button" onclick="bukaModalDaftarNilaiAdmin()" class="rounded-xl bg-sky-50 border border-sky-200 p-2.5 text-left hover:bg-sky-100"><span class="text-xl">📚</span><b class="block text-[10px] text-sky-950">Akademik</b><small class="text-[9px] text-sky-800">Nilai & presensi</small></button>
+                        <button type="button" onclick="bukaManajemenRewardSiswa('bintang')" class="rounded-xl bg-yellow-50 border border-yellow-200 p-2.5 text-left hover:bg-yellow-100"><span class="text-xl">⭐</span><b class="block text-[10px] text-yellow-950">Apresiasi</b><small class="text-[9px] text-yellow-800">Tambah bintang</small></button>
+                        <button type="button" onclick="bukaManajemenRewardSiswa('tabungan')" class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-left hover:bg-emerald-100"><span class="text-xl">🐷</span><b class="block text-[10px] text-emerald-950">Tabungan</b><small class="text-[9px] text-emerald-800">Catat setoran</small></button>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3">
+                        <div class="rounded-2xl border border-indigo-100 bg-white/90 p-3">
+                            <div class="text-[10px] font-black text-indigo-900 mb-2">👑 STRUKTUR PENGURUS</div>
+                            <div id="sixbookCommandRoles" class="flex flex-wrap gap-1.5 text-[9px] text-slate-600">Memuat struktur pengurus…</div>
+                        </div>
+                        <div class="rounded-2xl border border-indigo-100 bg-white/90 p-3">
+                            <div class="text-[10px] font-black text-indigo-900 mb-2">🗂️ LAPORAN TERBARU</div>
+                            <div id="sixbookCommandRecent" class="space-y-2 text-[10px] text-slate-600">Belum ada laporan pengurus.</div>
+                        </div>
+                    </div>
+ 
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3">
+                        <div class="rounded-2xl border border-pink-100 bg-white/95 p-3">
+                            <div class="flex justify-between items-center gap-2 mb-2"><b class="text-[11px] text-pink-900">📈 PERKEMBANGAN AKADEMIK</b><span id="ccAcademicMeta" class="text-[9px] text-slate-500">Rata-rata nilai</span></div>
+                            <div id="ccAcademicChart" class="space-y-2"></div>
+                        </div>
+                        <div class="rounded-2xl border border-sky-100 bg-white/95 p-3">
+                            <div class="flex justify-between items-center gap-2 mb-2"><b class="text-[11px] text-sky-900">🗓️ KEHADIRAN SISWA</b><span id="ccAttendanceMeta" class="text-[9px] text-slate-500">Rekap semester</span></div>
+                            <div id="ccAttendanceChart" class="space-y-2"></div>
+                        </div>
+                        <div class="rounded-2xl border border-emerald-100 bg-white/95 p-3">
+                            <div class="flex justify-between items-center gap-2 mb-2"><b class="text-[11px] text-emerald-900">💰 MONITORING KAS KELAS</b><span id="ccCashMeta" class="text-[9px] text-slate-500">Dari laporan bendahara</span></div>
+                            <div id="ccCashChart" class="space-y-2"></div>
+                        </div>
+                        <div class="rounded-2xl border border-violet-100 bg-white/95 p-3">
+                            <div class="flex justify-between items-center gap-2 mb-2"><b class="text-[11px] text-violet-900">⚡ AKTIVITAS PENGURUS</b><span id="ccOfficerMeta" class="text-[9px] text-slate-500">Laporan diterbitkan</span></div>
+                            <div id="ccOfficerChart" class="space-y-2"></div>
+                        </div>
+                    </div>
+                    <div class="mt-3 rounded-2xl border border-fuchsia-100 bg-white/95 p-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div><b class="text-[11px] text-fuchsia-950">🕘 RIWAYAT LENGKAP AKTIVITAS KELAS</b><p class="text-[9px] text-slate-500">Feed siswa, laporan pengurus, dan aktivitas yang tersimpan.</p></div>
+                            <span id="ccHistoryMeta" class="rounded-full bg-fuchsia-50 px-2 py-1 text-[9px] font-bold text-fuchsia-800">Memuat riwayat…</span>
+                        </div>
+                        <div id="ccActivityHistory" class="max-h-[420px] overflow-y-auto space-y-2 pr-1"><div class="text-[10px] text-slate-500">Memuat riwayat aktivitas…</div></div>
+                    </div>
+                    <p class="mt-3 text-[9px] leading-relaxed text-slate-500">Catatan: ringkasan ini membaca data yang tersedia pada aplikasi/perangkat saat ini. Status sinkronisasi cloud tetap perlu diperiksa terpisah.</p>
+                </section>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <button type="button" onclick="bukaModalDaftarNilaiAdmin()" class="admin-app-btn sm:col-span-2 lg:col-span-3 p-5 rounded-3xl bg-gradient-to-r from-violet-800 via-pink-600 to-fuchsia-500 text-white shadow-xl border-2 border-fuchsia-200 flex items-center gap-4 group text-left cursor-pointer">
@@ -2416,6 +2497,7 @@
 
                     <div class="flex items-center justify-center gap-2 flex-wrap mb-1.5 w-full">
                         <h2 id="lblNamaSiswa" class="text-xl sm:text-2xl font-cute font-black text-slate-900 break-words">Nama Siswa</h2>
+                        <span id="badgeJabatanProfil" class="hidden mt-1 inline-flex rounded-full px-2.5 py-1 text-[9px] font-black border"></span>
                         <span id="badgeLevelDekatProfil" title="Level berdasarkan nilai rata-rata" class="inline-flex items-center gap-1.5 rounded-full border-2 border-pink-300 bg-gradient-to-r from-pink-100 via-fuchsia-100 to-violet-100 px-2.5 py-1 text-[11px] font-black text-violet-900 shadow-md">🍭 Level 1</span>
                         <span id="badgeAdminGlowProfile" class="hidden admin-glow-badge text-white font-black text-[10px] px-2.5 py-0.5 rounded-full border border-fuchsia-200 tracking-wider uppercase flex items-center gap-1">
                             <i class="fa-solid fa-user-shield text-[9px]"></i> ADMIN
@@ -2812,28 +2894,16 @@
                         </div>
 
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-t border-slate-200/80 pt-3">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <button type="button" onclick="document.getElementById('inputFotoStatus').click()" class="text-xs font-bold text-slate-700 hover:text-violet-700 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-violet-50 transition-all border border-slate-200">
-                                    <i class="fa-solid fa-image text-emerald-600 text-sm"></i> Foto
-                                </button>
-                                <button type="button" onclick="toggleInputYoutubeField()" class="text-xs font-bold text-slate-700 hover:text-red-600 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-red-50 transition-all border border-slate-200">
-                                    <i class="fa-brands fa-youtube text-red-600 text-sm"></i> YouTube
-                                </button>
-                                <button type="button" onclick="toggleInputQuizAdminField()" class="admin-only text-xs font-black text-indigo-900 bg-indigo-50 hover:bg-indigo-100 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl transition-all border border-indigo-300">
-                                    <i class="fa-solid fa-circle-question text-indigo-600 text-sm"></i> Kuis Berantai
-                                </button>
-                                <button type="button" id="btnSebutTeman" onclick="toggleMentionPicker(event, 'inputTeksStatus')" class="text-xs font-bold text-violet-800 bg-violet-50 hover:bg-pink-100 hover:text-pink-700 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl transition-all border border-violet-200">
-                                    <i class="fa-solid fa-at text-pink-600 text-sm"></i> Sebut Teman
-                                </button>
-                                <button type="button" id="btnPelanggaranFeed" onclick="bukaModalPelanggaranFeed(event)" class="admin-only text-xs font-black text-rose-800 bg-rose-50 hover:bg-rose-100 hover:text-rose-900 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl transition-all border border-rose-300 shadow-2xs cursor-pointer">
-                                    <i class="fa-solid fa-triangle-exclamation text-rose-600 text-sm"></i> Pelanggaran
-                                </button>
-                                <button type="button" id="btnBerikanBadgePadaSiswa" onclick="bukaModalBerikanBadgeSiswa()" class="admin-only text-xs font-black text-fuchsia-950 bg-gradient-to-r from-fuchsia-100 to-pink-100 hover:from-fuchsia-200 hover:to-pink-200 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl transition-all border border-fuchsia-400 shadow-2xs cursor-pointer">
-                                    <i class="fa-solid fa-medal text-pink-600 text-sm"></i> Berikan Badge Pada Siswa
-                                </button>
-                                <button type="button" onclick="bukaModalPilihBadge()" class="student-only text-xs font-bold text-fuchsia-900 bg-fuchsia-50 hover:bg-fuchsia-100 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl transition-all border border-fuchsia-300">
-                                    <i class="fa-solid fa-medal text-pink-600 text-sm"></i> Pamer Badge
-                                </button>
+                            <div class="sixbook-icon-toolbar">
+                                <button type="button" data-tip="Foto" aria-label="Foto" onclick="document.getElementById('inputFotoStatus').click()" class="sixbook-icon-action"><i class="fa-solid fa-image text-emerald-600"></i></button>
+                                <button type="button" data-tip="YouTube" aria-label="YouTube" onclick="toggleInputYoutubeField()" class="sixbook-icon-action"><i class="fa-brands fa-youtube text-red-600"></i></button>
+                                <button type="button" data-tip="Kuis Berantai" aria-label="Kuis Berantai" onclick="toggleInputQuizAdminField()" class="admin-only sixbook-icon-action"><i class="fa-solid fa-circle-question text-indigo-600"></i></button>
+                                <button type="button" id="btnSebutTeman" data-tip="Sebut Teman" aria-label="Sebut Teman" onclick="toggleMentionPicker(event, 'inputTeksStatus')" class="sixbook-icon-action"><i class="fa-solid fa-at text-pink-600"></i></button>
+                                <button type="button" id="btnPelanggaranFeed" data-tip="Pelanggaran" aria-label="Pelanggaran" onclick="bukaModalPelanggaranFeed(event)" class="admin-only sixbook-icon-action"><i class="fa-solid fa-triangle-exclamation text-rose-600"></i></button>
+                                <button type="button" id="btnBerikanBadgePadaSiswa" data-tip="Berikan Badge Pada Siswa" aria-label="Berikan Badge Pada Siswa" onclick="bukaModalBerikanBadgeSiswa()" class="admin-only sixbook-icon-action"><i class="fa-solid fa-medal text-pink-600"></i></button>
+                                <button type="button" data-tip="Pamer Badge" aria-label="Pamer Badge" onclick="bukaModalPilihBadge()" class="student-only sixbook-icon-action"><i class="fa-solid fa-medal text-pink-600"></i></button>
+                                <button type="button" data-tip="Tambah bintang" aria-label="Tambah bintang" onclick="bukaManajemenRewardSiswa('bintang')" class="admin-only sixbook-icon-action"><i class="fa-solid fa-star text-amber-500"></i></button>
+                                <button type="button" data-tip="Tambah saldo tabungan hari ini" aria-label="Tambah saldo tabungan hari ini" onclick="bukaManajemenRewardSiswa('tabungan')" class="admin-only sixbook-icon-action"><i class="fa-solid fa-piggy-bank text-emerald-600"></i></button>
                             </div>
 
                             <button type="button" onclick="publikasikanStatusBaru()" class="w-full sm:w-auto bg-gradient-to-r from-violet-700 via-pink-500 to-fuchsia-400 hover:opacity-95 text-white font-cute font-black text-xs px-6 py-2.5 rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
@@ -2842,7 +2912,11 @@
                         </div>
                     </div>
 
-                    <div id="containerFeedsList" class="space-y-4">
+                    <section id="panelClassOfficerDashboard" class="hidden mb-4 rounded-3xl border-2 border-violet-200 bg-gradient-to-br from-white via-violet-50 to-pink-50 p-4 shadow-lg">
+ <div class="flex items-center justify-between gap-2 mb-3"><div><div class="text-[9px] tracking-widest font-black text-violet-600">SIXBOOK • CLASS LEADERSHIP</div><h3 id="judulDashboardPengurus" class="text-lg font-black text-violet-950">🏫 Pusat Tugas Pengurus</h3><p class="text-[10px] text-violet-700">Gunakan kewenangan sesuai jabatanmu.</p></div><span id="badgeJabatanPengurus" class="rounded-full bg-violet-100 text-violet-800 px-3 py-1 text-[10px] font-black">PENGURUS</span></div>
+ <div id="isiDashboardPengurus" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+</section>
+<div id="containerFeedsList" class="space-y-4">
                         <div class="text-center text-xs text-slate-600 italic py-8 bg-white/90 rounded-3xl border-2 border-pink-300">Memuat linimasa kelas Sweet Candy...</div>
                     </div>
                 </div>
@@ -3022,6 +3096,7 @@
         const GRUP_PROFIL_DATA        = "SIXBOOK_PROFIL_DATA";
         const GRUP_FOTO_SAMPUL        = "Foto sampul";
         const GRUP_FEED               = "SIXBOOK_FEED";
+        const GRUP_CLASS_OFFICERS      = "SIXBOOK_CLASS_OFFICERS";
         const GRUP_KUIS               = "KUIS";
         const GRUP_DM_ADMIN           = "SIXBOOK_DM_ADMIN";
         const GRUP_ALUMNI_REG         = "SIXBOOK_ALUMNI_REGISTRY";
@@ -3203,6 +3278,7 @@
         let dbTabunganSiswa = {};
         let dbXpSiswa = {};
         let dbMetricTimestamps = {};
+        let dbClassOfficerRoles = { ketua:["3093"], wakil:["3097"], bendahara:["3104","3096"], sekretaris:["3090","3084"], updatedAt:0 };
 
         let dbCloudSyncMeta = {
             lastCloudSignature: "",
@@ -3599,6 +3675,7 @@
 
             updateUIFormStatus(targetNis);
             gantiSiswaProfil(targetNis);
+            refreshClassOfficerUI();
             renderBannerBerandaAktif();
             renderFeedsStatus();
             perbaruiBadgeUnreadChatAdmin();
@@ -3989,6 +4066,7 @@
                 });
                 dbCloudSyncMeta.lastCloudSignature = "";
                 simpanKeIndexedDB('dbCloudSyncMeta', dbCloudSyncMeta);
+            simpanKeIndexedDB('dbClassOfficerRoles', dbClassOfficerRoles);
                 setStatusSyncCloud('synced', 'IndexedDB Sync');
             } catch (err) {
                 setStatusSyncCloud('offline', 'Tersimpan Lokal');
@@ -4608,6 +4686,7 @@
             const modal = document.getElementById('modalDaftarNilaiAdmin');
             if (!modal) return;
             document.getElementById('inputCariNilaiAdminModal').value = "";
+            const semSelect=document.getElementById('selectSemesterNilaiAdminModal');if(semSelect)semSelect.value=String(window.sixbookSemesterNilaiAktif||1);
             document.getElementById('boxProgressKirimSerentakModal')?.classList.add('hidden');
             renderTabelNilaiAdminModal("");
             modal.classList.remove('hidden');
@@ -4623,6 +4702,7 @@
             const tbody = document.getElementById('tbodyDaftarNilaiAdminModal');
             if (!tbody) return;
             const kw = String(filterText || "").toLowerCase().trim();
+            const sem = Number(window.sixbookSemesterNilaiAktif || 1) === 2 ? 2 : 1;
 
             const filtered = listMasterSiswa.filter((s, idx) => {
                 if (!kw) return true;
@@ -4635,7 +4715,8 @@
                 const absenNo = listMasterSiswa.findIndex(item => String(item[0]) === nis) + 1;
                 const pData = dbProfilDetail[nis] || {};
                 const nObj = pData.nilai || {};
-                const rata = hitungRataRataMapel(nis);
+                const gradeVals = MAPEL_LIST.map(m => Number(nObj[sem===1 ? m.id : 's2_'+m.id]) || 0).filter(v => v > 0);
+                const rata = gradeVals.length ? gradeVals.reduce((a,b)=>a+b,0)/gradeVals.length : 0;
 
                 const tabVal = parseFloat(pData.tabungan) || 0;
                 const btgVal = parseInt(pData.bintang) || 0;
@@ -4655,11 +4736,12 @@
                 const jmlUpacara = parseInt(nObj.jumlahTugasUpacara) || 0;
 
                 const mapelInputsHtml = MAPEL_LIST.map(m => {
-                    const val = nObj[m.id] !== undefined ? nObj[m.id] : 0;
+                    const gradeKey = sem===1 ? m.id : 's2_'+m.id;
+                    const val = nObj[gradeKey] !== undefined ? nObj[gradeKey] : 0;
                     return `
                         <td class="py-1.5 px-1 text-center">
                             <input type="number" min="0" max="100" value="${val}"
-                                onchange="ubahSelNilaiModalAdmin('${nis}', '${m.id}', this.value)"
+                                onchange="ubahSelNilaiModalAdmin('${nis}', '${m.id}', this.value, ${sem})"
                                 class="w-12 text-center font-bold text-[11px] bg-pink-50/70 focus:bg-white border border-pink-200 focus:border-violet-600 rounded-lg py-1 text-slate-900">
                         </td>
                     `;
@@ -4760,12 +4842,13 @@
             renderGridDaftarSiswa();
         }
 
-        function ubahSelNilaiModalAdmin(nis, mapelId, rawVal) {
+        function ubahSelNilaiModalAdmin(nis, mapelId, rawVal, semester = 1) {
             if (!isAdminMode) return;
             if (!dbProfilDetail[nis]) dbProfilDetail[nis] = {};
             if (!dbProfilDetail[nis].nilai) dbProfilDetail[nis].nilai = {};
             const val = Math.max(0, Math.min(100, parseFloat(rawVal) || 0));
-            dbProfilDetail[nis].nilai[mapelId] = val;
+            const nilaiKey = Number(semester) === 2 ? 's2_' + mapelId : mapelId;
+            dbProfilDetail[nis].nilai[nilaiKey] = val;
             dbProfilDetail[nis].updatedAt = Date.now();
             simpanSemuaData();
 
@@ -4774,8 +4857,8 @@
             if (cellRata) cellRata.innerText = rata.toFixed(1);
 
             const scoresObj = {};
-            MAPEL_LIST.forEach(m => { scoresObj[m.id] = parseFloat(dbProfilDetail[nis].nilai[m.id]) || 0; });
-            kirimMetrikSpesifikKeSixbook(nis, 'NILAI', { scores: scoresObj });
+            MAPEL_LIST.forEach(m => { scoresObj[m.id] = parseFloat(dbProfilDetail[nis].nilai[Number(semester)===2 ? 's2_'+m.id : m.id]) || 0; });
+            kirimMetrikSpesifikKeSixbook(nis, 'NILAI', { semester: Number(semester)===2 ? 2 : 1, scores: scoresObj });
 
             if (String(currentNis) === String(nis)) {
                 renderMapelInputs(nis);
@@ -5880,6 +5963,7 @@
             const pMetricTs = await muatDariIndexedDB('dbMetricTimestamps', {});
             const pSyncMeta = await muatDariIndexedDB('dbCloudSyncMeta', null);
             const pCovers = await muatDariIndexedDB('dbCoverPhotos', {});
+            const pOfficers = await muatDariIndexedDB('dbClassOfficerRoles', null);
 
             if (pDetail && typeof pDetail === 'object') dbProfilDetail = pDetail;
             Object.values(dbProfilDetail).forEach(p => { if (p && typeof p === 'object' && p.candy === undefined) p.candy = 0; });
@@ -5888,6 +5972,7 @@
             if (pChat && typeof pChat === 'object') dbChatAdmin = pChat;
             if (pMetricTs && typeof pMetricTs === 'object') dbMetricTimestamps = pMetricTs;
             if (pCovers && typeof pCovers === 'object') dbCoverPhotos = pCovers;
+            if (pOfficers && typeof pOfficers === 'object') dbClassOfficerRoles = pOfficers;
             if (pSyncMeta && typeof pSyncMeta === 'object') {
                 dbCloudSyncMeta = {
                     lastCloudSignature: pSyncMeta.lastCloudSignature || "",
@@ -5972,6 +6057,7 @@
 
                 inisialisasiDropdownSiswa();
                 gantiSiswaProfil(ADMIN_NIS);
+                refreshClassOfficerUI();
                 updateUIFormStatus(ADMIN_NIS);
                 renderBannerBerandaAktif();
                 renderFeedsStatus();
@@ -6007,6 +6093,7 @@
                     badgeMode.className = "text-[9px] sm:text-[10px] font-black px-2.5 py-0.5 sm:py-1 rounded-full bg-fuchsia-100 text-violet-950 border border-fuchsia-300 shadow-sm truncate max-w-[180px] sm:max-w-none";
 
                     gantiSiswaProfil(foundSiswa[0]);
+                    refreshClassOfficerUI();
                     updateUIFormStatus(foundSiswa[0]);
                     renderBannerBerandaAktif();
                     renderFeedsStatus();
@@ -6073,6 +6160,213 @@
             if (currentNis) gantiSiswaProfil(currentNis);
         }
 
+
+        function renderSixbookCommandCenter(){
+            const stats=document.getElementById('sixbookCommandStats');
+            const rolesBox=document.getElementById('sixbookCommandRoles');
+            const recentBox=document.getElementById('sixbookCommandRecent');
+            if(!stats||!rolesBox||!recentBox)return;
+
+            const students=Array.isArray(listMasterSiswa)?listMasterSiswa:[];
+            const posts=(Array.isArray(listFeedsPost)?listFeedsPost:[]).filter(p=>p&&!p.isDeleted);
+            const now=new Date();
+            const months=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+            const todayPrefix=`${now.getDate()} ${months[now.getMonth()]},`;
+            const reports=posts.filter(p=>p.officerReportType);
+            const todayReports=reports.filter(p=>String(p.waktu||"").startsWith(todayPrefix));
+            const roleOrder=['ketua','wakil','bendahara','sekretaris'];
+            const roleCount=roleOrder.reduce((n,r)=>n+((dbClassOfficerRoles[r]||[]).length),0);
+
+            const profiles=students.map(st=>dbProfilDetail[String(st[0])]||{});
+            const totalStars=profiles.reduce((sum,p)=>sum+(Number(p.bintang)||0),0);
+            const totalSavings=profiles.reduce((sum,p)=>sum+(Number(p.tabungan)||0),0);
+            const cards=[
+                {label:'SISWA TERDAFTAR',value:students.length,cls:'text-indigo-900',icon:'👨‍🎓'},
+                {label:'POSTINGAN AKTIF',value:posts.length,cls:'text-pink-700',icon:'💬'},
+                {label:'LAPORAN HARI INI',value:todayReports.length,cls:'text-emerald-700',icon:'📋'},
+                {label:'PENGURUS AKTIF',value:roleCount,cls:'text-violet-700',icon:'👑'},
+                {label:'TOTAL BINTANG SISWA',value:totalStars.toLocaleString('id-ID')+' ⭐',cls:'text-amber-700',icon:'⭐'},
+                {label:'TOTAL SALDO TABUNGAN',value:formatRupiah(totalSavings),cls:'text-emerald-700',icon:'🐷'}
+            ];
+            stats.innerHTML=cards.map(c=>`<div class="rounded-2xl bg-white/90 border border-indigo-100 p-3"><div class="text-lg mb-1">${c.icon||'✨'}</div><div class="text-[9px] font-bold text-slate-500">${c.label}</div><div class="text-xl sm:text-2xl font-black ${c.cls} break-words">${c.value}</div></div>`).join('');
+
+            rolesBox.innerHTML=roleOrder.map(r=>{
+                const meta=CLASS_ROLE_META[r],count=(dbClassOfficerRoles[r]||[]).length;
+                return `<span class="rounded-full border px-2 py-1 ${meta.badge}">${meta.emoji} ${meta.label}: <b>${count}</b></span>`;
+            }).join('');
+
+            // Dashboard analitik: seluruh angka dihitung dari data lokal SIXBOOK yang tersedia.
+            const safeNum=v=>{const n=Number(v);return Number.isFinite(n)?n:0;};
+            const bar=(label,value,max,color,unit='')=>`<div><div class="flex justify-between gap-2 text-[9px] font-bold text-slate-600"><span>${label}</span><span>${value}${unit}</span></div><div class="h-2.5 rounded-full bg-slate-100 overflow-hidden mt-1"><div class="h-full rounded-full ${color}" style="width:${Math.max(0,Math.min(100,max?value/max*100:0))}%"></div></div></div>`;
+            const academic=document.getElementById('ccAcademicChart');
+            if(academic){
+                const subjects=[['Pancasila','pancasila'],['B. Indonesia','indonesia'],['Matematika','matematika'],['IPAS','ipas'],['B. Inggris','inggris'],['B. Jawa','jawa'],['Agama','agama'],['PJOK','pjok']];
+                const makeSemester=(semester)=>{
+                    const avgs=subjects.map(([label,key])=>{
+                        const vals=profiles.map(p=>{const n=p.nilai||{};return safeNum(semester===1?n[key]:n['s2_'+key]);}).filter(v=>v>0);
+                        return {label,value:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0,count:vals.length};
+                    });
+                    const maxAvg=Math.max(100,...avgs.map(x=>x.value));
+                    return avgs.some(x=>x.count)?avgs.map(x=>bar(x.label,Math.round(x.value*10)/10,maxAvg,'bg-gradient-to-r from-violet-400 to-pink-400','')).join(''):'<p class="text-[10px] text-slate-500 bg-slate-50 rounded-xl p-3">Nilai Semester '+semester+' belum tersedia.</p>';
+                };
+                academic.innerHTML=`<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="rounded-xl bg-violet-50/70 p-2"><b class="block text-[10px] text-violet-900 mb-2">📘 SEMESTER 1</b>${makeSemester(1)}</div><div class="rounded-xl bg-pink-50/70 p-2"><b class="block text-[10px] text-pink-900 mb-2">📕 SEMESTER 2</b>${makeSemester(2)}</div></div>`;
+                const am=document.getElementById('ccAcademicMeta');if(am)am.textContent='Perbandingan nilai Semester 1 & 2';
+            }
+            const attendance=document.getElementById('ccAttendanceChart');
+            if(attendance){
+                const sums={1:{sakit:0,izin:0,alpa:0},2:{sakit:0,izin:0,alpa:0}};
+                profiles.forEach(p=>{const n=p.nilai||{};['sakit','izin','alpa'].forEach(k=>{
+                    sums[1][k]+=safeNum(n['s1_'+k]!==undefined?n['s1_'+k]:n[k]);
+                    sums[2][k]+=safeNum(n['s2_'+k]);
+                });});
+                const renderAttend=(sem)=>{const x=sums[sem],total=x.sakit+x.izin+x.alpa,den=Math.max(1,total);return total?[
+                    bar('Sakit',x.sakit,den,'bg-amber-400',' hari'),bar('Izin',x.izin,den,'bg-sky-400',' hari'),bar('Alpa',x.alpa,den,'bg-rose-400',' hari'),
+                    `<div class="rounded-xl bg-sky-50 p-2 text-[9px] font-bold text-sky-900">Total: ${total} hari</div>`
+                ].join(''):'<p class="text-[10px] text-slate-500 bg-slate-50 rounded-xl p-3">Belum ada data kehadiran.</p>';};
+                attendance.innerHTML=`<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="rounded-xl bg-sky-50/70 p-2"><b class="block text-[10px] text-sky-900 mb-2">🗓️ SEMESTER 1</b>${renderAttend(1)}</div><div class="rounded-xl bg-cyan-50/70 p-2"><b class="block text-[10px] text-cyan-900 mb-2">🗓️ SEMESTER 2</b>${renderAttend(2)}</div></div>`;
+                const at=document.getElementById('ccAttendanceMeta');if(at)at.textContent=`S1: ${sums[1].sakit+sums[1].izin+sums[1].alpa} hari • S2: ${sums[2].sakit+sums[2].izin+sums[2].alpa} hari`;
+            }
+            const cash=document.getElementById('ccCashChart');
+            if(cash){
+                const cashReports=reports.filter(p=>String(p.classOfficerRole||'')==='bendahara' && Number(p.officerReportAmount)>0);
+                const income=cashReports.filter(p=>p.officerReportTransaction==='Pemasukan').reduce((a,p)=>a+safeNum(p.officerReportAmount),0);
+                const expense=cashReports.filter(p=>p.officerReportTransaction==='Pengeluaran').reduce((a,p)=>a+safeNum(p.officerReportAmount),0);
+                cash.innerHTML=cashReports.length?`<div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-emerald-50 p-3"><div class="text-[9px] font-bold text-emerald-700">PEMASUKAN</div><b class="text-sm text-emerald-900">${formatRupiah(income)}</b></div><div class="rounded-xl bg-rose-50 p-3"><div class="text-[9px] font-bold text-rose-700">PENGELUARAN</div><b class="text-sm text-rose-900">${formatRupiah(expense)}</b></div></div><div class="rounded-xl bg-indigo-50 p-3 mt-2"><div class="text-[9px] font-bold text-indigo-700">SALDO BERSIH DARI LAPORAN</div><b class="text-lg text-indigo-950">${formatRupiah(income-expense)}</b><p class="text-[9px] text-indigo-700 mt-1">${cashReports.length} transaksi bendahara tercatat</p></div>`:'<p class="text-[10px] text-slate-500 bg-slate-50 rounded-xl p-3">Belum ada transaksi kas bendahara. Laporan kas akan dihitung otomatis setelah diterbitkan pengurus.</p>';
+                const cm=document.getElementById('ccCashMeta');if(cm)cm.textContent=`${cashReports.length} transaksi`;
+            }
+            const officer=document.getElementById('ccOfficerChart');
+            if(officer){
+                const roleNames={ketua:'Ketua',wakil:'Wakil',bendahara:'Bendahara',sekretaris:'Sekretaris'};
+                const counts=roleOrder.map(r=>({label:roleNames[r],value:reports.filter(p=>p.classOfficerRole===r).length}));
+                const peak=Math.max(1,...counts.map(x=>x.value));
+                officer.innerHTML=counts.map(x=>bar(x.label,x.value,peak,'bg-gradient-to-r from-violet-400 to-indigo-400',' laporan')).join('')+`<div class="rounded-xl bg-violet-50 p-2 text-[10px] text-violet-900 font-bold mt-2">${reports.length} laporan pengurus secara keseluruhan</div>`;
+                const om=document.getElementById('ccOfficerMeta');if(om)om.textContent=`${reports.length} laporan`;
+            }
+
+            const historyBox=document.getElementById('ccActivityHistory');
+            if(historyBox){
+                const history=posts.slice().reverse();
+                const hm=document.getElementById('ccHistoryMeta');if(hm)hm.textContent=`${history.length} aktivitas tersimpan`;
+                historyBox.innerHTML=history.length?history.map((p,i)=>{
+                    const isReport=Boolean(p.officerReportType);
+                    const role=isReport&&CLASS_ROLE_META[p.classOfficerRole]?CLASS_ROLE_META[p.classOfficerRole].label:'Aktivitas Feed';
+                    const who=escapeHtmlSafe(String(p.nama||p.name||'Pengguna SIXBOOK'));
+                    const detail=escapeHtmlSafe(String(p.teks||p.text||p.caption||'Aktivitas tanpa keterangan').replace(/\s+/g,' ').slice(0,260));
+                    const when=escapeHtmlSafe(String(p.waktu||p.createdAt||p.timestamp||'Waktu tidak tercatat'));
+                    return `<div class="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5"><div class="flex flex-wrap items-center justify-between gap-1"><b class="text-[10px] text-indigo-900">${isReport?'📋 '+escapeHtmlSafe(role):'💬 '+role}</b><span class="text-[9px] text-slate-400">${when}</span></div><div class="text-[10px] font-bold text-slate-700 mt-1">${who}</div><p class="text-[10px] leading-relaxed text-slate-600 mt-0.5">${detail}${String(p.teks||p.text||p.caption||'').length>260?'…':''}</p></div>`;
+                }).join(''):'<div class="rounded-xl bg-slate-50 p-3 text-[10px] text-slate-500">Belum ada aktivitas yang tersimpan.</div>';
+            }
+
+            const latest=reports.slice().sort((a,b)=>String(b.waktu||'').localeCompare(String(a.waktu||''))).slice(0,5);
+            if(!latest.length){
+                recentBox.innerHTML='<div class="rounded-xl bg-slate-50 p-3 text-slate-500">Belum ada laporan pengurus yang diterbitkan.</div>';
+                return;
+            }
+            recentBox.innerHTML=latest.map(p=>{
+                const type=String(p.officerReportType||'laporan').replace(/-/g,' ');
+                const safeName=escapeHtmlSafe(String(p.nama||'Pengurus'));
+                const safeText=escapeHtmlSafe(String(p.teks||'').replace(/\s+/g,' ').slice(0,150));
+                return `<div class="border-b border-slate-100 pb-2 last:border-0 last:pb-0"><div class="flex items-center justify-between gap-2"><b class="capitalize text-indigo-900">${escapeHtmlSafe(type)}</b><span class="shrink-0 text-[9px] text-slate-400">${escapeHtmlSafe(String(p.waktu||''))}</span></div><div class="text-slate-700">${safeName}</div><div class="text-slate-500">${safeText}${String(p.teks||'').length>150?'…':''}</div></div>`;
+            }).join('');
+        }
+
+        const CLASS_ROLE_META = {
+            ketua:{label:'Ketua Kelas',short:'KETUA KELAS',emoji:'👑',color:'amber',badge:'bg-amber-100 text-amber-900 border-amber-300'},
+            wakil:{label:'Wakil Ketua',short:'WAKIL KETUA',emoji:'🎖️',color:'sky',badge:'bg-sky-100 text-sky-900 border-sky-300'},
+            bendahara:{label:'Bendahara',short:'BENDAHARA',emoji:'💰',color:'emerald',badge:'bg-emerald-100 text-emerald-900 border-emerald-300'},
+            sekretaris:{label:'Sekretaris',short:'SEKRETARIS',emoji:'📋',color:'violet',badge:'bg-violet-100 text-violet-900 border-violet-300'}
+        };
+        function getClassRole(nis){
+            const key=String(nis||'');
+            for(const role of ['ketua','wakil','bendahara','sekretaris']) if((dbClassOfficerRoles[role]||[]).map(String).includes(key)) return role;
+            return '';
+        }
+        function getClassRoleLabel(nis){const role=getClassRole(nis);return role?`${CLASS_ROLE_META[role].emoji} ${CLASS_ROLE_META[role].label}`:''}
+        function isOfficerRole(role){return Boolean(role&&CLASS_ROLE_META[role]);}
+        function refreshClassOfficerUI(){
+            const role=isAdminMode?'admin':getClassRole(loggedInNis);
+            const panel=document.getElementById('panelClassOfficerDashboard');
+            if(panel) panel.classList.toggle('hidden',!isOfficerRole(role));
+            const chip=document.getElementById('badgeJabatanProfil');
+            const badge=document.getElementById('badgeModeAkses');
+            if(isOfficerRole(role)){
+                const meta=CLASS_ROLE_META[role];
+                if(badge){badge.textContent=`${meta.emoji} ${meta.label}`;badge.className=`text-[9px] sm:text-[10px] font-black px-2.5 py-1 rounded-full ${meta.badge} border shadow-sm`;}
+                const title=document.getElementById('judulDashboardPengurus');
+                const tag=document.getElementById('badgeJabatanPengurus');
+                if(title)title.textContent=`${meta.emoji} ${meta.label} Class Center`;
+                if(tag){tag.textContent=meta.short;tag.className=`rounded-full px-3 py-1 text-[10px] font-black ${meta.badge} border`;}
+                const cards={
+                    bendahara:[['💵','Laporan Uang Kas Hari Ini','Buat laporan pemasukan atau pengeluaran uang kas.','uang-kas'],['🤲','Laporan Jumat Amal Hari Ini','Catat total amal yang terkumpul.','jumat-amal']],
+                    sekretaris:[['📝','Laporan Kejadian Hari Ini','Catat kejadian, kegiatan, dan tindak lanjut.','kejadian']],
+                    ketua:[['📣','Pengumuman Ketua Kelas','Sampaikan informasi dan koordinasi kelas.','pengumuman']],
+                    wakil:[['🧹','Monitoring Ketertiban Kelas','Laporkan kondisi kelas, piket, dan kegiatan.','monitoring']]
+                };
+                const target=document.getElementById('isiDashboardPengurus');
+                if(target)target.innerHTML=(cards[role]||[]).map(c=>`<button onclick="bukaFormLaporanPengurus('${c[3]}')" class="text-left rounded-2xl border border-violet-200 bg-white p-3 shadow-sm hover:shadow-md transition"><div class="text-2xl">${c[0]}</div><b class="block text-xs text-violet-950 mt-1">${c[1]}</b><span class="block text-[10px] text-slate-600 mt-1">${c[2]}</span><span class="inline-block mt-2 rounded-lg bg-violet-100 text-violet-800 px-3 py-1 text-[10px] font-black">Buat laporan →</span></button>`).join('');
+            }else if(badge&&!isAdminMode){
+                const info=getUserDisplayInfo(loggedInNis);
+                badge.textContent=`🍬 Siswa: ${info.nama}`;
+                badge.className="text-[9px] sm:text-[10px] font-black px-2.5 py-0.5 sm:py-1 rounded-full bg-fuchsia-100 text-violet-950 border border-fuchsia-300 shadow-sm truncate max-w-[180px] sm:max-w-none";
+            }
+            if(chip){
+                const meta=CLASS_ROLE_META[getClassRole(currentNis)];
+                chip.classList.toggle('hidden',!meta);
+                if(meta){chip.textContent=`${meta.emoji} ${meta.label}`;chip.className=`mt-1 inline-flex rounded-full px-2.5 py-1 text-[9px] font-black border ${meta.badge}`;}
+            }
+        }
+        function bukaModalPengurusKelas(){
+            if(!isAdminMode)return;
+            const host=document.getElementById('daftarPengaturanJabatan');
+            host.innerHTML=Object.entries(CLASS_ROLE_META).map(([role,m])=>`<label class="block rounded-2xl border border-slate-200 p-3"><span class="block text-xs font-black text-slate-800 mb-2">${m.emoji} ${m.label}</span><select id="pilihJabatan_${role}" multiple size="5" class="w-full rounded-xl border border-slate-200 p-2 text-xs">${listMasterSiswa.map((st,i)=>`<option value="${st[0]}" ${(dbClassOfficerRoles[role]||[]).map(String).includes(String(st[0]))?'selected':''}>${i+1}. ${st[1]}</option>`).join('')}</select><small class="text-[9px] text-slate-500">Gunakan Ctrl (Windows) untuk memilih lebih dari satu siswa.</small></label>`).join('');
+            document.getElementById('statusPengurusKelas').textContent='';
+            document.getElementById('modalPengurusKelas').classList.remove('hidden');
+        }
+        function tutupModalPengurusKelas(){document.getElementById('modalPengurusKelas')?.classList.add('hidden')}
+        async function simpanPengurusKelas(){
+            if(!isAdminMode)return;
+            const cfg={type:'CLASS_OFFICERS_CONFIG',updatedAt:Date.now()};
+            Object.keys(CLASS_ROLE_META).forEach(role=>cfg[role]=Array.from(document.getElementById(`pilihJabatan_${role}`).selectedOptions).map(o=>String(o.value)));
+            const all=[...cfg.ketua,...cfg.wakil,...cfg.bendahara,...cfg.sekretaris];
+            if(new Set(all).size!==all.length){tampilToastCeria('Satu siswa tidak dapat memegang dua jabatan sekaligus. Periksa kembali pilihan.','warning','👑');return}
+            dbClassOfficerRoles={...cfg};simpanKeIndexedDB('dbClassOfficerRoles',dbClassOfficerRoles);
+            document.getElementById('statusPengurusKelas').textContent='Struktur disimpan. Mengirim pengaturan ke cloud...';
+            try{await fetch(DEFAULT_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'sendChatMessage',nis:String(ADMIN_NIS),nama:getAdminName(),grup:GRUP_CLASS_OFFICERS,pesan:JSON.stringify(cfg),role:'Admin'})});}catch(e){}
+            refreshClassOfficerUI();renderFeedsStatus();
+            document.getElementById('statusPengurusKelas').textContent='Struktur pengurus berhasil disimpan di perangkat dan dikirim ke saluran cloud SIXBOOK.';
+            tampilToastCeria('Struktur pengurus kelas diperbarui! 👑','success','🏫');
+        }
+        let jenisLaporanPengurusAktif='';
+        function bukaFormLaporanPengurus(jenis){
+            const role=getClassRole(loggedInNis);
+            const allowed={bendahara:['uang-kas','jumat-amal'],sekretaris:['kejadian'],ketua:['pengumuman'],wakil:['monitoring']};
+            if(!allowed[role]?.includes(jenis)){tampilToastCeria('Akun ini tidak memiliki hak untuk membuat laporan tersebut.','warning','🔒');return}
+            jenisLaporanPengurusAktif=jenis;
+            const titles={'uang-kas':'💵 Laporan Uang Kas Hari Ini','jumat-amal':'🤲 Laporan Jumat Amal Hari Ini','kejadian':'📝 Laporan Kejadian Hari Ini','pengumuman':'📣 Pengumuman Ketua Kelas','monitoring':'🧹 Monitoring Ketertiban Kelas'};
+            document.getElementById('jenisLaporanPengurus').textContent=CLASS_ROLE_META[role].short;
+            document.getElementById('judulLaporanPengurus').textContent=titles[jenis];
+            document.getElementById('inputJudulLaporanPengurus').value='';
+            document.getElementById('inputRincianLaporanPengurus').value='';
+            document.getElementById('inputNominalLaporanPengurus').value='';
+            document.getElementById('selectJenisTransaksiPengurus').value='Pemasukan';
+            document.getElementById('wrapNominalLaporanPengurus').classList.toggle('hidden',!['uang-kas','jumat-amal'].includes(jenis));
+            document.getElementById('modalLaporanPengurus').classList.remove('hidden');
+        }
+        function tutupModalLaporanPengurus(){document.getElementById('modalLaporanPengurus')?.classList.add('hidden')}
+        async function kirimLaporanPengurus(){
+            const role=getClassRole(loggedInNis),title=document.getElementById('inputJudulLaporanPengurus').value.trim(),detail=document.getElementById('inputRincianLaporanPengurus').value.trim();
+            const jenis=jenisLaporanPengurusAktif, allowed={bendahara:['uang-kas','jumat-amal'],sekretaris:['kejadian'],ketua:['pengumuman'],wakil:['monitoring']};
+            if(!allowed[role]?.includes(jenis)){tampilToastCeria('Hak akses tidak sesuai.','error','🔒');return}
+            if(!title||!detail){tampilToastCeria('Lengkapi judul dan rincian laporan.','warning','📝');return}
+            const info=getUserDisplayInfo(loggedInNis),financial=['uang-kas','jumat-amal'].includes(jenis),amount=financial?Math.max(0,Math.floor(Number(document.getElementById('inputNominalLaporanPengurus').value)||0)):null,transaction=financial?document.getElementById('selectJenisTransaksiPengurus').value:'';
+            if(financial&&amount<=0){tampilToastCeria('Masukkan nominal laporan lebih dari Rp0.','warning','💰');return}
+            const labels={'uang-kas':'LAPORAN UANG KAS HARI INI','jumat-amal':'LAPORAN JUMAT AMAL HARI INI','kejadian':'LAPORAN KEJADIAN HARI INI','pengumuman':'PENGUMUMAN KETUA KELAS','monitoring':'MONITORING KETERTIBAN KELAS'};
+            const moneyText=financial?`\\n💵 ${transaction}: ${formatRupiah(amount)}`:'';
+            const post={id:`post_officer_${Date.now()}_${loggedInNis}`,nis:String(loggedInNis),nama:info.nama,waktu:getWaktuSekarangFormat(),teks:`${CLASS_ROLE_META[role].emoji} ${labels[jenis]}\\n\\n📌 ${title}${moneyText}\\n\\n${detail}\\n\\n— ${CLASS_ROLE_META[role].label}`,foto:'',youtubeUrl:'',quiz:null,likes:[],reposts:[],isDeleted:false,comments:[],classOfficerRole:role,officerReportType:jenis,officerReportAmount:amount,officerReportTransaction:transaction};
+            listFeedsPost.unshift(post);simpanSemuaData();renderFeedsStatus();renderBannerBerandaAktif();await kirimSinglePostKeTabSixbook(post);
+            tutupModalLaporanPengurus();tampilToastCeria('Laporan berhasil diterbitkan ke Feed kelas! 🎉','success','📣');
+        }
+
         function getUserDisplayInfo(userNis) {
             if (userNis === 'admin' || userNis === ADMIN_NIS) {
                 const pAdmin = dbProfilDetail[ADMIN_NIS] || dbProfilDetail['admin'] || {};
@@ -6109,7 +6403,8 @@
                 nama: s ? s[1] : `Siswa (${userNis})`,
                 foto: pData.fotoProfil || DEFAULT_AVATAR,
                 absen: idx >= 0 ? `#${idx + 1}` : "-",
-                role: "Siswa",
+                role: getClassRole(userNis) ? CLASS_ROLE_META[getClassRole(userNis)].label : "Siswa",
+                classRole: getClassRole(userNis),
                 level: lvl,
                 rata: rata
             };
@@ -6557,6 +6852,7 @@
                 renderMenuBintangKuis();
             } else if (tabName === 'menu-admin') {
                 perbaruiBadgeAntrianAlumniAdmin();
+                renderSixbookCommandCenter();
             }
         }
 
@@ -7769,7 +8065,10 @@
             <h1>REKAP HASIL TUGAS SISWA</h1><p>${safe(task.title)}<br>Dicetak: ${new Date().toLocaleString('id-ID')}</p>
             <div class="summary">Jumlah pengumpul: <b>${submissions.length}</b> &nbsp; | &nbsp; Rata-rata nilai: <b>${avg}</b> &nbsp; | &nbsp; Jumlah soal: <b>${task.questions.length}</b></div>
             <table><thead><tr><th>No.</th><th>Nama Siswa</th><th>NIS</th><th>Nilai</th><th>Jawaban Benar</th><th>Waktu Mengumpulkan</th></tr></thead><tbody>${rows || '<tr><td colspan="6" style="text-align:center">Belum ada siswa yang mengumpulkan.</td></tr>'}</tbody></table>
-            <div class="foot">Guru / Admin</div><script>window.onload=()=>{window.focus();window.print();};<\/script></body></html>`);
+            <div class="foot">Guru / Admin</div><script>window.onload=()=>{window.focus();window.print();};<\/script>
+</body></html>
+
+</body></html>`);
             win.document.close();
         }
 
@@ -8077,6 +8376,8 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                 const quizHtml = renderQuizCardHtml(post);
                 const assignmentHtml = renderAssignmentCardHtml(post);
                 const scoreResultHtml = Number.isFinite(Number(post.scoreResult)) ? `<div class="my-3 p-4 rounded-3xl border-2 ${Number(post.scoreResult)<70?'border-red-200 bg-red-50':'border-emerald-200 bg-emerald-50'} text-center"><div class="text-xs font-black text-slate-600">NILAI SAYA</div><div class="text-6xl font-black ${Number(post.scoreResult)<70?'text-red-600':'text-emerald-600'}">${Number(post.scoreResult)}</div><div class="text-xs font-bold text-slate-600">Tugas selesai! 🎉</div></div>` : "";
+
+                const rewardHtml = post.rewardType ? `<div class="relative overflow-hidden rounded-3xl border-2 ${post.rewardType==='bintang'?'border-amber-200 bg-gradient-to-br from-amber-50 via-yellow-50 to-pink-50':'border-emerald-200 bg-gradient-to-br from-emerald-50 via-lime-50 to-sky-50'} p-4 text-center shadow-inner"><div class="absolute -top-3 -left-2 text-4xl opacity-20">${post.rewardType==='bintang'?'⭐':'🪙'}</div><div class="absolute -bottom-3 -right-2 text-5xl opacity-20">${post.rewardType==='bintang'?'🌈':'🐷'}</div><div class="text-3xl mb-1">${post.rewardType==='bintang'?'🏆✨':'🐷💚🪙'}</div><div class="text-[10px] font-black tracking-widest ${post.rewardType==='bintang'?'text-amber-800':'text-emerald-800'}">${post.rewardType==='bintang'?'APRESIASI BINTANG':'CATATAN TABUNGAN HARI INI'}</div><div class="text-sm font-black ${post.rewardType==='bintang'?'text-amber-900':'text-emerald-900'} mt-1">${post.rewardType==='bintang'?`+${Number(post.rewardAmount)||0} BINTANG ⭐`:`SETORAN ${formatRupiah(Number(post.rewardAmount)||0)} 🪙`}</div><div class="text-[9px] font-bold text-slate-600 mt-1">Untuk ${escapeHtmlSafe(getUserDisplayInfo(post.rewardTargetNis).nama)} • ${post.rewardType==='bintang'?'Terus semangat dan bersinar!':'Rajin menabung, masa depan gemilang!'}</div><div class="mt-2 text-xl">${post.rewardType==='bintang'?'🌟 ⭐ 🌟 ⭐ 🌟':'🌱 🐷 💰 🌈 ✨'}</div></div>` : '';
                 const pamerBadgeChipHtml = renderBadgePamerChipHtml(post.nis, "md");
 
                 const commentsList = (Array.isArray(post.comments) ? post.comments : []).filter(c => !c.isDeleted);
@@ -8123,6 +8424,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <h4 onclick="bukaFeedTeman('${post.nis}')" class="text-xs sm:text-sm font-black text-slate-900 hover:text-pink-600 cursor-pointer truncate">${escapeHtmlSafe(info.nama)}</h4>
                                         ${isPostAdmin ? `<span class="admin-glow-badge text-white text-[9px] font-black px-2 py-0.5 rounded-full">ADMIN</span>` : (isPostAlumni ? `<span class="alumni-glow-badge text-white text-[9px] font-black px-2 py-0.5 rounded-full">ALUMNI '${info.angkatan}</span>` : `<span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-pink-900 border border-pink-300">L${info.level}</span>`)}
+                                        ${info.classRole && CLASS_ROLE_META[info.classRole] ? `<span class="text-[9px] font-black px-2 py-0.5 rounded-full border ${CLASS_ROLE_META[info.classRole].badge}">${CLASS_ROLE_META[info.classRole].emoji} ${CLASS_ROLE_META[info.classRole].short}</span>` : ''}
                                         ${pamerBadgeChipHtml}
                                         ${post.quiz ? `<span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border border-indigo-300">GRUP: KUIS 🎯</span>` : ''}
                                     </div>
@@ -8136,6 +8438,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                             </div>
                         </div>
 
+                        ${rewardHtml}
                         ${post.teks ? `<div class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words font-medium">${formatTeksDenganMentionInteraktif(post.teks)}</div>` : ''}
 
                         ${quizHtml}
@@ -8795,7 +9098,16 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                         const pesanStr = row.pesan;
                         if (!pesanStr) return;
 
-                        if (grupName === GRUP_FEED || grupName === GRUP_KUIS) {
+                        if (grupName === GRUP_CLASS_OFFICERS) {
+                            try {
+                                const cfg = typeof pesanStr === 'string' ? JSON.parse(pesanStr) : pesanStr;
+                                if (cfg && cfg.type === 'CLASS_OFFICERS_CONFIG' && Number(cfg.updatedAt || 0) >= Number(dbClassOfficerRoles.updatedAt || 0)) {
+                                    dbClassOfficerRoles = { ketua:Array.isArray(cfg.ketua)?cfg.ketua.map(String):[], wakil:Array.isArray(cfg.wakil)?cfg.wakil.map(String):[], bendahara:Array.isArray(cfg.bendahara)?cfg.bendahara.map(String):[], sekretaris:Array.isArray(cfg.sekretaris)?cfg.sekretaris.map(String):[], updatedAt:Number(cfg.updatedAt)||Date.now() };
+                                    simpanKeIndexedDB('dbClassOfficerRoles', dbClassOfficerRoles);
+                                    refreshClassOfficerUI();
+                                }
+                            } catch (e) {}
+                        } else if (grupName === GRUP_FEED || grupName === GRUP_KUIS) {
                             try {
                                 const parsedPost = typeof pesanStr === 'string' ? JSON.parse(pesanStr) : pesanStr;
                                 if (parsedPost && parsedPost.id) {
@@ -9122,6 +9434,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
 
             document.getElementById('imgFotoSiswa').src = info.foto;
             document.getElementById('lblNamaSiswa').innerText = info.nama;
+            refreshClassOfficerUI();
 
             document.getElementById('badgeAdminGlowProfile')?.classList.toggle('hidden', !isTargetAdmin);
             document.getElementById('badgeAlumniGlowProfile')?.classList.toggle('hidden', !isTargetAlumni);
@@ -10206,6 +10519,11 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
             document.getElementById('lblExpTargetText').innerText = info.lvl < 10 ? `Target: Level ${info.lvl + 1} (${info.max + 1}+)` : 'Level Maksimal!';
         }
 
+        function setSemesterNilaiAktif(value, nis) {
+            window.sixbookSemesterNilaiAktif = Number(value) === 2 ? 2 : 1;
+            renderMapelInputs(nis || currentNis);
+        }
+
         function renderMapelInputs(nis) {
             const grid = document.getElementById('gridMapelInputs');
             const badgeStatus = document.getElementById('lblBadgeStatusMapel');
@@ -10218,8 +10536,10 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
             }
 
             const nObj = dbProfilDetail[nis]?.nilai || {};
-            grid.innerHTML = MAPEL_LIST.map(m => {
-                const val = nObj[m.id] !== undefined ? nObj[m.id] : 0;
+            const sem = Number(window.sixbookSemesterNilaiAktif || 1) === 2 ? 2 : 1;
+            grid.innerHTML = `<div class="col-span-full flex items-center justify-between gap-2 rounded-xl bg-violet-50 border border-violet-100 p-2"><b class="text-[10px] text-violet-900">📚 Semester nilai</b><select onchange="setSemesterNilaiAktif(this.value, '${String(nis)}')" class="rounded-lg border border-violet-200 bg-white px-2 py-1.5 text-[10px] font-bold text-violet-900"><option value="1" ${sem===1?'selected':''}>Semester 1</option><option value="2" ${sem===2?'selected':''}>Semester 2</option></select></div>` + MAPEL_LIST.map(m => {
+                const key = sem===1 ? m.id : 's2_'+m.id;
+                const val = nObj[key] !== undefined ? nObj[key] : 0;
                 return `
                     <div class="p-3 rounded-2xl bg-white border border-pink-200 shadow-2xs flex flex-col justify-between gap-2">
                         <div class="flex items-center gap-1.5">
@@ -10227,7 +10547,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                             <span class="text-[11px] font-bold text-slate-800 leading-tight">${m.name}</span>
                         </div>
                         <input type="number" min="0" max="100" value="${val}" ${isAdminMode ? '' : 'readonly'}
-                            onchange="ubahSelNilaiModalAdmin('${nis}', '${m.id}', this.value)"
+                            onchange="ubahSelNilaiModalAdmin('${nis}', '${m.id}', this.value, ${sem})"
                             class="w-full text-center font-black text-base py-1.5 rounded-xl border ${isAdminMode ? 'bg-pink-50 border-pink-300 text-violet-950 focus:outline-none focus:border-violet-600' : 'bg-slate-50 border-slate-200 text-slate-900'}">
                     </div>
                 `;
@@ -10856,6 +11176,198 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
         <div class="flex flex-wrap justify-end gap-2 mt-3"><button onclick="tutupPembuatTugasChat()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Batal</button><button onclick="terbitkanTugasDariChat()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-violet-500 text-white font-black text-xs">Terbitkan ke Feed 🚀</button></div>
       </div>
     </div>
+
+
+<div id="modalPengurusKelas" class="hidden fixed inset-0 z-[99980] bg-violet-950/60 backdrop-blur-sm p-3 overflow-y-auto">
+ <div class="max-w-2xl mx-auto my-5 bg-white rounded-3xl shadow-2xl border-2 border-violet-200 overflow-hidden">
+  <div class="p-4 bg-gradient-to-r from-violet-100 via-pink-100 to-amber-50 flex justify-between items-center"><div><div class="text-[9px] font-black tracking-widest text-violet-600">ADMIN • CLASS LEADERSHIP</div><h3 class="text-xl font-black text-violet-950">👑 Manajemen Pengurus Kelas</h3><p class="text-[10px] text-violet-700">Satu atau beberapa siswa dapat memegang jabatan yang sama.</p></div><button onclick="tutupModalPengurusKelas()" class="w-9 h-9 rounded-full bg-white text-violet-700 font-black">✕</button></div>
+  <div class="p-4 space-y-3">
+   <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[10px] text-amber-900">Pengaturan awal mengikuti struktur kelas: Gavin (Ketua), Mugi (Wakil), Reny & Luthfiya (Bendahara), Dhea & Shalwa (Sekretaris). Admin dapat mengubah pilihan.</div>
+   <div id="daftarPengaturanJabatan" class="grid sm:grid-cols-2 gap-3"></div>
+   <div class="flex justify-end gap-2"><button onclick="tutupModalPengurusKelas()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-black">Batal</button><button onclick="simpanPengurusKelas()" class="px-5 py-2 rounded-xl bg-violet-700 text-white text-xs font-black">💾 Simpan Struktur</button></div>
+   <p id="statusPengurusKelas" class="text-[10px] text-center text-violet-700"></p>
+  </div>
+ </div>
+</div>
+<div id="modalLaporanPengurus" class="hidden fixed inset-0 z-[99985] bg-violet-950/60 backdrop-blur-sm p-3 overflow-y-auto">
+ <div class="max-w-lg mx-auto my-8 bg-white rounded-3xl shadow-2xl border-2 border-pink-200 overflow-hidden">
+  <div class="p-4 bg-gradient-to-r from-pink-100 to-violet-100"><div id="jenisLaporanPengurus" class="text-[10px] font-black text-violet-700">LAPORAN PENGURUS</div><h3 id="judulLaporanPengurus" class="text-xl font-black text-violet-950">Buat Laporan</h3></div>
+  <div class="p-4 space-y-3">
+   <label class="block text-xs font-black text-slate-700">Judul / Keterangan singkat<input id="inputJudulLaporanPengurus" class="mt-1 w-full rounded-xl border-2 border-violet-100 p-3 text-sm" placeholder="Tuliskan judul laporan"></label>
+   <div id="wrapNominalLaporanPengurus" class="hidden"><label class="block text-xs font-black text-slate-700">Nominal (Rp)<input id="inputNominalLaporanPengurus" type="number" min="0" step="500" class="mt-1 w-full rounded-xl border-2 border-emerald-100 p-3 text-sm" placeholder="Contoh: 25000"></label><label class="block text-xs font-black text-slate-700 mt-2">Jenis transaksi<select id="selectJenisTransaksiPengurus" class="mt-1 w-full rounded-xl border-2 border-emerald-100 p-3 text-sm"><option value="Pemasukan">Pemasukan</option><option value="Pengeluaran">Pengeluaran</option></select></label></div>
+   <label class="block text-xs font-black text-slate-700">Rincian laporan<textarea id="inputRincianLaporanPengurus" rows="4" class="mt-1 w-full rounded-xl border-2 border-violet-100 p-3 text-sm" placeholder="Tuliskan rincian yang perlu diketahui kelas..."></textarea></label>
+   <div class="flex justify-end gap-2"><button onclick="tutupModalLaporanPengurus()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-black">Batal</button><button onclick="kirimLaporanPengurus()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 text-white text-xs font-black">🚀 Kirim ke Feed</button></div>
+  </div>
+ </div>
+</div>
+<div id="modalManajemenRewardSiswa" class="hidden fixed inset-0 z-[99990] bg-violet-950/45 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto" onclick="tutupManajemenRewardSiswa(event)">
+ <div class="max-w-2xl mx-auto my-4 bg-white rounded-[26px] border-2 border-pink-200 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+  <div class="p-4 sm:p-5 bg-gradient-to-r from-pink-100 via-violet-100 to-amber-50 border-b border-pink-200">
+   <div class="flex items-center justify-between gap-3"><div><div class="text-[10px] font-black tracking-widest text-violet-600">SIXBOOK • ADMIN REWARD CENTER</div><h2 id="judulManajemenReward" class="text-lg sm:text-xl font-black text-violet-950">⭐ Tambah Bintang</h2><p id="deskripsiManajemenReward" class="text-[10px] font-semibold text-violet-700 mt-1">Atur jumlah bintang sekali, lalu pilih siswa penerima.</p></div><button onclick="tutupManajemenRewardSiswa()" class="w-9 h-9 rounded-full bg-white text-violet-700 shadow font-black">✕</button></div>
+  </div>
+  <div class="p-4 sm:p-5 space-y-3">
+   <div id="panelInputTabungan" class="hidden rounded-2xl border-2 border-emerald-100 bg-emerald-50/70 p-3 space-y-2">
+    <div class="text-xs font-black text-emerald-900">🐷 INPUT SETORAN BERURUTAN</div>
+    <div class="grid grid-cols-[.8fr_1.2fr] gap-2">
+     <label class="text-[10px] font-black text-emerald-800">NOMOR ABSEN
+      <input id="inputAbsenTabunganDraft" type="number" min="1" step="1" placeholder="Contoh: 1" class="mt-1 w-full rounded-xl border-2 border-emerald-200 bg-white p-3 text-base font-black text-slate-800" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('inputNominalTabunganDraft').focus()}">
+     </label>
+     <label class="text-[10px] font-black text-emerald-800">NOMINAL SETORAN (RP)
+      <input id="inputNominalTabunganDraft" type="number" min="1" step="500" placeholder="Contoh: 5000" class="mt-1 w-full rounded-xl border-2 border-emerald-200 bg-white p-3 text-base font-black text-slate-800" onkeydown="if(event.key==='Enter'){event.preventDefault();tambahDraftTabungan()}">
+     </label>
+    </div>
+    <div class="flex flex-wrap gap-2">
+     <button type="button" onclick="tambahDraftTabungan()" class="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 text-xs font-black">＋ Tambahkan ke Draft</button>
+     <button type="button" onclick="bersihkanDraftTabungan()" class="rounded-xl bg-white border border-emerald-200 text-emerald-800 px-3 py-2.5 text-xs font-black">Bersihkan</button>
+    </div>
+    <p class="text-[10px] text-emerald-800">Alur cepat: isi nomor absen → Enter → isi nominal → Enter. Siswa masuk daftar draft; ulangi untuk siswa berikutnya.</p>
+    <div id="daftarDraftTabungan" class="space-y-2"></div>
+   </div>
+   <div id="panelInputBintang" class="hidden rounded-2xl border-2 border-amber-100 bg-amber-50/70 p-3 space-y-2">
+    <div class="text-xs font-black text-amber-900">⭐ JUMLAH BINTANG SERAGAM</div>
+    <label class="block text-[10px] font-black text-amber-800">JUMLAH BINTANG UNTUK SETIAP SISWA
+     <input id="inputJumlahBintangSeragam" type="number" min="1" step="1" value="50" class="mt-1 w-full rounded-xl border-2 border-amber-200 bg-white p-3 text-lg font-black text-slate-800" oninput="updateRewardSummary()">
+    </label>
+    <p class="text-[10px] text-amber-800">Tentukan satu angka, misalnya 50 bintang, lalu pilih semua siswa atau siswa tertentu. Jumlah yang sama diterapkan kepada setiap siswa terpilih.</p>
+   </div>
+   <div id="panelPilihSiswaBintang" class="hidden space-y-2">
+    <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-black text-violet-900">🎒 PILIH SISWA PENERIMA</span><div class="flex gap-2"><button onclick="pilihSemuaReward(true)" class="px-3 py-2 rounded-xl bg-violet-100 text-violet-800 text-[10px] font-black">Pilih semua</button><button onclick="pilihSemuaReward(false)" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-[10px] font-black">Kosongkan</button></div></div>
+    <input id="cariManajemenReward" oninput="renderDaftarManajemenReward()" placeholder="Cari nomor absen / nama siswa..." class="w-full rounded-xl border-2 border-pink-100 p-2.5 text-xs text-slate-800">
+    <div id="daftarManajemenReward" class="sixbook-reward-list space-y-2"></div>
+   </div>
+   <div class="rounded-2xl bg-gradient-to-r from-pink-50 to-violet-50 p-3 border border-pink-100"><div class="flex items-center justify-between text-xs font-black text-violet-900"><span id="labelJumlahRewardDipilih">0 siswa dipilih</span><span id="labelTotalReward">Total: 0</span></div><p id="catatanTotalReward" class="text-[9px] text-violet-600 mt-1">Periksa draft sebelum dikirim.</p></div>
+   <div class="flex justify-end gap-2"><button onclick="tutupManajemenRewardSiswa()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-black">Batal</button><button id="btnSimpanManajemenReward" onclick="simpanManajemenRewardSiswa()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 text-white text-xs font-black shadow-lg">🚀 Kirim Semua ke Feed</button></div>
+   <div id="statusManajemenReward" class="text-[10px] font-bold text-center text-violet-700"></div>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+ let rewardMode='bintang';
+ const rewardSelected=new Set();
+ let draftTabungan=[];
+ const todayKey=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
+ const rupiah=n=>'Rp '+Math.round(Number(n)||0).toLocaleString('id-ID');
+ function getRewardValue(nis,mode){const p=dbProfilDetail[String(nis)]||{};return mode==='bintang'?(parseInt(p.bintang)||0):(Number(p.tabungan??dbTabunganSiswa?.[nis]??0)||0);}
+ function getRosterByAbsen(no){const idx=Number(no)-1;return Number.isInteger(idx)&&idx>=0?(listMasterSiswa||[])[idx]:null;}
+ window.bukaManajemenRewardSiswa=function(mode){
+  if(!isAdminMode)return;
+  rewardMode=mode==='tabungan'?'tabungan':'bintang';rewardSelected.clear();draftTabungan=[];
+  document.getElementById('judulManajemenReward').textContent=rewardMode==='bintang'?'⭐ Tambah Bintang Siswa':'🐷 Tambah Saldo Tabungan Siswa Hari Ini';
+  document.getElementById('deskripsiManajemenReward').textContent=rewardMode==='bintang'?'Atur jumlah bintang sekali, lalu pilih siswa penerima.':'Masukkan nomor absen dan nominal secara berurutan. Setiap siswa menjadi draft sebelum dikirim.';
+  document.getElementById('panelInputTabungan').classList.toggle('hidden',rewardMode!=='tabungan');
+  document.getElementById('panelInputBintang').classList.toggle('hidden',rewardMode!=='bintang');
+  document.getElementById('panelPilihSiswaBintang').classList.toggle('hidden',rewardMode!=='bintang');
+  document.getElementById('cariManajemenReward').value='';
+  document.getElementById('inputAbsenTabunganDraft').value='';
+  document.getElementById('inputNominalTabunganDraft').value='';
+  document.getElementById('inputJumlahBintangSeragam').value='50';
+  document.getElementById('statusManajemenReward').textContent='';
+  renderDaftarManajemenReward();renderDraftTabungan();updateRewardSummary();
+  document.getElementById('modalManajemenRewardSiswa').classList.remove('hidden');
+  if(rewardMode==='tabungan')setTimeout(()=>document.getElementById('inputAbsenTabunganDraft')?.focus(),80);
+  playBeepSound(980,'sine',.12);
+ };
+ window.tutupManajemenRewardSiswa=function(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('modalManajemenRewardSiswa')?.classList.add('hidden')};
+ window.tambahDraftTabungan=function(){
+  const inputNo=document.getElementById('inputAbsenTabunganDraft'),inputNom=document.getElementById('inputNominalTabunganDraft');
+  const no=Number(inputNo.value),nominal=Math.floor(Number(inputNom.value)||0),st=getRosterByAbsen(no);
+  if(!st){tampilToastCeria('Nomor absen tidak ditemukan dalam daftar siswa aktif.','warning','🔎');inputNo.focus();return}
+  if(nominal<=0){tampilToastCeria('Masukkan nominal setoran lebih dari Rp0.','warning','🐷');inputNom.focus();return}
+  const nis=String(st[0]);
+  const existing=draftTabungan.find(x=>x.nis===nis);
+  if(existing){tampilToastCeria('Siswa ini sudah ada di draft. Gunakan tombol Edit untuk mengubah nominal.','warning','📝');inputNo.focus();return}
+  const saldoSebelum=getRewardValue(nis,'tabungan');
+  draftTabungan.push({nis,nama:String(st[1]),absen:no,nominal,saldoSebelum,saldoSesudah:saldoSebelum+nominal});
+  draftTabungan.sort((a,b)=>a.absen-b.absen);
+  renderDraftTabungan();updateRewardSummary();
+  inputNo.value='';inputNom.value='';inputNo.focus();
+  playBeepSound(760,'sine',.08);
+ };
+ window.hapusDraftTabungan=function(nis){draftTabungan=draftTabungan.filter(x=>x.nis!==String(nis));renderDraftTabungan();updateRewardSummary()};
+ window.editDraftTabungan=function(nis){
+  const item=draftTabungan.find(x=>x.nis===String(nis));if(!item)return;
+  const raw=window.prompt(`Ubah nominal setoran ${item.nama} (Rp):`,String(item.nominal));
+  if(raw===null)return;
+  const nominal=Math.floor(Number(String(raw).replace(/[^0-9]/g,''))||0);
+  if(nominal<=0){tampilToastCeria('Nominal harus lebih dari Rp0.','warning','🐷');return}
+  item.nominal=nominal;item.saldoSesudah=item.saldoSebelum+nominal;
+  renderDraftTabungan();updateRewardSummary();
+ };
+ window.bersihkanDraftTabungan=function(){if(draftTabungan.length&&!window.confirm('Bersihkan seluruh draft setoran?'))return;draftTabungan=[];renderDraftTabungan();updateRewardSummary();document.getElementById('inputAbsenTabunganDraft').focus()};
+ window.renderDraftTabungan=function(){
+  const box=document.getElementById('daftarDraftTabungan');if(!box)return;
+  draftTabungan.sort((a,b)=>a.absen-b.absen);
+  const total=draftTabungan.reduce((a,x)=>a+x.nominal,0);
+  const max=draftTabungan.length?draftTabungan.reduce((a,x)=>x.nominal>a.nominal?x:a):null;
+  const min=draftTabungan.length?draftTabungan.reduce((a,x)=>x.nominal<a.nominal?x:a):null;
+  const stats=draftTabungan.length?`<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-xl bg-emerald-100/70 p-2 text-[10px]"><div><span class="block text-emerald-700">Siswa menabung</span><b class="text-emerald-950">${draftTabungan.length} siswa</b></div><div><span class="block text-emerald-700">Total masuk</span><b class="text-emerald-950">${rupiah(total)}</b></div><div><span class="block text-emerald-700">Tertinggi</span><b class="text-emerald-950">${rupiah(max.nominal)}</b><span class="block text-emerald-700 truncate">${escapeHtmlSafe(max.nama)}</span></div><div><span class="block text-emerald-700">Terendah</span><b class="text-emerald-950">${rupiah(min.nominal)}</b><span class="block text-emerald-700 truncate">${escapeHtmlSafe(min.nama)}</span></div></div>`:'';
+  box.innerHTML=draftTabungan.length?`<div class="text-[10px] font-black text-emerald-900 pt-1">📋 DRAFT SETORAN (${draftTabungan.length} SISWA)</div>`+draftTabungan.map(x=>`<div class="rounded-xl border border-emerald-200 bg-white p-3 space-y-2"><div class="flex items-center justify-between gap-2"><div class="min-w-0"><b class="text-[11px] text-slate-800">${x.absen}. ${escapeHtmlSafe(x.nama)}</b><div class="text-[10px] text-emerald-700">Setoran hari ini: <b>${rupiah(x.nominal)}</b></div></div><div class="flex gap-1 shrink-0"><button onclick="editDraftTabungan('${x.nis}')" class="rounded-lg bg-amber-50 text-amber-700 px-3 py-2 text-[10px] font-black">✏️ Edit</button><button onclick="hapusDraftTabungan('${x.nis}')" class="rounded-lg bg-rose-50 text-rose-600 px-3 py-2 text-[10px] font-black">Hapus</button></div></div><div class="grid grid-cols-2 gap-2 rounded-lg bg-emerald-50 p-2 text-[10px]"><div><span class="block text-emerald-700">Saldo sebelumnya</span><b class="text-slate-800">${rupiah(x.saldoSebelum)}</b></div><div><span class="block text-emerald-700">Saldo setelah setoran</span><b class="text-emerald-800">${rupiah(x.saldoSesudah)}</b></div></div></div>`).join('')+stats:'<div class="rounded-xl border border-dashed border-emerald-200 bg-white p-3 text-center text-[10px] text-emerald-700">Belum ada siswa di draft. Masukkan nomor absen untuk memulai.</div>';
+ };
+ window.renderDaftarManajemenReward=function(){
+  const box=document.getElementById('daftarManajemenReward');if(!box)return;
+  const q=(document.getElementById('cariManajemenReward')?.value||'').toLowerCase();
+  const roster=(listMasterSiswa||[]).filter(x=>`${x[0]} ${x[1]}`.toLowerCase().includes(q));
+  box.innerHTML=roster.map((st)=>{
+   const nis=String(st[0]),idx=listMasterSiswa.findIndex(x=>String(x[0])===nis)+1,bal=getRewardValue(nis,'bintang'),checked=rewardSelected.has(nis);
+   return `<label class="sixbook-reward-row"><input type="checkbox" ${checked?'checked':''} onchange="togglePilihReward('${nis}',this.checked)" class="w-4 h-4 accent-pink-500"><span class="min-w-0"><b class="text-[11px] text-violet-950">${idx}. ${escapeHtmlSafe(st[1])}</b><small>Absen ${idx} • Bintang saat ini: ${bal} ⭐</small></span><span class="text-[11px] font-black text-amber-700">+${Math.max(1,Math.floor(Number(document.getElementById('inputJumlahBintangSeragam')?.value)||50))} ⭐</span></label>`;
+  }).join('')||'<p class="text-center text-xs text-slate-500 py-5">Siswa tidak ditemukan.</p>';
+  updateRewardSummary();
+ };
+ window.togglePilihReward=function(nis,on){on?rewardSelected.add(String(nis)):rewardSelected.delete(String(nis));updateRewardSummary()};
+ window.pilihSemuaReward=function(on){(listMasterSiswa||[]).forEach(st=>on?rewardSelected.add(String(st[0])):rewardSelected.delete(String(st[0])));renderDaftarManajemenReward()};
+ window.updateRewardSummary=function(){
+  const amount=Math.max(0,Math.floor(Number(document.getElementById('inputJumlahBintangSeragam')?.value)||0));
+  const total=rewardMode==='bintang'?amount*rewardSelected.size:draftTabungan.reduce((a,x)=>a+x.nominal,0);
+  const count=rewardMode==='bintang'?rewardSelected.size:draftTabungan.length;
+  document.getElementById('labelJumlahRewardDipilih').textContent=count+' siswa '+(rewardMode==='bintang'?'dipilih':'di draft');
+  document.getElementById('labelTotalReward').textContent='Total: '+(rewardMode==='bintang'?total+' ⭐':rupiah(total));
+  document.getElementById('catatanTotalReward').textContent=rewardMode==='bintang'?(amount+' bintang untuk setiap siswa terpilih.'):'Total nominal seluruh draft setoran.';
+  if(rewardMode==='bintang')document.querySelectorAll('#daftarManajemenReward .sixbook-reward-row span:last-child').forEach(el=>el.textContent='+'+amount+' ⭐');
+ };
+ window.simpanManajemenRewardSiswa=async function(){
+  const selected=rewardMode==='bintang'?[...rewardSelected].map(nis=>({nis,amount:Math.floor(Number(document.getElementById('inputJumlahBintangSeragam')?.value)||0)})):draftTabungan.map(x=>({nis:x.nis,amount:x.nominal}));
+  if(!isAdminMode||!selected.length||selected.some(x=>x.amount<=0)){tampilToastCeria(rewardMode==='bintang'?'Pilih siswa dan masukkan jumlah bintang yang valid.':'Tambahkan minimal satu siswa ke draft dengan nominal yang valid.','warning','🌸');return}
+  if(rewardMode==='tabungan'){
+   const totalDraft=selected.reduce((sum,x)=>sum+x.amount,0);
+   const ringkas=selected.map(x=>{const d=draftTabungan.find(y=>y.nis===x.nis);return `${d?.absen||''}. ${d?.nama||x.nis}: ${rupiah(x.amount)} (saldo ${rupiah(d?.saldoSebelum||0)} → ${rupiah((d?.saldoSebelum||0)+x.amount)})`}).join('\n');
+   if(!window.confirm(`KONFIRMASI SETORAN TABUNGAN\n\n${ringkas}\n\n${selected.length} siswa\nTotal uang masuk: ${rupiah(totalDraft)}\n\nKirim seluruh transaksi ke Feed SIXBOOK?`))return;
+  }else{
+   const amount=selected[0].amount;
+   if(!window.confirm(`KONFIRMASI PEMBERIAN BINTANG\n\n${selected.length} siswa akan menerima masing-masing ${amount} bintang.\nTotal bintang dibagikan: ${amount*selected.length}.\n\nLanjutkan pengiriman ke Feed SIXBOOK?`))return;
+  }
+  const btn=document.getElementById('btnSimpanManajemenReward');btn.disabled=true;btn.textContent='Mengirim…';
+  let success=0;
+  try{
+   for(const item of selected){
+    const nis=item.nis,amount=item.amount;
+    if(!dbProfilDetail[nis])dbProfilDetail[nis]={};
+    const p=dbProfilDetail[nis],info=getUserDisplayInfo(nis),old=getRewardValue(nis,rewardMode);
+    let teks='';
+    if(rewardMode==='bintang'){
+     p.bintang=old+amount;p.updatedAt=Date.now();
+     teks=`🌟🎉 SELAMAT, @${info.nama}! Admin memberikan ${amount} bintang ${'⭐'.repeat(Math.min(amount,12))} sebagai apresiasi atas usaha dan semangatmu. Terus bersinar! 🍬✨`;
+     await kirimMetrikSpesifikKeSixbook(nis,'BINTANG',{bintang:p.bintang,delta:amount,alasan:'Pemberian bintang oleh Admin'});
+    }else{
+     p.tabungan=old+amount;dbTabunganSiswa[nis]=p.tabungan;p.updatedAt=Date.now();
+     p.riwayatTabungan=Array.isArray(p.riwayatTabungan)?p.riwayatTabungan:[];
+     p.riwayatTabungan.unshift({tanggal:todayKey(),waktu:getWaktuSekarangFormat(),nominal:amount,saldoSebelum:old,saldoSesudah:p.tabungan,saldo:p.tabungan,oleh:'Admin'});
+     teks=`🐷💚 TABUNGAN HARI INI! @${info.nama} berhasil menambah tabungan sebesar ${rupiah(amount)}. Saldo tabungan sekarang ${rupiah(p.tabungan)}. Sedikit demi sedikit, lama-lama menjadi bukit! 🪙🌈`;
+    }
+    const post={id:`post_reward_${Date.now()}_${nis}`,nis:ADMIN_NIS,nama:getUserDisplayInfo(ADMIN_NIS).nama,waktu:getWaktuSekarangFormat(),teks,foto:'',youtubeUrl:'',likes:[],reposts:[],isDeleted:false,comments:[],rewardType:rewardMode,rewardTargetNis:nis,rewardAmount:amount,rewardTotal:rewardMode==='bintang'?p.bintang:p.tabungan};
+    listFeedsPost.unshift(post);await kirimSinglePostKeTabSixbook(post);success++;
+   }
+   simpanSemuaData();renderFeedsStatus();renderBannerBerandaAktif();renderGridDaftarSiswa();
+   tampilToastCeria(`Berhasil mengirim ${success} pemberian ${rewardMode==='bintang'?'bintang':'tabungan'} ke Feed! 🎊`,'success',rewardMode==='bintang'?'⭐':'🐷');
+   document.getElementById('statusManajemenReward').textContent=`Selesai: ${success} siswa menerima ${rewardMode==='bintang'?'bintang':'setoran tabungan'}.`;
+   if(rewardMode==='bintang')rewardSelected.clear();else draftTabungan=[];
+   renderDaftarManajemenReward();renderDraftTabungan();updateRewardSummary();
+  }catch(err){console.error(err);tampilToastCeria('Ada kendala saat menyimpan. Periksa koneksi lalu cek data siswa.','warning','⚠️')}
+  finally{btn.disabled=false;btn.textContent='🚀 Kirim Semua ke Feed'}
+ };
+})();
+</script>
 
 </body>
 </html>
