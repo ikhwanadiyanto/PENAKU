@@ -1336,7 +1336,7 @@
     #sixbookMobileBottomNav{display:none}
     @media (max-width: 768px) and (orientation: portrait){
       body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
-      #sixbookMobileBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:99970;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid rgba(221,190,235,.85);box-shadow:0 -8px 28px rgba(120,75,150,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+      #sixbookMobileBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:99970;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid rgba(221,190,235,.85);box-shadow:0 -8px 28px rgba(120,75,150,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
       #sixbookMobileBottomNav .mobile-core-btn{height:52px;display:flex;align-items:center;justify-content:center;border:0;border-radius:17px;background:transparent;color:#9b83aa;transition:transform .18s ease,background .18s ease,color .18s ease;position:relative}
       #sixbookMobileBottomNav .mobile-core-btn i{font-size:23px;filter:drop-shadow(0 2px 2px rgba(150,100,180,.12))}
       #sixbookMobileBottomNav .mobile-core-btn.active{color:#a04491;background:linear-gradient(135deg,#fce7f3,#ede9fe);box-shadow:inset 0 0 0 1px #ead0f4}
@@ -1347,6 +1347,9 @@
       #sixbookMobileBottomNav .mobile-core-btn i{font-size:19px;line-height:1.1}
       #sixbookMobileBottomNav .mobile-core-btn span:not(.nav-dot){line-height:1.1}
       #sixbookMobileBottomNav .mobile-core-btn.active{background:linear-gradient(135deg,#fce7f3,#ede9fe);color:#a04491}
+      #sixbookMobileBottomNav .mobile-menu-launcher{flex-direction:row!important;gap:6px!important;align-self:center;height:48px!important;min-width:0!important;border-radius:17px!important;background:linear-gradient(145deg,#49365f,#30243f)!important;color:#fff!important;box-shadow:0 5px 14px rgba(54,35,70,.22)!important;font-size:10px!important;font-weight:900!important}
+      #sixbookMobileBottomNav .mobile-menu-launcher i{font-size:17px!important;color:#fff!important;transform:none!important}
+      #sixbookMobileBottomNav .mobile-menu-launcher span{font-size:10px!important;white-space:nowrap}
       body[data-sixbook-mobile-view="tag"] #bannerBerandaTeman,
       body[data-sixbook-mobile-view="tugas"] #bannerBerandaTeman,
       body[data-sixbook-mobile-view="shop"] #bannerBerandaTeman{display:none!important}
@@ -1359,8 +1362,29 @@
 
     /* BERANDA PONSEL: fokus pada isi postingan publik, tanpa identitas profil dan dekorasi feed */
     @media (max-width:768px) and (orientation:portrait){
+      /* Feed mobile: tampilkan identitas ringkas Nama (Level) (Badge). */
       body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3{
+        display:flex!important;align-items:center!important;gap:6px!important;margin-bottom:2px!important;
+      }
+      body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 > div:first-child{
+        min-width:0!important;gap:0!important;align-items:center!important;
+      }
+      body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 > div:first-child > .relative{
         display:none!important;
+      }
+      body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 > div:first-child > div.min-w-0{
+        min-width:0!important;width:100%!important;
+      }
+      body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 h4{
+        display:inline!important;max-width:145px!important;font-size:11px!important;line-height:1.25!important;
+      }
+      body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 p{
+        display:none!important;
+      }
+      body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 .admin-glow-badge,
+      body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 .alumni-glow-badge,
+      body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 span{
+        font-size:8px!important;padding:2px 5px!important;line-height:1.2!important;
       }
       body[data-sixbook-mobile-view="beranda"] #containerFeedsList > article{
         padding:13px!important;
@@ -1375,8 +1399,13 @@
       }
     }
     body.sixbook-admin-phone-preview[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3{
-      display:none!important;
+      display:flex!important;align-items:center!important;gap:6px!important;margin-bottom:2px!important;
     }
+    body.sixbook-admin-phone-preview[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 > div:first-child{min-width:0!important;gap:0!important}
+    body.sixbook-admin-phone-preview[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 > div:first-child > .relative{display:none!important}
+    body.sixbook-admin-phone-preview[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 p{display:none!important}
+    body.sixbook-admin-phone-preview[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 h4{font-size:11px!important;max-width:145px!important}
+    body.sixbook-admin-phone-preview[data-sixbook-mobile-view="beranda"] #containerFeedsList > article > div.flex.items-start.justify-between.gap-3 span{font-size:8px!important;padding:2px 5px!important}
     body.sixbook-admin-phone-preview[data-sixbook-mobile-view="beranda"] #containerFeedsList > article{
       padding:13px!important;gap:10px!important;border-radius:17px!important;
     }
@@ -1389,7 +1418,7 @@
     body.sixbook-admin-phone-preview #sixbookMobileBottomNav{
         position:fixed!important;display:grid!important;left:50%!important;right:auto!important;
         bottom:0!important;transform:translateX(-50%);width:min(430px,100vw)!important;
-        z-index:99970!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        z-index:99970!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
         gap:5px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;
         background:rgba(255,255,255,.96)!important;border-top:1px solid rgba(221,190,235,.9)!important;
         box-shadow:0 -8px 28px rgba(120,75,150,.18)!important;
@@ -1401,6 +1430,8 @@
         gap:3px!important;font-size:9px!important;font-weight:800!important;
     }
     body.sixbook-admin-phone-preview #sixbookMobileBottomNav .mobile-core-btn i{font-size:19px!important;line-height:1.1}
+    body.sixbook-admin-phone-preview #sixbookMobileBottomNav .mobile-menu-launcher{flex-direction:row!important;gap:6px!important;background:linear-gradient(145deg,#49365f,#30243f)!important;color:#fff!important;border-radius:17px!important}
+    body.sixbook-admin-phone-preview #sixbookMobileBottomNav .mobile-menu-launcher i{font-size:17px!important;color:#fff!important}
     @media(max-width:430px){
         body.sixbook-admin-phone-preview #sixbookMobileBottomNav{width:100vw!important}
     }
@@ -3456,7 +3487,7 @@
                     <div id="panelAdminVoucherCandy" class="admin-only mt-4 hidden rounded-3xl border-2 border-violet-200 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-4 shadow-lg">
                         <h3 class="text-base font-black text-violet-950">🛠️ Studio Admin — Buat Voucher Candy</h3><p class="mt-1 text-[10px] text-slate-500">Buat kode dan tentukan jumlah Candy. Bagikan kode kepada siswa.</p>
                         <div class="mt-3 grid gap-3 sm:grid-cols-2"><label class="text-xs font-bold text-slate-700">Jumlah Candy<input id="voucherCandyAmount" type="number" min="1" max="100000" value="20" class="mt-1 w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-sm"></label><label class="text-xs font-bold text-slate-700">Kode voucher (opsional)<input id="voucherCandyCode" maxlength="32" class="mt-1 w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-sm uppercase" placeholder="Kosongkan untuk kode otomatis"></label></div>
-                        <div class="mt-3 flex flex-wrap gap-2"><button type="button" onclick="buatVoucherCandyAdmin()" class="rounded-xl bg-violet-700 px-4 py-2.5 text-xs font-black text-white">✨ Buat Voucher</button><button type="button" onclick="muatDaftarVoucherCandy()" class="rounded-xl border border-violet-200 bg-white px-4 py-2.5 text-xs font-black text-violet-800">↻ Perbarui daftar</button></div>
+                        <div class="mt-3 flex flex-wrap gap-2"><button type="button" onclick="buatVoucherCandyAdmin()" class="rounded-xl bg-violet-700 px-4 py-2.5 text-xs font-black text-white">✨ Buat Voucher</button><button type="button" onclick="muatDaftarVoucherCandy(true)" class="rounded-xl border border-violet-200 bg-white px-4 py-2.5 text-xs font-black text-violet-800">↻ Perbarui daftar</button></div>
                         <div id="voucherCandyHasil" class="mt-3 text-xs font-bold text-violet-900"></div><div id="voucherCandyAdminList" class="mt-3 space-y-2 text-xs"></div>
                     </div>
                     <div class="mt-6 rounded-2xl border border-violet-200 bg-violet-50 p-4"><h3 class="text-sm font-black text-violet-950"><i class="fa-solid fa-bag-shopping mr-1"></i> Hadiah Saya</h3><div id="listCandyOwned" class="mt-2 text-xs font-medium text-violet-900">Belum ada hadiah yang ditukar.</div></div>
@@ -7121,6 +7152,30 @@
         function normalisasiKodeVoucherCandy(value){
             return String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
         }
+        const CANDY_VOUCHER_INDEX_KEY='sixbook_candy_voucher_index';
+        async function simpanVoucherCandyLokal(voucher){
+            const code=normalisasiKodeVoucherCandy(voucher.code);if(!code)return;
+            await simpanKeIndexedDB('candyVoucher_'+code,voucher);
+            let idx=[];try{idx=JSON.parse(localStorage.getItem(CANDY_VOUCHER_INDEX_KEY)||'[]')}catch(e){}
+            idx=Array.from(new Set([...idx,code]));
+            try{localStorage.setItem(CANDY_VOUCHER_INDEX_KEY,JSON.stringify(idx));}catch(e){}
+        }
+        async function ambilSemuaVoucherCandyLokal(){
+            let idx=[];try{idx=JSON.parse(localStorage.getItem(CANDY_VOUCHER_INDEX_KEY)||'[]')}catch(e){}
+            const out=[];
+            for(const code of idx){const v=await muatDariIndexedDB('candyVoucher_'+code,null);if(v&&v.type==='CANDY_VOUCHER'&&!v.deleted)out.push(v);}
+            return out;
+        }
+        async function ambilVoucherCandyByCode(code){
+            const key=normalisasiKodeVoucherCandy(code);
+            let v=await muatDariIndexedDB('candyVoucher_'+key,null);
+            if(v&&v.type==='CANDY_VOUCHER')return v.deleted||v.active===false?null:v;
+            /* Hanya ambil dari cloud saat kode belum pernah tersimpan di perangkat ini. */
+            const cloud=await ambilVoucherCandyCloud();
+            v=cloud.slice().reverse().find(x=>normalisasiKodeVoucherCandy(x.code)===key);
+            if(v){await simpanVoucherCandyLokal(v);return v.deleted||v.active===false?null:v;}
+            return null;
+        }
         async function buatVoucherCandyAdmin(){
             if(!candyShopAdmin()){tampilToastCeria('Hanya admin yang dapat membuat voucher.','warning','🔒');return;}
             const amount=Math.floor(Number(document.getElementById('voucherCandyAmount')?.value));
@@ -7129,101 +7184,86 @@
             if(!code)code='SIX'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
             if(code.length<4){tampilToastCeria('Kode minimal 4 karakter.','warning','🎟️');return;}
             try{
-                const all=await ambilVoucherCandyCloud();
-                if(all.some(v=>normalisasiKodeVoucherCandy(v.code)===code)){tampilToastCeria('Kode voucher sudah digunakan. Buat kode lain.','warning','⚠️');return;}
+                const local=await muatDariIndexedDB('candyVoucher_'+code,null);
+                if(local){tampilToastCeria('Kode voucher sudah pernah digunakan. Buat kode lain.','warning','⚠️');return;}
                 const voucher={type:'CANDY_VOUCHER',code,amount,createdAt:Date.now(),createdBy:String(loggedInNis||ADMIN_NIS),active:true};
-
-                /* Kirim ke cloud terlebih dahulu. Mode no-cors tidak memberi konfirmasi,
-                   sehingga lakukan pembacaan ulang sampai voucher benar-benar terlihat di cloud. */
-                await kirimVoucherCandyCloud(voucher);
-                let confirmed=null;
-                for(let attempt=0;attempt<12;attempt++){
-                    await new Promise(resolve=>setTimeout(resolve,700));
-                    const latest=await ambilVoucherCandyCloud();
-                    confirmed=latest.find(v=>normalisasiKodeVoucherCandy(v.code)===code);
-                    if(confirmed)break;
-                }
-                if(!confirmed){
-                    tampilToastCeria('Voucher belum terkonfirmasi di cloud. Jangan bagikan kode dulu. Periksa Apps Script dan coba Perbarui daftar.','error','⚠️');
-                    const out=document.getElementById('voucherCandyHasil');
-                    if(out)out.innerHTML=`<b>Belum tersinkron ke cloud:</b> ${candyShopSafe(code)}. Jangan bagikan kepada siswa sebelum kode muncul di daftar cloud.`;
-                    await muatDaftarVoucherCandy();
-                    return;
-                }
-
-                /* Cache lokal hanya salinan bantu; sumber kebenaran voucher adalah cloud. */
-                let idx=[];try{idx=JSON.parse(localStorage.getItem('sixbook_candy_voucher_index')||'[]')}catch(e){}
-                idx=Array.from(new Set([...idx,code]));
-                localStorage.setItem('sixbook_candy_voucher_index',JSON.stringify(idx));
-                await simpanKeIndexedDB('candyVoucher_'+code,confirmed);
-
+                /* Simpan lokal lebih dahulu: tampilan dan klaim berikutnya tidak perlu meminta daftar voucher cloud. */
+                await simpanVoucherCandyLokal(voucher);
+                try{await kirimVoucherCandyCloud(voucher);}catch(e){console.warn('Sinkronisasi voucher cloud tertunda',e);}
                 const out=document.getElementById('voucherCandyHasil');
-                if(out)out.innerHTML=`<b>Voucher aktif di cloud:</b> ${candyShopSafe(code)} berisi <b>${amount} Candy</b>. Kode sudah dapat dibagikan kepada siswa.`;
+                if(out)out.innerHTML=`<b>Voucher tersimpan lokal:</b> ${candyShopSafe(code)} berisi <b>${amount} Candy</b>. Sinkronisasi cloud dikirim di latar belakang.`;
                 const inp=document.getElementById('voucherCandyCode');if(inp)inp.value='';
-                await muatDaftarVoucherCandy();
-                tampilToastCeria('Voucher berhasil tersinkron dan siap digunakan siswa.','success','🎟️');
-            }catch(e){
-                tampilToastCeria('Cloud voucher tidak dapat diakses. Periksa koneksi internet dan URL/deployment Apps Script.','error','⚠️');
-            }
+                await muatDaftarVoucherCandy(false);
+                tampilToastCeria('Voucher tersimpan di IndexedDB dan LocalStorage.','success','🎟️');
+            }catch(e){tampilToastCeria('Voucher tidak dapat disimpan pada perangkat ini.','error','⚠️');}
         }
-        async function muatDaftarVoucherCandy(){
+        async function hapusVoucherCandyAdmin(code){
+            if(!candyShopAdmin())return;
+            const key=normalisasiKodeVoucherCandy(code);
+            const current=await muatDariIndexedDB('candyVoucher_'+key,null);
+            if(!current)return;
+            if(!window.confirm(`Hapus voucher ${key}? Voucher ini tidak dapat digunakan lagi pada perangkat ini.`))return;
+            const tombstone={...current,active:false,deleted:true,deletedAt:Date.now(),deletedBy:String(loggedInNis||ADMIN_NIS)};
+            await simpanKeIndexedDB('candyVoucher_'+key,tombstone);
+            /* Kirim penanda nonaktif agar perangkat yang belum memiliki cache tidak menganggap kode masih aktif. */
+            try{await kirimVoucherCandyCloud(tombstone);}catch(e){console.warn('Penanda hapus voucher belum tersinkron',e);}
+            await muatDaftarVoucherCandy(false);
+            tampilToastCeria(`Voucher ${key} dihapus/nonaktif.`, 'success','🗑️');
+        }
+        async function muatDaftarVoucherCandy(forceCloud=false){
             if(!candyShopAdmin())return;
             const box=document.getElementById('voucherCandyAdminList');if(!box)return;
             box.innerHTML='<p class="voucher-empty">⏳ Memuat daftar voucher…</p>';
             try{
-                let all=[];
-                try{all=await ambilVoucherCandyCloud();}catch(e){all=[];}
-                let localIndex=[];try{localIndex=JSON.parse(localStorage.getItem('sixbook_candy_voucher_index')||'[]')}catch(e){}
-                for(const localCode of localIndex){
-                    const localVoucher=await muatDariIndexedDB('candyVoucher_'+localCode,null);
-                    if(localVoucher&&!all.some(v=>normalisasiKodeVoucherCandy(v.code)===normalisasiKodeVoucherCandy(localVoucher.code)))all.push(localVoucher);
+                let all=await ambilSemuaVoucherCandyLokal();
+                /* Tarik cloud hanya jika admin menekan Perbarui atau perangkat belum punya cache. */
+                let perluSinkron=false;try{perluSinkron=localStorage.getItem('sixbook_candy_voucher_initial_sync')!=='1';}catch(e){perluSinkron=true;}
+                if(forceCloud||perluSinkron){
+                    try{
+                        const cloud=await ambilVoucherCandyCloud();
+                        for(const v of cloud.slice().reverse()){
+                            const code=normalisasiKodeVoucherCandy(v.code);
+                            if(!code)continue;
+                            const existing=await muatDariIndexedDB('candyVoucher_'+code,null);
+                            if(!existing||Number(v.updatedAt||v.createdAt)>Number(existing.updatedAt||existing.createdAt))
+                                await simpanVoucherCandyLokal(v);
+                        }
+                        all=await ambilSemuaVoucherCandyLokal();
+                        try{localStorage.setItem('sixbook_candy_voucher_initial_sync','1');}catch(e){}
+                    }catch(e){if(!all.length)throw e;}
                 }
                 if(!all.length){
-                    box.innerHTML='<div class="voucher-empty"><span>🎟️</span><b>Belum ada voucher</b><small>Voucher yang dibuat akan tampil di sini.</small></div>';
+                    box.innerHTML='<div class="voucher-empty"><span>🎟️</span><b>Belum ada voucher tersimpan</b><small>Buat voucher baru atau tekan Perbarui daftar untuk sinkronisasi.</small></div>';
                     return;
                 }
                 let claimLedger=[];try{claimLedger=await ambilKlaimVoucherCandyCloud();}catch(e){claimLedger=[];}
-                const namaSiswa=(nis)=>{
-                    const row=(listMasterSiswa||[]).find(s=>String(s[0])===String(nis));
-                    return row?String(row[1]):`Siswa ${nis}`;
-                };
+                const namaSiswa=(nis)=>{const row=(listMasterSiswa||[]).find(s=>String(s[0])===String(nis));return row?String(row[1]):`Siswa ${nis}`;};
                 const daftar=all.slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
                 box.innerHTML=`
-                    <div class="voucher-list-heading">
-                        <span>🎟️ Riwayat Voucher</span>
-                        <span class="voucher-total">${daftar.length} voucher</span>
-                    </div>
+                    <div class="voucher-list-heading"><span>🎟️ Riwayat Voucher Lokal</span><span class="voucher-total">${daftar.length} voucher</span></div>
                     <div class="voucher-list-grid">
                     ${daftar.map(v=>{
                         const code=String(v.code||'');
                         const claim=claimLedger.find(c=>normalisasiKodeVoucherCandy(c.code)===normalisasiKodeVoucherCandy(code));
                         const redeemedBy=claim?[{nis:String(claim.nis||''),nama:String(claim.nama||namaSiswa(claim.nis||'')),claimedAt:claim.claimedAt}]:[];
-                        const inactive=v.active===false;
-                        const used=redeemedBy.length>0;
-                        const state=inactive?'Dinonaktifkan':(used?'Sudah digunakan':'Belum digunakan');
+                        const inactive=v.active===false||v.deleted===true,used=redeemedBy.length>0;
+                        const state=inactive?'Dihapus / Nonaktif':(used?'Sudah digunakan':'Belum digunakan');
                         const stateClass=inactive?'voucher-state-off':(used?'voucher-state-used':'voucher-state-ready');
                         const when=Number(v.createdAt)?new Date(Number(v.createdAt)).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Waktu tidak tersedia';
                         const usedNames=redeemedBy.map(x=>candyShopSafe(x.nama)).join(', ');
-                        return `
-                            <article class="voucher-admin-card">
-                                <div class="voucher-card-top">
-                                    <div class="voucher-icon">🎁</div>
-                                    <span class="voucher-state ${stateClass}"><i class="fa-solid ${inactive?'fa-ban':(used?'fa-circle-check':'fa-clock')}"></i> ${state}</span>
-                                </div>
-                                <div class="voucher-code">${candyShopSafe(code)}</div>
-                                <div class="voucher-amount">🍬 <b>${(Number(v.amount)||0).toLocaleString('id-ID')}</b> Candy</div>
-                                <div class="voucher-meta"><span>Dibuat</span><b>${when}</b></div>
-                                <div class="voucher-meta"><span>Penggunaan</span><b>${redeemedBy.length} siswa</b></div>
-                                ${used?`<div class="voucher-used-by"><b>Digunakan oleh:</b> ${usedNames}</div>`:'<div class="voucher-used-by voucher-not-used">Belum ada siswa yang menggunakan kode ini.</div>'}
-                                <button type="button" ${inactive||used?'disabled':''} onclick="GenUICopyVoucherCandy('${candyShopSafe(code)}')" class="voucher-copy-btn ${inactive||used?'voucher-copy-disabled':''}">
-                                    <i class="fa-solid fa-copy"></i> ${used?'Sudah diklaim':(inactive?'Tidak aktif':'Salin kode')}
-                                </button>
-                            </article>`;
+                        return `<article class="voucher-admin-card" style="position:relative">
+                            <button type="button" title="Hapus voucher" aria-label="Hapus voucher ${candyShopSafe(code)}" onclick="hapusVoucherCandyAdmin('${candyShopSafe(code)}')" style="position:absolute;right:9px;top:9px;width:27px;height:27px;border:0;border-radius:50%;background:#e11d48;color:white;font-size:19px;font-weight:900;line-height:1;box-shadow:0 2px 7px #0002">×</button>
+                            <div class="voucher-card-top"><div class="voucher-icon">🎁</div><span class="voucher-state ${stateClass}">${state}</span></div>
+                            <div class="voucher-code">${candyShopSafe(code)}</div>
+                            <div class="voucher-amount">🍬 <b>${(Number(v.amount)||0).toLocaleString('id-ID')}</b> Candy</div>
+                            <div class="voucher-meta"><span>Dibuat</span><b>${when}</b></div>
+                            <div class="voucher-meta"><span>Penggunaan</span><b>${redeemedBy.length} siswa</b></div>
+                            ${used?`<div class="voucher-used-by"><b>Digunakan oleh:</b> ${usedNames}</div>`:'<div class="voucher-used-by voucher-not-used">Belum ada siswa yang menggunakan kode ini.</div>'}
+                            <button type="button" ${inactive||used?'disabled':''} onclick="GenUICopyVoucherCandy('${candyShopSafe(code)}')" class="voucher-copy-btn ${inactive||used?'voucher-copy-disabled':''}"><i class="fa-solid fa-copy"></i> ${used?'Sudah diklaim':(inactive?'Tidak aktif':'Salin kode')}</button>
+                        </article>`;
                     }).join('')}
                     </div>`;
-            }catch(e){
-                box.innerHTML='<div class="voucher-empty voucher-error"><b>Daftar voucher belum dapat dimuat.</b><small>Periksa koneksi internet atau Apps Script, lalu tekan Perbarui daftar.</small></div>';
-            }
+            }catch(e){box.innerHTML='<div class="voucher-empty voucher-error"><b>Daftar voucher lokal belum dapat dimuat.</b><small>Periksa penyimpanan perangkat atau tekan Perbarui daftar.</small></div>';}
         }
         function GenUICopyVoucherCandy(code){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>tampilToastCeria('Kode voucher disalin.','success','📋')).catch(()=>tampilToastCeria('Salin kode: '+code,'info','🎟️'));else tampilToastCeria('Kode voucher: '+code,'info','🎟️');}
         function tampilkanPopupVoucherCeria(nama,amount){
@@ -7260,8 +7300,7 @@
             if(localStorage.getItem(lockKey)==='1'){if(status)status.textContent='Voucher sedang diproses. Tunggu sebentar dan periksa saldo Candy.';return;}
             localStorage.setItem(lockKey,'1');
             try{
-                const all=await ambilVoucherCandyCloud();
-                const v=all.find(x=>normalisasiKodeVoucherCandy(x.code)===code);
+                const v=await ambilVoucherCandyByCode(code);
                 if(!v||v.active===false){if(status)status.textContent='Kode voucher tidak ditemukan atau tidak aktif.';return;}
                 const amount=Math.floor(Number(v.amount)||0);if(amount<1){if(status)status.textContent='Nilai voucher tidak valid.';return;}
 
@@ -12077,6 +12116,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
   <button type="button" class="mobile-core-btn" data-core-tab="tugas" onclick="navigasiIntiMobile('tugas')" aria-label="Tugas" title="Tugas"><i class="fa-solid fa-clipboard-check"></i><span>Tugas</span></button>
   <button type="button" class="mobile-core-btn" data-core-tab="shop" onclick="navigasiIntiMobile('shop')" aria-label="Shop" title="Shop"><i class="fa-solid fa-store"></i><span>Shop</span></button>
   <button type="button" class="mobile-core-btn" data-core-tab="profil" onclick="navigasiIntiMobile('profil')" aria-label="Profil" title="Profil"><i class="fa-solid fa-user"></i><span>Profil</span></button>
+  <button type="button" class="mobile-core-btn mobile-menu-launcher" onclick="bukaDrawerNavigasi()" aria-label="Buka Menu" title="Menu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
 </nav>
 <!-- SIXBOOK Cute Radio Streaming: isolated add-on; does not alter login or app data -->
 <style id="sbCuteRadioStyles">
