@@ -1347,9 +1347,8 @@
       #sixbookMobileBottomNav .mobile-core-btn i{font-size:19px;line-height:1.1}
       #sixbookMobileBottomNav .mobile-core-btn span:not(.nav-dot){line-height:1.1}
       #sixbookMobileBottomNav .mobile-core-btn.active{background:linear-gradient(135deg,#fce7f3,#ede9fe);color:#a04491}
-      #sixbookMobileBottomNav .mobile-menu-launcher{flex-direction:row!important;gap:6px!important;align-self:center;height:48px!important;min-width:0!important;border-radius:17px!important;background:linear-gradient(145deg,#49365f,#30243f)!important;color:#fff!important;box-shadow:0 5px 14px rgba(54,35,70,.22)!important;font-size:10px!important;font-weight:900!important}
+      #sixbookMobileBottomNav .mobile-menu-launcher{flex-direction:row!important;gap:0!important;align-self:center;height:48px!important;min-width:0!important;border-radius:17px!important;background:linear-gradient(145deg,#49365f,#30243f)!important;color:#fff!important;box-shadow:0 5px 14px rgba(54,35,70,.22)!important;font-size:10px!important;font-weight:900!important}
       #sixbookMobileBottomNav .mobile-menu-launcher i{font-size:17px!important;color:#fff!important;transform:none!important}
-      #sixbookMobileBottomNav .mobile-menu-launcher span{font-size:10px!important;white-space:nowrap}
       body[data-sixbook-mobile-view="tag"] #bannerBerandaTeman,
       body[data-sixbook-mobile-view="tugas"] #bannerBerandaTeman,
       body[data-sixbook-mobile-view="shop"] #bannerBerandaTeman{display:none!important}
@@ -2662,6 +2661,9 @@
                         <span id="lblTotalBintangKuisTerkumpul" class="text-xs font-black px-3.5 py-1.5 rounded-full bg-fuchsia-200 text-fuchsia-950 border border-fuchsia-400 shadow-2xs">Total: 0 ⭐</span>
                         <button type="button" onclick="renderMenuBintangKuis()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-fuchsia-100 text-violet-900 font-black text-xs border border-fuchsia-300 shadow-2xs transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-rotate text-pink-600"></i> Perbarui
+                        </button>
+                        <button type="button" class="admin-only hidden px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-fuchsia-600 hover:opacity-90 text-white font-black text-xs border border-rose-400 shadow-md transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer" onclick="bukaModalResetBintangKuis()">
+                            <i class="fa-solid fa-arrow-rotate-left"></i> Reset Bintang
                         </button>
                     </div>
                 </div>
@@ -11607,6 +11609,73 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
             return { winnersList, quizItems };
         }
 
+        // Reset menghapus seluruh postingan kuis yang menjadi sumber perolehan bintang kuis.
+        function bukaModalResetBintangKuis() {
+            if (!isAdminMode) {
+                tampilToastCeria("Fitur ini hanya tersedia dalam mode Admin.", "warning", "🔒");
+                return;
+            }
+            const modal = document.getElementById('modalResetBintangKuis');
+            const input = document.getElementById('inputPinResetBintang');
+            if (input) input.value = '';
+            if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+            setTimeout(() => input?.focus(), 80);
+        }
+
+        function tutupModalResetBintangKuis(e) {
+            if (e && e.target !== e.currentTarget) return;
+            const modal = document.getElementById('modalResetBintangKuis');
+            if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+            const input = document.getElementById('inputPinResetBintang');
+            if (input) input.value = '';
+        }
+
+        async function konfirmasiPinResetBintangKuis() {
+            if (!isAdminMode) {
+                tutupModalResetBintangKuis();
+                tampilToastCeria("Akses ditolak. Masuk ke mode Admin terlebih dahulu.", "error", "🔒");
+                return;
+            }
+            const input = document.getElementById('inputPinResetBintang');
+            if (String(input?.value || '') !== '071104') {
+                if (input) { input.value = ''; input.focus(); }
+                tampilToastCeria("PIN tidak sesuai.", "error", "🔒");
+                return;
+            }
+            const quizPosts = (Array.isArray(listFeedsPost) ? listFeedsPost : []).filter(p => p && !p.isDeleted && p.quiz && p.quiz.question);
+            if (!quizPosts.length) {
+                tutupModalResetBintangKuis();
+                tampilToastCeria("Belum ada kuis di feed yang dapat direset.", "info", "⭐");
+                return;
+            }
+            const yakin = await tampilKonfirmasiCeria(
+                `Reset bintang akan menghapus ${quizPosts.length} postingan kuis yang terkait dengan perolehan bintang dari feed, termasuk pertanyaan, pilihan jawaban, percobaan, dan data pemenangnya. Tindakan ini tidak dapat dibatalkan. Lanjutkan?`,
+                "Hapus Kuis dan Reset Bintang", "⚠️"
+            );
+            if (!yakin) return;
+            // Validasi ulang hak akses setelah dialog konfirmasi.
+            if (!isAdminMode) {
+                tutupModalResetBintangKuis();
+                tampilToastCeria("Mode Admin sudah tidak aktif. Reset dibatalkan.", "error", "🔒");
+                return;
+            }
+            // Tandai postingan kuis sebagai terhapus agar tidak lagi tampil di Feed,
+            // daftar kuis, maupun rekap perolehan bintang. Gunakan mekanisme soft-delete
+            // yang sama dengan penghapusan postingan lain agar perubahan tersinkron ke server.
+            for (const post of quizPosts) {
+                post.isDeleted = true;
+                post.deletedAt = Date.now();
+                await kirimSinglePostKeTabSixbook(post);
+            }
+            expandedSiswaBintangKuis.clear();
+            pageSoalSiswaBintangKuis = {};
+            simpanSemuaData();
+            renderMenuBintangKuis();
+            renderFeedsStatus();
+            tutupModalResetBintangKuis();
+            tampilToastCeria(`${quizPosts.length} kuis terkait perolehan bintang berhasil dihapus dari Feed dan rekap bintang direset.`, "success", "🌟");
+        }
+
         let expandedSiswaBintangKuis = new Set();
         let pageSoalSiswaBintangKuis = {};
 
@@ -12110,13 +12179,27 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
 
 
 
+<!-- MODAL RESET BINTANG KUIS: KHUSUS ADMIN -->
+<div id="modalResetBintangKuis" class="fixed inset-0 z-[100120] hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4 no-print" onclick="tutupModalResetBintangKuis(event)">
+  <div class="w-full max-w-sm rounded-[28px] border-4 border-fuchsia-300 bg-gradient-to-b from-white via-pink-50 to-violet-50 p-5 text-center shadow-2xl" onclick="event.stopPropagation()">
+    <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500 to-violet-600 text-2xl text-white shadow-lg"><i class="fa-solid fa-lock"></i></div>
+    <h3 class="text-lg font-black text-violet-950">Akses Reset Bintang</h3>
+    <p class="mb-4 mt-1 text-xs font-semibold text-slate-600">Masukkan PIN untuk melanjutkan.</p>
+    <input id="inputPinResetBintang" type="password" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" aria-label="PIN reset" placeholder="••••••" class="mb-4 w-full rounded-2xl border-2 border-fuchsia-300 bg-white px-4 py-3 text-center text-2xl font-black tracking-[.45em] text-violet-950 outline-none focus:border-violet-500" onkeydown="if(event.key==='Enter')konfirmasiPinResetBintangKuis()">
+    <div class="flex gap-2">
+      <button type="button" onclick="tutupModalResetBintangKuis()" class="flex-1 rounded-xl bg-slate-200 px-3 py-3 text-xs font-black text-slate-700">Batal</button>
+      <button type="button" onclick="konfirmasiPinResetBintangKuis()" class="flex-1 rounded-xl bg-gradient-to-r from-fuchsia-600 to-violet-600 px-3 py-3 text-xs font-black text-white shadow-lg">Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
 <nav id="sixbookMobileBottomNav" class="no-print" aria-label="Navigasi utama SIXBOOK">
   <button type="button" class="mobile-core-btn active" data-core-tab="beranda" onclick="navigasiIntiMobile('beranda')" aria-label="Beranda" title="Beranda"><i class="fa-solid fa-house-chimney"></i><span>Beranda</span></button>
   <button type="button" class="mobile-core-btn" data-core-tab="tag" onclick="navigasiIntiMobile('tag')" aria-label="Tag" title="Tag"><i class="fa-solid fa-at"></i><span>Tag</span><span class="nav-dot hidden" id="mobileMentionDot"></span></button>
   <button type="button" class="mobile-core-btn" data-core-tab="tugas" onclick="navigasiIntiMobile('tugas')" aria-label="Tugas" title="Tugas"><i class="fa-solid fa-clipboard-check"></i><span>Tugas</span></button>
   <button type="button" class="mobile-core-btn" data-core-tab="shop" onclick="navigasiIntiMobile('shop')" aria-label="Shop" title="Shop"><i class="fa-solid fa-store"></i><span>Shop</span></button>
   <button type="button" class="mobile-core-btn" data-core-tab="profil" onclick="navigasiIntiMobile('profil')" aria-label="Profil" title="Profil"><i class="fa-solid fa-user"></i><span>Profil</span></button>
-  <button type="button" class="mobile-core-btn mobile-menu-launcher" onclick="bukaDrawerNavigasi()" aria-label="Buka Menu" title="Menu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+  <button type="button" class="mobile-core-btn mobile-menu-launcher" onclick="bukaDrawerNavigasi()" aria-label="Buka Menu" title="Menu"><i class="fa-solid fa-bars"></i></button>
 </nav>
 <!-- SIXBOOK Cute Radio Streaming: isolated add-on; does not alter login or app data -->
 <style id="sbCuteRadioStyles">
@@ -12210,6 +12293,267 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<!-- SIXBOOK AUDIO CONFERENCE: experimental Jitsi audio-only room -->
+<style>
+#sixbookAudioLaunch{position:fixed;right:18px;bottom:165px;z-index:8500;border:0;border-radius:999px;padding:11px 16px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font:900 12px Poppins,sans-serif;box-shadow:0 8px 24px #24113c66;cursor:pointer}
+#sixbookAudioModal{position:fixed;inset:0;z-index:10050;background:#160b26dd;display:none;align-items:center;justify-content:center;padding:12px;font-family:Poppins,sans-serif}
+#sixbookAudioModal.open{display:flex}
+#sixbookAudioCard{width:min(960px,100%);height:min(760px,94dvh);background:#fff8ff;border:2px solid #e9b8f5;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 70px #0008}
+#sixbookAudioHead{padding:13px 16px;background:linear-gradient(120deg,#6d28d9,#db2777);color:white;display:flex;align-items:center;gap:10px}
+#sixbookAudioHead strong{font-size:15px}#sixbookAudioHead small{display:block;font-size:10px;opacity:.85}
+#sixbookAudioClose{margin-left:auto;border:0;border-radius:50%;width:34px;height:34px;background:#ffffff30;color:#fff;font-size:21px;cursor:pointer}
+#sixbookAudioSetup{padding:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:end;background:#fff0fb}
+#sixbookAudioSetup label{font-size:10px;font-weight:900;color:#713b83;display:grid;gap:4px;flex:1;min-width:135px}
+#sixbookAudioSetup input{border:1px solid #e7c4ed;border-radius:10px;padding:9px;font:700 12px Poppins,sans-serif;min-width:0;width:100%}
+#sixbookAudioSetup button{border:0;border-radius:10px;padding:10px 13px;background:#8b5cf6;color:white;font:900 11px Poppins,sans-serif;cursor:pointer}
+#sixbookAudioSetup button:disabled{opacity:.45;cursor:not-allowed}
+#sixbookAudioStatus{padding:8px 14px;font-size:10px;font-weight:800;color:#70427e;background:#fff}
+#sixbookAudioFrame{flex:1;min-height:200px;background:#170d24}
+#sixbookAudioFrame iframe{width:100%;height:100%;border:0}
+#sixbookAudioNote{padding:7px 12px;text-align:center;font-size:9px;color:#8a6a91;background:#fff}
+@media(max-width:600px){#sixbookAudioLaunch{right:10px;bottom:145px}#sixbookAudioCard{height:96dvh}#sixbookAudioSetup{gap:6px}}
+</style>
+<button id="sixbookAudioLaunch" type="button" aria-label="Buka SIXBOOK Live Conference" aria-expanded="false">
+  <span class="sb-live-art" aria-hidden="true"><span>🎙️</span><i>✦</i><b>🍬</b></span>
+  <span class="sb-live-copy"><strong>LIVE CONFERENCE</strong><small>♪ Teman ngobrol kamu ♡</small></span>
+</button>
+<section id="sixbookAudioModal" aria-hidden="true">
+ <div id="sixbookAudioCard">
+  <header id="sixbookAudioHead"><div style="font-size:25px">🎙️</div><div><strong>SIXBOOK LIVE CONFERENCE</strong><small>Konferensi suara • Maksimal 27 peserta (batas ruang)</small></div><button id="sixbookAudioClose" type="button" aria-label="Tutup">×</button></header>
+  <div id="sixbookAudioSetup">
+   <div id="sixbookAudioIdentity" style="flex:1;min-width:135px;padding:9px 11px;border:1px solid #e7c4ed;border-radius:10px;background:#fff;font-size:11px;font-weight:900;color:#713b83">Nama akun: memuat…</div>
+   <label>Kode ruang<input id="sixbookAudioRoom" maxlength="32" autocomplete="off" placeholder="Contoh: KELAS6-BAHAGIA"></label>
+   <button id="sixbookAudioGenerate" type="button">Buat kode</button>
+   <button id="sixbookAudioJoin" type="button">🎧 Masuk konferensi</button>
+   <button id="sixbookAudioLeave" type="button" disabled>Keluar</button>
+  </div>
+  <div id="sixbookAudioStatus" role="status">Buat kode ruang baru, lalu bagikan kode yang sama kepada peserta lain.</div>
+  <div id="sixbookAudioFrame"></div>
+  <div id="sixbookAudioNote">Audio saja. Kamera dinonaktifkan. Gunakan headset bila memungkinkan. Ruang berjalan melalui layanan Jitsi Meet.</div>
+ </div>
+</section>
+<script id="sixbookAudioConferenceLogic">
+(function(){
+ 'use strict';
+ var api=null, loading=null, remoteCount=0, joined=false;
+ var modal=document.getElementById('sixbookAudioModal');
+ var launch=document.getElementById('sixbookAudioLaunch');
+ var status=document.getElementById('sixbookAudioStatus');
+ var frame=document.getElementById('sixbookAudioFrame');
+ var roomInput=document.getElementById('sixbookAudioRoom');
+ var identityBox=document.getElementById('sixbookAudioIdentity');
+ var joinBtn=document.getElementById('sixbookAudioJoin');
+ var leaveBtn=document.getElementById('sixbookAudioLeave');
+ function say(t){status.textContent=t;}
+ function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+ function close(){if(joined&&!confirm('Tutup jendela konferensi? Kamu akan keluar dari ruang audio.'))return;leave();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
+ function makeCode(){var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',v='';for(var i=0;i<8;i++)v+=chars[Math.floor(Math.random()*chars.length)];roomInput.value='KELAS6-'+v;say('Kode ruang dibuat. Bagikan kode ini kepada maksimal 26 siswa lainnya.');}
+ function loadApi(){
+  if(window.JitsiMeetExternalAPI)return Promise.resolve();
+  if(loading)return loading;
+  loading=new Promise(function(resolve,reject){var sc=document.createElement('script');sc.src='https://meet.jit.si/external_api.js';sc.async=true;sc.onload=resolve;sc.onerror=function(){loading=null;reject(new Error('Layanan konferensi tidak dapat dimuat.'));};document.head.appendChild(sc);});
+  return loading;
+ }
+ function leave(){
+  if(api){try{api.dispose();}catch(e){}api=null;}
+  joined=false;remoteCount=0;frame.innerHTML='';joinBtn.disabled=false;leaveBtn.disabled=true;
+  say('Kamu sudah keluar dari konferensi.');
+ }
+ function resolveAccountName(){
+  try{
+   if(typeof loggedInNis==='undefined'||!loggedInNis) return 'Pengguna SIXBOOK';
+   if(typeof getUserDisplayInfo==='function'){
+    var info=getUserDisplayInfo(loggedInNis);
+    if(info&&info.nama) return String(info.nama).trim();
+   }
+   return 'Pengguna SIXBOOK';
+  }catch(e){return 'Pengguna SIXBOOK';}
+ }
+ function refreshIdentity(){
+  var n=resolveAccountName();
+  if(identityBox) identityBox.textContent='Nama akun: '+n;
+ }
+ async function join(){
+  if(joined)return;
+  var code=roomInput.value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
+  var name=resolveAccountName();
+  if(code.length<5){say('Masukkan kode ruang minimal 5 karakter.');roomInput.focus();return;}
+  roomInput.value=code;joinBtn.disabled=true;say('Menghubungkan ke ruang audio…');
+  try{
+   await loadApi();
+   api=new window.JitsiMeetExternalAPI('meet.jit.si',{
+    roomName:'sixbook-audio-'+code,
+    parentNode:frame,
+    width:'100%',height:'100%',
+    userInfo:{displayName:name},
+    configOverwrite:{
+     startWithAudioMuted:true,startWithVideoMuted:true,prejoinPageEnabled:false,
+     disableDeepLinking:true,enableWelcomePage:false,enableClosePage:false,
+     p2p:{enabled:false},channelLastN:26
+    },
+    interfaceConfigOverwrite:{
+     TOOLBAR_BUTTONS:['microphone','hangup','chat','participants-pane','raisehand'],
+     VIDEO_LAYOUT_FIT:'nocrop',DISABLE_VIDEO_BACKGROUND:true,
+     SHOW_JITSI_WATERMARK:false,SHOW_BRAND_WATERMARK:false,
+     SHOW_POWERED_BY:false,DEFAULT_BACKGROUND:'#21112f'
+    }
+   });
+   joined=true;leaveBtn.disabled=false;joinBtn.disabled=true;
+   api.addEventListener('videoConferenceJoined',function(){say('Terhubung! Mikrofon mulai dalam keadaan nonaktif. Tekan ikon mikrofon untuk berbicara.');});
+   api.addEventListener('participantJoined',function(){remoteCount++;if(remoteCount+1>27){say('Ruang mencapai batas 27 peserta. Kamu akan dikeluarkan dari ruang.');leave();return;}say('Terhubung • '+(remoteCount+1)+' peserta dari maksimal 27.');});
+   api.addEventListener('participantLeft',function(){remoteCount=Math.max(0,remoteCount-1);say('Terhubung • '+(remoteCount+1)+' peserta dari maksimal 27.');});
+   api.addEventListener('readyToClose',leave);
+  }catch(e){joinBtn.disabled=false;leaveBtn.disabled=true;say('Gagal terhubung. Periksa internet atau coba lagi.');}
+ }
+ launch.addEventListener('click',function(){refreshIdentity();open();});
+ document.getElementById('sixbookAudioClose').addEventListener('click',close);
+ document.getElementById('sixbookAudioGenerate').addEventListener('click',makeCode);
+ joinBtn.addEventListener('click',join);leaveBtn.addEventListener('click',leave);
+ modal.addEventListener('click',function(e){if(e.target===modal)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close();});
+ try{refreshIdentity();}catch(e){}
+ window.addEventListener('beforeunload',function(){if(api)try{api.dispose();}catch(e){}});
+})();
+</script>
+
+
+<!-- SIXBOOK MOBILE QUICK DRAWER: Radio + Live Conference -->
+<style id="sixbookMobileQuickDrawerStyles">
+@media(max-width:768px){
+ #sbRadioLauncher,#sixbookAudioLaunch{display:none!important}
+ #sixbookMobileQuickDrawer{position:fixed;left:0;top:42%;z-index:100200;width:76px;padding:9px 7px 10px 6px;border:1px solid rgba(255,255,255,.9);border-left:0;border-radius:0 22px 22px 0;background:linear-gradient(155deg,rgba(255,238,249,.98),rgba(239,231,255,.98) 55%,rgba(255,245,220,.98));box-shadow:0 8px 30px rgba(112,65,135,.25);display:flex;flex-direction:column;align-items:center;gap:9px;transform:translateX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ #sixbookMobileQuickDrawer.sq-hidden{transform:translateX(calc(-100% + 15px))}
+ #sixbookMobileQuickDrawer .sq-tab{position:absolute;right:-15px;top:50%;transform:translateY(-50%);width:15px;height:54px;border:1px solid rgba(255,255,255,.9);border-left:0;border-radius:0 12px 12px 0;background:linear-gradient(180deg,#eeb5df,#c8b5f2);box-shadow:5px 3px 12px #805a9630;display:grid;place-items:center;color:#75427e;font-size:10px;cursor:pointer;padding:0}
+ #sixbookMobileQuickDrawer .sq-brand{font-size:8px;letter-spacing:.7px;font-weight:1000;color:#9b6299;text-align:center;line-height:1.2;margin:1px 0 2px}
+ #sixbookMobileQuickDrawer .sq-action{width:60px;min-height:59px;border:1px solid #f3c9e7;border-radius:17px;background:linear-gradient(145deg,#fff,#fff2fb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#75427e;box-shadow:0 3px 9px rgba(159,105,164,.12);font-family:inherit;font-size:9px;font-weight:900;cursor:pointer;touch-action:manipulation}
+ #sixbookMobileQuickDrawer .sq-action:active{transform:scale(.96)}
+ #sixbookMobileQuickDrawer .sq-emoji{font-size:23px;line-height:1.1;filter:drop-shadow(0 2px 2px #d7a9d455)}
+ #sixbookMobileQuickDrawer.sq-hidden .sq-brand,#sixbookMobileQuickDrawer.sq-hidden .sq-action{opacity:0;pointer-events:none;transition:opacity .18s}
+ #sixbookMobileQuickDrawer:not(.sq-hidden) .sq-brand,#sixbookMobileQuickDrawer:not(.sq-hidden) .sq-action{opacity:1;transition:opacity .2s .08s}
+ #sixbookAudioModal{padding:7px!important;align-items:flex-end!important;background:radial-gradient(circle at 20% 10%,rgba(255,193,229,.28),transparent 38%),rgba(30,12,45,.76)!important;backdrop-filter:blur(5px)}
+ #sixbookAudioCard{width:100%!important;height:min(92dvh,850px)!important;max-height:92dvh;border:2px solid #f7c6eb!important;border-radius:25px 25px 18px 18px!important;background:radial-gradient(circle at 90% 5%,#fff2fc 0 10%,transparent 28%),linear-gradient(150deg,#fffaff,#fff1fa 58%,#f1eaff)!important;box-shadow:0 12px 55px rgba(18,5,30,.35),inset 0 0 0 3px #fff8!important}
+ #sixbookAudioHead{position:relative;padding:13px 14px!important;background:radial-gradient(circle at 12% 15%,#ffe8f7 0 2px,transparent 3px),radial-gradient(circle at 85% 25%,#fff3b7 0 3px,transparent 4px),linear-gradient(120deg,#d98acb,#a78be7 55%,#f2a8cf)!important;color:#fff!important;text-shadow:0 1px 2px #7b4b8c55}
+ #sixbookAudioHead:after{content:'✦  🍬  ✧  ⭐  ♡  ✦';position:absolute;right:55px;top:5px;font-size:10px;letter-spacing:4px;opacity:.8;pointer-events:none}
+ #sixbookAudioHead strong{font-size:13px!important;letter-spacing:.2px}#sixbookAudioHead small{font-size:9px!important}
+ #sixbookAudioSetup{padding:10px!important;gap:7px!important;background:linear-gradient(135deg,#fff4fb,#f4edff)!important;border-bottom:1px solid #f3d6ed}
+ #sixbookAudioSetup label{font-size:10px!important;min-width:calc(50% - 5px)!important;color:#81518e!important}
+ #sixbookAudioIdentity{min-width:100%!important;border-radius:13px!important;background:#fff!important;color:#80518e!important;border-color:#efd0eb!important}
+ #sixbookAudioSetup input{padding:10px!important;border-radius:12px!important;font-size:12px!important;background:#fff!important}
+ #sixbookAudioSetup button{flex:1;min-height:39px;border-radius:13px!important;background:linear-gradient(135deg,#d58bc9,#9d8be8)!important;box-shadow:0 3px 9px #a56ca633;font-size:10px!important}
+ #sixbookAudioStatus{padding:9px 12px!important;font-size:10px!important;line-height:1.4;background:#fffaff!important;color:#80518e!important}
+ #sixbookAudioFrame{min-height:160px!important;flex:1!important;background:radial-gradient(circle at 50% 30%,#4b2d61,#1d102b)!important}
+ #sixbookAudioNote{font-size:9px!important;line-height:1.4;padding:8px 10px!important;background:#fff5fb!important;color:#946e9d!important}
+}
+@media(max-width:390px){#sixbookAudioSetup label{min-width:100%!important}#sixbookAudioCard{height:94dvh!important}}
+</style>
+<div id="sixbookMobileQuickDrawer" class="sq-hidden" aria-label="Pintasan SIXBOOK">
+ <div class="sq-brand">SIXBOOK<br>QUICK MENU ✦</div>
+ <button class="sq-action" id="sqOpenRadio" type="button"><span class="sq-emoji">📻</span><span>RADIO</span></button>
+ <button class="sq-action" id="sqOpenLive" type="button"><span class="sq-emoji">🎙️</span><span>LIVE CONF</span></button>
+ <button class="sq-tab" id="sqDrawerTab" type="button" aria-label="Tampilkan pintasan">❯</button>
+</div>
+<script id="sixbookMobileQuickDrawerLogic">
+(function(){
+ 'use strict';
+ var drawer=document.getElementById('sixbookMobileQuickDrawer');
+ if(!drawer)return;
+ var timer=null;
+ function mobile(){return window.matchMedia&&window.matchMedia('(max-width: 768px)').matches;}
+ function loginShowing(){var m=document.getElementById('modalBubbleLogin');return !!(m&&!m.classList.contains('hidden')&&getComputedStyle(m).display!=='none'&&m.getAttribute('aria-hidden')!=='true');}
+ function hide(){drawer.classList.add('sq-hidden');}
+ function show(){if(!mobile()||loginShowing())return;drawer.classList.remove('sq-hidden');resetTimer();}
+ function resetTimer(){clearTimeout(timer);timer=setTimeout(hide,5000);}
+ function sync(){if(!mobile()||loginShowing()){hide();clearTimeout(timer);}else{show();}}
+ drawer.addEventListener('pointerdown',function(){if(!drawer.classList.contains('sq-hidden'))resetTimer();});
+ drawer.addEventListener('focusin',resetTimer);
+ document.getElementById('sqDrawerTab').addEventListener('click',function(){if(drawer.classList.contains('sq-hidden'))show();else hide();});
+ document.getElementById('sqOpenRadio').addEventListener('click',function(){var b=document.getElementById('sbRadioLauncher');if(b)b.click();hide();});
+ document.getElementById('sqOpenLive').addEventListener('click',function(){var b=document.getElementById('sixbookAudioLaunch');if(b)b.click();hide();});
+ var login=document.getElementById('modalBubbleLogin');if(login)new MutationObserver(sync).observe(login,{attributes:true,attributeFilter:['class','style','aria-hidden']});
+ window.addEventListener('resize',sync);window.addEventListener('pageshow',sync);setTimeout(sync,250);
+})();
+</script>
+
+
+<!-- SIXBOOK desktop polish: tidy candy-style radio and live conference bubbles -->
+<style id="sixbookDesktopFloatingPolish">
+@media (min-width:769px) {
+  #sbRadioLauncher {
+    right:20px !important;
+    bottom:20px !important;
+    min-height:66px;
+    padding:6px 14px 6px 7px !important;
+    border:1px solid rgba(255,255,255,.96) !important;
+    background:linear-gradient(135deg,#fff8fd 0%,#f7edff 52%,#fff0f8 100%) !important;
+    box-shadow:0 7px 22px rgba(133,83,151,.18),inset 0 0 0 1px rgba(230,197,239,.55) !important;
+  }
+  #sbRadioLauncher img { width:52px !important;height:52px !important; }
+  #sbRadioLauncher strong {font-size:11px !important;letter-spacing:.15px}
+  #sbRadioLauncher small {font-size:9px !important}
+
+  #sixbookAudioLaunch {
+    position:fixed !important;
+    right:20px !important;
+    bottom:98px !important;
+    z-index:100100 !important;
+    display:flex !important;
+    align-items:center !important;
+    gap:9px !important;
+    min-height:64px;
+    max-width:245px;
+    padding:6px 14px 6px 7px !important;
+    border:1px solid rgba(255,255,255,.98) !important;
+    border-radius:24px !important;
+    background:linear-gradient(135deg,#fff7fc 0%,#f3edff 55%,#ffeefa 100%) !important;
+    color:#743d88 !important;
+    font-family:inherit !important;
+    text-align:left !important;
+    box-shadow:0 7px 22px rgba(133,83,151,.18),inset 0 0 0 1px rgba(230,197,239,.6) !important;
+    cursor:pointer;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  #sixbookAudioLaunch:hover {
+    transform:translateY(-2px);
+    box-shadow:0 11px 27px rgba(133,83,151,.23),inset 0 0 0 1px rgba(230,197,239,.7) !important;
+  }
+  #sixbookAudioLaunch .sb-live-art {
+    position:relative;
+    width:51px;height:51px;flex:none;
+    display:grid;place-items:center;
+    border-radius:18px;
+    background:linear-gradient(145deg,#ffe0f2,#e8dcff 58%,#fff0cf);
+    box-shadow:inset 0 0 0 1px #fff,0 3px 8px rgba(176,113,181,.14);
+  }
+  #sixbookAudioLaunch .sb-live-art span {
+    font-size:29px;line-height:1;
+    filter:drop-shadow(0 2px 2px rgba(142,88,151,.18));
+  }
+  #sixbookAudioLaunch .sb-live-art i,
+  #sixbookAudioLaunch .sb-live-art b {
+    position:absolute;font-style:normal;font-weight:900;
+    font-size:11px;line-height:1;
+  }
+  #sixbookAudioLaunch .sb-live-art i {right:3px;top:3px;color:#e5a93e}
+  #sixbookAudioLaunch .sb-live-art b {left:2px;bottom:2px;font-size:10px}
+  #sixbookAudioLaunch .sb-live-copy {
+    min-width:0;display:flex;flex-direction:column;align-items:flex-start;
+    line-height:1.15;
+  }
+  #sixbookAudioLaunch .sb-live-copy strong {
+    color:#713b83;font-size:11px;font-weight:1000;letter-spacing:.15px;
+    white-space:nowrap;
+  }
+  #sixbookAudioLaunch .sb-live-copy small {
+    color:#a05b9c;font-size:9px;font-weight:800;margin-top:4px;
+    white-space:nowrap;
+  }
+}
+@media (min-width:769px) and (max-width:1050px) {
+  #sbRadioLauncher {right:14px !important;bottom:14px !important}
+  #sixbookAudioLaunch {right:14px !important;bottom:88px !important}
+}
+</style>
 
 </body>
 </html>
