@@ -1648,18 +1648,7 @@
     @media(prefers-reduced-motion:reduce){
         .sixbook-announcement-text{animation-duration:90s}
     }
-
-    /* PENGUMUMAN MENGAMBANG: tetap terlihat di bagian atas saat halaman digulir */
-    #sixbookAnnouncementBoard{
-        position:sticky!important;
-        top:8px!important;
-        z-index:99960!important;
-        width:100%;
-        isolation:isolate;
-        box-shadow:0 7px 20px rgba(91,55,31,.22),inset 0 1px 0 rgba(255,245,231,.65);
-    }
-
-    /* ANIMASI NAVIGASI BAWAH: masuk lembut, ikon aktif memantul ringan */
+/* ANIMASI NAVIGASI BAWAH: masuk lembut, ikon aktif memantul ringan */
     #sixbookMobileBottomNav{
         animation:sixbookNavRise .48s cubic-bezier(.2,.8,.2,1) both;
     }
@@ -1712,6 +1701,22 @@
     @media(max-width:640px){.sixbook-mode-btn{padding:7px 9px;font-size:9px}}
 
 </style>
+
+<style id="sixbookPreLoginVisibilityGate">
+/* Semua navigasi/bubble aplikasi terkunci sampai login berhasil. */
+body:not(.sixbook-session-ready) #sixbookMobileBottomNav,
+body:not(.sixbook-session-ready) #drawerNavSIXBOOK,
+body:not(.sixbook-session-ready) #sixbookMobileQuickDrawer,
+body:not(.sixbook-session-ready) #sbRadioLauncher,
+body:not(.sixbook-session-ready) #sixbookAudioLaunch,
+body:not(.sixbook-session-ready) #sbRadioPanel,
+body:not(.sixbook-session-ready) #sixbookAudioModal {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+</style>
+
 </head>
 <body class="p-3 sm:p-5 md:p-8 relative pb-20">
 
@@ -2494,17 +2499,6 @@
             <input type="text" id="inputCariTeman" onkeyup="filterCariTeman(this.value)" aria-label="Cari teman">
         </div>
 
-        <!-- PAPAN PENGUMUMAN BERJALAN — konten hanya dapat diubah oleh admin -->
-        <section id="sixbookAnnouncementBoard" class="sixbook-announcement-board no-print" aria-label="Papan pengumuman SIXBOOK">
-            <div class="sixbook-announcement-label"><i class="fa-solid fa-bullhorn"></i><span>PENGUMUMAN</span></div>
-            <div class="sixbook-announcement-window">
-                <div id="sixbookAnnouncementText" class="sixbook-announcement-text">Selamat datang di SIXBOOK! Tetap semangat belajar, berkarya, dan saling menghargai.</div>
-            </div>
-            <button id="sixbookAnnouncementEdit" type="button" class="admin-only hidden sixbook-announcement-edit" onclick="editPengumumanSIXBOOK()" title="Edit pengumuman" aria-label="Edit pengumuman">
-                <i class="fa-solid fa-pen-to-square"></i><span>Edit</span>
-            </button>
-        </section>
-
         <!-- PILIHAN TAMPILAN KHUSUS ADMIN -->
         <section id="sixbookAdminViewSwitcher" class="admin-only hidden no-print mb-3 flex flex-wrap items-center justify-end gap-2 rounded-2xl border border-violet-200 bg-white/90 p-2.5 shadow-sm" aria-label="Pengaturan tampilan admin">
             <span class="mr-auto text-[10px] font-black uppercase tracking-wide text-violet-800"><i class="fa-solid fa-display mr-1"></i>Mode Tampilan</span>
@@ -3059,6 +3053,8 @@
                         </div>
                     </div>
                 </div>
+
+                <button type="button" onclick="bukaModalEventSIXBOOK()" class="mt-3 w-full rounded-2xl border-2 border-pink-200 bg-gradient-to-r from-pink-50 via-fuchsia-50 to-violet-50 p-3 flex items-center justify-center gap-2 text-pink-800 font-black shadow-sm hover:shadow-md hover:-translate-y-0.5 transition" aria-label="Buat Event"><span class="text-xl">🎉</span><span>Buat Event</span><span class="text-xl">🎈</span></button>
 
                 <div id="panelLevelSiswa" class="glass-panel p-5 sm:p-6 rounded-3xl relative overflow-hidden border-2 border-pink-300">
                     <div class="flex items-center justify-between mb-3">
@@ -9131,6 +9127,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                                         ${info.classRole && CLASS_ROLE_META[info.classRole] ? `<span class="text-[9px] font-black px-2 py-0.5 rounded-full border ${CLASS_ROLE_META[info.classRole].badge}">${CLASS_ROLE_META[info.classRole].emoji} ${CLASS_ROLE_META[info.classRole].short}</span>` : ''}
                                         ${pamerBadgeChipHtml}
                                         ${post.quiz ? `<span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border border-indigo-300">GRUP: KUIS 🎯</span>` : ''}
+                                        ${post.postType === 'event' ? `<span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-100 to-violet-100 text-fuchsia-800 border border-pink-200">🎉 EVENT</span>` : ''}
                                     </div>
                                     <p class="text-[10px] text-slate-500 font-medium">${escapeHtmlSafe(post.waktu || '')} ${post.isEdited ? '• <i>(diedit)</i>' : ''}</p>
                                 </div>
@@ -9143,7 +9140,8 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
                         </div>
 
                         ${rewardHtml}
-                        ${post.teks ? `<div class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words font-medium">${formatTeksDenganMentionInteraktif(post.teks)}</div>` : ''}
+                        ${post.postType === 'event' && post.event ? `<div class="relative overflow-hidden rounded-2xl border-2 border-pink-200 bg-gradient-to-br from-pink-50 via-fuchsia-50 to-violet-50 p-3 sm:p-4 shadow-sm"><div class="absolute -right-2 -top-3 text-5xl opacity-20 pointer-events-none">🎈</div><div class="absolute -left-2 bottom-0 text-4xl opacity-20 pointer-events-none">✨</div><div class="relative"><div class="text-[10px] font-black tracking-wider text-fuchsia-700 mb-1">🎊 EVENT SERU • AYO IKUTAN!</div><div class="text-base sm:text-lg font-black text-fuchsia-900 mb-2">${escapeHtmlSafe(post.event.name || 'Event SIXBOOK')}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] sm:text-xs font-bold text-purple-800"><div class="rounded-xl bg-white/80 p-2">📅 ${escapeHtmlSafe(post.event.date || '')} • ⏰ ${escapeHtmlSafe(post.event.time || '')}</div><div class="rounded-xl bg-white/80 p-2">📍 ${escapeHtmlSafe(post.event.location || '')}</div></div>${post.event.description ? `<p class="mt-2 text-xs text-slate-700">${escapeHtmlSafe(post.event.description)}</p>` : ''}${post.event.prize ? `<div class="mt-2 inline-flex rounded-full bg-yellow-100 border border-yellow-200 px-3 py-1 text-[10px] font-black text-amber-800">🎁 ${escapeHtmlSafe(post.event.prize)}</div>` : ''}</div></div>` : ''}
+                        ${post.teks && post.postType !== 'event' ? `<div class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words font-medium">${formatTeksDenganMentionInteraktif(post.teks)}</div>` : ''}
 
                         ${quizHtml}
                         ${assignmentHtml}
@@ -12193,6 +12191,40 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
   </div>
 </div>
 
+
+<script id="sixbookPreLoginVisibilityGateLogic">
+(function () {
+  'use strict';
+  function syncSixbookSessionVisibility() {
+    var modal = document.getElementById('modalBubbleLogin');
+    if (!modal) {
+      document.body.classList.remove('sixbook-session-ready');
+      return;
+    }
+    var loginVisible = !modal.classList.contains('hidden') &&
+      getComputedStyle(modal).display !== 'none' &&
+      modal.getAttribute('aria-hidden') !== 'true';
+    document.body.classList.toggle('sixbook-session-ready', !loginVisible);
+  }
+  function initSixbookSessionVisibility() {
+    syncSixbookSessionVisibility();
+    var modal = document.getElementById('modalBubbleLogin');
+    if (modal) {
+      new MutationObserver(syncSixbookSessionVisibility).observe(modal, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'aria-hidden']
+      });
+    }
+    window.addEventListener('pageshow', syncSixbookSessionVisibility);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSixbookSessionVisibility, { once: true });
+  } else {
+    initSixbookSessionVisibility();
+  }
+})();
+</script>
+
 <nav id="sixbookMobileBottomNav" class="no-print" aria-label="Navigasi utama SIXBOOK">
   <button type="button" class="mobile-core-btn active" data-core-tab="beranda" onclick="navigasiIntiMobile('beranda')" aria-label="Beranda" title="Beranda"><i class="fa-solid fa-house-chimney"></i><span>Beranda</span></button>
   <button type="button" class="mobile-core-btn" data-core-tab="tag" onclick="navigasiIntiMobile('tag')" aria-label="Tag" title="Tag"><i class="fa-solid fa-at"></i><span>Tag</span><span class="nav-dot hidden" id="mobileMentionDot"></span></button>
@@ -12320,7 +12352,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
 </button>
 <section id="sixbookAudioModal" aria-hidden="true">
  <div id="sixbookAudioCard">
-  <header id="sixbookAudioHead"><div style="font-size:25px">🎙️</div><div><strong>SIXBOOK LIVE CONFERENCE</strong><small>Konferensi suara • Maksimal 27 peserta (batas ruang)</small></div><button id="sixbookAudioClose" type="button" aria-label="Tutup">×</button></header>
+  <header id="sixbookAudioHead"><div style="font-size:25px">🎙️</div><div><strong>SIXBOOK LIVE CONFERENCE</strong><small>Konferensi suara • Maksimal 27 peserta (batas ruang)</small></div><button id="sixbookAudioFullscreen" type="button" aria-label="Layar penuh" title="Layar penuh" style="margin-left:auto;border:1px solid #ffffff66;border-radius:12px;padding:7px 10px;background:#ffffff22;color:#fff;font-size:11px;font-weight:900;cursor:pointer">⛶ Full Screen</button><button id="sixbookAudioClose" type="button" aria-label="Tutup">×</button></header>
   <div id="sixbookAudioSetup">
    <div id="sixbookAudioIdentity" style="flex:1;min-width:135px;padding:9px 11px;border:1px solid #e7c4ed;border-radius:10px;background:#fff;font-size:11px;font-weight:900;color:#713b83">Nama akun: memuat…</div>
    <label>Kode ruang<input id="sixbookAudioRoom" maxlength="32" autocomplete="off" placeholder="Contoh: KELAS6-BAHAGIA"></label>
@@ -12346,7 +12378,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
  var joinBtn=document.getElementById('sixbookAudioJoin');
  var leaveBtn=document.getElementById('sixbookAudioLeave');
  function say(t){status.textContent=t;}
- function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+ function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');var fs=modal.requestFullscreen||modal.webkitRequestFullscreen;if(fs){try{var p=fs.call(modal);if(p&&p.catch)p.catch(function(){modal.classList.add('sixbook-fallback-fullscreen');});}catch(e){modal.classList.add('sixbook-fallback-fullscreen');}}else{modal.classList.add('sixbook-fallback-fullscreen');}}
  function close(){if(joined&&!confirm('Tutup jendela konferensi? Kamu akan keluar dari ruang audio.'))return;leave();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
  function makeCode(){var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',v='';for(var i=0;i<8;i++)v+=chars[Math.floor(Math.random()*chars.length)];roomInput.value='KELAS6-'+v;say('Kode ruang dibuat. Bagikan kode ini kepada maksimal 26 siswa lainnya.');}
  function loadApi(){
@@ -12554,6 +12586,45 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
   #sixbookAudioLaunch {right:14px !important;bottom:88px !important}
 }
 </style>
+
+
+<style id="sixbookEventAndFullscreenStyles">
+#sixbookEventModal{position:fixed;inset:0;z-index:100300;background:rgba(48,20,66,.62);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:14px}
+#sixbookEventModal.open{display:flex}
+#sixbookEventCard{width:min(560px,100%);max-height:92dvh;overflow:auto;border:2px solid #f5c5e4;border-radius:28px;background:linear-gradient(145deg,#fffaff,#fff0f8 58%,#f2edff);box-shadow:0 24px 80px #32133c55;padding:20px}
+#sixbookEventCard input,#sixbookEventCard textarea{width:100%;border:1.5px solid #edc8e4;border-radius:13px;background:#fff;padding:10px 12px;color:#563b62;font:600 12px Poppins,sans-serif;outline:none}
+#sixbookEventCard label{display:grid;gap:5px;color:#87517d;font-size:10px;font-weight:900}
+#sixbookAudioModal:fullscreen{padding:0!important;background:#170d24!important}
+#sixbookAudioModal:fullscreen #sixbookAudioCard{width:100vw!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important}
+#sixbookAudioModal:fullscreen #sixbookAudioFrame{min-height:0}
+@media(max-width:600px){#sixbookEventCard{padding:16px;border-radius:23px}#sixbookAudioModal:fullscreen #sixbookAudioHead{padding-top:calc(12px + env(safe-area-inset-top))}}
+</style>
+<div id="sixbookEventModal" aria-hidden="true">
+ <section id="sixbookEventCard" role="dialog" aria-modal="true" aria-labelledby="sixbookEventTitle">
+  <div class="flex items-start justify-between gap-3 mb-4"><div><div class="text-3xl mb-1">🎉🎈✨</div><h2 id="sixbookEventTitle" class="text-xl font-black text-fuchsia-800">Buat Event Baru</h2><p class="text-xs text-purple-500 font-semibold">Ajak teman-teman merayakan momen seru bersama!</p></div><button type="button" onclick="tutupModalEventSIXBOOK()" class="rounded-full bg-pink-100 text-pink-700 w-9 h-9 font-black">✕</button></div>
+  <form id="sixbookEventForm" class="space-y-3" onsubmit="publikasikanEventSIXBOOK(event)">
+   <label>Nama Event<input id="sixbookEventName" required maxlength="90" placeholder="Contoh: Lomba Desain Poster"></label>
+   <div class="grid grid-cols-2 gap-3"><label>Tanggal<input id="sixbookEventDate" type="date" required></label><label>Waktu<input id="sixbookEventTime" type="time" required></label></div>
+   <label>Lokasi<input id="sixbookEventLocation" required maxlength="120" placeholder="Contoh: Aula Sekolah - Kelas 6A"></label>
+   <label>Deskripsi<textarea id="sixbookEventDescription" rows="3" maxlength="500" placeholder="Ceritakan keseruan acaranya..."></textarea></label>
+   <label>Hadiah / Info tambahan<input id="sixbookEventPrize" maxlength="120" placeholder="Contoh: Hadiah menarik menanti!"></label>
+   <div class="flex gap-2 pt-1"><button type="button" onclick="tutupModalEventSIXBOOK()" class="flex-1 rounded-xl bg-white border border-pink-200 py-3 text-pink-700 font-black text-xs">Batal</button><button type="submit" class="flex-1 rounded-xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-500 py-3 text-white font-black text-xs shadow-lg">🎊 Terbitkan ke Feed</button></div>
+  </form>
+ </section>
+</div>
+<script id="sixbookEventAndFullscreenLogic">
+(function(){
+ window.bukaModalEventSIXBOOK=function(){if(typeof loggedInNis==='undefined'||!loggedInNis){window.tampilToastCeria?.('Silakan login terlebih dahulu.','warning','🔒');return;}var m=document.getElementById('sixbookEventModal');m.classList.add('open');m.setAttribute('aria-hidden','false');var d=document.getElementById('sixbookEventDate');if(d&&!d.value)d.value=new Date().toISOString().slice(0,10);};
+ window.tutupModalEventSIXBOOK=function(){var m=document.getElementById('sixbookEventModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');};
+ window.publikasikanEventSIXBOOK=async function(ev){if(ev)ev.preventDefault();if(typeof loggedInNis==='undefined'||!loggedInNis||typeof listFeedsPost==='undefined'||!Array.isArray(listFeedsPost)){window.tampilToastCeria?.('Sesi login belum tersedia.','warning','🔒');return;}
+  var val=id=>document.getElementById(id)?.value.trim()||'';var name=val('sixbookEventName'),date=val('sixbookEventDate'),time=val('sixbookEventTime'),location=val('sixbookEventLocation'),description=val('sixbookEventDescription'),prize=val('sixbookEventPrize');if(!name||!date||!time||!location){window.tampilToastCeria?.('Lengkapi nama, tanggal, waktu, dan lokasi event.','warning','📝');return;}
+  var fmtDate=new Date(date+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});var textPost='🎉 EVENT SERU: '+name+' 🎈\n\n📅 '+fmtDate+' • ⏰ '+time+'\n📍 '+location+(description?'\n\n✨ '+description:'')+(prize?'\n\n🎁 '+prize:'')+'\n\nYuk ikut meramaikan! 💖';
+  var info=window.getUserDisplayInfo?window.getUserDisplayInfo(window.loggedInNis):{nama:'Teman SIXBOOK'};var post={id:'event_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),nis:loggedInNis==='admin'?ADMIN_NIS||'admin':loggedInNis,nama:info.nama,waktu:window.getWaktuSekarangFormat?window.getWaktuSekarangFormat():new Date().toLocaleString('id-ID'),teks:textPost,foto:'',youtubeUrl:'',quiz:null,likes:[],reposts:[],isDeleted:false,comments:[],postType:'event',event:{name,date,time,location,description,prize}};
+  listFeedsPost.unshift(post);window.simpanSemuaData?.();if(typeof window.renderFeedsStatus==='function')window.renderFeedsStatus();window.renderBannerBerandaAktif?.();if(typeof window.kirimSinglePostKeTabSixbook==='function')await window.kirimSinglePostKeTabSixbook(post);window.tutupModalEventSIXBOOK();document.getElementById('sixbookEventForm')?.reset();window.tampilToastCeria?.('Event berhasil diterbitkan ke Feed SIXBOOK! 🎊','success','🎉');if(typeof window.gantiTabFrame==='function')window.gantiTabFrame('status');};
+ var modal=document.getElementById('sixbookAudioModal'),btn=document.getElementById('sixbookAudioFullscreen');async function goFull(){if(!modal)return;try{if(document.fullscreenElement){await document.exitFullscreen();}else if(modal.requestFullscreen){await modal.requestFullscreen();}else{modal.classList.toggle('sixbook-fallback-fullscreen');}}catch(e){modal.classList.add('sixbook-fallback-fullscreen');}}
+ btn?.addEventListener('click',goFull);document.getElementById('sixbookAudioClose')?.addEventListener('click',function(){if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});modal?.classList.remove('sixbook-fallback-fullscreen');});var style=document.createElement('style');style.textContent='#sixbookAudioModal.sixbook-fallback-fullscreen{position:fixed!important;inset:0!important;z-index:2147483000!important;padding:0!important;background:#170d24!important}#sixbookAudioModal.sixbook-fallback-fullscreen #sixbookAudioCard{width:100vw!important;height:100dvh!important;max-height:none!important;border-radius:0!important}';document.head.appendChild(style);
+})();
+</script>
 
 </body>
 </html>
