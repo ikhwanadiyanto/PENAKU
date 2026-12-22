@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8428d7">
+<title>SIXBOOK LIVE CONFERENCE</title>
+<link rel="preconnect" href="https://meet.jit.si">
+<style>
+:root{color-scheme:light;--purple:#7628d8;--pink:#df278c;--ink:#4f3263;--line:#ead6f0}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#170d24;color:var(--ink)}
+body{display:flex;flex-direction:column;min-height:100dvh}
+.top{min-height:78px;display:flex;align-items:center;gap:14px;padding:12px 22px;color:#fff;background:linear-gradient(110deg,#7027d6,#a624b4 55%,#df278c);box-shadow:0 4px 18px #210a2b55;z-index:2}
+.brand-icon{font-size:27px;filter:drop-shadow(0 2px 3px #3b145c)}.brand{min-width:0}.brand strong{display:block;font-size:16px;letter-spacing:.2px}.brand small{display:block;margin-top:3px;font-size:11px;opacity:.86}
+.top-actions{margin-left:auto;display:flex;gap:8px}.btn{border:1px solid #ffffff55;border-radius:13px;padding:10px 14px;background:#ffffff20;color:#fff;font-weight:850;font-size:12px;cursor:pointer;white-space:nowrap}.btn:hover{background:#ffffff35}.btn:disabled{opacity:.45;cursor:not-allowed}
+.setup{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1fr) auto auto auto;gap:9px;align-items:end;padding:14px 16px;background:linear-gradient(120deg,#fff6fd,#f6efff);border-bottom:1px solid #ecd5f0;z-index:1}
+.identity,.field{min-width:0}.identity{height:44px;display:flex;align-items:center;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:#fff;font-size:12px;font-weight:850;color:#70417e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.field{display:grid;gap:5px;font-size:11px;font-weight:900;color:#70417e}.field input{width:100%;height:44px;padding:0 13px;border:1px solid #e5cfe9;border-radius:13px;background:#fff;font:700 14px system-ui,sans-serif;color:#4f3263;outline:none}.field input:focus{border-color:#a66be1;box-shadow:0 0 0 3px #a66be122}.action{height:44px;padding:0 16px;border:0;border-radius:13px;background:linear-gradient(135deg,#9657ec,#7547df);color:white;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px #8e54d522}.action.leave{background:#c8a9ef}.action:disabled{opacity:.45;cursor:not-allowed}
+.status{min-height:36px;display:flex;align-items:center;padding:7px 16px;background:#fff;color:#70417e;font-size:11px;font-weight:750;border-bottom:1px solid #eee2f0}
+.stage{position:relative;flex:1;min-height:0;background:#170d24;overflow:hidden}.stage:empty:after{content:'🎙️  SIXBOOK LIVE CONFERENCE';position:absolute;inset:0;display:grid;place-items:center;color:#ffffff2b;font-size:clamp(16px,2.2vw,26px);font-weight:900;letter-spacing:1px;pointer-events:none}.stage iframe{display:block;width:100%!important;height:100%!important;border:0!important}
+.foot{min-height:32px;display:flex;align-items:center;justify-content:center;padding:6px 12px;background:#fff;color:#8c7592;text-align:center;font-size:10px;line-height:1.35}
+
+/* Saat konferensi aktif, seluruh chrome halaman disembunyikan dan panggung
+   konferensi mengambil viewport penuh. UI kembali setelah peserta keluar. */
+body.in-room{display:block;min-height:100%;height:100%;background:#170d24}
+body.in-room .top,
+body.in-room .setup,
+body.in-room .status,
+body.in-room .foot{display:none!important}
+body.in-room .stage{
+ position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+ min-height:0;margin:0;padding:0;z-index:9999;background:#170d24;overflow:hidden;
+}
+body.in-room .stage:empty:after{display:none}
+body.in-room .stage iframe{position:absolute;inset:0;width:100%!important;height:100%!important}
+
+@media(max-width:760px){.top{min-height:65px;padding:10px 12px;gap:9px}.brand-icon{font-size:23px}.brand strong{font-size:13px}.brand small{font-size:9px}.top-actions .btn{padding:9px 10px;font-size:10px}.setup{grid-template-columns:1fr 1fr;gap:7px;padding:10px}.identity{grid-column:1/-1;height:38px;font-size:11px}.field{grid-column:1/-1}.field input{height:40px;font-size:13px}.action{height:40px;padding:0 8px;font-size:10px}.status{font-size:10px;min-height:34px;padding:7px 10px}.foot{font-size:9px;min-height:30px}}
+@media(max-width:380px){.top-actions .btn{padding:8px}.top-actions #fullBtn{font-size:0}.top-actions #fullBtn:after{content:'⛶';font-size:16px}.setup{grid-template-columns:1fr 1fr}.field{grid-column:1/-1}}
+@media(orientation:landscape) and (max-height:520px){.top{min-height:52px;padding:6px 12px}.setup{padding:7px 10px;gap:6px}.identity,.field input,.action{height:35px}.status{min-height:27px}.foot{min-height:23px}}
+@media(max-width:760px){
+ body.in-room,.stage{overscroll-behavior:none}
+ body.in-room .stage{height:100dvh;min-height:100dvh}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand-icon">🎙️</div><div class="brand"><strong>SIXBOOK LIVE CONFERENCE</strong><small>Konferensi suara • Maksimal 27 peserta (batas ruang)</small></div><div class="top-actions"><button class="btn" id="fullBtn" type="button">⛶ Full Screen</button><button class="btn" id="closeBtn" type="button" aria-label="Tutup jendela">✕</button></div></header>
+<section class="setup" aria-label="Pengaturan konferensi"><div class="identity" id="identity">Nama akun: Pengguna SIXBOOK</div><label class="field">Kode ruang<input id="room" maxlength="32" autocomplete="off" placeholder="Contoh: KELAS6-BAHAGIA"></label><button class="action" id="generate" type="button">Buat kode</button><button class="action" id="join" type="button">🎧 Masuk konferensi</button><button class="action leave" id="leave" type="button" disabled>Keluar</button></section>
+<div class="status" id="status" role="status" aria-live="polite">Buat kode ruang baru, lalu bagikan kode yang sama kepada peserta lain.</div>
+<main class="stage" id="stage" aria-label="Area konferensi"></main>
+<footer class="foot">Audio saja. Kamera dinonaktifkan. Gunakan headset bila memungkinkan. Ruang berjalan melalui layanan Jitsi Meet.</footer>
+<script>
+(function(){'use strict';
+var api=null,loading=null,remoteCount=0,joined=false;
+var $=function(id){return document.getElementById(id)};
+var room=$('room'),status=$('status'),stage=$('stage'),joinBtn=$('join'),leaveBtn=$('leave');
+var params=new URLSearchParams(location.search),name=(params.get('name')||'Pengguna SIXBOOK').trim().slice(0,70)||'Pengguna SIXBOOK';
+$('identity').textContent='Nama akun: 💎 '+name;
+function say(t){status.textContent=t}
+function makeCode(){var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',v='';for(var i=0;i<8;i++)v+=chars[Math.floor(Math.random()*chars.length)];room.value='KELAS6-'+v;say('Kode ruang dibuat. Bagikan kode ini kepada maksimal 26 peserta lainnya.')}
+function loadApi(){if(window.JitsiMeetExternalAPI)return Promise.resolve();if(loading)return loading;loading=new Promise(function(resolve,reject){var sc=document.createElement('script');sc.src='https://meet.jit.si/external_api.js';sc.async=true;sc.onload=resolve;sc.onerror=function(){loading=null;reject(new Error('Layanan konferensi tidak dapat dimuat.'))};document.head.appendChild(sc)});return loading}
+function leave(){if(api){try{api.dispose()}catch(e){}api=null}joined=false;remoteCount=0;stage.innerHTML='';document.body.classList.remove('in-room');joinBtn.disabled=false;leaveBtn.disabled=true;say('Kamu sudah keluar dari konferensi.')}
+async function join(){if(joined)return;var code=room.value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');if(code.length<5){say('Masukkan kode ruang minimal 5 karakter.');room.focus();return}room.value=code;joinBtn.disabled=true;say('Menghubungkan ke ruang audio…');try{await loadApi();api=new JitsiMeetExternalAPI('meet.jit.si',{roomName:'sixbook-audio-'+code,parentNode:stage,width:'100%',height:'100%',userInfo:{displayName:name},configOverwrite:{startWithAudioMuted:true,startWithVideoMuted:true,prejoinPageEnabled:false,disableDeepLinking:true,enableWelcomePage:false,enableClosePage:false,p2p:{enabled:false},channelLastN:26},interfaceConfigOverwrite:{TOOLBAR_BUTTONS:['microphone','hangup','chat','participants-pane','raisehand'],VIDEO_LAYOUT_FIT:'nocrop',DISABLE_VIDEO_BACKGROUND:true,SHOW_JITSI_WATERMARK:false,SHOW_BRAND_WATERMARK:false,SHOW_POWERED_BY:false,DEFAULT_BACKGROUND:'#21112f'}});joined=true;document.body.classList.add('in-room');leaveBtn.disabled=false;joinBtn.disabled=true;api.addEventListener('videoConferenceJoined',function(){say('Terhubung! Mikrofon mulai dalam keadaan nonaktif. Tekan ikon mikrofon untuk berbicara.');});api.addEventListener('participantJoined',function(){remoteCount++;if(remoteCount+1>27){say('Ruang mencapai batas 27 peserta.');leave();return}say('Terhubung • '+(remoteCount+1)+' peserta dari maksimal 27.')});api.addEventListener('participantLeft',function(){remoteCount=Math.max(0,remoteCount-1);say('Terhubung • '+(remoteCount+1)+' peserta dari maksimal 27.')});api.addEventListener('readyToClose',leave)}catch(e){joinBtn.disabled=false;leaveBtn.disabled=true;say('Gagal terhubung. Periksa internet atau coba lagi.')}}
+$('generate').addEventListener('click',makeCode);joinBtn.addEventListener('click',join);leaveBtn.addEventListener('click',leave);
+$('fullBtn').addEventListener('click',async function(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){say('Mode layar penuh tidak tersedia pada browser ini.')}});
+$('closeBtn').addEventListener('click',function(){if(joined&&!confirm('Keluar dari konferensi dan tutup jendela ini?'))return;leave();window.close();say('Silakan tutup tab ini melalui browser.')});
+window.addEventListener('beforeunload',function(){if(api)try{api.dispose()}catch(e){}});
+})();
+</script>
+</body></html>
