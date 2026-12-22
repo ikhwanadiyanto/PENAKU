@@ -15,29 +15,32 @@
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       /* Default: Mode Portrait (HP / Layar Tegak) */
       background-image: url('wallpaper-potrait.jpg'), linear-gradient(135deg, #fff0f6 0%, #ffe3ec 50%, #f3f0ff 100%);
-      background-size: cover;
+      background-size: 100% 100%;
       background-position: center center;
       background-repeat: no-repeat;
-      background-attachment: fixed;
       color: #333;
-      padding: 20px;
+      padding: 16px;
       text-align: center;
       overflow-x: hidden;
       justify-content: flex-end;
-      padding-bottom: 36px;
+      padding-bottom: 24px;
     }
 
     /* Mode Cerdas: Otomatis ganti ke gambar Landscape saat dibuka di Laptop / layar lebar */
     @media (orientation: landscape), (min-width: 768px) {
       body {
         background-image: url('wallpaper-landscape.jpg'), linear-gradient(135deg, #fff0f6 0%, #ffe3ec 50%, #f3f0ff 100%);
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        padding-bottom: 36px;
       }
     }
 
