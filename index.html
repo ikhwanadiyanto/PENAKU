@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Preview Emotikon Permen Melayang</title>
+  <title>SIXBOOK - Login</title>
+  <!-- Logo / Favicon Bookmark SIXBOOK (Buku & Permen Imut) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff85b3'/%3E%3Cstop offset='100%25' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23bg)'/%3E%3Crect x='22' y='24' width='56' height='54' rx='10' fill='%23fff'/%3E%3Crect x='22' y='24' width='12' height='54' rx='4' fill='%23ff4d94'/%3E%3Ctext x='56' y='59' font-size='28' text-anchor='middle'%3E%F0%9F%8D%AC%3C/text%3E%3Ccircle cx='76' cy='24' r='6' fill='%23ffd43b'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff85b3'/%3E%3Cstop offset='100%25' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23bg)'/%3E%3Crect x='22' y='24' width='56' height='54' rx='10' fill='%23fff'/%3E%3Crect x='22' y='24' width='12' height='54' rx='4' fill='%23ff4d94'/%3E%3Ctext x='56' y='59' font-size='28' text-anchor='middle'%3E%F0%9F%8D%AC%3C/text%3E%3Ccircle cx='76' cy='24' r='6' fill='%23ffd43b'/%3E%3C/svg%3E" />
   <style>
     /* Reset & Tampilan Dasar Halaman */
     * {
@@ -22,8 +25,8 @@
       align-items: center;
       /* Default: Mode Portrait (HP / Layar Tegak) */
       background-image: url('wallpaper-potrait.jpg'), linear-gradient(135deg, #fff0f6 0%, #ffe3ec 50%, #f3f0ff 100%);
-      background-size: 100% 100%;
-      background-position: center center;
+      background-size: cover;
+      background-position: center top;
       background-repeat: no-repeat;
       color: #333;
       padding: 16px;
@@ -33,8 +36,8 @@
       padding-bottom: 24px;
     }
 
-    /* Mode Cerdas: Otomatis ganti ke gambar Landscape saat dibuka di Laptop / layar lebar */
-    @media (orientation: landscape), (min-width: 768px) {
+    /* Mode Cerdas: Hanya ganti ke gambar Landscape saat benar-benar di Laptop / layar lebar mendatar */
+    @media (min-width: 1024px) and (orientation: landscape) {
       body {
         background-image: url('wallpaper-landscape.jpg'), linear-gradient(135deg, #fff0f6 0%, #ffe3ec 50%, #f3f0ff 100%);
         background-size: cover;
@@ -435,50 +438,4 @@
       const adminView = document.getElementById('adminView');
       const footerBadge = document.getElementById('footerBadge');
 
-      if (!loginCard || !peelToggle || !studentView || !adminView || !footerBadge) return;
-
-      let isAdminMode = false;
-      let isAnimating = false;
-
-      peelToggle.addEventListener('click', () => {
-        if (isAnimating) return;
-        isAnimating = true;
-
-        const currentView = isAdminMode ? adminView : studentView;
-        const nextView = isAdminMode ? studentView : adminView;
-
-        currentView.classList.add('peeling');
-
-        setTimeout(() => {
-          currentView.classList.add('hidden-view');
-          currentView.classList.remove('peeling');
-
-          isAdminMode = !isAdminMode;
-          loginCard.classList.toggle('is-admin', isAdminMode);
-
-          if (isAdminMode) {
-            peelToggle.title = 'Kelupas untuk kembali ke Login Siswa';
-            footerBadge.textContent = 'Selamat Datang Admin, Sehat Selalu dan Semangat Bekerja';
-          } else {
-            peelToggle.title = 'Kelupas untuk Login Admin';
-            footerBadge.textContent = '✨ Bersama SIXBOOK, kita jadi lebih hebat! ✨';
-          }
-
-          nextView.classList.remove('hidden-view');
-          nextView.classList.add('peeling');
-
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              nextView.classList.remove('peeling');
-              setTimeout(() => {
-                isAnimating = false;
-              }, 300);
-            });
-          });
-        }, 280);
-      });
-    })();
-  </script>
-
-</body>
-</html>
+      if (!loginCard || !peelToggle || !studentView || !adminView 
