@@ -15,15 +15,12 @@
         :root {
             --primary-blue: #1e3799;
             --primary-dark: #0c2461;
-            --accent-cyan: #00d2d3;
-            --accent-coral: #ff6b6b;
             --card-glass: rgba(255, 255, 255, 0.88);
             --card-border: rgba(255, 255, 255, 0.9);
             --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
             --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+            --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.14);
             --radius-lg: 24px;
-            --radius-md: 16px;
             --radius-sm: 12px;
         }
 
@@ -53,10 +50,9 @@
             overflow-x: hidden;
         }
 
-        /* TOP NAVIGATION BAR */
         .header-bar {
             width: 100%;
-            max-width: 1500px;
+            max-width: 1300px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -105,15 +101,11 @@
             font-size: 0.88rem;
         }
 
-        .top-status-pill i {
-            color: #059669;
-            font-size: 1rem;
-        }
+        .top-status-pill i { color: #059669; font-size: 1rem; }
 
-        /* MAIN APP CONTAINER */
         .container {
             width: 100%;
-            max-width: 1500px;
+            max-width: 1300px;
             background: var(--card-glass);
             padding: 40px 50px;
             border-radius: 32px;
@@ -159,11 +151,7 @@
             margin-bottom: 6px;
         }
 
-        .subtitle {
-            font-size: 1.05rem;
-            color: #64748b;
-            font-weight: 500;
-        }
+        .subtitle { font-size: 1.05rem; color: #64748b; font-weight: 500; }
 
         .section-title {
             font-family: 'Outfit', sans-serif;
@@ -178,15 +166,13 @@
             border-bottom: 2px solid #f1f5f9;
         }
 
-        .section-title i {
-            color: var(--primary-blue);
-        }
+        .section-title i { color: var(--primary-blue); }
 
-        /* 3-COLUMN BOS MENU GRID */
+        /* 2-COLUMN BOS MENU GRID */
         .grid-bos {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
             width: 100%;
         }
 
@@ -194,7 +180,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 32px 28px;
+            padding: 36px 32px;
             border-radius: var(--radius-lg);
             text-decoration: none;
             color: #ffffff;
@@ -204,8 +190,9 @@
             position: relative;
             overflow: hidden;
             cursor: pointer;
-            min-height: 220px;
+            min-height: 240px;
             border: 1px solid rgba(255, 255, 255, 0.22);
+            height: 100%;
         }
 
         .card-bos::after {
@@ -213,40 +200,39 @@
             position: absolute;
             right: -25px;
             bottom: -25px;
-            width: 130px;
-            height: 130px;
+            width: 140px;
+            height: 140px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             pointer-events: none;
         }
 
         .bos-sekolah { background: linear-gradient(135deg, #1e3799, #0c2461); }
-        .bos-toko { background: linear-gradient(135deg, #059669, #047857); }
         .bos-honor { background: linear-gradient(135deg, #d97706, #92400e); }
 
         .card-bos-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .card-bos-icon {
-            width: 64px;
-            height: 64px;
+            width: 66px;
+            height: 66px;
             border-radius: 18px;
             background: rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(6px);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
+            font-size: 2.1rem;
             transition: transform 0.3s ease;
         }
 
         .card-bos-arrow {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.15);
             display: flex;
@@ -261,15 +247,6 @@
             box-shadow: var(--shadow-lg);
         }
 
-        .card-bos:not(.offline-file):hover .card-bos-icon {
-            transform: scale(1.08);
-        }
-
-        .card-bos:not(.offline-file):hover .card-bos-arrow {
-            transform: translateX(4px);
-            background: rgba(255, 255, 255, 0.28);
-        }
-
         .card-bos .card-info {
             display: flex;
             flex-direction: column;
@@ -279,29 +256,204 @@
 
         .card-bos span.title {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.55rem;
+            font-size: 1.6rem;
             font-weight: 700;
             line-height: 1.25;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .card-bos span.desc {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 400;
             opacity: 0.92;
-            line-height: 1.45;
+            line-height: 1.5;
         }
 
-        .card-bos span.file-tag {
-            margin-top: 14px;
+        /* ========================================================
+           REALISTIC 3D STICKER PEEL-OFF EFFECT (KWITANSI HONOR)
+           ======================================================== */
+        .honor-peel-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            min-height: 240px;
+            perspective: 1200px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        .honor-peel-wrapper:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Lapisan Bawah (Rahasia: Kwitansi Toko) */
+        .secret-back-layer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #059669, #047857);
+            border-radius: var(--radius-lg);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 28px;
+            text-align: center;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .secret-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .secret-back-layer h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .secret-back-layer p {
+            font-size: 0.85rem;
+            opacity: 0.92;
+            margin-bottom: 16px;
+            max-width: 280px;
+        }
+
+        .btn-secret-enter {
+            background: #ffffff;
+            color: #047857;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 30px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            background: rgba(15, 23, 42, 0.25);
-            padding: 4px 12px;
-            border-radius: 20px;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-secret-enter:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Lapisan Atas (Kwitansi Honor yang Mengelupas ke Kiri) */
+        .peel-front-card {
+            position: relative;
+            z-index: 5;
+            border-radius: var(--radius-lg);
+            transform-origin: left bottom;
+            transition: transform 0.65s cubic-bezier(0.34, 1.25, 0.64, 1), opacity 0.45s ease;
+            box-shadow: none;
+        }
+
+        .peel-front-card .card-bos {
+            box-shadow: none;
+        }
+
+        .honor-peel-wrapper:hover .peel-front-card .card-bos {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Saat Mengelupas: Kartu Honor tergulung/terangkat ke kiri-bawah */
+        .honor-peel-wrapper.peeled .peel-front-card {
+            transform: rotate(-18deg) translate(-102%, 18%) scale(0.92);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Daun Lipatan Sudut Kertas 3D */
+        .peel-corner-flap {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 52px;
+            height: 52px;
+            z-index: 10;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            outline: none;
+            transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+        }
+
+        /* Latar hijau yang sedikit mengintip di balik lipatan */
+        .peel-corner-flap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(225deg, #059669 0%, #047857 50%, transparent 50%);
+            border-top-right-radius: var(--radius-lg);
+            box-shadow: inset -4px 4px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Sisi belakang stiker kertas yang terlipat */
+        .peel-corner-flap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #f8fafc 0%, #e2e8f0 45%, #cbd5e1 50%, transparent 50%);
+            border-bottom-left-radius: 10px;
+            filter: drop-shadow(-4px 6px 8px rgba(0, 0, 0, 0.32));
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Hover pada sudut -> stiker sedikit terangkat menggoda */
+        .peel-corner-flap:hover {
+            width: 78px;
+            height: 78px;
+        }
+
+        .honor-peel-wrapper.peeled .peel-corner-flap {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Tombol Tutup Stiker (muncul saat lapisan hijau terbuka) */
+        .btn-close-secret {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-close-secret:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: rotate(90deg);
         }
 
         /* OFFLINE STATE */
@@ -309,11 +461,6 @@
             background: linear-gradient(135deg, #94a3b8, #64748b) !important;
             cursor: not-allowed !important;
             opacity: 0.88;
-        }
-
-        .card-bos.offline-file:hover {
-            transform: none !important;
-            box-shadow: var(--shadow-sm) !important;
         }
 
         .status-badge {
@@ -333,10 +480,9 @@
             z-index: 5;
         }
 
-        /* FOOTER BRANDING */
         .footer-bar {
             width: 100%;
-            max-width: 1500px;
+            max-width: 1300px;
             display: flex;
             justify-content: flex-end;
             margin-top: 20px;
@@ -355,18 +501,12 @@
             box-shadow: var(--shadow-sm);
         }
 
-        .developer-badge strong {
-            color: #0f172a;
-            font-weight: 700;
-        }
+        .developer-badge strong { color: #0f172a; font-weight: 700; }
 
         /* CUSTOM NOTIFICATION DIALOG */
         .custom-alert-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: rgba(15, 23, 42, 0.6);
             backdrop-filter: blur(4px);
             display: flex;
@@ -378,10 +518,7 @@
             transition: all 0.25s ease;
         }
 
-        .custom-alert-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
+        .custom-alert-overlay.active { opacity: 1; visibility: visible; }
 
         .custom-alert-box {
             background: #ffffff;
@@ -395,30 +532,10 @@
             transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .custom-alert-overlay.active .custom-alert-box {
-            transform: scale(1);
-        }
-
-        .custom-alert-icon {
-            font-size: 2.5rem;
-            margin-bottom: 12px;
-        }
-
-        .custom-alert-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.25rem;
-            color: #0f172a;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .custom-alert-msg {
-            font-size: 0.88rem;
-            color: #475569;
-            margin-bottom: 20px;
-            line-height: 1.5;
-        }
-
+        .custom-alert-overlay.active .custom-alert-box { transform: scale(1); }
+        .custom-alert-icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .custom-alert-title { font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: #0f172a; font-weight: 700; margin-bottom: 6px; }
+        .custom-alert-msg { font-size: 0.88rem; color: #475569; margin-bottom: 20px; line-height: 1.5; }
         .custom-alert-btn {
             background: var(--primary-blue);
             color: white;
@@ -428,23 +545,16 @@
             font-weight: 600;
             font-size: 0.88rem;
             cursor: pointer;
-            transition: background 0.2s;
         }
 
-        .custom-alert-btn:hover {
-            background: var(--primary-dark);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 1100px) {
-            .grid-bos { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 860px) {
+            .grid-bos { grid-template-columns: 1fr; gap: 18px; }
         }
 
         @media (max-width: 768px) {
             body, html { padding: 12px; }
             .container { padding: 24px 20px; border-radius: 24px; }
-            .grid-bos { grid-template-columns: 1fr; gap: 16px; }
-            .card-bos { min-height: auto; padding: 24px 22px; }
+            .card-bos { min-height: 210px; padding: 26px 22px; }
             h1 { font-size: 1.8rem; }
             .subtitle { font-size: 0.92rem; }
             .footer-bar { justify-content: center; }
@@ -454,7 +564,6 @@
 </head>
 <body>
 
-    <!-- Top Navigation Bar -->
     <div class="header-bar">
         <a href="index.html" class="btn-back-home" onclick="navigateWithSound(event, 'index.html')">
             <i class="fa-solid fa-arrow-left"></i>
@@ -467,12 +576,11 @@
         </div>
     </div>
 
-    <!-- Main Container -->
     <div class="container">
         <div class="header-brand">
             <div class="app-badge-tag"><i class="fa-solid fa-award"></i> SDN Kramat 01</div>
             <h1>PENGELOLAAN BOS</h1>
-            <p class="subtitle">Pusat Administrasi Kwitansi Sekolah, Kwitansi Toko, dan Kwitansi Honor</p>
+            <p class="subtitle">Pusat Administrasi Kwitansi Sekolah dan Kwitansi Honor</p>
         </div>
 
         <div class="section-title">
@@ -493,54 +601,56 @@
                 <div class="card-info">
                     <span class="title">Pengelolaan Kwitansi Sekolah</span>
                     <span class="desc">Pencatatan, pengelolaan, dan cetak bukti pengeluaran anggaran dana BOS sekolah.</span>
-                    <span class="file-tag"><i class="fa-solid fa-link"></i> BOS.html</span>
                 </div>
             </a>
 
-            <!-- 2. Kwitansi Toko -->
-            <a href="KwitansiToko.html" class="card-bos bos-toko" data-file="KwitansiToko.html">
-                <div class="card-bos-top">
-                    <div class="card-bos-icon">
+            <!-- 2. Kwitansi Honor (dengan Stiker Mengelupas 3D) -->
+            <div class="honor-peel-wrapper" id="honorPeelWrapper">
+                <!-- Lapisan Bawah (Rahasia: Kwitansi Toko) -->
+                <div class="secret-back-layer">
+                    <button type="button" class="btn-close-secret" onclick="toggleSecretPeel(event)" title="Tutup">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="secret-icon">
                         <i class="fa-solid fa-store"></i>
                     </div>
-                    <div class="card-bos-arrow">
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
+                    <h3>Kwitansi Toko</h3>
+                    <p>Akses khusus pembuatan nota & bukti transaksi pembelian dari mitra toko.</p>
+                    <a href="KwitansiToko.html" class="btn-secret-enter" onclick="navigateWithSound(event, 'KwitansiToko.html')">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Buka Kwitansi Toko
+                    </a>
                 </div>
-                <div class="card-info">
-                    <span class="title">Kwitansi Toko</span>
-                    <span class="desc">Pembuatan nota dan bukti transaksi pembelian barang/perlengkapan dari mitra toko.</span>
-                    <span class="file-tag"><i class="fa-solid fa-receipt"></i> KwitansiToko.html</span>
-                </div>
-            </a>
 
-            <!-- 3. Kwitansi Honor -->
-            <a href="Honor.html" class="card-bos bos-honor" data-file="Honor.html">
-                <div class="card-bos-top">
-                    <div class="card-bos-icon">
-                        <i class="fa-solid fa-hand-holding-dollar"></i>
-                    </div>
-                    <div class="card-bos-arrow">
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
+                <!-- Lapisan Atas (Kartu Honor yang Tergulung/Mengelupas) -->
+                <div class="peel-front-card">
+                    <a href="Honor.html" class="card-bos bos-honor" data-file="Honor.html">
+                        <div class="card-bos-top">
+                            <div class="card-bos-icon">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </div>
+                            <div class="card-bos-arrow">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <span class="title">Kwitansi Honor</span>
+                            <span class="desc">Administrasi daftar penerimaan dan kwitansi pembayaran honorarium kegiatan/GTK.</span>
+                        </div>
+                    </a>
+
+                    <!-- Sudut Lipatan Stiker 3D -->
+                    <button type="button" class="peel-corner-flap" onclick="toggleSecretPeel(event)" aria-label="Kelupas Stiker"></button>
                 </div>
-                <div class="card-info">
-                    <span class="title">Kwitansi Honor</span>
-                    <span class="desc">Administrasi daftar penerimaan dan kwitansi pembayaran honorarium kegiatan/GTK.</span>
-                    <span class="file-tag"><i class="fa-solid fa-link"></i> Honor.html</span>
-                </div>
-            </a>
+            </div>
         </div>
     </div>
 
-    <!-- Developer Footer -->
     <div class="footer-bar">
         <div class="developer-badge">
             Dikembangkan oleh: <strong>Ikhwan Adi Yanto, S.Pd.</strong> © 2026
         </div>
     </div>
 
-    <!-- Custom Alert Notification Dialog -->
     <div class="custom-alert-overlay" id="customAlertOverlay">
         <div class="custom-alert-box">
             <div class="custom-alert-icon" id="customAlertEmoji">💡</div>
@@ -550,7 +660,6 @@
         </div>
     </div>
 
-    <!-- Audio Effect System -->
     <audio id="globalSound" src="sergequadrado-child-says-ok-113118.mp3" preload="auto"></audio>
 
     <script>
@@ -559,9 +668,22 @@
         const customAlertEmoji = document.getElementById('customAlertEmoji');
         const customAlertTitle = document.getElementById('customAlertTitle');
         const customAlertMsg = document.getElementById('customAlertMsg');
+        const honorPeelWrapper = document.getElementById('honorPeelWrapper');
 
         document.addEventListener('DOMContentLoaded', () => {
             checkFilesAvailability();
+        });
+
+        function toggleSecretPeel(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            honorPeelWrapper.classList.toggle('peeled');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (honorPeelWrapper.classList.contains('peeled') && !honorPeelWrapper.contains(e.target)) {
+                honorPeelWrapper.classList.remove('peeled');
+            }
         });
 
         function showCustomAlert(title, message, emoji = "💡") {
@@ -605,7 +727,6 @@
                     const response = await fetch(fileUrl, { method: 'HEAD' });
                     if (!response.ok) markCardAsOffline(card);
                 } catch (error) {
-                    // Tetap aktif saat dibuka via file:// lokal
                     if (window.location.protocol !== 'file:') {
                         markCardAsOffline(card);
                     }

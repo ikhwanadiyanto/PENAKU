@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PENA-KU - Pengelolaan Nilai & Administrasi Kelas Unggulan</title>
+    
+    <!-- Typography & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #1e3799;
+            --primary-dark: #0c2461;
+            --accent-cyan: #00d2d3;
+            --accent-coral: #ff6b6b;
+            --accent-yellow: #feca57;
+            --card-glass: rgba(255, 255, 255, 0.88);
+            --card-border: rgba(255, 255, 255, 0.9);
+            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.14);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f1f5f9;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(30, 55, 153, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(255, 107, 107, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 210, 211, 0.12) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(254, 202, 87, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 30px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* FLOATING CHEERFUL BACKGROUND SHAPES */
+        .bg-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0.35;
+            animation: floatBubble 16s infinite ease-in-out;
+        }
+
+        .b1 { width: 110px; height: 110px; background: #60a5fa; top: 8%; left: 5%; animation-delay: 0s; }
+        .b2 { width: 140px; height: 140px; background: #f472b6; top: 15%; right: 6%; animation-delay: 2.5s; }
+        .b3 { width: 90px; height: 90px; background: #34d399; bottom: 18%; left: 8%; animation-delay: 5s; }
+        .b4 { width: 130px; height: 130px; background: #fbbf24; bottom: 10%; right: 9%; animation-delay: 7.5s; }
+
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            33% { transform: translateY(-25px) rotate(12deg) scale(1.06); }
+            66% { transform: translateY(15px) rotate(-10deg) scale(0.96); }
+        }
+
+        /* KEYFRAME ANIMATIONS FOR CHEERFUL MENUS */
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(28px) scale(0.9); }
+            70% { opacity: 1; transform: translateY(-5px) scale(1.02); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes wiggleIcon {
+            0%, 100% { transform: rotate(0deg) scale(1.15); }
+            20% { transform: rotate(-14deg) scale(1.22); }
+            40% { transform: rotate(12deg) scale(1.22); }
+            60% { transform: rotate(-8deg) scale(1.18); }
+            80% { transform: rotate(6deg) scale(1.16); }
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { transform: scale(1); box-shadow: 0 2px 8px rgba(30, 55, 153, 0.12); }
+            50% { transform: scale(1.04); box-shadow: 0 4px 14px rgba(30, 55, 153, 0.22); }
+        }
+
+        @keyframes drawerItemSlide {
+            0% { opacity: 0; transform: translateX(-24px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* TOP NAVIGATION BAR */
+        .header-bar {
+            width: 100%;
+            max-width: 1500px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            margin-bottom: 20px;
+        }
+
+        .drawer-toggle-btn {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            color: var(--primary-blue);
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .drawer-toggle-btn:hover {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+            transform: translateY(-3px) rotate(90deg) scale(1.06);
+            box-shadow: 0 10px 20px rgba(30, 55, 153, 0.25);
+        }
+
+        .top-user-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 8px 10px 8px 20px;
+            border-radius: 40px;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .top-user-bar:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.92rem;
+        }
+
+        .user-info i {
+            color: var(--primary-blue);
+            font-size: 1.15rem;
+        }
+
+        .btn-auth {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(30, 55, 153, 0.25);
+        }
+
+        .btn-auth:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 8px 18px rgba(30, 55, 153, 0.35);
+        }
+
+        .btn-logout {
+            background: #ef4444;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+            box-shadow: 0 8px 18px rgba(239, 68, 68, 0.35);
+        }
+
+        /* SLIDE DRAWER NAVIGATION */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(5px);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide-drawer {
+            position: fixed;
+            top: 0;
+            left: -380px;
+            width: 350px;
+            height: 100%;
+            background: #ffffff;
+            z-index: 999;
+            box-shadow: var(--shadow-lg);
+            transition: left 0.4s cubic-bezier(0.34, 1.35, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 28px 24px;
+            overflow-y: auto;
+        }
+
+        .slide-drawer.active {
+            left: 0;
+        }
+
+        .slide-drawer.active .drawer-menu-item {
+            animation: drawerItemSlide 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .slide-drawer .drawer-menu-item { opacity: 0; }
+        .slide-drawer.active .drawer-menu-item:nth-child(1) { animation-delay: 0.06s; }
+        .slide-drawer.active .drawer-menu-item:nth-child(2) { animation-delay: 0.12s; }
+        .slide-drawer.active .drawer-menu-item:nth-child(3) { animation-delay: 0.18s; }
+        .slide-drawer.active .drawer-menu-item:nth-child(4) { animation-delay: 0.24s; }
+        .slide-drawer.active .drawer-menu-item:nth-child(5) { animation-delay: 0.30s; }
+        .slide-drawer.active .drawer-menu-item:nth-child(6) { animation-delay: 0.36s; }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .drawer-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            color: #0f172a;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drawer-close {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .drawer-close:hover {
+            background: #fee2e2;
+            color: #ef4444;
+            border-color: #fca5a5;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .drawer-profile-box {
+            background: linear-gradient(135deg, #eff6ff, #f8fafc);
+            padding: 18px;
+            border-radius: var(--radius-md);
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #dbeafe;
+        }
+
+        .drawer-profile-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #3b82f6, #1e3799);
+            color: #ffffff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            box-shadow: 0 4px 10px rgba(30, 55, 153, 0.25);
+        }
+
+        .drawer-profile-info h4 {
+            font-size: 0.96rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .drawer-profile-info p {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .drawer-menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-grow: 1;
+        }
+
+        .drawer-menu-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            background: #ffffff;
+            border-radius: 14px;
+            color: #334155;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drawer-menu-item a:hover {
+            background: #eff6ff;
+            color: var(--primary-blue);
+            border-color: #93c5fd;
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 6px 15px rgba(30, 55, 153, 0.08);
+        }
+
+        .drawer-menu-item a:hover i {
+            animation: wiggleIcon 0.6s ease-in-out;
+        }
+
+        .drawer-menu-item a i {
+            font-size: 1.15rem;
+            color: var(--primary-blue);
+            width: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        /* HIGHLIGHT MENU SIXBOOK DI LACI */
+        .drawer-menu-item a.menu-sixbook {
+            background: linear-gradient(135deg, #fff1f2, #fdf4ff);
+            border-color: #fbcfe8;
+            color: #9d174d;
+        }
+
+        .drawer-menu-item a.menu-sixbook i {
+            color: #db2777;
+        }
+
+        .drawer-menu-item a.menu-sixbook:hover {
+            background: linear-gradient(135deg, #fce7f3, #fae8ff);
+            border-color: #f472b6;
+            color: #831843;
+            box-shadow: 0 6px 16px rgba(219, 39, 119, 0.16);
+        }
+
+        .sixbook-pill {
+            margin-left: auto;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 20px;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 6px rgba(236, 72, 153, 0.3);
+        }
+
+        /* MAIN APP CONTAINER */
+        .container {
+            width: 100%;
+            max-width: 1500px;
+            background: var(--card-glass);
+            padding: 40px 50px;
+            border-radius: 32px;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--card-border);
+            position: relative;
+            z-index: 2;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-brand {
+            text-align: center;
+            margin-bottom: 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(30, 55, 153, 0.1), rgba(0, 210, 211, 0.15));
+            color: var(--primary-blue);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            animation: pulseBadge 3s infinite ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 2.6rem;
+            background: linear-gradient(135deg, #0f172a, #1e3799, #0284c7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.38rem;
+            color: #0f172a;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .section-title i {
+            color: var(--primary-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .section-title:hover i {
+            transform: rotate(-12deg) scale(1.2);
+        }
+
+        /* GRID LAYOUT (RESPONSIVE 3 COLUMNS) */
+        .grid-3x2 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            width: 100%;
+        }
+
+        /* CHEERFUL ANIMATED CARDS */
+        .card-kelas, .card-music {
+            display: flex;
+            align-items: center;
+            padding: 24px 28px;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            gap: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background-size: 200% 200%;
+            opacity: 0;
+            animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Staggered Entrance Delays */
+        #kelasGrid .card-kelas:nth-child(1) { animation-delay: 0.05s; }
+        #kelasGrid .card-kelas:nth-child(2) { animation-delay: 0.12s; }
+        #kelasGrid .card-kelas:nth-child(3) { animation-delay: 0.19s; }
+        #kelasGrid .card-kelas:nth-child(4) { animation-delay: 0.26s; }
+        #kelasGrid .card-kelas:nth-child(5) { animation-delay: 0.33s; }
+        #kelasGrid .card-kelas:nth-child(6) { animation-delay: 0.40s; }
+
+        #musicGrid .card-music:nth-child(1) { animation-delay: 0.25s; }
+        #musicGrid .card-music:nth-child(2) { animation-delay: 0.32s; }
+        #musicGrid .card-music:nth-child(3) { animation-delay: 0.39s; }
+        #musicGrid .card-music:nth-child(4) { animation-delay: 0.46s; }
+        #musicGrid .card-music:nth-child(5) { animation-delay: 0.53s; }
+        #musicGrid .card-music:nth-child(6) { animation-delay: 0.60s; }
+
+        /* Glossy Shine Sweep Effect */
+        .card-kelas::before, .card-music::before, .card-epr::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card-kelas:not(.locked):hover::before,
+        .card-music:not(.offline-file):hover::before,
+        .card-epr:hover::before {
+            left: 150%;
+        }
+
+        /* Decorative Soft Circle inside Card */
+        .card-kelas::after, .card-music::after {
+            content: '';
+            position: absolute;
+            right: -24px;
+            bottom: -28px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .card-kelas:not(.locked):hover::after,
+        .card-music:not(.offline-file):hover::after {
+            transform: scale(1.45);
+        }
+
+        .card-kelas i.main-icon, .card-music i.main-icon {
+            font-size: 2.6rem;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            min-width: 55px;
+            text-align: center;
+            z-index: 2;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+        }
+
+        .card-kelas .card-info, .card-music .card-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 2;
+        }
+
+        .card-kelas span.title, .card-music span.title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .card-kelas span.desc, .card-music span.desc {
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0.92;
+            margin-top: 4px;
+        }
+
+        /* Vibrant Cheerful Gradients */
+        .kelas-1 { background-image: linear-gradient(135deg, #3b82f6, #2563eb, #1d4ed8); }
+        .kelas-2 { background-image: linear-gradient(135deg, #0ea5e9, #0284c7, #0369a1); }
+        .kelas-3 { background-image: linear-gradient(135deg, #10b981, #059669, #047857); }
+        .kelas-4 { background-image: linear-gradient(135deg, #f59e0b, #d97706, #b45309); }
+        .kelas-5 { background-image: linear-gradient(135deg, #8b5cf6, #7c3aed, #6d28d9); }
+        .kelas-6 { background-image: linear-gradient(135deg, #ec4899, #db2777, #be185d); }
+
+        .music-pianika { background-image: linear-gradient(135deg, #0284c7, #0369a1, #075985); }
+        .music-angklung { background-image: linear-gradient(135deg, #059669, #047857, #065f46); }
+        .music-extra1 { background-image: linear-gradient(135deg, #ef4444, #dc2626, #991b1b); }
+        .music-extra2 { background-image: linear-gradient(135deg, #f59e0b, #d97706, #92400e); }
+        .music-extra3 { background-image: linear-gradient(135deg, #8b5cf6, #7c3aed, #5b21b6); }
+        .music-extra4 { background-image: linear-gradient(135deg, #14b8a6, #0d9488, #115e59); }
+
+        /* Cheerful Bouncy Hover States */
+        .card-music:not(.offline-file):hover, .card-kelas:not(.locked):hover {
+            transform: translateY(-9px) scale(1.025) rotate(-0.6deg);
+            box-shadow: 0 20px 35px rgba(15, 23, 42, 0.18);
+            animation: gradientFlow 3s ease infinite;
+        }
+
+        .card-music:not(.offline-file):nth-child(even):hover,
+        .card-kelas:not(.locked):nth-child(even):hover {
+            transform: translateY(-9px) scale(1.025) rotate(0.6deg);
+        }
+
+        .card-music:not(.offline-file):hover i.main-icon,
+        .card-kelas:not(.locked):hover i.main-icon {
+            animation: wiggleIcon 0.75s ease-in-out infinite;
+        }
+
+        .card-music:not(.offline-file):active,
+        .card-kelas:not(.locked):active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        /* LOCKED & OFFLINE STATES */
+        .card-music.offline-file, .card-kelas.locked {
+            background: linear-gradient(135deg, #94a3b8, #64748b) !important;
+            cursor: not-allowed !important;
+            opacity: 0.86;
+        }
+
+        .card-kelas.locked:hover {
+            transform: translateY(-3px) !important;
+        }
+
+        .card-kelas.locked:hover .status-badge {
+            animation: wiggleIcon 0.5s ease-in-out;
+            background: rgba(239, 68, 68, 0.85);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            padding: 4px 11px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            z-index: 3;
+            transition: background 0.3s ease;
+        }
+
+        /* e-PR BANNER SECTION */
+        .epr-section-wrapper {
+            margin-top: 30px;
+            width: 100%;
+            opacity: 0;
+            animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s forwards;
+        }
+
+        .card-epr {
+            display: flex;
+            align-items: center;
+            padding: 24px 32px;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1e3799, #2563eb, #0ea5e9);
+            background-size: 200% 200%;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            gap: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .card-epr i {
+            font-size: 2.8rem;
+            min-width: 55px;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2;
+        }
+
+        .card-epr .card-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 2;
+        }
+
+        .card-epr span.title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .card-epr span.desc {
+            font-size: 0.88rem;
+            font-weight: 400;
+            opacity: 0.92;
+            margin-top: 4px;
+        }
+
+        .card-epr:hover {
+            transform: translateY(-7px) scale(1.015);
+            box-shadow: 0 20px 35px rgba(30, 55, 153, 0.25);
+            animation: gradientFlow 3s ease infinite;
+        }
+
+        .card-epr:hover i {
+            animation: wiggleIcon 0.75s ease-in-out infinite;
+        }
+
+        /* FOOTER BRANDING */
+        .footer-bar {
+            width: 100%;
+            max-width: 1500px;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+            z-index: 10;
+        }
+
+        .developer-badge {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease;
+        }
+
+        .developer-badge:hover {
+            transform: translateY(-2px);
+        }
+
+        .developer-badge strong {
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        /* LOGIN FORM MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 90%;
+            max-width: 420px;
+            border-radius: 28px;
+            padding: 36px 32px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            transform: scale(0.88) translateY(20px);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .login-card {
+            transform: scale(1) translateY(0);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(30, 55, 153, 0.12), rgba(0, 210, 211, 0.18));
+            color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 14px auto;
+            animation: pulseBadge 2.5s infinite ease-in-out;
+        }
+
+        .login-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 42px;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius-sm);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            color: #0f172a;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(30, 55, 153, 0.12);
+        }
+
+        .btn-toggle-pwd {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .remember-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #475569;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .btn-submit-login {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--primary-blue);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(30, 55, 153, 0.25);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-submit-login:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .btn-close-modal {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #f1f5f9;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-close-modal:hover {
+            background: #fee2e2;
+            color: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .alert-error {
+            background-color: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            margin-bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* CUSTOM NOTIFICATION DIALOG */
+        .custom-alert-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .custom-alert-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .custom-alert-box {
+            background: #ffffff;
+            width: 85%;
+            max-width: 360px;
+            padding: 28px 24px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.88);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .custom-alert-overlay.active .custom-alert-box {
+            transform: scale(1);
+        }
+
+        .custom-alert-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            animation: wiggleIcon 1.2s ease-in-out infinite;
+        }
+
+        .custom-alert-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.28rem;
+            color: #0f172a;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .custom-alert-msg {
+            font-size: 0.88rem;
+            color: #475569;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .custom-alert-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 10px 26px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .custom-alert-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        /* MEDIA QUERIES (RESPONSIVE DESIGN) */
+        @media (max-width: 1200px) {
+            .grid-3x2 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            body, html { padding: 12px; }
+            .container { padding: 24px 20px; border-radius: 24px; }
+            .grid-3x2 { grid-template-columns: 1fr; gap: 14px; }
+            .card-kelas, .card-music, .card-epr { padding: 18px 20px; }
+            h1 { font-size: 1.8rem; }
+            .subtitle { font-size: 0.92rem; }
+            .footer-bar { justify-content: center; }
+            .slide-drawer { width: 310px; left: -330px; }
+        }
+
+        /* Interactive Flat Panel (IFP) Touch Optimization */
+        @media (min-width: 1800px) {
+            .container { padding: 50px 60px; }
+            .card-kelas, .card-music, .card-epr { padding: 30px 36px; }
+            .card-kelas span.title, .card-music span.title { font-size: 1.8rem; }
+            .card-kelas i.main-icon, .card-music i.main-icon { font-size: 3.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cheerful Floating Bubbles -->
+    <div class="bg-bubbles">
+        <div class="bubble b1"></div>
+        <div class="bubble b2"></div>
+        <div class="bubble b3"></div>
+        <div class="bubble b4"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <div class="header-bar">
+        <button class="drawer-toggle-btn" onclick="toggleDrawer()" title="Menu Navigasi">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="top-user-bar">
+            <div class="user-info" id="userInfo">
+                <i class="fa-solid fa-circle-user"></i>
+                <span id="userStatusText">Tamu (Belum Login)</span>
+            </div>
+            <button class="btn-auth" id="btnAuthAction" onclick="handleAuthAction()">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span id="btnAuthText">Masuk</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide Drawer Menu -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+    <div class="slide-drawer" id="slideDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title"><i class="fa-solid fa-compass" style="color: var(--primary-blue);"></i> Navigasi Sistem</h3>
+            <button class="drawer-close" onclick="toggleDrawer()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="drawer-profile-box">
+            <div class="drawer-profile-avatar">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="drawer-profile-info">
+                <h4 id="drawerUserName">Status: Tamu</h4>
+                <p>Pena-Ku Administration</p>
+            </div>
+        </div>
+
+        <ul class="drawer-menu-list">
+            <li class="drawer-menu-item">
+                <a href="#" onclick="toggleDrawer(); scrollToSection('kelasHeading');"><i class="fa-solid fa-school"></i> Administrasi Kelas Unggulan</a>
+            </li>
+            <li class="drawer-menu-item">
+                <a href="LKPD.html" class="menu-sixbook" onclick="checkDrawerNavigation(event, 'LKPD.html')">
+                    <i class="fa-solid fa-book-sparkles fa-wand-magic-sparkles"></i> SIXBOOK
+                    <span class="sixbook-pill">LKPD</span>
+                </a>
+            </li>
+            <li class="drawer-menu-item">
+                <a href="#" onclick="toggleDrawer(); scrollToSection('musicHeading');"><i class="fa-solid fa-music"></i> Media Alat Musik</a>
+            </li>
+            <li class="drawer-menu-item">
+                <a href="e-PR.html" onclick="checkDrawerNavigation(event, 'e-PR.html')"><i class="fa-solid fa-book-open-reader"></i> e-PR (Pelaporan)</a>
+            </li>
+            <li class="drawer-menu-item">
+                <a href="indexbos.html" onclick="checkDrawerNavigation(event, 'indexbos.html')"><i class="fa-solid fa-wallet"></i> Pengelolaan BOS</a>
+            </li>
+            <li class="drawer-menu-item">
+                <a href="#" onclick="toggleDrawer(); handleAuthAction();"><i class="fa-solid fa-user-gear"></i> <span id="drawerAuthLabel">Login Guru</span></a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <div class="header-brand">
+            <div class="app-badge-tag"><i class="fa-solid fa-award"></i> SDN Kramat 01</div>
+            <h1>PENA-KU SYSTEM</h1>
+            <p class="subtitle">Pengelolaan Nilai & Administrasi Kelas Unggulan Interaktif</p>
+        </div>
+
+        <!-- Section 1: Administrasi Kelas Unggulan -->
+        <div class="section-title" id="kelasHeading">
+            <i class="fa-solid fa-graduation-cap"></i> Administrasi & Nilai Kelas Unggulan
+        </div>
+        <div class="grid-3x2" id="kelasGrid">
+            <a href="PENA MANTAP V1.html" class="card-kelas kelas-1 locked" data-menu="1">
+                <div class="status-badge"><i class="fa-solid fa-lock"></i> Terkunci</div>
+                <i class="fa-solid fa-child-reaching main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Kelas 1</span>
+                    <span class="desc">Administrasi & Nilai Unggulan 1</span>
+                </div>
+            </a>
+            <a href="PENA MANTAP V2.html" class="card-kelas kelas-2 locked" data-menu="2">
+                <div class="status-badge"><i class="fa-solid fa-lock"></i> Terkunci</div>
+                <i class="fa-solid fa-shapes main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Kelas 2</span>
+                    <span class="desc">Administrasi & Nilai Unggulan 2</span>
+                </div>
+            </a>
+            <a href="PENA MANTAP V3.html" class="card-kelas kelas-3 locked" data-menu="3">
+                <div class="status-badge"><i class="fa-solid fa-lock"></i> Terkunci</div>
+                <i class="fa-solid fa-palette main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Kelas 3</span>
+                    <span class="desc">Administrasi & Nilai Unggulan 3</span>
+                </div>
+            </a>
+            <a href="PENA MANTAP V4.html" class="card-kelas kelas-4 locked" data-menu="4">
+                <div class="status-badge"><i class="fa-solid fa-lock"></i> Terkunci</div>
+                <i class="fa-solid fa-rocket main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Kelas 4</span>
+                    <span class="desc">Administrasi & Nilai Unggulan 4</span>
+                </div>
+            </a>
+            <a href="PENA MANTAP V5.html" class="card-kelas kelas-5 locked" data-menu="5">
+                <div class="status-badge"><i class="fa-solid fa-lock"></i> Terkunci</div>
+                <i class="fa-solid fa-atom main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Kelas 5</span>
+                    <span class="desc">Administrasi & Nilai Unggulan 5</span>
+                </div>
+            </a>
+            <a href="PENA MANTAP V6.html" class="card-kelas kelas-6 locked" data-menu="6">
+                <div class="status-badge"><i class="fa-solid fa-lock"></i> Terkunci</div>
+                <i class="fa-solid fa-user-graduate main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Kelas 6</span>
+                    <span class="desc">Administrasi & Nilai Utama Unggulan 6</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Section 2: Media Alat Musik Interaktif -->
+        <div class="section-title" id="musicHeading" style="margin-top: 36px;">
+            <i class="fa-solid fa-music"></i> Media Alat Musik Interaktif
+        </div>
+        <div class="grid-3x2" id="musicGrid">
+            <a href="Pianika-Ku.html" class="card-music music-pianika" data-file="Pianika-Ku.html">
+                <i class="fa-solid fa-music main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Pianika</span>
+                    <span class="desc">Virtual Pianika-Ku Interaktif</span>
+                </div>
+            </a>
+            <a href="Angklung-Ku.html" class="card-music music-angklung" data-file="Angklung-Ku.html">
+                <i class="fa-solid fa-bell main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Angklung</span>
+                    <span class="desc">Virtual Angklung-Ku Tradisional</span>
+                </div>
+            </a>
+            <a href="Drum-Ku.html" class="card-music music-extra1" data-file="Drum-Ku.html">
+                <i class="fa-solid fa-drum main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Drum / Perkusi</span>
+                    <span class="desc">Alat Musik Ritmis Interaktif</span>
+                </div>
+            </a>
+            <a href="Gitar-Ku.html" class="card-music music-extra2" data-file="Gitar-Ku.html">
+                <i class="fa-solid fa-guitar main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Gitar Akustik</span>
+                    <span class="desc">Alat Musik Harmonis Digital</span>
+                </div>
+            </a>
+            <a href="Keyboard-Ku.html" class="card-music music-extra3" data-file="Keyboard-Ku.html">
+                <i class="fa-solid fa-compact-disc main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Keyboard</span>
+                    <span class="desc">Synthesizer Digital Modern</span>
+                </div>
+            </a>
+            <a href="Suling-Ku.html" class="card-music music-extra4" data-file="Suling-Ku.html">
+                <i class="fa-solid fa-wind main-icon"></i>
+                <div class="card-info">
+                    <span class="title">Suling / Rekorder</span>
+                    <span class="desc">Alat Musik Tiup Nusantara</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Section 3: Modul e-PR -->
+        <div class="epr-section-wrapper">
+            <a href="e-PR.html" class="card-epr" data-file="e-PR.html">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <div class="card-info">
+                    <span class="title">e-PR (Electronic Peer Review / Pelaporan)</span>
+                    <span class="desc">Modul pendukung evaluasi & pelaporan interaktif publik</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Developer Footer -->
+    <div class="footer-bar">
+        <div class="developer-badge">
+            Dikembangkan oleh: <strong>Ikhwan Adi Yanto, S.Pd.</strong> © 2026
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-card">
+            <button class="btn-close-modal" onclick="closeLoginModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="login-header">
+                <div class="login-icon">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <h2>Autentikasi Guru</h2>
+                <p>Masukkan kredensial akun untuk membuka akses</p>
+            </div>
+
+            <div class="alert-error" id="loginError">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="errorMessage">Nama pengguna atau kata sandi tidak valid.</span>
+            </div>
+
+            <form id="loginForm" onsubmit="processLogin(event)">
+                <div class="form-group">
+                    <label for="usernameInput">Nama Pengguna (Username)</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="usernameInput" class="form-control" placeholder="Masukkan username" required autocomplete="username">
+                        <i class="fa-solid fa-user input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="passwordInput">Kata Sandi (Password)</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="passwordInput" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
+                        <i class="fa-solid fa-key input-icon"></i>
+                        <button type="button" class="btn-toggle-pwd" id="togglePasswordBtn" onclick="togglePasswordVisibility()" title="Lihat Sandi">
+                            <i class="fa-solid fa-eye" id="toggleEyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="remember-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Ingat kredensial di perangkat ini</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit-login">
+                    <i class="fa-solid fa-right-to-bracket"></i> Masuk Sistem
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Alert Notification Dialog -->
+    <div class="custom-alert-overlay" id="customAlertOverlay">
+        <div class="custom-alert-box">
+            <div class="custom-alert-icon" id="customAlertEmoji">💡</div>
+            <div class="custom-alert-title" id="customAlertTitle">Pemberitahuan</div>
+            <div class="custom-alert-msg" id="customAlertMsg">Pesan informasi dari sistem PENA-KU.</div>
+            <button class="custom-alert-btn" onclick="closeCustomAlert()">Mengerti</button>
+        </div>
+    </div>
+
+    <!-- Audio Effect System -->
+    <audio id="globalSound" src="sergequadrado-child-says-ok-113118.mp3" preload="auto"></audio>
+
+    <script>
+        const VALID_USER = "admin";
+        const VALID_PASS = "kelaskuasyik";
+
+        const loginModal = document.getElementById('loginModal');
+        const slideDrawer = document.getElementById('slideDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const usernameInput = document.getElementById('usernameInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const rememberMeCheckbox = document.getElementById('rememberMe');
+        const toggleEyeIcon = document.getElementById('toggleEyeIcon');
+        const loginError = document.getElementById('loginError');
+        const userStatusText = document.getElementById('userStatusText');
+        const btnAuthText = document.getElementById('btnAuthText');
+        const btnAuthAction = document.getElementById('btnAuthAction');
+        const drawerUserName = document.getElementById('drawerUserName');
+        const drawerAuthLabel = document.getElementById('drawerAuthLabel');
+        const kelasCards = document.querySelectorAll('.card-kelas');
+        const globalSound = document.getElementById('globalSound');
+
+        // Custom Notification References
+        const customAlertOverlay = document.getElementById('customAlertOverlay');
+        const customAlertEmoji = document.getElementById('customAlertEmoji');
+        const customAlertTitle = document.getElementById('customAlertTitle');
+        const customAlertMsg = document.getElementById('customAlertMsg');
+        let customAlertCallback = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkLoginStatus();
+            checkFilesAvailability();
+        });
+
+        function showCustomAlert(title, message, emoji = "💡", callback = null) {
+            customAlertTitle.textContent = title;
+            customAlertMsg.textContent = message;
+            customAlertEmoji.textContent = emoji;
+            customAlertCallback = callback;
+            customAlertOverlay.classList.add('active');
+        }
+
+        function closeCustomAlert() {
+            customAlertOverlay.classList.remove('active');
+            if (customAlertCallback) {
+                customAlertCallback();
+                customAlertCallback = null;
+            }
+        }
+
+        function toggleDrawer() {
+            slideDrawer.classList.toggle('active');
+            drawerOverlay.classList.toggle('active');
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        async function checkFilesAvailability() {
+            const checkableCards = document.querySelectorAll('.card-music, .card-epr');
+            for (let card of checkableCards) {
+                const fileUrl = card.getAttribute('data-file');
+                if (!fileUrl) continue;
+                try {
+                    let response = await fetch(fileUrl, { method: 'HEAD' });
+                    if (!response.ok) markCardAsOffline(card);
+                } catch (error) {
+                    markCardAsOffline(card);
+                }
+            }
+        }
+
+        function markCardAsOffline(card) {
+            card.classList.add('offline-file');
+            if (!card.querySelector('.status-badge')) {
+                const badge = document.createElement('div');
+                badge.className = 'status-badge';
+                badge.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Offline';
+                card.appendChild(badge);
+            }
+        }
+
+        function playSoundAndProceed(callback) {
+            globalSound.currentTime = 0;
+            globalSound.play().catch(() => {});
+            if (callback) {
+                globalSound.onended = function() {
+                    callback();
+                    globalSound.onended = null;
+                };
+                setTimeout(() => {
+                    if (globalSound.paused) callback();
+                }, 600);
+            }
+        }
+
+        function checkLoginStatus() {
+            const savedRemember = localStorage.getItem('pena_remember');
+            const savedUser = localStorage.getItem('pena_user');
+
+            if (savedRemember === 'true' && savedUser === VALID_USER) {
+                setLoggedInState(savedUser);
+            } else if (sessionStorage.getItem('pena_logged_in') === 'true') {
+                setLoggedInState(sessionStorage.getItem('pena_user') || VALID_USER);
+            } else {
+                setLoggedOutState();
+                if (localStorage.getItem('pena_saved_username')) {
+                    usernameInput.value = localStorage.getItem('pena_saved_username');
+                    passwordInput.value = localStorage.getItem('pena_saved_password') || '';
+                    rememberMeCheckbox.checked = true;
+                }
+            }
+        }
+
+        function setLoggedInState(username) {
+            userStatusText.textContent = `Guru (${username})`;
+            btnAuthText.textContent = "Keluar";
+            btnAuthAction.classList.add('btn-logout');
+            drawerUserName.textContent = `Guru (${username})`;
+            drawerAuthLabel.textContent = "Keluar Akun";
+
+            kelasCards.forEach(card => {
+                card.classList.remove('locked');
+                const badge = card.querySelector('.status-badge');
+                if (badge) badge.remove();
+            });
+        }
+
+        function setLoggedOutState() {
+            userStatusText.textContent = "Tamu (Belum Login)";
+            btnAuthText.textContent = "Masuk";
+            btnAuthAction.classList.remove('btn-logout');
+            drawerUserName.textContent = "Status: Tamu";
+            drawerAuthLabel.textContent = "Login Guru";
+
+            kelasCards.forEach(card => {
+                card.classList.add('locked');
+                if (!card.querySelector('.status-badge')) {
+                    const badge = document.createElement('div');
+                    badge.className = 'status-badge';
+                    badge.innerHTML = '<i class="fa-solid fa-lock"></i> Terkunci';
+                    card.appendChild(badge);
+                }
+            });
+        }
+
+        function openLoginModal() {
+            playSoundAndProceed(() => {
+                loginError.style.display = 'none';
+                loginModal.classList.add('active');
+                setTimeout(() => usernameInput.focus(), 200);
+            });
+        }
+
+        function closeLoginModal() {
+            playSoundAndProceed(() => {
+                loginModal.classList.remove('active');
+            });
+        }
+
+        function togglePasswordVisibility() {
+            playSoundAndProceed(() => {
+                if (passwordInput.type === "password") {
+                    passwordInput.type = "text";
+                    toggleEyeIcon.className = "fa-solid fa-eye-slash";
+                } else {
+                    passwordInput.type = "password";
+                    toggleEyeIcon.className = "fa-solid fa-eye";
+                }
+            });
+        }
+
+        function processLogin(event) {
+            event.preventDefault();
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+
+            playSoundAndProceed(() => {
+                if (username === VALID_USER && password === VALID_PASS) {
+                    loginError.style.display = 'none';
+                    if (rememberMeCheckbox.checked) {
+                        localStorage.setItem('pena_remember', 'true');
+                        localStorage.setItem('pena_user', username);
+                        localStorage.setItem('pena_saved_username', username);
+                        localStorage.setItem('pena_saved_password', password);
+                    } else {
+                        localStorage.removeItem('pena_remember');
+                        localStorage.removeItem('pena_user');
+                    }
+                    sessionStorage.setItem('pena_logged_in', 'true');
+                    sessionStorage.setItem('pena_user', username);
+
+                    loginModal.classList.remove('active');
+                    setLoggedInState(username);
+
+                    showCustomAlert("Akses Diterima", `Selamat datang kembali, ${username}. Seluruh modul kelas unggulan siap diakses.`, "🔓");
+                } else {
+                    loginError.style.display = 'flex';
+                }
+            });
+        }
+
+        function processLogout() {
+            playSoundAndProceed(() => {
+                showCustomAlert("Konfirmasi Keluar", "Apakah Anda yakin ingin mengakhiri sesi login saat ini?", "❓", () => {
+                    sessionStorage.clear();
+                    localStorage.removeItem('pena_remember');
+                    localStorage.removeItem('pena_user');
+                    setLoggedOutState();
+                    showCustomAlert("Berhasil Keluar", "Sesi telah berakhir.", "👋");
+                });
+            });
+        }
+
+        function handleAuthAction() {
+            if (sessionStorage.getItem('pena_logged_in') === 'true' || localStorage.getItem('pena_remember') === 'true') {
+                processLogout();
+            } else {
+                openLoginModal();
+            }
+        }
+
+        function checkDrawerNavigation(event, url) {
+            event.preventDefault();
+            toggleDrawer();
+            playSoundAndProceed(() => {
+                window.location.href = url;
+            });
+        }
+
+        // Card Click Interaction Handlers
+        const allInteractiveCards = document.querySelectorAll('.card-kelas, .card-music, .card-epr');
+        allInteractiveCards.forEach(menu => {
+            menu.addEventListener('click', (e) => {
+                const isLocked = menu.classList.contains('locked');
+                const isOffline = menu.classList.contains('offline-file');
+                const targetUrl = menu.getAttribute('href');
+
+                if (isLocked) {
+                    e.preventDefault();
+                    playSoundAndProceed(() => {
+                        openLoginModal();
+                        showCustomAlert("Akses Terbatas", "Silakan login sebagai guru untuk mengelola modul administrasi dan nilai kelas unggulan.", "🔒");
+                    });
+                    return;
+                }
+
+                if (isOffline) {
+                    e.preventDefault();
+                    playSoundAndProceed(() => {
+                        showCustomAlert("Modul Belum Tersedia", "Halaman atau berkas yang Anda pilih belum diunggah ke server.", "📁");
+                    });
+                    return;
+                }
+
+                if (targetUrl && targetUrl !== '#') {
+                    e.preventDefault();
+                    playSoundAndProceed(() => {
+                        window.location.href = targetUrl;
+                    });
+                } else {
+                    e.preventDefault();
+                    playSoundAndProceed();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
