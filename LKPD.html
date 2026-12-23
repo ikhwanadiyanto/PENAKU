@@ -3163,7 +3163,7 @@ body:not(.sixbook-session-ready) #sixbookMobileQuickDrawer{
                                 <div id="gridGaleriSIXBOOK" class="flex min-w-0 flex-1 gap-2 overflow-hidden py-1" style="scrollbar-width:none"><p class="w-full py-3 text-center text-[10px] text-slate-400">Belum ada foto di galeri.</p></div>
                                 <button id="btnGaleriNextSIXBOOK" type="button" onclick="scrollGaleriSIXBOOK(1)" aria-label="Lihat foto lebih lama" title="Foto lebih lama" class="shrink-0 w-8 h-8 rounded-full border border-pink-200 bg-white text-violet-700 shadow-sm hover:bg-pink-100 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"><i class="fa-solid fa-chevron-right"></i></button>
                               </div>
-                              <p id="infoGaleriSIXBOOK" class="mt-1 text-center text-[9px] text-slate-400">Maksimal 7 foto terlihat sekaligus • geser untuk melihat arsip foto</p>
+                              <p id="infoGaleriSIXBOOK" class="mt-1 text-center text-[9px] text-slate-400">Mode ponsel: 2 foto sekaligus • geser kiri/kanan untuk melihat foto lainnya</p>
                             </section>
 
                             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 mb-4">
@@ -12627,11 +12627,12 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
  return `<div class="rounded-2xl border-2 border-pink-200 bg-gradient-to-br from-white via-pink-50 to-violet-50 p-3 sm:p-4"><div class="flex items-center justify-between gap-2"><span class="rounded-full border px-2 py-1 text-[9px] font-black ${role.badge}">${role.emoji} ${role.short}</span><span class="text-[9px] text-slate-500">LAPORAN RESMI KELAS</span></div><h3 class="mt-2 text-sm font-black text-violet-950">${escapeHtmlSafe(title)}</h3>${amount!=null?`<div class="mt-2 rounded-xl bg-emerald-50 border border-emerald-200 p-2"><div class="text-[9px] font-bold text-emerald-700">${escapeHtmlSafe(post.officerReportTransaction||'Transaksi')}</div><div class="text-base font-black text-emerald-800">${formatRupiah(Number(amount)||0)}</div></div>`:''}<p class="mt-2 whitespace-pre-line break-words text-xs leading-relaxed text-slate-700">${escapeHtmlSafe(detail||'Isi laporan belum tersedia pada data yang diterima.')}</p><div class="mt-3 border-t border-pink-200 pt-2 text-[9px] font-bold text-violet-700">Diterbitkan oleh ${escapeHtmlSafe(post.nama||'Pengurus Kelas')}</div></div>`;
 };
 
- // GALERI OTOMATIS HEMAT KUOTA: hanya 7 gambar per halaman yang diberi src.
+ // GALERI OTOMATIS HEMAT KUOTA: gambar sesuai ukuran layar yang diberi src (2 di ponsel, 7 di web).
  // Metadata seluruh foto boleh difilter lokal; file gambar lama tidak dimuat sampai diminta.
  let galeriSIXBOOKPage = 0;
  let galeriSIXBOOKOwner = '';
- const GALERI_SIXBOOK_PAGE_SIZE = 7;
+ const GALERI_SIXBOOK_PAGE_SIZE_WEB = 7;
+ function ukuranHalamanGaleriSIXBOOK(){ return window.matchMedia('(max-width: 639px)').matches ? 2 : GALERI_SIXBOOK_PAGE_SIZE_WEB; }
  let galeriSIXBOOKPhotos = [];
  function waktuFotoSIXBOOK(post){
    const raw = post.createdAt || post.timestamp || post.waktu || post.date || 0;
@@ -12644,18 +12645,18 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
  function updateKontrolGaleriSIXBOOK(){
    const prev=document.getElementById('btnGaleriPrevSIXBOOK');
    const next=document.getElementById('btnGaleriNextSIXBOOK');
-   const total=Math.max(1,Math.ceil(galeriSIXBOOKPhotos.length/GALERI_SIXBOOK_PAGE_SIZE));
+   const total=Math.max(1,Math.ceil(galeriSIXBOOKPhotos.length/ukuranHalamanGaleriSIXBOOK()));
    if(prev) prev.disabled=galeriSIXBOOKPage<=0;
    if(next) next.disabled=galeriSIXBOOKPage>=total-1;
    const info=document.getElementById('infoGaleriSIXBOOK');
    if(info){
-     const first=galeriSIXBOOKPhotos.length?galeriSIXBOOKPage*GALERI_SIXBOOK_PAGE_SIZE+1:0;
-     const last=Math.min((galeriSIXBOOKPage+1)*GALERI_SIXBOOK_PAGE_SIZE,galeriSIXBOOKPhotos.length);
-     info.textContent=galeriSIXBOOKPhotos.length?`Foto ${first}–${last} dari ${galeriSIXBOOKPhotos.length} • hanya 7 foto dimuat per halaman`:'Belum ada foto di feed atau foto yang men-tag kamu. 📸';
+     const first=galeriSIXBOOKPhotos.length?galeriSIXBOOKPage*ukuranHalamanGaleriSIXBOOK()+1:0;
+     const last=Math.min((galeriSIXBOOKPage+1)*ukuranHalamanGaleriSIXBOOK(),galeriSIXBOOKPhotos.length);
+     info.textContent=galeriSIXBOOKPhotos.length?`Foto ${first}–${last} dari ${galeriSIXBOOKPhotos.length} • ${ukuranHalamanGaleriSIXBOOK()} foto ditampilkan per halaman`:'Belum ada foto di feed atau foto yang men-tag kamu. 📸';
    }
  }
  window.scrollGaleriSIXBOOK = function(direction){
-   const total=Math.max(1,Math.ceil(galeriSIXBOOKPhotos.length/GALERI_SIXBOOK_PAGE_SIZE));
+   const total=Math.max(1,Math.ceil(galeriSIXBOOKPhotos.length/ukuranHalamanGaleriSIXBOOK()));
    const nextPage=Math.max(0,Math.min(total-1,galeriSIXBOOKPage+(Number(direction)||0)));
    if(nextPage===galeriSIXBOOKPage)return;
    galeriSIXBOOKPage=nextPage;
@@ -12664,14 +12665,14 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
  function renderHalamanGaleriSIXBOOK(){
    const grid=document.getElementById('gridGaleriSIXBOOK');
    if(!grid)return;
-   const start=galeriSIXBOOKPage*GALERI_SIXBOOK_PAGE_SIZE;
-   const pagePhotos=galeriSIXBOOKPhotos.slice(start,start+GALERI_SIXBOOK_PAGE_SIZE);
+   const start=galeriSIXBOOKPage*ukuranHalamanGaleriSIXBOOK();
+   const pagePhotos=galeriSIXBOOKPhotos.slice(start,start+ukuranHalamanGaleriSIXBOOK());
    grid.innerHTML=pagePhotos.length?pagePhotos.map((p,i)=>{
      const photo=String(p.foto||'');
      const safePhoto=photo.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
      const photoArg=JSON.stringify(photo).replace(/</g,'\\u003c');
      const mine=String(p.nis)===galeriSIXBOOKOwner;
-     return `<button data-galeri-card type="button" class="relative group shrink-0 overflow-hidden rounded-xl border-2 border-pink-200 bg-white shadow-sm" style="width:calc((100% - 48px) / 7);min-width:0" onclick='bukaZoomFotoChat(${photoArg})' title="Buka foto dari ${escapeHtmlSafe(p.nama||'teman')}">
+     return `<button data-galeri-card type="button" class="relative group shrink-0 overflow-hidden rounded-xl border-2 border-pink-200 bg-white shadow-sm w-[calc((100%-8px)/2)] sm:w-[calc((100%-48px)/7)]" style="min-width:0" onclick='bukaZoomFotoChat(${photoArg})' title="Buka foto dari ${escapeHtmlSafe(p.nama||'teman')}">
        <img src="${safePhoto}" class="w-full aspect-square object-cover" alt="Foto dari feed" loading="lazy" decoding="async">
        <span class="absolute inset-x-0 bottom-0 bg-slate-950/65 px-1 py-1 text-[8px] font-bold text-white truncate">${escapeHtmlSafe(p.nama||'Teman')} ${mine?'• Saya':'• Tag'}</span>
      </button>`;
@@ -12692,7 +12693,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
      if(seen.has(key))return false;
      seen.add(key);return true;
    });
-   const maxPage=Math.max(0,Math.ceil(galeriSIXBOOKPhotos.length/GALERI_SIXBOOK_PAGE_SIZE)-1);
+   const maxPage=Math.max(0,Math.ceil(galeriSIXBOOKPhotos.length/ukuranHalamanGaleriSIXBOOK())-1);
    galeriSIXBOOKPage=Math.min(galeriSIXBOOKPage,maxPage);
    renderHalamanGaleriSIXBOOK();
  };
