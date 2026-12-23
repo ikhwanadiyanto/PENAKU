@@ -3157,8 +3157,13 @@ body:not(.sixbook-session-ready) #sixbookMobileQuickDrawer{
 
                             <p id="lblBannerTemanBio" class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed mb-3">Beranda pribadi & linimasa aktivitas di SIXBOOK Kelas 6 Sweet Candy.</p>
                             <section class="mb-4 rounded-2xl border-2 border-pink-200 bg-gradient-to-r from-pink-50 via-white to-violet-50 p-3">
-                              <div class="flex items-center justify-between gap-2"><div><b class="text-xs font-black text-violet-900">📸 Galeri Foto Saya</b><p class="text-[9px] text-slate-500">Kumpulan momen manis di SIXBOOK</p></div><label id="labelTambahGaleriSIXBOOK" class="hidden rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 px-3 py-2 text-[10px] font-black text-white cursor-pointer">＋ Tambah Foto<input id="inputGaleriSIXBOOK" type="file" accept="image/*" multiple class="hidden" onchange="tambahFotoGaleriSIXBOOK(event)"></label></div>
-                              <div id="gridGaleriSIXBOOK" class="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2"><p class="col-span-full py-3 text-center text-[10px] text-slate-400">Belum ada foto di galeri.</p></div>
+                              <div class="flex items-center gap-2"><div><b class="text-xs font-black text-violet-900">📸 Galeri Foto Saya</b><p class="text-[9px] text-slate-500">Foto dari feed sendiri + foto yang men-tag @akunmu</p></div><span class="ml-auto rounded-full bg-pink-100 px-2 py-1 text-[9px] font-black text-pink-700">AUTO ✨</span></div>
+                              <div class="mt-3 flex items-center gap-2">
+                                <button id="btnGaleriPrevSIXBOOK" type="button" onclick="scrollGaleriSIXBOOK(-1)" aria-label="Lihat foto lebih baru" title="Foto lebih baru" class="shrink-0 w-8 h-8 rounded-full border border-pink-200 bg-white text-violet-700 shadow-sm hover:bg-pink-100 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"><i class="fa-solid fa-chevron-left"></i></button>
+                                <div id="gridGaleriSIXBOOK" class="flex min-w-0 flex-1 gap-2 overflow-hidden py-1" style="scrollbar-width:none"><p class="w-full py-3 text-center text-[10px] text-slate-400">Belum ada foto di galeri.</p></div>
+                                <button id="btnGaleriNextSIXBOOK" type="button" onclick="scrollGaleriSIXBOOK(1)" aria-label="Lihat foto lebih lama" title="Foto lebih lama" class="shrink-0 w-8 h-8 rounded-full border border-pink-200 bg-white text-violet-700 shadow-sm hover:bg-pink-100 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"><i class="fa-solid fa-chevron-right"></i></button>
+                              </div>
+                              <p id="infoGaleriSIXBOOK" class="mt-1 text-center text-[9px] text-slate-400">Maksimal 7 foto terlihat sekaligus • geser untuk melihat arsip foto</p>
                             </section>
 
                             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 mb-4">
@@ -12585,7 +12590,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
    <button onclick="tutupMadingSIXBOOK()" class="absolute right-3 top-3 rounded-full bg-white/20 px-3 py-1.5 text-sm font-black">✕</button>
    <div class="text-[10px] font-black tracking-[.2em] text-pink-100">SIXBOOK • SWEET CANDY CLASS</div><h1 class="text-2xl sm:text-3xl font-black mt-1">🌈 MADING KELAS VI</h1><p class="text-xs sm:text-sm text-white/90 mt-1">Prestasi, perkembangan belajar, dan kabar pengurus kelas.</p>
   </header>
-  <section class="md-card"><div class="flex items-center justify-between"><div><div class="text-[10px] font-black text-pink-600">🏆 HALL OF FAME</div><h2 class="md-title text-lg">Bintang Kelas</h2><p class="text-[10px] text-slate-500">Tiga siswa dengan rata-rata nilai tertinggi.</p></div><span class="text-3xl">👑</span></div><div id="madingTop3" class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3"></div></section>
+  <section class="md-card"><div class="flex items-center justify-between"><div><div class="text-[10px] font-black text-pink-600">🏆 HALL OF FAME</div><h2 class="md-title text-lg">Bintang Kelas</h2><p id="madingTop3Caption" class="text-[10px] text-slate-500">Tiga siswa dengan rata-rata nilai tertinggi Semester 1.</p></div><span class="text-3xl">👑</span></div><div id="madingTop3" class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3"></div></section>
   <section class="md-card"><div class="flex items-center justify-between gap-2"><div><div class="text-[10px] font-black text-violet-600">📊 AKADEMIK</div><h2 class="md-title text-lg">Ketuntasan per Mata Pelajaran</h2><p class="text-[10px] text-slate-500">Persentase siswa aktif yang mencapai KKM 75.</p></div><span class="text-3xl">📚</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3"><div class="rounded-2xl bg-pink-50 p-3"><b class="text-xs text-pink-800">Semester 1</b><canvas id="madingChartS1" width="320" height="240"></canvas><div id="madingLegendS1" class="text-[9px] space-y-1"></div></div><div class="rounded-2xl bg-violet-50 p-3"><b class="text-xs text-violet-800">Semester 2</b><canvas id="madingChartS2" width="320" height="240"></canvas><div id="madingLegendS2" class="text-[9px] space-y-1"></div></div></div></section>
   <section class="md-card"><div class="flex items-center justify-between gap-2"><div><div class="text-[10px] font-black text-emerald-600">📝 TRANSKRIP KELAS</div><h2 class="md-title text-lg">Daftar Nilai Semua Siswa Aktif</h2></div><button onclick="renderMadingSIXBOOK()" class="rounded-xl bg-violet-100 px-3 py-2 text-[10px] font-black text-violet-800">↻ Perbarui</button></div><div class="flex gap-2 mt-3"><button onclick="pilihSemesterMading(1)" id="btnMadingS1" class="rounded-xl bg-pink-500 px-3 py-2 text-[10px] font-black text-white">Semester 1</button><button onclick="pilihSemesterMading(2)" id="btnMadingS2" class="rounded-xl bg-slate-100 px-3 py-2 text-[10px] font-black text-slate-700">Semester 2</button></div><div id="madingTabelNilai" class="mt-3 overflow-x-auto"></div></section>
   <section class="md-card"><div class="text-[10px] font-black text-amber-600">📣 KABAR PENGURUS</div><h2 class="md-title text-lg">Laporan Ketua, Wakil, Bendahara & Sekretaris</h2><div id="madingLaporanPengurus" class="mt-3 space-y-2"></div></section>
@@ -12601,9 +12606,9 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
  window.pilihSemesterMading=function(n){semesterMading=n;renderMadingSIXBOOK();};
  function activeStudents(){return (listMasterSiswa||[]).filter(st=>!isAlumniId(String(st[0])));}
  function score(nis,key,sem){const v=(dbProfilDetail[String(nis)]||{}).nilai||{};return Number(v[sem===1?key:'s2_'+key])||0;}
- function avg(nis,sem){const vals=(MAPEL_LIST||[]).flatMap(m=>[score(nis,m.id,1),score(nis,m.id,2)]).filter(v=>v>0);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;}
+ function avg(nis,sem){const semester=Number(sem)===2?2:1;const vals=(MAPEL_LIST||[]).map(m=>score(nis,m.id,semester)).filter(v=>v>0);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;}
  function drawPie(canvasId,legendId,sem){const canvas=document.getElementById(canvasId),legend=document.getElementById(legendId);if(!canvas||!legend)return;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);const students=activeStudents();const colors=['#ec4899','#8b5cf6','#f59e0b','#10b981','#38bdf8','#f97316','#a855f7','#14b8a6','#e879f9','#84cc16','#6366f1','#fb7185'];let x=0;const data=(MAPEL_LIST||[]).map((m,i)=>{const vals=students.map(st=>score(st[0],m.id,sem)).filter(v=>v>0);const pct=vals.length?vals.filter(v=>v>=75).length/vals.length*100:0;return {name:m.name,pct,count:vals.length,color:colors[i%colors.length]};});const total=data.reduce((a,d)=>a+d.pct,0)||1;data.forEach(d=>{const a=d.pct/total*Math.PI*2;ctx.beginPath();ctx.moveTo(160,116);ctx.arc(160,116,88,x,x+a);ctx.closePath();ctx.fillStyle=d.color;ctx.fill();x+=a;});legend.innerHTML=data.map(d=>`<div class="flex items-center justify-between gap-2"><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${d.color};margin-right:5px"></i>${esc(d.name)}</span><b>${d.count?d.pct.toFixed(0)+'%':'—'}</b></div>`).join('');}
- window.renderMadingSIXBOOK=function(){if(typeof listMasterSiswa==='undefined'||typeof dbProfilDetail==='undefined')return;const students=activeStudents();const top=students.map(st=>({nis:String(st[0]),name:st[1],foto:(dbProfilDetail[String(st[0])]||{}).fotoProfil||DEFAULT_AVATAR,avg:avg(st[0],2)})).filter(x=>x.avg>0).sort((a,b)=>b.avg-a.avg).slice(0,3);const medals=['🥇','🥈','🥉'];const podium=document.getElementById('madingTop3');if(podium)podium.innerHTML=top.length?top.map((x,i)=>`<div class="rounded-2xl ${i===0?'bg-gradient-to-br from-amber-100 to-yellow-50 border-2 border-amber-300':'bg-gradient-to-br from-pink-50 to-violet-50 border border-pink-200'} p-3 text-center"><div class="text-2xl">${medals[i]}</div><img src="${x.foto}" class="w-16 h-16 mx-auto rounded-full object-cover border-4 border-white shadow"><b class="block mt-2 text-xs text-violet-950">${esc(x.name)}</b><div class="text-[10px] font-black text-pink-600">Rata-rata ${x.avg.toFixed(2)}</div><div class="text-[9px] text-slate-500">Ranking ${i+1}</div></div>`).join(''):'<p class="col-span-full text-center text-xs text-slate-500 py-5">Belum ada nilai yang dapat diranking.</p>';
+ window.renderMadingSIXBOOK=function(){if(typeof listMasterSiswa==='undefined'||typeof dbProfilDetail==='undefined')return;const students=activeStudents();const top=students.map(st=>({nis:String(st[0]),name:st[1],foto:(dbProfilDetail[String(st[0])]||{}).fotoProfil||DEFAULT_AVATAR,avg:avg(st[0],semesterMading)})).filter(x=>x.avg>0).sort((a,b)=>b.avg-a.avg).slice(0,3);const medals=['🥇','🥈','🥉'];const caption=document.getElementById('madingTop3Caption');if(caption)caption.textContent=`Tiga siswa dengan rata-rata nilai tertinggi Semester ${semesterMading}.`;const podium=document.getElementById('madingTop3');if(podium)podium.innerHTML=top.length?top.map((x,i)=>`<div class="rounded-2xl ${i===0?'bg-gradient-to-br from-amber-100 to-yellow-50 border-2 border-amber-300':'bg-gradient-to-br from-pink-50 to-violet-50 border border-pink-200'} p-3 text-center"><div class="text-2xl">${medals[i]}</div><img src="${x.foto}" class="w-16 h-16 mx-auto rounded-full object-cover border-4 border-white shadow"><b class="block mt-2 text-xs text-violet-950">${esc(x.name)}</b><div class="text-[10px] font-black text-pink-600">Rata-rata ${x.avg.toFixed(2)}</div><div class="text-[9px] text-slate-500">Ranking ${i+1}</div></div>`).join(''):'<p class="col-span-full text-center text-xs text-slate-500 py-5">Belum ada nilai yang dapat diranking.</p>';
  drawPie('madingChartS1','madingLegendS1',1);drawPie('madingChartS2','madingLegendS2',2);
  document.getElementById('btnMadingS1')?.classList.toggle('bg-pink-500',semesterMading===1);document.getElementById('btnMadingS1')?.classList.toggle('text-white',semesterMading===1);document.getElementById('btnMadingS2')?.classList.toggle('bg-violet-500',semesterMading===2);document.getElementById('btnMadingS2')?.classList.toggle('text-white',semesterMading===2);
  const table=document.getElementById('madingTabelNilai');if(table){const cols=(MAPEL_LIST||[]);table.innerHTML=`<table class="min-w-full text-[9px] border-collapse"><thead><tr class="bg-violet-100 text-violet-900"><th class="p-2 border">No</th><th class="p-2 border text-left">Nama Siswa</th>${cols.map(m=>`<th class="p-2 border">${esc(m.name)}</th>`).join('')}<th class="p-2 border">Rata-rata</th></tr></thead><tbody>${students.map((st,i)=>`<tr class="${i%2?'bg-pink-50':'bg-white'}"><td class="p-2 border text-center">${i+1}</td><td class="p-2 border font-bold whitespace-nowrap">${esc(st[1])}</td>${cols.map(m=>{const v=score(st[0],m.id,semesterMading);return `<td class="p-2 border text-center">${v||'—'}</td>`}).join('')}<td class="p-2 border text-center font-black">${avg(st[0],semesterMading)?avg(st[0],semesterMading).toFixed(1):'—'}</td></tr>`).join('')}</tbody></table>`;}
@@ -12621,9 +12626,119 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
  const amount=post.officerReportAmount;
  return `<div class="rounded-2xl border-2 border-pink-200 bg-gradient-to-br from-white via-pink-50 to-violet-50 p-3 sm:p-4"><div class="flex items-center justify-between gap-2"><span class="rounded-full border px-2 py-1 text-[9px] font-black ${role.badge}">${role.emoji} ${role.short}</span><span class="text-[9px] text-slate-500">LAPORAN RESMI KELAS</span></div><h3 class="mt-2 text-sm font-black text-violet-950">${escapeHtmlSafe(title)}</h3>${amount!=null?`<div class="mt-2 rounded-xl bg-emerald-50 border border-emerald-200 p-2"><div class="text-[9px] font-bold text-emerald-700">${escapeHtmlSafe(post.officerReportTransaction||'Transaksi')}</div><div class="text-base font-black text-emerald-800">${formatRupiah(Number(amount)||0)}</div></div>`:''}<p class="mt-2 whitespace-pre-line break-words text-xs leading-relaxed text-slate-700">${escapeHtmlSafe(detail||'Isi laporan belum tersedia pada data yang diterima.')}</p><div class="mt-3 border-t border-pink-200 pt-2 text-[9px] font-bold text-violet-700">Diterbitkan oleh ${escapeHtmlSafe(post.nama||'Pengurus Kelas')}</div></div>`;
 };
- window.tambahFotoGaleriSIXBOOK=async function(ev){const files=Array.from(ev.target.files||[]);if(!files.length)return;const nis=String(activeFriendFeedNis||loggedInNis);const own=String(loggedInNis)===nis||isAdminMode;if(!own){tampilToastCeria('Galeri hanya dapat ditambahkan oleh pemilik profil.','warning','🔒');return;}if(!dbProfilDetail[nis])dbProfilDetail[nis]={};if(!Array.isArray(dbProfilDetail[nis].galeriFotos))dbProfilDetail[nis].galeriFotos=[];for(const f of files.slice(0,8)){if(!f.type.startsWith('image/'))continue;const data=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)});const compressed=await kompresGambarBase64(data,900,.72);dbProfilDetail[nis].galeriFotos.push({src:compressed,at:Date.now()});}dbProfilDetail[nis].galeriFotos=dbProfilDetail[nis].galeriFotos.slice(-24);simpanSemuaData();if(typeof kirimProfilKeTabSixbook==='function')await kirimProfilKeTabSixbook(nis);renderBannerBerandaAktif();tampilToastCeria('Foto ditambahkan ke galeri profil! 📸','success','💗');ev.target.value='';};
- const oldRender=window.renderBannerBerandaAktif;window.renderBannerBerandaAktif=function(){oldRender?.();const nis=String(activeFriendFeedNis||loggedInNis||'');const data=dbProfilDetail[nis]||{};const grid=document.getElementById('gridGaleriSIXBOOK');const add=document.getElementById('labelTambahGaleriSIXBOOK');if(add)add.classList.toggle('hidden',!(String(loggedInNis)===nis||isAdminMode));if(grid){const photos=Array.isArray(data.galeriFotos)?data.galeriFotos:[];grid.innerHTML=photos.length?photos.map((ph,i)=>`<img src="${ph.src}" onclick="bukaZoomFotoChat('${ph.src}')" class="w-full aspect-square object-cover rounded-xl border border-pink-200 cursor-pointer" alt="Foto galeri ${i+1}">`).join(''):'<p class="col-span-full py-3 text-center text-[10px] text-slate-400">Belum ada foto di galeri.</p>';}};
+
+ // GALERI OTOMATIS HEMAT KUOTA: hanya 7 gambar per halaman yang diberi src.
+ // Metadata seluruh foto boleh difilter lokal; file gambar lama tidak dimuat sampai diminta.
+ let galeriSIXBOOKPage = 0;
+ let galeriSIXBOOKOwner = '';
+ const GALERI_SIXBOOK_PAGE_SIZE = 7;
+ let galeriSIXBOOKPhotos = [];
+ function waktuFotoSIXBOOK(post){
+   const raw = post.createdAt || post.timestamp || post.waktu || post.date || 0;
+   if (typeof raw === 'number') return raw;
+   const numeric = Number(raw);
+   if (Number.isFinite(numeric) && numeric > 0) return numeric;
+   const parsed = Date.parse(raw);
+   return Number.isFinite(parsed) ? parsed : 0;
+ }
+ function updateKontrolGaleriSIXBOOK(){
+   const prev=document.getElementById('btnGaleriPrevSIXBOOK');
+   const next=document.getElementById('btnGaleriNextSIXBOOK');
+   const total=Math.max(1,Math.ceil(galeriSIXBOOKPhotos.length/GALERI_SIXBOOK_PAGE_SIZE));
+   if(prev) prev.disabled=galeriSIXBOOKPage<=0;
+   if(next) next.disabled=galeriSIXBOOKPage>=total-1;
+   const info=document.getElementById('infoGaleriSIXBOOK');
+   if(info){
+     const first=galeriSIXBOOKPhotos.length?galeriSIXBOOKPage*GALERI_SIXBOOK_PAGE_SIZE+1:0;
+     const last=Math.min((galeriSIXBOOKPage+1)*GALERI_SIXBOOK_PAGE_SIZE,galeriSIXBOOKPhotos.length);
+     info.textContent=galeriSIXBOOKPhotos.length?`Foto ${first}–${last} dari ${galeriSIXBOOKPhotos.length} • hanya 7 foto dimuat per halaman`:'Belum ada foto di feed atau foto yang men-tag kamu. 📸';
+   }
+ }
+ window.scrollGaleriSIXBOOK = function(direction){
+   const total=Math.max(1,Math.ceil(galeriSIXBOOKPhotos.length/GALERI_SIXBOOK_PAGE_SIZE));
+   const nextPage=Math.max(0,Math.min(total-1,galeriSIXBOOKPage+(Number(direction)||0)));
+   if(nextPage===galeriSIXBOOKPage)return;
+   galeriSIXBOOKPage=nextPage;
+   renderHalamanGaleriSIXBOOK();
+ };
+ function renderHalamanGaleriSIXBOOK(){
+   const grid=document.getElementById('gridGaleriSIXBOOK');
+   if(!grid)return;
+   const start=galeriSIXBOOKPage*GALERI_SIXBOOK_PAGE_SIZE;
+   const pagePhotos=galeriSIXBOOKPhotos.slice(start,start+GALERI_SIXBOOK_PAGE_SIZE);
+   grid.innerHTML=pagePhotos.length?pagePhotos.map((p,i)=>{
+     const photo=String(p.foto||'');
+     const safePhoto=photo.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+     const photoArg=JSON.stringify(photo).replace(/</g,'\\u003c');
+     const mine=String(p.nis)===galeriSIXBOOKOwner;
+     return `<button data-galeri-card type="button" class="relative group shrink-0 overflow-hidden rounded-xl border-2 border-pink-200 bg-white shadow-sm" style="width:calc((100% - 48px) / 7);min-width:0" onclick='bukaZoomFotoChat(${photoArg})' title="Buka foto dari ${escapeHtmlSafe(p.nama||'teman')}">
+       <img src="${safePhoto}" class="w-full aspect-square object-cover" alt="Foto dari feed" loading="lazy" decoding="async">
+       <span class="absolute inset-x-0 bottom-0 bg-slate-950/65 px-1 py-1 text-[8px] font-bold text-white truncate">${escapeHtmlSafe(p.nama||'Teman')} ${mine?'• Saya':'• Tag'}</span>
+     </button>`;
+   }).join(''):'<p class="w-full py-4 text-center text-[10px] text-slate-400">Belum ada foto di feed atau foto yang men-tag kamu. 📸</p>';
+   updateKontrolGaleriSIXBOOK();
+ }
+ const renderGaleriFotoSIXBOOK = function(){
+   const nis=String(activeFriendFeedNis||loggedInNis||'');
+   const grid=document.getElementById('gridGaleriSIXBOOK');
+   if(!grid)return;
+   if(galeriSIXBOOKOwner!==nis){galeriSIXBOOKOwner=nis;galeriSIXBOOKPage=0;}
+   const posts=(Array.isArray(listFeedsPost)?listFeedsPost:[])
+     .filter(p=>p&&!p.isDeleted&&p.foto&&(String(p.nis)===nis||(typeof isPostMentioningUser==='function'&&isPostMentioningUser(p,nis))))
+     .sort((a,b)=>waktuFotoSIXBOOK(b)-waktuFotoSIXBOOK(a));
+   const seen=new Set();
+   galeriSIXBOOKPhotos=posts.filter(p=>{
+     const key=String(p.id||p.foto);
+     if(seen.has(key))return false;
+     seen.add(key);return true;
+   });
+   const maxPage=Math.max(0,Math.ceil(galeriSIXBOOKPhotos.length/GALERI_SIXBOOK_PAGE_SIZE)-1);
+   galeriSIXBOOKPage=Math.min(galeriSIXBOOKPage,maxPage);
+   renderHalamanGaleriSIXBOOK();
+ };
+ const oldRenderBannerGaleri = window.renderBannerBerandaAktif;
+ window.renderBannerBerandaAktif = function(){
+   oldRenderBannerGaleri?.();
+   renderGaleriFotoSIXBOOK();
+ };
+ // Hilangkan unggah manual: galeri sepenuhnya mengikuti foto di feed.
+ const galeriUploadLabel = document.getElementById('labelTambahGaleriSIXBOOK');
+ if (galeriUploadLabel) galeriUploadLabel.remove();
+ const galeriDesc = document.querySelector('#gridGaleriSIXBOOK')?.parentElement?.querySelector('p');
+ if (galeriDesc) galeriDesc.textContent = 'Otomatis dari foto feed kamu dan foto yang men-tag @akunmu.';
+
+ // NOTIFIKASI PEMBARUAN FEED: hanya untuk kiriman yang datang setelah sesi dibuka.
+ let sixbookKnownFeedIds = null;
+ const oldRenderFeedsForNotify = window.renderFeedsStatus;
+ if (typeof oldRenderFeedsForNotify === 'function') {
+   window.renderFeedsStatus = function(...args) {
+     const result = oldRenderFeedsForNotify.apply(this,args);
+     if (loggedInNis && Array.isArray(listFeedsPost)) {
+       const current = new Set(listFeedsPost.filter(p=>p && !p.isDeleted).map(p=>String(p.id)));
+       if (sixbookKnownFeedIds === null) {
+         sixbookKnownFeedIds = current;
+       } else {
+         const incoming = listFeedsPost.filter(p=>p && !p.isDeleted && !sixbookKnownFeedIds.has(String(p.id)));
+         incoming.slice(0,3).forEach(post => {
+           const tagged = typeof isPostMentioningUser === 'function' && isPostMentioningUser(post, loggedInNis);
+           const ownPost = String(post.nis) === String(loggedInNis);
+           if (!ownPost) {
+             const message = tagged
+               ? `${post.nama || 'Teman'} menandai kamu di foto/feed baru! 📸`
+               : `Ada pembaruan baru dari ${post.nama || 'teman'} di SIXBOOK! 🍬`;
+             if (typeof tampilToastCeria === 'function') tampilToastCeria(message,'success',tagged?'📸':'🔔');
+             if (typeof playBeepSound === 'function') playBeepSound(tagged ? 1046 : 880,'sine',0.22);
+           }
+         });
+         sixbookKnownFeedIds = current;
+         if (typeof renderGaleriFotoSIXBOOK === 'function') renderGaleriFotoSIXBOOK();
+       }
+     }
+     return result;
+   };
+ }
 })();
+
 </script>
 
 <!-- SIXBOOK: INPUT NILAI HARIAN + ARSIP TERPISAH -->
