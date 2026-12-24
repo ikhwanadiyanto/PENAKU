@@ -2966,8 +2966,7 @@ body.is-night [style*="color: #64748b"]{color:#f1eaff!important;opacity:1!import
                 </div>
             </div>
         </div>
-
-        <!-- PRINT AREA CARD -->
+<!-- PRINT AREA CARD -->
         <div id="printAreaCard" class="print-card-area grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             
             <!-- KOLOM KIRI -->
@@ -3358,6 +3357,7 @@ Untuk essay/isian: 3. fotosintesis" class="w-full rounded-xl border border-emera
                                 <button type="button" data-tip="Tambah saldo tabungan hari ini" aria-label="Tambah saldo tabungan hari ini" onclick="bukaManajemenRewardSiswa('tabungan')" class="admin-only sixbook-icon-action"><i class="fa-solid fa-piggy-bank text-emerald-600"></i></button>
                                 <button type="button" id="btnInputNilaiHarianSIX" data-tip="Input nilai hari ini" aria-label="Input nilai hari ini" onclick="bukaInputNilaiHarianSIX()" class="admin-only sixbook-icon-action"><i class="fa-solid fa-book-open text-violet-600"></i></button>
                                 <button type="button" id="btnArsipNilaiSIX" data-tip="Arsip riwayat nilai" aria-label="Arsip riwayat nilai" onclick="bukaArsipNilaiSIX()" class="admin-only sixbook-icon-action"><i class="fa-solid fa-box-archive text-amber-600"></i></button>
+                                <button type="button" id="btnVotingFeedSIX" data-tip="Buat Voting Kelas" aria-label="Buat Voting Kelas" onclick="bukaModalVotingFeedSIX()" class="admin-only sixbook-icon-action"><i class="fa-solid fa-square-poll-vertical text-cyan-600"></i></button>
                             </div>
 
                             <button type="button" onclick="publikasikanStatusBaru()" class="w-full sm:w-auto bg-gradient-to-r from-violet-700 via-pink-500 to-fuchsia-400 hover:opacity-95 text-white font-cute font-black text-xs px-6 py-2.5 rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
@@ -5932,6 +5932,7 @@ Untuk essay/isian: 3. fotosintesis" class="w-full rounded-xl border border-emera
             perbaruiBadgeUnreadChatAdmin();
             gantiTabFrame('status');
             mulaiPollingRealtimeFeed();
+            sinkronSaatMasukKembaliSIXBOOK();
             playBeepSound(1050, 'sine', 0.16);
         }
 
@@ -6367,16 +6368,19 @@ Untuk essay/isian: 3. fotosintesis" class="w-full rounded-xl border border-emera
             const container = document.getElementById('floatingEmojiContainer');
             if (!container) return;
             const emojis = ['🍬', '🍭', '🧁', '🍡', '🍦', '💖', '⭐', '🌈', '🦄', '🍩'];
+            // Dekorasi dibuat jarang dan dibatasi agar perangkat ponsel tetap ringan.
+            if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
             setInterval(() => {
+                if (document.hidden || container.childElementCount >= 7) return;
                 const el = document.createElement('div');
                 el.className = 'floating-emoji';
                 el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
                 el.style.left = `${Math.random() * 96}%`;
-                el.style.animationDuration = `${7 + Math.random() * 6}s`;
-                el.style.fontSize = `${20 + Math.floor(Math.random() * 14)}px`;
+                el.style.animationDuration = `${8 + Math.random() * 5}s`;
+                el.style.fontSize = `${19 + Math.floor(Math.random() * 10)}px`;
                 container.appendChild(el);
                 setTimeout(() => el.remove(), 13000);
-            }, 1300);
+            }, 4200);
         }
 
         /* ==================== PWA MANIFEST ==================== */
@@ -6422,6 +6426,10 @@ Untuk essay/isian: 3. fotosintesis" class="w-full rounded-xl border border-emera
 
         /* ==================== INISIALISASI APLIKASI ==================== */
         window.onload = async function() {
+            try {
+                window.sixbookCatchUpOnLogin = localStorage.getItem('sixbook_opened_before') === '1';
+                localStorage.setItem('sixbook_opened_before', '1');
+            } catch (_) { window.sixbookCatchUpOnLogin = false; }
             await initIndexedDB();
             initFloatingEmojis();
             setupDynamicPWAManifest();
@@ -6462,7 +6470,7 @@ Untuk essay/isian: 3. fotosintesis" class="w-full rounded-xl border border-emera
                     const foundAlum = listAlumniTerdaftar.find(a => a.username.toLowerCase() === savedLogin.username.toLowerCase() && a.status === 'approved');
                     if (foundAlum) {
                         masukSebagaiAlumniTerverifikasi(foundAlum);
-                        tarikSemuaDataTabSixbook(false);
+                        sinkronSaatMasukKembaliSIXBOOK();
                         return;
                     }
                 } else if (savedLogin.nama && savedLogin.nis) {
@@ -6474,7 +6482,9 @@ Untuk essay/isian: 3. fotosintesis" class="w-full rounded-xl border border-emera
                 }
             }
 
-            tarikSemuaDataTabSixbook(false);
+            // Tidak menarik seluruh cloud saat halaman pertama kali dimuat.
+            // Sinkronisasi dilakukan setelah login pada kunjungan berikutnya,
+            // atau saat pengguna kembali ke tab/aplikasi.
         };
 
         async function muatSemuaDataDariIndexedDB() {
@@ -6531,14 +6541,38 @@ Untuk essay/isian: 3. fotosintesis" class="w-full rounded-xl border border-emera
             simpanKeIndexedDB('dbCoverPhotos', dbCoverPhotos);
         }
 
+        function sinkronSaatMasukKembaliSIXBOOK() {
+            if (!loggedInNis) return;
+            if (window.sixbookCatchUpOnLogin) {
+                window.sixbookCatchUpOnLogin = false;
+                tarikSemuaDataTabSixbook(false);
+            }
+        }
+
         function mulaiPollingRealtimeFeed() {
             if (feedPollingTimer) clearInterval(feedPollingTimer);
+            // Feed tetap diperbarui, tetapi pemeriksaan cloud lebih hemat dan
+            // otomatis berhenti ketika tab tidak sedang dilihat.
             feedPollingTimer = setInterval(() => {
-                if (!isPullingCloudNow && !isKirimMassalRunning) {
-                    tarikSemuaDataTabSixbook(false);
-                }
-            }, 9000);
+                if (document.hidden || !loggedInNis || isPullingCloudNow || isKirimMassalRunning) return;
+                tarikSemuaDataTabSixbook(false);
+            }, 30000);
         }
+
+        let sixbookWasHidden = document.hidden;
+        document.addEventListener('visibilitychange', () => {
+            const becameVisible = sixbookWasHidden && !document.hidden;
+            sixbookWasHidden = document.hidden;
+            if (becameVisible && loggedInNis && !isPullingCloudNow) {
+                // Ambil semua perubahan yang terlewat hanya ketika pengguna kembali.
+                tarikSemuaDataTabSixbook(false);
+            }
+        });
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted && loggedInNis && !document.hidden && !isPullingCloudNow) {
+                tarikSemuaDataTabSixbook(false);
+            }
+        });
 
         /* ==================== LOGIN & HAK AKSES SISWA / ADMIN ==================== */
         function prosesLoginAkses(e, isAutoLogin = false) {
@@ -6589,7 +6623,7 @@ Untuk essay/isian: 3. fotosintesis" class="w-full rounded-xl border border-emera
                 perbaruiBadgeAntrianAlumniAdmin();
                 gantiTabFrame('status');
                 mulaiPollingRealtimeFeed();
-                tarikSemuaDataTabSixbook(false);
+                sinkronSaatMasukKembaliSIXBOOK();
                 if (!isAutoLogin) playBeepSound(1050, 'sine', 0.16);
                 return;
             }
@@ -6624,7 +6658,7 @@ Untuk essay/isian: 3. fotosintesis" class="w-full rounded-xl border border-emera
                     perbaruiBadgeUnreadChatAdmin();
                     gantiTabFrame('status');
                     mulaiPollingRealtimeFeed();
-                    tarikSemuaDataTabSixbook(false);
+                    sinkronSaatMasukKembaliSIXBOOK();
                     if (!isAutoLogin) playBeepSound(980, 'sine', 0.15);
                     return;
                 }
@@ -12607,6 +12641,15 @@ body.is-night #madingResourceList .mading-resource h3{color:#fff!important}
 body.is-night #madingResourceList .mading-resource p{color:#ded5f4!important}
 .feed-pinned-ribbon{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:99px;background:#fff2c7;color:#8a4b08;border:1px solid #f5cf72;font-size:9px;font-weight:1000;margin-bottom:5px}
 </style>
+<div id="modalVotingFeedSIX" class="hidden fixed inset-0 z-[100300] bg-slate-950/65 backdrop-blur-sm p-3 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="judulVotingFeedSIX">
+ <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl border-2 border-cyan-200 bg-white p-4 sm:p-5 shadow-2xl">
+  <div class="flex items-center justify-between gap-3"><div><div class="text-[10px] font-black tracking-widest text-cyan-700">SIXBOOK • MUSYAWARAH KELAS</div><h2 id="judulVotingFeedSIX" class="text-xl font-black text-slate-900">🗳️ Buat Voting Baru</h2></div><button type="button" onclick="tutupModalVotingFeedSIX()" class="h-9 w-9 rounded-full bg-slate-100 text-slate-600 font-black">✕</button></div>
+  <label for="inputVotingQuestionSIX" class="mt-4 block text-xs font-black text-slate-700">Pertanyaan / topik voting</label><textarea id="inputVotingQuestionSIX" rows="2" maxlength="220" placeholder="Contoh: Kegiatan kelas apa yang akan kita pilih?" class="mt-1 w-full rounded-xl border border-cyan-200 p-3 text-sm text-slate-900"></textarea>
+  <div class="mt-3 text-xs font-black text-slate-700">Pilihan (minimal dua)</div><div class="mt-2 grid gap-2"><input id="inputVotingOption1SIX" maxlength="90" placeholder="Pilihan 1" class="w-full rounded-xl border border-slate-200 p-2.5 text-sm text-slate-900"><input id="inputVotingOption2SIX" maxlength="90" placeholder="Pilihan 2" class="w-full rounded-xl border border-slate-200 p-2.5 text-sm text-slate-900"><input id="inputVotingOption3SIX" maxlength="90" placeholder="Pilihan 3 (opsional)" class="w-full rounded-xl border border-slate-200 p-2.5 text-sm text-slate-900"><input id="inputVotingOption4SIX" maxlength="90" placeholder="Pilihan 4 (opsional)" class="w-full rounded-xl border border-slate-200 p-2.5 text-sm text-slate-900"></div>
+  <p class="mt-3 rounded-xl bg-cyan-50 p-3 text-[10px] leading-relaxed text-cyan-900">Voting akan muncul sebagai kiriman khusus di Feed. Setiap akun hanya dapat memilih satu kali. Hasil masuk Mading setelah admin menutup dan menetapkannya.</p>
+  <div class="mt-4 flex gap-2"><button type="button" onclick="tutupModalVotingFeedSIX()" class="flex-1 rounded-xl bg-slate-100 px-3 py-3 text-xs font-black text-slate-700">Batal</button><button type="button" onclick="terbitkanVotingFeedSIX()" class="flex-1 rounded-xl bg-gradient-to-r from-cyan-600 to-violet-600 px-3 py-3 text-xs font-black text-white">🚀 Kirim ke Feed</button></div>
+ </div>
+</div>
 <div id="sixbookMadingPage" class="hidden" aria-label="Mading SIXBOOK">
  <div class="mx-auto max-w-5xl space-y-3 pb-8">
   <header class="rounded-3xl p-4 sm:p-6 text-white shadow-lg bg-gradient-to-r from-violet-800 via-fuchsia-600 to-pink-500 relative overflow-hidden">
@@ -12619,6 +12662,7 @@ body.is-night #madingResourceList .mading-resource p{color:#ded5f4!important}
   <section class="md-card border-2 border-cyan-200 bg-gradient-to-r from-cyan-50 via-white to-violet-50"><div class="flex flex-wrap items-center justify-between gap-3"><div><div class="text-[10px] font-black text-cyan-700">🖍️ MEDIA INTERAKTIF KELAS</div><h2 class="md-title text-lg">Whiteboard Digital</h2><p class="text-[10px] text-slate-600">Papan tulis virtual untuk PID, diskusi, dan demonstrasi di kelas maupun ponsel.</p></div><button type="button" onclick="bukaWhiteboardSIXBOOK()" class="rounded-2xl bg-gradient-to-r from-cyan-600 to-violet-600 px-5 py-3 text-xs font-black text-white shadow-lg active:scale-95">🖍️ BUKA WHITEBOARD</button></div></section>
   <section class="md-card"><div class="flex items-center justify-between gap-2"><div><div class="text-[10px] font-black text-cyan-600">🚀 PUSAT BELAJAR & HIBURAN</div><h2 class="md-title text-lg">Jelajah Link Kelas</h2><p class="text-[10px] text-slate-500">Simulasi TKA, game edukasi, video pembelajaran, dan aplikasi pendukung.</p></div><span class="text-3xl">🎮</span></div><div id="madingResourceAdmin" class="hidden mt-3 rounded-2xl border-2 border-dashed border-violet-300 bg-violet-50 p-3"><b class="text-xs text-violet-900">➕ Tambahkan tautan baru</b><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2"><input id="madingResourceTitle" class="w-full rounded-xl border border-violet-200 bg-white p-2 text-xs text-slate-800" placeholder="Judul, misalnya Simulasi TKA"><input id="madingResourceUrl" type="url" class="w-full rounded-xl border border-violet-200 bg-white p-2 text-xs text-slate-800" placeholder="Link aplikasi / game / YouTube"><input id="madingResourcePoster" type="url" class="w-full rounded-xl border border-violet-200 bg-white p-2 text-xs text-slate-800 sm:col-span-2" placeholder="Link poster/gambar (opsional)"></div><button onclick="tambahMadingResourceSIXBOOK()" class="mt-2 rounded-xl bg-violet-600 px-4 py-2 text-xs font-black text-white">✨ Terbitkan ke Mading</button></div><div id="madingResourceList" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3"></div></section>
   <section class="md-card"><div class="text-[10px] font-black text-amber-600">📣 KABAR PENGURUS</div><h2 class="md-title text-lg">Laporan Ketua, Wakil, Bendahara & Sekretaris</h2><div id="madingLaporanPengurus" class="mt-3 space-y-2"></div><div class="mt-3 flex items-center justify-between gap-2"><span id="madingReportPageInfo" class="text-[10px] font-bold text-slate-500">Halaman 1</span><div class="flex gap-2"><button id="madingReportPrev" onclick="geserHalamanLaporanMading(-1)" class="rounded-xl bg-violet-100 px-3 py-2 text-xs font-black text-violet-800">↑ Lebih baru</button><button id="madingReportNext" onclick="geserHalamanLaporanMading(1)" class="rounded-xl bg-pink-100 px-3 py-2 text-xs font-black text-pink-800">↓ Laporan lainnya</button></div></div></section>
+  <section class="md-card border-2 border-cyan-200 bg-gradient-to-br from-cyan-50 via-white to-violet-50"><div class="text-[10px] font-black text-cyan-700">🗳️ HASIL MUSYAWARAH KELAS</div><h2 class="md-title text-lg">Hasil Voting Kelas</h2><p class="text-[10px] text-slate-500">Hanya hasil yang sudah ditutup dan ditetapkan admin yang ditampilkan di sini.</p><div id="madingVotingResults" class="mt-3 space-y-3"></div></section>
   <footer class="text-center text-[9px] font-bold text-violet-500">🍬 SIXBOOK • Mading kelas yang selalu ceria 🍬</footer>
  </div>
 </div>
@@ -12956,6 +13000,46 @@ ${batch.length} nilai baru diterbitkan untuk ${subjects.join(', ')}. Nilai rata-
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tutupPanelKuisSaatMasuk,{once:true});
   else tutupPanelKuisSaatMasuk();
   window.addEventListener('pageshow',tutupPanelKuisSaatMasuk);
+})();
+</script>
+<script id="sixbookVotingFeedLogic">
+(function(){
+ const byId=id=>document.getElementById(id);
+ const safe=v=>typeof escapeHtmlSafe==='function'?escapeHtmlSafe(String(v??'')):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ window.bukaModalVotingFeedSIX=function(){if(!isAdminMode){tampilToastCeria?.('Hanya admin yang dapat membuat voting.','warning','🔒');return;}byId('modalVotingFeedSIX')?.classList.remove('hidden');};
+ window.tutupModalVotingFeedSIX=function(){byId('modalVotingFeedSIX')?.classList.add('hidden');};
+ window.terbitkanVotingFeedSIX=async function(){
+  if(!isAdminMode||!loggedInNis){tampilToastCeria?.('Sesi admin belum aktif.','warning','🔒');return;}
+  const question=(byId('inputVotingQuestionSIX')?.value||'').trim();
+  const options=[1,2,3,4].map(i=>(byId('inputVotingOption'+i+'SIX')?.value||'').trim()).filter(Boolean);
+  if(!question||options.length<2){tampilToastCeria?.('Isi pertanyaan dan minimal dua pilihan.','warning','🗳️');return;}
+  const info=getUserDisplayInfo(loggedInNis)||{};const now=Date.now();
+  const post={id:'voting_'+now+'_'+Math.random().toString(36).slice(2,7),nis:String(loggedInNis),nama:info.nama||'Admin',waktu:typeof getWaktuSekarangFormat==='function'?getWaktuSekarangFormat():new Date().toLocaleString('id-ID'),teks:'🗳️ VOTING KELAS\n'+question,foto:'',youtubeUrl:'',quiz:null,likes:[],reposts:[],isDeleted:false,comments:[],voting:{question,options,votes:{},closed:false,finalized:false,createdAt:now}};
+  listFeedsPost.unshift(post);simpanSemuaData();renderFeedsStatus();renderBannerBerandaAktif?.();
+  try{if(typeof kirimSinglePostKeTabSixbook==='function')await kirimSinglePostKeTabSixbook(post);}catch(e){console.error('Sinkron voting gagal',e);tampilToastCeria?.('Voting tersimpan di perangkat, tetapi sinkronisasi belum berhasil.','warning','⚠️');}
+  ['inputVotingQuestionSIX','inputVotingOption1SIX','inputVotingOption2SIX','inputVotingOption3SIX','inputVotingOption4SIX'].forEach(id=>{if(byId(id))byId(id).value='';});window.tutupModalVotingFeedSIX();tampilToastCeria?.('Voting berhasil diterbitkan ke Feed kelas!','success','🗳️');
+ };
+ window.pilihVotingSIX=async function(postId,index){
+  const post=listFeedsPost.find(p=>String(p.id)===String(postId));if(!post?.voting||post.voting.closed)return;
+  const me=String(loggedInNis||'');if(!me){tampilToastCeria?.('Masuk ke akun terlebih dahulu untuk memilih.','warning','🔒');return;}
+  post.voting.votes=post.voting.votes||{};if(Object.prototype.hasOwnProperty.call(post.voting.votes,me)){tampilToastCeria?.('Akun ini sudah memberikan suara.','info','🗳️');return;}
+  if(!Number.isInteger(index)||index<0||index>=post.voting.options.length)return;
+  post.voting.votes[me]=index;simpanSemuaData();renderFeedsStatus();try{if(typeof kirimSinglePostKeTabSixbook==='function')await kirimSinglePostKeTabSixbook(post);}catch(e){console.error('Sinkron suara gagal',e);}
+ };
+ window.tutupDanTetapkanVotingSIX=async function(postId){
+  if(!isAdminMode)return;const post=listFeedsPost.find(p=>String(p.id)===String(postId));if(!post?.voting||post.voting.closed)return;
+  const counts=post.voting.options.map((_,i)=>Object.values(post.voting.votes||{}).filter(v=>Number(v)===i).length);const max=Math.max(0,...counts);const winners=counts.map((n,i)=>n===max?i:-1).filter(i=>i>=0);
+  if(!confirm('Tutup voting ini dan tetapkan hasil akhir untuk ditampilkan di Mading?'))return;
+  post.voting.closed=true;post.voting.finalized=true;post.voting.resultIndices=winners;post.voting.finalizedAt=Date.now();simpanSemuaData();renderFeedsStatus();window.renderMadingVotingResultsSIX();try{if(typeof kirimSinglePostKeTabSixbook==='function')await kirimSinglePostKeTabSixbook(post);}catch(e){console.error('Sinkron hasil voting gagal',e);}tampilToastCeria?.('Voting ditutup. Hasil resmi sudah diterbitkan di Mading.','success','🏆');
+ };
+ window.renderVotingCardSIX=function(post){
+  const v=post.voting;if(!v)return '';const votes=v.votes||{},me=String(loggedInNis||''),hasVoted=!!me&&Object.prototype.hasOwnProperty.call(votes,me),counts=v.options.map((_,i)=>Object.values(votes).filter(x=>Number(x)===i).length),total=Object.keys(votes).length,show=!!v.closed||hasVoted,winners=v.resultIndices||[];
+  return `<section class="sixbook-voting-card rounded-2xl border-2 border-cyan-200 bg-gradient-to-br from-cyan-50 via-white to-violet-50 p-3 sm:p-4"><div class="flex items-center justify-between gap-2"><b class="text-xs font-black text-cyan-900">🗳️ VOTING KELAS</b><span class="rounded-full px-2 py-1 text-[9px] font-black ${v.closed?'bg-slate-200 text-slate-700':'bg-emerald-100 text-emerald-800'}">${v.closed?'DITUTUP':'SEDANG BERLANGSUNG'}</span></div><h3 class="mt-2 text-sm font-black text-slate-900">${safe(v.question)}</h3><div class="mt-3 space-y-2">${v.options.map((op,i)=>{const pct=total?Math.round(counts[i]/total*100):0;return `<div class="rounded-xl border border-cyan-100 bg-white p-2"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-slate-800">${safe(op)}</span>${show?`<b class="text-[10px] text-cyan-800">${counts[i]} suara • ${pct}%</b>`:''}</div>${show?`<div class="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-500" style="width:${pct}%"></div></div>`:`<button type="button" onclick="pilihVotingSIX('${safe(post.id)}',${i})" class="mt-2 w-full rounded-lg bg-cyan-600 px-3 py-2 text-xs font-black text-white">Pilih ini</button>`}${v.finalized&&winners.includes(i)?'<div class="mt-1 text-[10px] font-black text-emerald-700">🏆 HASIL DITETAPKAN</div>':''}</div>`}).join('')}</div><div class="mt-2 text-[10px] font-bold text-slate-500">${total} suara masuk${hasVoted&&!v.closed?' • Pilihanmu sudah tercatat':''}</div>${isAdminMode&&!v.closed?`<button type="button" onclick="tutupDanTetapkanVotingSIX('${safe(post.id)}')" class="mt-3 w-full rounded-xl bg-violet-700 px-3 py-2.5 text-xs font-black text-white">🔒 Tutup & Tetapkan Hasil</button>`:''}</section>`;
+ };
+ window.renderMadingVotingResultsSIX=function(){const box=byId('madingVotingResults');if(!box)return;const posts=(listFeedsPost||[]).filter(p=>!p.isDeleted&&p.voting?.finalized).sort((a,b)=>Number(b.voting.finalizedAt||0)-Number(a.voting.finalizedAt||0));box.innerHTML=posts.length?posts.map(p=>{const v=p.voting,counts=v.options.map((_,i)=>Object.values(v.votes||{}).filter(x=>Number(x)===i).length),total=Object.keys(v.votes||{}).length,winners=v.resultIndices||[];return `<article class="rounded-2xl border-2 border-cyan-200 bg-gradient-to-br from-white to-cyan-50 p-3"><div class="text-[9px] font-black text-cyan-700">🏆 HASIL RESMI • ${safe(p.waktu||'')}</div><h3 class="mt-1 text-sm font-black text-slate-900">${safe(v.question)}</h3><div class="mt-2 space-y-2">${v.options.map((o,i)=>`<div class="flex items-center justify-between gap-2 rounded-xl ${winners.includes(i)?'border border-emerald-300 bg-emerald-100':'border border-slate-100 bg-white'} p-2"><span class="text-xs font-bold text-slate-800">${winners.includes(i)?'🏆 ':''}${safe(o)}</span><b class="text-xs text-cyan-800">${counts[i]} suara (${total?Math.round(counts[i]/total*100):0}%)</b></div>`).join('')}</div><div class="mt-2 text-[10px] font-bold text-slate-500">Total ${total} suara • Ditetapkan admin</div></article>`}).join(''):'<div class="rounded-xl border border-dashed border-cyan-200 p-4 text-center text-xs text-slate-500">Belum ada hasil voting yang ditetapkan.</div>';};
+ const oldFeedRender=renderFeedsStatus;renderFeedsStatus=function(){oldFeedRender.apply(this,arguments);document.querySelectorAll('[id^="feedPostCard_"]').forEach(card=>{const id=card.id.slice('feedPostCard_'.length),post=listFeedsPost.find(p=>String(p.id)===id);if(post?.voting&&!card.querySelector('.sixbook-voting-card')){const wrap=document.createElement('div');wrap.className='my-2';wrap.innerHTML=window.renderVotingCardSIX(post);const host=card.querySelector('.pt-2\\.5.border-t.border-pink-100');if(host)card.insertBefore(wrap,host);else card.appendChild(wrap);}});};
+ const oldMadingRender=window.renderMadingSIXBOOK;if(typeof oldMadingRender==='function'){window.renderMadingSIXBOOK=function(){oldMadingRender.apply(this,arguments);window.renderMadingVotingResultsSIX();};}
+ document.addEventListener('DOMContentLoaded',()=>window.renderMadingVotingResultsSIX());
 })();
 </script>
 </body></html>
