@@ -8879,6 +8879,9 @@ Nomor soal dan nomor kunci harus sama. Untuk pilihan ganda selalu sediakan A, B,
 #sqDrawerTab:active{opacity:.78!important;filter:saturate(1.12);}
 #sqDrawerTab:focus-visible{opacity:.78!important;outline:2px solid rgba(255,255,255,.85)!important;outline-offset:2px}
 </style>
+
+
+
 </body></html>
 
 
@@ -12605,6 +12608,7 @@ Buat setiap soal memiliki pilihan A, B, C, D dan tepat satu jawaban benar. Jika 
 <div id="sixbookMobileQuickDrawer" class="sq-hidden" aria-label="Pintasan SIXBOOK">
  <div class="sq-brand">SIXBOOK<br>QUICK MENU ✦</div>
  <button class="sq-action" id="sqOpenRadio" type="button"><span class="sq-emoji">📻</span><span>RADIO</span></button>
+ <button class="sq-action" id="sqOpenWhiteboard" type="button"><span class="sq-emoji">🖍️</span><span>WHITEBOARD</span></button>
  <button class="sq-action" id="sqOpenChatAdmin" type="button"><span class="sq-emoji">💬</span><span>CHAT ADMIN</span><span id="sqChatUnreadBadge" class="hidden rounded-full bg-rose-600 px-2 py-0.5 text-[9px] text-white">0</span></button>
  <button class="sq-action" id="sqOpenLive" type="button"><span class="sq-emoji">🎙️</span><span>LIVE CONF</span></button>
  <button class="sq-action" id="sqOpenMading" type="button"><span class="sq-emoji">🌈</span><span>MADING</span></button>
@@ -12654,6 +12658,7 @@ body.sq-drawer-locked #sqDrawerTab{display:none!important;visibility:hidden!impo
  document.addEventListener('pointerup',function(e){var dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dy)>90)return;if(startX<28&&dx>45)showLeft();else if(!drawer.classList.contains('sq-hidden')&&dx< -45)hide();},{passive:true});
  drawer.addEventListener('mouseenter',function(){if(!drawer.classList.contains('sq-hidden'))resetTimer();});
  document.getElementById('sqOpenRadio').addEventListener('click',function(){var b=document.getElementById('sbRadioLauncher');if(b)b.click();hide();});
+ document.getElementById('sqOpenWhiteboard')?.addEventListener('click',function(){hide();if(typeof window.bukaWhiteboardSIXBOOK==='function')window.bukaWhiteboardSIXBOOK();});
  document.getElementById('sqOpenChatAdmin').addEventListener('click',function(){if(typeof window.bukaChatAdminPopup==='function')window.bukaChatAdminPopup();hide();});
  document.getElementById('sqOpenLive').addEventListener('click',function(){var b=document.getElementById('sixbookAudioLaunch');if(b)b.click();hide();});
  document.getElementById('sqOpenMading').addEventListener('click',function(){if(typeof window.bukaMadingSIXBOOK==='function')window.bukaMadingSIXBOOK();hide();});
@@ -12988,61 +12993,95 @@ body.is-night #madingResourceList .mading-resource p{color:#ded5f4!important}
  </div>
 </div>
 <!-- WHITEBOARD DIGITAL FULL SCREEN SIXBOOK -->
-<style>
-#sixbookWhiteboard{position:fixed;inset:0;z-index:100500;background:#f8fbff;display:none;flex-direction:column;overscroll-behavior:contain}
+<style id="sixbookWhiteboardModernStyles">
+#sixbookWhiteboard{position:fixed;inset:0;z-index:100500;background:#f5f7ff;display:none;flex-direction:column;overscroll-behavior:contain}
 #sixbookWhiteboard.is-open{display:flex}
-#sixbookWhiteboard .wb-toolbar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:linear-gradient(100deg,#172554,#5b21b6 55%,#be185d);color:white;box-shadow:0 4px 18px #11182735;z-index:2}
-#sixbookWhiteboard .wb-tool{border:1px solid #ffffff55;background:#ffffff1c;color:white;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:900}
+#sixbookWhiteboard .wb-toolbar{flex:none;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 12px;background:linear-gradient(105deg,#172554,#5b21b6 55%,#be185d);color:white;box-shadow:0 4px 18px #11182735;z-index:4;transition:transform .28s ease,opacity .22s ease;max-height:38vh;overflow-y:auto}
+#sixbookWhiteboard .wb-toolbar .wb-title{font-size:12px;font-weight:1000;letter-spacing:.04em;margin-right:5px}
+#sixbookWhiteboard .wb-tool{border:1px solid #ffffff55;background:#ffffff1c;color:white;border-radius:12px;padding:8px 10px;font-size:11px;font-weight:900;white-space:nowrap}
 #sixbookWhiteboard .wb-tool.active{background:#fff;color:#4c1d95;border-color:#fff}
-#sixbookWhiteboard .wb-color{width:28px;height:28px;border-radius:50%;border:2px solid white;padding:0;flex:none}
+#sixbookWhiteboard .wb-color{width:25px;height:25px;border-radius:50%;border:2px solid white;padding:0;flex:none}
 #sixbookWhiteboard .wb-stage{position:relative;flex:1;min-height:0;background-color:#fff;background-image:linear-gradient(#dbeafe 1px,transparent 1px),linear-gradient(90deg,#dbeafe 1px,transparent 1px);background-size:28px 28px;overflow:hidden}
+#sixbookWhiteboard .wb-stage.wb-paper{background-color:#fffdf5;background-image:linear-gradient(#e7d9b8 1px,transparent 1px)}
+#sixbookWhiteboard .wb-stage.wb-blank{background-image:none}
+#sixbookWhiteboard .wb-stage.wb-dots{background-color:#fff;background-image:radial-gradient(#cbd5e1 1px,transparent 1px);background-size:20px 20px}
 #sixbookWhiteboard canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
-#sixbookWhiteboard .wb-close{margin-left:auto;width:42px;height:42px;border-radius:50%;background:#fff;color:#be123c;font-size:24px;font-weight:1000;line-height:1}
-@media(max-width:520px){#sixbookWhiteboard .wb-toolbar{gap:6px;padding:7px}#sixbookWhiteboard .wb-tool{padding:8px 9px;font-size:11px}#sixbookWhiteboard .wb-stage{background-size:24px 24px}}
+#sixbookWhiteboard .wb-close{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#fff;color:#be123c;font-size:23px;font-weight:1000;line-height:1;flex:none}
+#sixbookWhiteboard.wb-toolbar-hidden .wb-toolbar{transform:translateY(-105%);opacity:0;pointer-events:none;position:absolute;top:0;left:0;right:0}
+#sixbookWhiteboard .wb-reveal{position:absolute;z-index:6;top:8px;left:50%;transform:translateX(-50%);border:1px solid #c4b5fd;background:#fff;color:#5b21b6;border-radius:999px;padding:7px 14px;font-size:11px;font-weight:1000;box-shadow:0 4px 16px #312e8150;display:none}
+#sixbookWhiteboard.wb-toolbar-hidden .wb-reveal{display:block}
+#sixbookWhiteboard .wb-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;border-radius:999px;background:#172554d9;color:white;padding:6px 11px;font-size:10px;font-weight:800;pointer-events:none;opacity:.85}
+#sixbookWhiteboard.wb-fullscreen .wb-toolbar{padding-top:max(8px,env(safe-area-inset-top))}
+@media(max-width:520px){#sixbookWhiteboard .wb-toolbar{gap:5px;padding:7px}#sixbookWhiteboard .wb-tool{padding:7px 8px;font-size:10px}#sixbookWhiteboard .wb-title{width:100%;font-size:11px!important}#sixbookWhiteboard .wb-stage{background-size:24px 24px}}
 </style>
 <div id="sixbookWhiteboard" aria-label="Whiteboard Digital SIXBOOK" aria-hidden="true">
- <div class="wb-toolbar">
-  <div class="font-black text-xs sm:text-sm mr-1">🖍️ WHITEBOARD SIXBOOK</div>
+ <div class="wb-toolbar" id="wbToolbar">
+  <div class="wb-title">🖍️ WHITEBOARD SIXBOOK</div>
   <button class="wb-tool active" id="wbPen" type="button" onclick="pilihAlatWhiteboard('pen')">✏️ Pena</button>
   <button class="wb-tool" id="wbEraser" type="button" onclick="pilihAlatWhiteboard('eraser')">◻️ Penghapus</button>
+  <button class="wb-tool" id="wbLine" type="button" onclick="pilihAlatWhiteboard('line')">／ Garis</button>
+  <button class="wb-tool" id="wbRect" type="button" onclick="pilihAlatWhiteboard('rect')">▱ Kotak</button>
+  <button class="wb-tool" id="wbCircle" type="button" onclick="pilihAlatWhiteboard('circle')">◯ Lingkaran</button>
+  <button class="wb-tool" id="wbText" type="button" onclick="pilihAlatWhiteboard('text')">Teks</button>
   <span class="text-[10px] font-bold">Warna</span>
   <button class="wb-color" style="background:#172554" aria-label="Hitam" onclick="warnaWhiteboard('#172554')"></button>
   <button class="wb-color" style="background:#dc2626" aria-label="Merah" onclick="warnaWhiteboard('#dc2626')"></button>
   <button class="wb-color" style="background:#2563eb" aria-label="Biru" onclick="warnaWhiteboard('#2563eb')"></button>
   <button class="wb-color" style="background:#16a34a" aria-label="Hijau" onclick="warnaWhiteboard('#16a34a')"></button>
+  <button class="wb-color" style="background:#f59e0b" aria-label="Oranye" onclick="warnaWhiteboard('#f59e0b')"></button>
+  <label class="text-[10px] font-bold flex items-center gap-1">Ukuran <input id="wbSize" type="range" min="1" max="24" value="4" style="width:75px"></label>
+  <label class="text-[10px] font-bold flex items-center gap-1">Papan <select id="wbBackground" class="rounded-lg px-2 py-1 text-slate-800 text-[10px]"><option value="grid">Kotak</option><option value="dots">Titik</option><option value="paper">Buku</option><option value="blank">Kosong</option></select></label>
+  <button class="wb-tool" id="wbUndo" type="button">↶ Urungkan</button>
+  <button class="wb-tool" id="wbRedo" type="button">↷ Ulangi</button>
   <button class="wb-tool" type="button" onclick="bersihkanWhiteboard()">🧹 Bersihkan</button>
+  <button class="wb-tool" id="wbDownload" type="button">⬇ Simpan PNG</button>
+  <button class="wb-tool" id="wbFullscreen" type="button">⛶ Layar penuh</button>
   <button class="wb-tool" type="button" onclick="kirimWhiteboardKeFeed()">📤 Kirim ke Feed</button>
   <button class="wb-close" type="button" aria-label="Tutup whiteboard" onclick="tutupWhiteboardSIXBOOK()">×</button>
  </div>
- <div class="wb-stage"><canvas id="sixbookWhiteboardCanvas"></canvas></div>
+ <button class="wb-reveal" id="wbRevealToolbar" type="button">⌄ Tampilkan alat</button>
+ <div class="wb-stage" id="wbStage"><canvas id="sixbookWhiteboardCanvas"></canvas><div class="wb-hint" id="wbHint">Pilih alat, lalu mulai menulis atau menggambar ✨</div></div>
 </div>
 <script id="sixbookWhiteboardLogic">
 (function(){
- const panel=document.getElementById('sixbookWhiteboard'),canvas=document.getElementById('sixbookWhiteboardCanvas');if(!panel||!canvas)return;
- const ctx=canvas.getContext('2d',{willReadFrequently:false});let drawing=false,last=null,tool='pen',ink='#172554',lineWidth=3.5,hasInk=false;
- function fitCanvas(preserve=true){const old=document.createElement('canvas');if(preserve&&canvas.width&&canvas.height){old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);}const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(rect.width*dpr));canvas.height=Math.max(1,Math.round(rect.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='round';ctx.lineJoin='round';if(old.width&&old.height&&preserve)ctx.drawImage(old,0,0,old.width,old.height,0,0,rect.width,rect.height);}
+ 'use strict';
+ const panel=document.getElementById('sixbookWhiteboard'),canvas=document.getElementById('sixbookWhiteboardCanvas');
+ if(!panel||!canvas)return;
+ const ctx=canvas.getContext('2d'),stage=document.getElementById('wbStage');
+ let tool='pen',ink='#172554',lineWidth=4,drawing=false,start=null,last=null,hasInk=false;
+ let undoStack=[],redoStack=[],toolbarTimer=null,shapeBase=null;
+ const $=id=>document.getElementById(id);
+ function snapshot(){try{undoStack.push(canvas.toDataURL('image/png'));if(undoStack.length>36)undoStack.shift();redoStack=[];syncHistory();}catch(e){}}
+ function restore(data){if(!data){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.setTransform(Math.min(devicePixelRatio||1,2),0,0,Math.min(devicePixelRatio||1,2),0,0);hasInk=false;return;}const img=new Image();img.onload=()=>{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);const dpr=Math.min(devicePixelRatio||1,2);ctx.setTransform(dpr,0,0,dpr,0,0);hasInk=true;};img.src=data;}
+ function syncHistory(){if($('wbUndo'))$('wbUndo').disabled=!undoStack.length;if($('wbRedo'))$('wbRedo').disabled=!redoStack.length;}
+ function fitCanvas(preserve=true){let old=null;if(preserve&&canvas.width&&canvas.height){old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);}const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='round';ctx.lineJoin='round';if(old)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height);if(!undoStack.length)snapshot();}
  function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
- canvas.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;last=point(e);canvas.setPointerCapture?.(e.pointerId);ctx.beginPath();ctx.arc(last.x,last.y,tool==='eraser'?12:lineWidth/2,0,Math.PI*2);ctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';ctx.fillStyle=ink;ctx.fill();ctx.globalCompositeOperation='source-over';hasInk=true;});
- canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';ctx.strokeStyle=ink;ctx.lineWidth=tool==='eraser'?28:lineWidth;ctx.stroke();ctx.globalCompositeOperation='source-over';last=p;hasInk=true;});
- const stop=()=>{drawing=false;last=null;};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
- window.bukaWhiteboardSIXBOOK=function(){panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');document.body.dataset.wbPrevOverflow=document.body.style.overflow;document.body.style.overflow='hidden';requestAnimationFrame(()=>fitCanvas(true));};
- window.tutupWhiteboardSIXBOOK=function(){panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');document.body.style.overflow=document.body.dataset.wbPrevOverflow||'';};
- window.pilihAlatWhiteboard=function(v){tool=v;document.getElementById('wbPen')?.classList.toggle('active',v==='pen');document.getElementById('wbEraser')?.classList.toggle('active',v==='eraser');};
- window.warnaWhiteboard=function(c){ink=c;window.pilihAlatWhiteboard('pen');};
- window.bersihkanWhiteboard=function(){if(!confirm('Bersihkan seluruh tulisan pada whiteboard?'))return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();hasInk=false;};
+ function drawShape(a,b,kind){ctx.beginPath();ctx.strokeStyle=ink;ctx.lineWidth=lineWidth;if(kind==='line'){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);}else if(kind==='rect'){ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);}else{const rx=Math.abs(b.x-a.x)/2,ry=Math.abs(b.y-a.y)/2;ctx.ellipse((a.x+b.x)/2,(a.y+b.y)/2,Math.max(1,rx),Math.max(1,ry),0,0,Math.PI*2);}ctx.stroke();}
+ function setTool(v){tool=v;['Pen','Eraser','Line','Rect','Circle','Text'].forEach(n=>$('wb'+n)?.classList.toggle('active',v===n.toLowerCase()));}
+ window.pilihAlatWhiteboard=setTool;
+ window.warnaWhiteboard=function(c){ink=c;setTool('pen');};
+ function activity(){if(!panel.classList.contains('is-open'))return;panel.classList.remove('wb-toolbar-hidden');clearTimeout(toolbarTimer);if(panel.classList.contains('wb-fullscreen'))toolbarTimer=setTimeout(()=>panel.classList.add('wb-toolbar-hidden'),2600);}
+ function reveal(){panel.classList.remove('wb-toolbar-hidden');clearTimeout(toolbarTimer);}
+ $('wbRevealToolbar')?.addEventListener('click',()=>{reveal();activity();});
+ panel.addEventListener('pointermove',activity,{passive:true});panel.addEventListener('pointerdown',activity,{passive:true});$('wbToolbar')?.addEventListener('pointerenter',reveal);
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();activity();const p=point(e);if(tool==='text'){const t=prompt('Tulis teks yang akan ditambahkan:');if(t){ctx.fillStyle=ink;ctx.font=`bold ${Math.max(16,lineWidth*5)}px Arial`;ctx.fillText(t,p.x,p.y);hasInk=true;snapshot();}return;}drawing=true;start=p;last=p;try{canvas.setPointerCapture(e.pointerId);}catch(_){}if(tool==='pen'||tool==='eraser'){ctx.beginPath();ctx.moveTo(p.x,p.y);}else{shapeBase=document.createElement('canvas');shapeBase.width=canvas.width;shapeBase.height=canvas.height;shapeBase.getContext('2d').drawImage(canvas,0,0);}});
+ canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);if(tool==='pen'||tool==='eraser'){ctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';ctx.strokeStyle=ink;ctx.lineWidth=tool==='eraser'?Math.max(22,lineWidth*5):lineWidth;ctx.lineTo(p.x,p.y);ctx.stroke();ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.globalCompositeOperation='source-over';}else if(shapeBase){const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);ctx.drawImage(shapeBase,0,0,shapeBase.width,shapeBase.height,0,0,r.width,r.height);drawShape(start,p,tool);}last=p;hasInk=true;});
+ function stopDraw(e){if(!drawing)return;if((tool==='line'||tool==='rect'||tool==='circle')&&shapeBase){const p=e&&typeof e.clientX==='number'?point(e):last;const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);ctx.drawImage(shapeBase,0,0,shapeBase.width,shapeBase.height,0,0,r.width,r.height);drawShape(start,p||last,tool);shapeBase=null;snapshot();}else if(tool==='pen'||tool==='eraser'){ctx.globalCompositeOperation='source-over';snapshot();}drawing=false;last=null;start=null;shapeBase=null;}
+ canvas.addEventListener('pointerup',stopDraw);canvas.addEventListener('pointercancel',stopDraw);canvas.addEventListener('lostpointercapture',stopDraw);
+ $('wbSize')?.addEventListener('input',e=>lineWidth=Number(e.target.value)||4);
+ $('wbBackground')?.addEventListener('change',e=>{stage.classList.remove('wb-paper','wb-blank','wb-dots');if(e.target.value!=='grid')stage.classList.add('wb-'+e.target.value);});
+ $('wbUndo')?.addEventListener('click',()=>{if(!undoStack.length)return;redoStack.push(canvas.toDataURL('image/png'));const cur=undoStack.pop();restore(undoStack[undoStack.length-1]||'');syncHistory();});
+ $('wbRedo')?.addEventListener('click',()=>{if(!redoStack.length)return;const d=redoStack.pop();undoStack.push(d);restore(d);syncHistory();});
+ $('wbDownload')?.addEventListener('click',()=>{const a=document.createElement('a');a.download='Whiteboard-SIXBOOK.png';a.href=canvas.toDataURL('image/png');a.click();});
+ $('wbFullscreen')?.addEventListener('click',async()=>{try{if(!document.fullscreenElement){await panel.requestFullscreen?.();panel.classList.add('wb-fullscreen');$('wbFullscreen').textContent='⤢ Keluar layar penuh';}else{await document.exitFullscreen?.();}}catch(e){panel.classList.add('wb-fullscreen');}activity();});
+ document.addEventListener('fullscreenchange',()=>{const on=document.fullscreenElement===panel;panel.classList.toggle('wb-fullscreen',on);if($('wbFullscreen'))$('wbFullscreen').textContent=on?'⤢ Keluar layar penuh':'⛶ Layar penuh';if(on)activity();else reveal();});
+ window.bukaWhiteboardSIXBOOK=function(){panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');document.body.dataset.wbPrevOverflow=document.body.style.overflow;document.body.style.overflow='hidden';undoStack=[];redoStack=[];requestAnimationFrame(()=>{fitCanvas(true);undoStack=[];snapshot();syncHistory();activity();});};
+ window.tutupWhiteboardSIXBOOK=async function(){if(document.fullscreenElement===panel){try{await document.exitFullscreen();}catch(e){}}panel.classList.remove('is-open','wb-fullscreen','wb-toolbar-hidden');panel.setAttribute('aria-hidden','true');document.body.style.overflow=document.body.dataset.wbPrevOverflow||'';clearTimeout(toolbarTimer);};
+ window.bersihkanWhiteboard=function(){if(!confirm('Bersihkan seluruh tulisan pada whiteboard?'))return;snapshot();ctx.clearRect(0,0,canvas.width,canvas.height);hasInk=false;snapshot();};
  window.kirimWhiteboardKeFeed=async function(){
   if(!hasInk){window.tampilToastCeria?.('Whiteboard masih kosong. Tulis terlebih dahulu.','warning','🖍️');return;}
   if(typeof loggedInNis==='undefined'||!loggedInNis){window.tampilToastCeria?.('Silakan masuk ke SIXBOOK terlebih dahulu.','warning','🔐');return;}
-  try{
-   const exportCanvas=document.createElement('canvas');exportCanvas.width=canvas.width;exportCanvas.height=canvas.height;const ex=exportCanvas.getContext('2d');ex.fillStyle='#ffffff';ex.fillRect(0,0,exportCanvas.width,exportCanvas.height);ex.strokeStyle='#e5edf8';ex.lineWidth=1;const step=Math.max(24,Math.round(28*(window.devicePixelRatio||1)));for(let x=0;x<exportCanvas.width;x+=step){ex.beginPath();ex.moveTo(x,0);ex.lineTo(x,exportCanvas.height);ex.stroke();}for(let y=0;y<exportCanvas.height;y+=step){ex.beginPath();ex.moveTo(0,y);ex.lineTo(exportCanvas.width,y);ex.stroke();}ex.drawImage(canvas,0,0);const image=exportCanvas.toDataURL('image/jpeg',0.88);let foto=image;
-   if(typeof window.kompresGambarBase64==='function')foto=await window.kompresGambarBase64(image,1400,0.82);
-   const info=typeof getUserDisplayInfo==='function'?getUserDisplayInfo(loggedInNis):{nama:'Pengguna SIXBOOK'};
-   const post={id:'whiteboard-'+Date.now(),nis:String(loggedInNis),nama:info.nama||'Pengguna SIXBOOK',waktu:typeof getWaktuSekarangFormat==='function'?getWaktuSekarangFormat():new Date().toLocaleString('id-ID'),createdAt:Date.now(),teks:'🖍️ Hasil Whiteboard Digital SIXBOOK',foto,youtubeUrl:'',quiz:null,likes:[],reposts:[],isDeleted:false,comments:[],role:typeof isAdminMode!=='undefined'&&isAdminMode?'Admin':'Siswa',whiteboardImage:true};
-   if(typeof listFeedsPost==='undefined'||!Array.isArray(listFeedsPost))throw new Error('Linimasa Feed belum siap.');
-   listFeedsPost.unshift(post);if(typeof simpanSemuaData==='function')simpanSemuaData();if(typeof renderFeedsStatus==='function')renderFeedsStatus();if(typeof renderBannerBerandaAktif==='function')renderBannerBerandaAktif();
-   if(typeof kirimSinglePostKeTabSixbook==='function')await kirimSinglePostKeTabSixbook(post);
-   window.tampilToastCeria?.('Hasil whiteboard berhasil dikirim ke Feed SIXBOOK! 📤','success','🖍️');
-  }catch(err){console.error('Whiteboard Feed error',err);window.tampilToastCeria?.('Belum berhasil mengirim ke Feed. Periksa koneksi lalu coba lagi.','warning','📤');}
+  try{const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;const ex=out.getContext('2d');ex.fillStyle='#fff';ex.fillRect(0,0,out.width,out.height);ex.drawImage(canvas,0,0);const image=out.toDataURL('image/jpeg',.9);let foto=image;if(typeof window.kompresGambarBase64==='function')foto=await window.kompresGambarBase64(image,1400,.82);const info=typeof getUserDisplayInfo==='function'?getUserDisplayInfo(loggedInNis):{nama:'Pengguna SIXBOOK'};const post={id:'whiteboard-'+Date.now(),nis:String(loggedInNis),nama:info.nama||'Pengguna SIXBOOK',waktu:typeof getWaktuSekarangFormat==='function'?getWaktuSekarangFormat():new Date().toLocaleString('id-ID'),createdAt:Date.now(),teks:'🖍️ Hasil Whiteboard Digital SIXBOOK',foto,youtubeUrl:'',quiz:null,likes:[],reposts:[],isDeleted:false,comments:[],role:typeof isAdminMode!=='undefined'&&isAdminMode?'Admin':'Siswa',whiteboardImage:true};if(typeof listFeedsPost==='undefined'||!Array.isArray(listFeedsPost))throw Error('Linimasa Feed belum siap.');listFeedsPost.unshift(post);if(typeof simpanSemuaData==='function')simpanSemuaData();if(typeof renderFeedsStatus==='function')renderFeedsStatus();if(typeof renderBannerBerandaAktif==='function')renderBannerBerandaAktif();if(typeof kirimSinglePostKeTabSixbook==='function')await kirimSinglePostKeTabSixbook(post);window.tampilToastCeria?.('Hasil whiteboard berhasil dikirim ke Feed SIXBOOK! 📤','success','🖍️');}catch(err){console.error('Whiteboard Feed error',err);window.tampilToastCeria?.('Belum berhasil mengirim ke Feed. Periksa koneksi lalu coba lagi.','warning','📤');}
  };
  window.addEventListener('resize',()=>{if(panel.classList.contains('is-open'))fitCanvas(true);});
 })();
@@ -13363,6 +13402,18 @@ ${batch.length} nilai baru diterbitkan untuk ${subjects.join(', ')}. Nilai rata-
  document.addEventListener('DOMContentLoaded',()=>window.renderMadingVotingResultsSIX());
 })();
 </script>
+<style id="sixbookDrawerScrollAndWhiteboardPolish">
+#drawerNavSIXBOOK{height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;overscroll-behavior:contain}
+#drawerNavSIXBOOK>div:first-child{flex:0 0 auto!important}
+#drawerNavSIXBOOK>nav{flex:1 1 auto!important;min-height:0!important;height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important;scrollbar-width:thin;scrollbar-color:#d8a5dc transparent}
+#drawerNavSIXBOOK>nav::-webkit-scrollbar,#sixbookMobileQuickDrawer::-webkit-scrollbar{width:5px}
+#drawerNavSIXBOOK>nav::-webkit-scrollbar-thumb,#sixbookMobileQuickDrawer::-webkit-scrollbar-thumb{background:#d8a5dc;border-radius:99px}
+#sixbookMobileQuickDrawer{top:8vh!important;bottom:8vh!important;height:auto!important;max-height:84vh!important;max-height:84dvh!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-width:thin;scrollbar-color:#d8a5dc transparent}
+#sixbookMobileQuickDrawer .sq-tab{position:sticky!important;right:auto!important;top:auto!important;bottom:0!important;transform:none!important;align-self:flex-end!important;flex:0 0 42px!important;margin-top:2px!important;width:100%!important;height:34px!important;border-radius:12px!important;border:1px solid #e9c7ef!important}
+#sixbookMobileQuickDrawer.sq-hidden .sq-tab{position:fixed!important;left:0!important;top:53vh!important;bottom:auto!important;transform:translateY(-50%)!important;width:27px!important;height:48px!important;border-radius:0 13px 13px 0!important}
+@media(max-width:768px){#sixbookMobileQuickDrawer{max-height:80dvh!important;top:10vh!important;bottom:10vh!important}#drawerNavSIXBOOK{width:min(90vw,360px)!important}}
+#sixbookWhiteboard .wb-tool:disabled{opacity:.35;cursor:not-allowed}
+</style>
 </body></html>
 
 <style id="sixbookRemoveRightDrawerFinal">#sixbookRightMysteryMenu,#sqRightDrawerTab{display:none!important}</style>
